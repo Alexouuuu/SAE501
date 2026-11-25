@@ -43,10 +43,10 @@ public class EvenementService {
         return evenementRepo.save(new Evenement(titre.trim(),type,debut,fin,description,salle,capaciteMax, idJpo));
     }
     
-    public Evenement modifier(Long idEvenement, String titre, String description, String salle, Integer capaciteMax, String type) {
+    public Evenement modifier(Long idEvenement, String titre, String type, String description, String salle, Integer capaciteMax) {
         verifier(titre);
         Evenement evenement = trouver(idEvenement);
-        evenement.modifierEvenement(titre.trim(), description,type, salle, capaciteMax);
+        evenement.modifierEvenement(titre.trim(), type, description, salle, capaciteMax);
         return evenementRepo.save(evenement);
     }
     

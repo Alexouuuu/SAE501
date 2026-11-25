@@ -58,10 +58,10 @@ public class ProjetService {
         return projetRepo.save(new Projet(titre.trim(), contenu, type, imgURL, lienExterne, idAuteur));
     }
     
-    public Projet modifier(Long idProjet, String titre, String contenu, String imgURL, TypeProjet type, String lienExterne) {
+    public Projet modifier(Long idProjet, String titre, String contenu, TypeProjet type, String imgURL, String lienExterne) {
         verifier(titre, imgURL, lienExterne);
         Projet projet = trouver(idProjet);
-        projet.modifierProjet(titre.trim(), contenu, imgURL, type, lienExterne);
+        projet.modifierProjet(titre.trim(), contenu, type, imgURL, lienExterne);
         return projetRepo.save(projet);
     }
     
