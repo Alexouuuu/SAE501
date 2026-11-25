@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
+import java.time.Instant;
 
 @Service 
 @Transactional 
@@ -19,7 +20,7 @@ public class EvenementService {
     private final EvenementRepo evenementRepo;
     private final JpoRepo jpoRepo;
     
-    public EvenementService(EvenementRepo evenementRepo, JPO JpoRepo) {
+    public EvenementService(EvenementRepo evenementRepo, JpoRepo jpoRepo) {
         this.evenementRepo = evenementRepo;
         this.jpoRepo = jpoRepo;
     }
@@ -34,18 +35,18 @@ public class EvenementService {
         return evenementRepo.findById(idEvenement).orElseThrow(() -> introuvable());
     }
     
-    public Evenement creerEvenement(String titre, String description, Long idJpo) {
-        verifier(titre, description);
-        if(!jpoRepo.existsById(idEvenement)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'evenement n'existe pas");
+    public Evenement creerEvenement(String titre,String type,Instant debut, Instant fin, String description,String salle, Integer capaciteMax, Long idJpo) {
+        verifier(titre);
+        if(!jpoRepo.existsById(idJpo)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "La JPO n'existe pas");
         }
-        return evenementRepo.save(new Evenement(titre.trim(), description, idJpo));
+        return evenementRepo.save(new Evenement(titre.trim(),type,debut,fin,description,salle,capaciteMax, idJpo));
     }
     
-    public Evenement modifier(Long idEvenement, String titre, String description) {
-        verifier(titre, description);
+    public Evenement modifier(Long idEvenement, String titre, String description, String salle, Integer capaciteMax, String type) {
+        verifier(titre);
         Evenement evenement = trouver(idEvenement);
-        evenement.modifierEvenement(titre.trim(), description);
+        evenement.modifierEvenement(titre.trim(), description,type, salle, capaciteMax);
         return evenementRepo.save(evenement);
     }
     

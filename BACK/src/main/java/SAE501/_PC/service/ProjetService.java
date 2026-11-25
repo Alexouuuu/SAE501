@@ -2,6 +2,7 @@ package SAE501._PC.service;
 
 import SAE501._PC.entity.Projet;
 import SAE501._PC.enums.StatutProjet;
+import SAE501._PC.enums.TypeProjet;
 import SAE501._PC.repository.ProjetRepo;
 import SAE501._PC.repository.UtilisateurRepo;
 import org.springframework.http.HttpStatus;
@@ -48,15 +49,19 @@ public class ProjetService {
         return projet;
     }
     
-    public Projet creerProjet(String titre, String contenu, String imgURL) {
-        verifier(titre, imgURL);
-        return projetRepo.save(new Projet(titre.trim(), contenu, imgURL));
+    // mettre tous les attributs présents dans le constructeur de l'entité
+    public Projet creerProjet(String titre, String contenu, TypeProjet type, String imgURL, String lienExterne, Long idAuteur) {
+        verifier(titre, imgURL, lienExterne);
+        if(!utilisateurRepo.existsById(idAuteur)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"L'auteur n'existe pas.");
+        }
+        return projetRepo.save(new Projet(titre.trim(), contenu, type, imgURL, lienExterne, idAuteur));
     }
     
-    public Projet modifier(Long idProjet, String titre, String contenu, String imgURL) {
-        verifier(titre, imgURL);
+    public Projet modifier(Long idProjet, String titre, String contenu, String imgURL, TypeProjet type, String lienExterne) {
+        verifier(titre, imgURL, lienExterne);
         Projet projet = trouver(idProjet);
-        projet.modifierProjet(titre.trim(), contenu, imgURL);
+        projet.modifierProjet(titre.trim(), contenu, imgURL, type, lienExterne);
         return projetRepo.save(projet);
     }
     
@@ -75,7 +80,7 @@ public class ProjetService {
         return projetRepo.save(projet);
     }
     
-    private void verifier(String titre, String imgURL){
+    private void verifier(String titre, String imgURL, String lienExterne){
         if ( titre == null || titre.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le titre est obligatoire.");
         }
@@ -84,6 +89,9 @@ public class ProjetService {
         }
         if ( imgURL != null && imgURL.length() > Longueur_max) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'URL de l'image est trop long");
+        }
+        if ( lienExterne != null && lienExterne.length() > Longueur_max) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le lien externe est trop long.");
         }
     }
     
