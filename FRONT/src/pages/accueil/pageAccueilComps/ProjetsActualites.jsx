@@ -5,6 +5,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { FaLocationArrow } from "react-icons/fa";
+import { FiLock } from "react-icons/fi";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -14,7 +15,7 @@ import imgLeCube from "../../../images/paccueil/petudiants/lecube.webp";
 import imgPortfolio from "../../../images/paccueil/petudiants/adamP.webp";
 import imgGlobe from "../../../images/paccueil/petudiants/globe.webp";
 
-// Remplacer par les vrais projets 
+// A remplacer par les vrais projets 
 const projets = [
     {
         id: 1,
@@ -39,7 +40,7 @@ const projets = [
     },
 ];
 
-// Remplacer par les vraies actualités
+// A remplacer par les vraies actualités
 const articles = [
     {
         idArticle: 1,
@@ -94,10 +95,7 @@ function FenetreProjet({ projet, grand = false }) {
             {/* Barre d'adresse : la vraie URL du projet */}
             <div aria-hidden="true" className={`bg-mmi-bleu-pale ${grand ? "px-3.5 py-2.5" : "px-3 py-2"}`}>
                 <div className={`flex items-center gap-2 truncate rounded-full bg-white text-mmi-texte-doux ${grand ? "px-3 py-1.5 text-sm" : "px-2.5 py-1 text-xs"}`}>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-                        <rect x="5" y="11" width="14" height="10" rx="2" />
-                        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                    </svg>
+                    <FiLock size={12} strokeWidth={2.2} className="shrink-0" />
                     <span className="truncate">{adresseLisible(projet.url)}</span>
                 </div>
             </div>

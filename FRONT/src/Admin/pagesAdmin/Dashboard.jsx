@@ -8,9 +8,10 @@ import UsersGestion from "../CategoriesAdmin/UsersGestion";
 import CommentsGestion from "../CategoriesAdmin/CommentsGestion";
 import Stats from "../CategoriesAdmin/Stats";
 import Articles from "../CategoriesAdmin/Articles";
+import Projets from "../CategoriesAdmin/ProjetsAdmin";
 
 import { useState } from "react";
-import { FaCalendarAlt, FaChartBar, FaComments, FaUsers } from "react-icons/fa";
+import { FaCalendarAlt, FaChartBar, FaComments, FaLaptopCode, FaUsers } from "react-icons/fa";
 import { MdArticle } from "react-icons/md";
 
 export default function DashBoardAdmin() {
@@ -21,6 +22,7 @@ export default function DashBoardAdmin() {
         { id: "commentaires", label: "Commentaires", Icon: FaComments },
         { id: "stats", label: "Statistiques", Icon: FaChartBar },
         { id: "articles", label: "Articles", Icon: MdArticle },
+        { id: "projets", label: "Projets", Icon: FaLaptopCode },
     ];
 
     return(
@@ -76,6 +78,7 @@ export default function DashBoardAdmin() {
                             {section === "commentaires" && <CommentsGestion />}
                             {section === "stats" && <Stats />}
                             {section === "articles" && <Articles />}
+                            {section === "projets" && <Projets />}
                         </div>
                     </div>
                 </div>
