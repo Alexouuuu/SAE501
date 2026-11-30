@@ -181,7 +181,7 @@ export default function Navbar() {
 
                     {/* Espace utilisateur, séparé visuellement de la navigation */}
                     {RoleAdmin === true && (
-                        <li className="flex lg:border-l lg:border-white/25">
+                        <li className="flex">
                             <NavLink to={Admin.url} className={classeLien} onClick={fermerMenus}>
                                 <MdOutlineAdminPanelSettings aria-hidden="true" />
                                 {Admin.nom}
@@ -190,7 +190,7 @@ export default function Navbar() {
                     )}
 
                     {IsConnected === true && (
-                        <li className="flex lg:border-l lg:border-white/25">
+                        <li className="flex">
                             <NavLink to={Compte.url} className={classeLien} onClick={fermerMenus}>
                                 <FaUser aria-hidden="true" />
                                 {Compte.nom}
