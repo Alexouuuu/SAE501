@@ -46,7 +46,7 @@ public class JpoService {
     public JPO ouvrirInscription(Long idJpo) {
         JPO jpo = trouver(idJpo);
         if (jpo.getDate().isBefore(LocalDate.now())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Une JPO ne peut pas démarrer dans le passé.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Une JPO ne peut pas démarrer dans le passé.");
         }
         jpo.ouvrirInscriptions();
         return jpoRepo.save(jpo);

@@ -16,7 +16,7 @@ public class Image {
         this.path = path;
     }
     
-    public Long getId() { return idIMG;}
+    public Long getId() { return this.idIMG;}
     public String getPath() { return path;}
     
     public void setPath(String path) { this.path = path;}
