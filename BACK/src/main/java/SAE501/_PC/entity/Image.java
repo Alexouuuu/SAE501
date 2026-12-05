@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 public class Image {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long idIMG;
     @Column(nullable = false)
     private String path;
     
@@ -16,7 +16,7 @@ public class Image {
         this.path = path;
     }
     
-    public Long getId() { return id;}
+    public Long getId() { return idIMG;}
     public String getPath() { return path;}
     
     public void setPath(String path) { this.path = path;}
