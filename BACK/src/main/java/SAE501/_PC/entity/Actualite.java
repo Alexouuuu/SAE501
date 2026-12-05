@@ -12,7 +12,7 @@ public class Actualite {
     private Long idActualite;
     @Column(nullable = false)
     private String titre;
-    @Lob
+    @Lob  // Lob = Large Object -> Ne limite pas à 255 caractères , utile pour pas rédiger des articles de 255 caractères.
     private String contenu;
     private Instant datePublication;
     @Enumerated(EnumType.STRING)
