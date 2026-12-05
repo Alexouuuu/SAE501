@@ -15,15 +15,16 @@ const planDuSiteData = [
             titre: "Découverte",
             liens: [
                 { nom: "Accueil", route: "/" },
-                { nom: "La Formation", route: "/formation" },
-                { nom: "Visite Virtuelle", route: "/visite-virtuelle" },
-                { nom: "Actualités", route: "/actus" },
+                { nom: "La Formation", route: "/MMI/formation" },
+                { nom: "Visite Virtuelle", route: "/MMI/visite-virtuelle" },
+                { nom: "Actualités", route: "/MMI/actus" },
+                { nom: "Projets MMI", route: "/MMI/projets" },
             ]
         }, {
             titre: "Évènements & Contact",
             liens: [
-                { nom: "Journée Porte Ouverte", route: "/jpo" },
-                { nom: "Programme de la JPO", route: "/planning-jpo" },
+                { nom: "Journée Porte Ouverte", route: "/JPO/jpo-details" },
+                { nom: "Programme de la JPO", route: "/JPO/planning-jpo" },
                 { nom: "Nous contacter", route: "/contact" },
             ]
         }]
@@ -34,7 +35,7 @@ const planDuSiteData = [
             titre: "Gestion du Compte",
             liens: [
                 { nom: "Mon espace", route: "/mon-espace" },
-                { nom: "S'inscrire à la JPO", route: "/auth" },
+                { nom: "S'inscrire à la JPO", route: "/auth?mode=inscription" },
             ]
         }, {
             titre: "Navigation",

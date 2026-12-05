@@ -14,21 +14,21 @@ import "./footer.css";
 export default function Footer() {
     const liens = [
         { id: 1, name: 'Accueil', url: '/' },
-        { id: 2, name: 'La formation', url: '/formation' },
-        { id: 3, name: 'Visite Virtuelle', url: '/visite-virtuelle' },
-        { id: 4, name: 'Actualités', url: '/actus'},
+        { id: 2, name: 'La formation', url: '/MMI/formation' },
+        { id: 3, name: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
+        { id: 4, name: 'Projets MMI', url: '/MMI/projets' },
+        { id: 5, name: 'Actualités', url: '/MMI/actus'},
         
     ];
 
     const JPO = [
-        { id: 1, name: 'JPO', url: '/jpo' },
-        { id: 2, name: 'Programme JPO', url: '/planning-jpo' },
+        { id: 1, name: 'Présentation de la JPO', url: '/JPO/jpo-details' },
+        { id: 2, name: 'Programme de la JPO', url: '/JPO/planning-jpo' },
     ]
 
     // a adapter suivant la connexion ou pas
     const liensPersos = [
         { id: 1, name: 'Mon Espace', url: '/mon-espace' },
-        { id: 2, name: 'Authentification', url: '/auth' },
     ];
 
     const liensdroits = [
@@ -56,6 +56,8 @@ export default function Footer() {
         <footer>
             <hr className="mx-auto w-24 h-1 bg-[#2f2a85] rounded-full mb-1 border-0" />
             <section className="relative overflow-hidden bg-[#3c3796] border-t border-gray-200 pt-16 pb-8 text-gray-600">
+                {/* Motif de fond derrière les liens */}
+                <div className="footer-pattern pointer-events-none absolute inset-0" aria-hidden="true" />
                 {/* Fond de la zone carte et séparation diagonale */}
                 <div
                     className="absolute inset-y-0 left-0 hidden w-[48%] bg-[#2f2a85] [clip-path:polygon(0_0,100%_0,84%_100%,0_100%)] xl:block"
