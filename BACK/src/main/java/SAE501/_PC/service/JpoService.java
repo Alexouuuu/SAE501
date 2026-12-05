@@ -43,13 +43,16 @@ public class JpoService {
         return jpoRepo.save(jpo);
     }
     
-    public JPO ouvrirInscription(Long idJpo, Boolean inscriptionPossible) {
+    public JPO ouvrirInscription(Long idJpo) {
         JPO jpo = trouver(idJpo);
+        if (jpo.getDate().isBefore(LocalDate.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Une JPO ne peut pas démarrer dans le passé.");
+        }
         jpo.ouvrirInscriptions();
         return jpoRepo.save(jpo);
     }
     
-    public JPO fermerInscription(Long idJpo, Boolean inscriptionPossible) {
+    public JPO fermerInscription(Long idJpo) {
         JPO jpo = trouver(idJpo);
         jpo.fermerInscriptions();
         return jpoRepo.save(jpo);
