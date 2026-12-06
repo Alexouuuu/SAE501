@@ -1,4 +1,4 @@
-import { FaBicycle, FaBus, FaCar } from "react-icons/fa";
+
 import { HiArrowLongRight } from "react-icons/hi2";
 
 import imgVoiture from "../images/contact/transport-voiture.webp";
@@ -10,12 +10,10 @@ const ADRESSE_IUT = "17 Rue Jablinot, 77100 Meaux";
 const itineraire = (mode) =>
     `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADRESSE_IUT)}&travelmode=${mode}`;
 
-// illustration : image optionnelle (import d'un .svg/.webp) ; sans image, la grande icône sert d'illustration
 const MODES = [
     {
         id: "voiture",
         titre: "Voiture / Covoiturage",
-        Icone: FaCar,
         illustration: imgVoiture,
         infos: [
             "Accès par la N3 ou l'A140 (depuis l'A4)",
@@ -30,7 +28,6 @@ const MODES = [
         id: "transports",
         titre: "Transports en commun",
         sousTitre: "Gare de Meaux",
-        Icone: FaBus,
         illustration: imgCommun,
         infos: [
             "Transilien ligne P depuis Paris Gare de l'Est",
@@ -43,7 +40,6 @@ const MODES = [
     {
         id: "velo",
         titre: "Vélos / Trottinettes",
-        Icone: FaBicycle,
         illustration: imgVelo,
         infos: [
             "Location longue durée Véligo (vélo électrique)",
@@ -83,11 +79,7 @@ export default function Transport() {
                         <li key={id} className="flex flex-col">
                             <article className="flex flex-1 flex-col overflow-hidden bg-mmi-bleu-fonce text-white rounded-lg">
                                 <div className={`flex aspect-4/3 items-center justify-center bg-white`}>
-                                    {illustration ? (
                                         <img src={illustration} alt="" className="h-full w-full object-cover" />
-                                    ) : (
-                                        <Icone aria-hidden="true" className="h-2/5 w-auto text-mmi-bleu-profond/25" />
-                                    )}
                                 </div>
 
                                 <div className="flex flex-1 flex-col px-7 pb-6 pt-9">
