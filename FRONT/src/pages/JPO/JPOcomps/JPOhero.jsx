@@ -30,7 +30,7 @@ export default function JPOHero() {
     }, []);
 
     return (
-        <header className="relative isolate flex min-h-[70svh] w-full items-center overflow-hidden py-20 sm:py-24">
+        <header className="relative isolate flex min-h-[70svh] w-full items-center overflow-hidden py-20 sm:py-24 bg-black">
             <video
                 ref={videoRef}
                 src={video}
