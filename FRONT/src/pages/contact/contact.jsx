@@ -8,7 +8,7 @@ import BannerHead from "../../composants/bannerHead";
 import Espacement from "../../composants/espacement"
 import MapGoogle from "../../composants/mapGoogle";
 import FAQ from "../accueil/pageAccueilComps/FAQ"
-import Transport from "./compContact/transport";
+import Transport from "../../composants/transport";
 
 import { MdAlternateEmail } from "react-icons/md";
 import { BsFillTelephoneFill } from "react-icons/bs";

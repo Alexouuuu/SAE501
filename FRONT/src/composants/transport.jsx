@@ -1,9 +1,9 @@
 import { FaBicycle, FaBus, FaCar } from "react-icons/fa";
 import { HiArrowLongRight } from "react-icons/hi2";
 
-import imgVoiture from "../../../images/contact/transport-voiture.webp";
-import imgCommun from "../../../images/contact/transport-commun.webp";
-import imgVelo from "../../../images/contact/transport-velo.webp";
+import imgVoiture from "../images/contact/transport-voiture.webp";
+import imgCommun from "../images/contact/transport-commun.webp";
+import imgVelo from "../images/contact/transport-velo.webp";
 
 // Itinéraire Google Maps vers l'IUT selon le mode de transport
 const ADRESSE_IUT = "17 Rue Jablinot, 77100 Meaux";
