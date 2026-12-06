@@ -46,7 +46,7 @@ public class EvenementService {
         return evenementRepo.findByIdJpoOrderByDebutAsc(idJpo);
     }
     
-    public Evenement creerEvenement(String titre,String type,Instant debut, Instant fin, String description,String salle, Integer capaciteMax, Long idJpo) {
+    public Evenement creerEvenement(String titre,String type,Instant debut, Instant fin, String description,String salle, Integer capaciteMax, Long idJpo, List<Long> idsIMG) {
         verifier(titre, salle, type, capaciteMax);
         if(idJpo == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'identifiant de la JPO ne peut être nul.");
@@ -55,16 +55,16 @@ public class EvenementService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "La JPO n'existe pas");
         }
         verifierDates(debut, fin);
-        return evenementRepo.save(new Evenement(titre.trim(),type,debut,fin,description,salle,capaciteMax, idJpo));
+        return evenementRepo.save(new Evenement(titre.trim(),type,debut,fin,description,salle,capaciteMax, idJpo, idsIMG));
     }
     
-    public Evenement modifier(Long idEvenement, String titre, String type, String description, String salle, Integer capaciteMax) {
+    public Evenement modifier(Long idEvenement, String titre, String type, String description, String salle, Integer capaciteMax, List<Long> idsIMG) {
         verifier(titre, salle, type, capaciteMax);
         Evenement evenement = trouver(idEvenement);
         if ( capaciteMax != null && capaciteMax > 0 && capaciteMax < evenement.getNbrInscripts()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Il ne peut pas y avoir plus d'inscrits que la capacité maximum.");
         }
-        evenement.modifierEvenement(titre.trim(), type, description, salle, capaciteMax);
+        evenement.modifierEvenement(titre.trim(), type, description, salle, capaciteMax, idsIMG);
         return evenementRepo.save(evenement);
     }
     
