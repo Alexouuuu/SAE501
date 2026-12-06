@@ -75,7 +75,7 @@ export default function Transport() {
                 </div>
 
                 <ul className="relative mt-10 grid gap-10 md:grid-cols-3 md:gap-5">
-                    {MODES.map(({ id, titre, sousTitre, Icone, fond, illustration, infos, lien, labelLien }) => (
+                    {MODES.map(({ id, titre, sousTitre, illustration, infos, lien, labelLien }) => (
                         <li key={id} className="flex flex-col">
                             <article className="flex flex-1 flex-col overflow-hidden bg-mmi-bleu-fonce text-white rounded-lg">
                                 <div className={`flex aspect-4/3 items-center justify-center bg-white`}>
