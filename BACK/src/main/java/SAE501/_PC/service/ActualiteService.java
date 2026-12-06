@@ -57,18 +57,18 @@ public class ActualiteService {
     // ---------- Écriture ----------
 
     //idAuteur vient de la session (SessionAuth), jamais du front
-    public Actualite creer(String titre, String contenu, String imgURL, Long idAuteur) {
-        verifier(titre, imgURL);
+    public Actualite creer(String titre, String contenu,  Long idAuteur, List<Long> idsIMG) {
+        verifier(titre);
         if (!utilisateurRepo.existsById(idAuteur)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'auteur n'existe pas.");
         }
-        return actualiteRepo.save(new Actualite(titre.trim(), contenu, imgURL, idAuteur));
+        return actualiteRepo.save(new Actualite(titre.trim(), contenu,idAuteur,idsIMG));
     }
 
-    public Actualite modifier(Long idActualite, String titre, String contenu, String imgURL) {
-        verifier(titre, imgURL);
+    public Actualite modifier(Long idActualite, String titre, String contenu, List<Long> idsIMG) {
+        verifier(titre);
         Actualite actualite = trouver(idActualite);
-        actualite.modifierActualite(titre.trim(), contenu, imgURL);
+        actualite.modifierActualite(titre.trim(), contenu, idsIMG);
         return actualiteRepo.save(actualite);
     }
 
@@ -89,15 +89,12 @@ public class ActualiteService {
 
     // ---------- Outils ----------
 
-    private void verifier(String titre, String imgURL) {
+    private void verifier(String titre) {
         if (titre == null || titre.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le titre est obligatoire.");
         }
         if (titre.trim().length() > LONGUEUR_MAX) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le titre est trop long.");
-        }
-        if (imgURL != null && imgURL.length() > LONGUEUR_MAX) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le lien de l'image est trop long.");
         }
     }
 

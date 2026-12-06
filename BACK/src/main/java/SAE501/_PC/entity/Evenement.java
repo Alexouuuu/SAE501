@@ -27,8 +27,8 @@ public class Evenement {
     private Integer capaciteMax;
     
     //JPA créé une autre table lorsqu'un attribut est une liste , la syntaxe est la suivante à chaque fois
-    @ElementCollection //indique qu'il faut une autre table pour les images
-    @CollectionTable(name = "evenement_image" , joinColumns = @JoinColumn(name = "id_evenement")) // cré
+    @ElementCollection(fetch = FetchType.EAGER)  //indique qu'il faut une autre table pour les images et le fetch c'est pour charger les deux tables en meme temps pour optimiser le temps
+    @CollectionTable(name = "evenement_image" , joinColumns = @JoinColumn(name = "id_evenement"))
     @Column(name = "id_img")
     private List<Long> idsIMG = new ArrayList<>();
     
@@ -50,7 +50,7 @@ public class Evenement {
         this.salle = salle;
         this.capaciteMax = capaciteMax;
         this.idJpo = idJpo;
-        this.idsIMG = (idsIMG == null) ? new ArrayList<>() : idsIMG; // si idsIMG = null , on créé une liste vide , sinon quand on fait .size() etc , ça plante
+        this.idsIMG = (idsIMG == null) ? new ArrayList<>() : new ArrayList<>(idsIMG); // si idsIMG = null , on créé une liste vide , (sinon quand on fait .size() etc , ça plante) -> ou on créé une copie des images qu'on a deja
     }
 
     public Long getIdEvenement() { return this.idEvenement; }
@@ -71,7 +71,7 @@ public class Evenement {
         this.description = description;
         this.salle = salle;
         this.capaciteMax = capaciteMax;
-        this.idsIMG =(idsIMG == null) ? new ArrayList<>() : idsIMG; // pareil ici
+        this.idsIMG =(idsIMG == null) ? new ArrayList<>() : new ArrayList<>(idsIMG); // pareil ici
     }
 
     public void reprogrammer(Instant debut, Instant fin) {
