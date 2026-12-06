@@ -6,6 +6,7 @@ import { FaYoutube } from "react-icons/fa6"; // https://www.youtube.com/@iutmlv6
 import { AiFillInstagram } from "react-icons/ai"; // https://www.instagram.com/but_mmi_meaux?utm_source=ig_web_button_share_sheet&srtk=ZDNlZDc0MzIxNw==
 import { FaLinkedin } from "react-icons/fa";
 import MapGoogle from "../mapGoogle";
+import logoBlanc from "../../images/mmi_logo_blanc.svg";
 
 import "./footer.css";
 
@@ -64,6 +65,9 @@ export default function Footer() {
                     aria-hidden="true"
                 />
                 <div className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+                    {/* Logo : en tête du footer sur mobile, dans la barre du bas à partir de md */}
+                    <img src={logoBlanc} alt="BUT MMI Meaux" className="mx-auto mb-12 h-12 w-auto md:hidden" />
+
                     {/* Navigation */}
                     <div className="mb-8 grid grid-cols-1 text-center xl:mb-0 xl:min-h-80 xl:grid-cols-2 xl:items-center xl:text-left">
                         <div className="grid grid-cols-2 gap-12 sm:grid-cols-4 xl:col-start-2">
@@ -140,16 +144,18 @@ export default function Footer() {
             </section>
 
             {/* Réseaux sociaux et liens légaux */}
-            <section className="bg-[#2f2a85]">
-                <div className="flex w-full flex-col items-center justify-between gap-6 p-5 px-6 md:flex-row">
-                    <div className="flex flex-wrap items-center justify-center gap-2 text-center font-medium sm:gap-6 md:justify-end">
+            <section className="bg-[#2f2a85] py-3">
+                {/* 3 colonnes à partir de md : liens légaux | logo centré | réseaux */}
+                <div className="flex w-full flex-col items-center gap-6 p-5 px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-8">
+                    <div className="flex flex-wrap items-center justify-center gap-2 text-center font-medium sm:gap-6 md:justify-start">
                         {liensdroits.map((lien) => (
                             <Link key={lien.id} to={lien.url} className="OnHoverLeftBorderAppear inline-block cursor-pointer p-2 text-sm">
                                 {lien.name}
                             </Link>
                         ))}
                     </div>
-                    <div className="flex items-center justify-center gap-3">
+                    <img src={logoBlanc} alt="BUT MMI Meaux" className="hidden h-10 w-auto md:block" />
+                    <div className="flex items-center justify-center gap-3 md:justify-end">
                         {liensReseaux.map((reseau) => (
                             <a
                                 key={reseau.id}
