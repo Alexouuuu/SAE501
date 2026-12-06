@@ -3,6 +3,9 @@ package SAE501._PC.entity;
 import SAE501._PC.enums.StatutProjet;
 import SAE501._PC.enums.TypeProjet;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -21,7 +24,12 @@ public class Projet {
     private StatutProjet statutProjet = StatutProjet.BROUILLON;
     @Enumerated(EnumType.STRING)
     private TypeProjet type;
-    private String imgURL;
+    
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "projet_image" , joinColumns = @JoinColumn(name= "id_projet"))
+    @Column(name = "id_img")
+    private List<Long> idsIMG = new ArrayList<>();
+    
     private String lienExterne;
     // Un projet a un seul auteur (1..1) ; un utilisateur peut publier plusieurs projets (0..*)
     @Column(nullable = false)
@@ -30,13 +38,13 @@ public class Projet {
     public Projet() {}
 
     // Un nouveau projet est créé en brouillon, sans date de publication
-    public Projet(String titre, String contenu, TypeProjet type, String imgURL, String lienExterne, Long idAuteur) {
+    public Projet(String titre, String contenu, TypeProjet type, String lienExterne, Long idAuteur, List<Long> idsIMG) {
         this.titre = titre;
         this.contenu = contenu;
         this.type = type;
-        this.imgURL = imgURL;
         this.lienExterne = lienExterne;
         this.idAuteur = idAuteur;
+        this.idsIMG = (idsIMG == null) ? new ArrayList<>() : new ArrayList<>(idsIMG);
     }
 
     public Long getIdProjet() { return this.idProjet; }
@@ -45,16 +53,16 @@ public class Projet {
     public Instant getDatePublication() { return this.datePublication; }
     public StatutProjet getStatutProjet() { return this.statutProjet; }
     public TypeProjet getType() { return this.type; }
-    public String getImgURL() { return this.imgURL; }
     public String getLienExterne() { return this.lienExterne; }
     public Long getIdAuteur() { return this.idAuteur; }
+    public List<Long> getIdsIMG() { return this.idsIMG;}
 
-    public void modifierProjet(String titre, String contenu, TypeProjet type, String imgURL, String lienExterne) {
+    public void modifierProjet(String titre, String contenu, TypeProjet type, String lienExterne, List<Long> idsIMG) {
         this.titre = titre;
         this.contenu = contenu;
         this.type = type;
-        this.imgURL = imgURL;
         this.lienExterne = lienExterne;
+        this.idsIMG = (idsIMG == null) ? new ArrayList<>() : new ArrayList<>(idsIMG);
     }
 
     // Passe le projet en PUBLIE et enregistre la date de publication
