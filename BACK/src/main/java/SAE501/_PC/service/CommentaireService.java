@@ -45,7 +45,7 @@ public class CommentaireService {
         if(!evenementRepo.existsById(idEvenement)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'evenement avec cet identifiant n'existe pas.");
         }
-        return commentaireRepo.findByCommentaireAndStatutCommentaireOrderByDateCreationDesc(idEvenement, StatutCommentaire.PUBLIE);
+        return commentaireRepo.findByIdEvenementAndStatutCommentaireOrderByDateCreationDesc(idEvenement, StatutCommentaire.PUBLIE);
     }
     
     public Commentaire creer(String contenu, Long idAuteur, Long idEvenement) {

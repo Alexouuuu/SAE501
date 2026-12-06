@@ -8,5 +8,5 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CommentaireRepo extends JpaRepository<Commentaire, Long>{
-    List<Commentaire> findByCommentaireAndStatutCommentaireOrderByDateCreationDesc(Long idEvenement, StatutCommentaire statutCommentaire);
+    List<Commentaire> findByIdEvenementAndStatutCommentaireOrderByDateCreationDesc(Long idEvenement, StatutCommentaire statutCommentaire);
 }
