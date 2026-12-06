@@ -28,6 +28,7 @@ public class Projet {
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "projet_image" , joinColumns = @JoinColumn(name= "id_projet"))
     @Column(name = "id_img")
+    @OrderColumn(name ="position")
     private List<Long> idsIMG = new ArrayList<>();
     
     private String lienExterne;

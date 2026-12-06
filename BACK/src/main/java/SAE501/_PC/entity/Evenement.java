@@ -30,6 +30,7 @@ public class Evenement {
     @ElementCollection(fetch = FetchType.EAGER)  //indique qu'il faut une autre table pour les images et le fetch c'est pour charger les deux tables en meme temps pour optimiser le temps
     @CollectionTable(name = "evenement_image" , joinColumns = @JoinColumn(name = "id_evenement"))
     @Column(name = "id_img")
+    @OrderColumn(name = "position")
     private List<Long> idsIMG = new ArrayList<>();
     
     // Un événement appartient à une seule JPO (1..1) ; une JPO peut avoir plusieurs événements (1..*)
