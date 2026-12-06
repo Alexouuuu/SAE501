@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FaLocationArrow, FaRegCalendarAlt } from "react-icons/fa";
 import { Evenement } from "../evenements";
+import patternGauche from "../../../images/svg/pattern-side-left.svg";
 
 // Nombre d'activités mises en avant sur la page JPO
 const NB_APERCU = 3;
@@ -12,8 +13,15 @@ export default function JPOActivites() {
     const estVide = Evenement.length === 0;
 
     return (
-        <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-            <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
+        <section className="relative bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+            {/* motif svg sur la gauche */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-48 -bottom-36 left-0 w-1/2 bg-no-repeat"
+                style={{ backgroundImage: `url(${patternGauche})`, backgroundSize: "100% 100%" }}
+            />
+
+            <div className="relative mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
                 {/* Texte en premier sur mobile, à droite sur grand écran */}
                 <div className="flex flex-col items-center text-center md:order-2 md:items-start md:text-left">
                     <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#2f2a85] sm:text-4xl lg:text-5xl">
@@ -33,12 +41,12 @@ export default function JPOActivites() {
                             </>
                         )}
                     </p>
-                    {/* Inutile d'envoyer vers un programme vide : on propose la visite 3D à la place */}
+                    {/* si programme vide = envoie vers visite virtuelle, sinon le planniing */}
                     <Link
                         to={estVide ? "/MMI/visite-virtuelle" : "/JPO/planning-jpo"}
                         className="group mt-7 flex w-fit items-center gap-3 bg-[#2f2a85] px-5 py-3 font-semibold text-white transition hover:bg-[#24206b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f2a85]"
                     >
-                        {estVide ? "Visiter l’IUT en 3D en attendant" : "Voir le programme complet"}
+                        {estVide ? "Visiter l'IUT en 3D en attendant" : "Voir le programme complet"}
                         <FaLocationArrow aria-hidden="true" className="mt-1 transform transition-transform duration-300 group-hover:rotate-45" />
                     </Link>
                 </div>
@@ -55,7 +63,6 @@ export default function JPOActivites() {
                     </div>
                 )}
 
-                {/* Aperçu : l'horaire en tête de ligne, puis l'activité et sa salle */}
                 <ul className={estVide ? "hidden" : "md:order-1"}>
                     {apercu.map((evenement) => (
                         <li key={evenement.idEvenement} className="border-t border-[#2f2a85]/20 first:border-t-0">
@@ -64,7 +71,7 @@ export default function JPOActivites() {
                                 className="group grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f2a85] sm:grid-cols-[8rem_1fr]"
                             >
                                 <span className="text-lg font-extrabold text-[#2f2a85] sm:text-xl">
-                                    {evenement.debut} h – {evenement.fin} h
+                                    {evenement.debut} h - {evenement.fin} h
                                 </span>
                                 <span>
                                     <span className="block text-xl font-bold leading-snug text-slate-900 group-hover:underline group-hover:underline-offset-4 sm:text-2xl">

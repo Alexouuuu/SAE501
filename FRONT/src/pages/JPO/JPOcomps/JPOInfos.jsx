@@ -25,28 +25,7 @@ export default function JPOInfos() {
                     </h2>
 
                     <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:flex lg:justify-between">
-                        <div>
-                            <dt className="text-md font-bold uppercase tracking-wider text-[#2f2a85]/70">
-                                Année
-                            </dt>
-                            <dd className="mt-2 font-semibold text-[#2f2a85]">{jpo.id}</dd>
-                        </div>
-                        <div>
-                            <dt className="text-md font-bold uppercase tracking-wider text-[#2f2a85]/70">
-                                Date
-                            </dt>
-                            <dd className="mt-2 font-semibold text-[#2f2a85]">{jpo.date}</dd>
-                        </div>
-                        <div>
-                            <dt className="text-md font-bold uppercase tracking-wider text-[#2f2a85]/70">
-                                Adresse
-                            </dt>
-                            <dd className="mt-2 font-semibold leading-6 text-[#2f2a85]">
-                                Université Gustave Eiffel
-                                <br />
-                                17 rue Jablinot, 77100 Meaux
-                            </dd>
-                        </div>
+                        {/*inscription / etat*/}
                         <div>
                             <dt className="text-md font-bold uppercase tracking-wider text-[#2f2a85]/70">
                                 Inscription
@@ -70,6 +49,29 @@ export default function JPOInfos() {
                                 ) : (
                                     "Ouverte"
                                 )}
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt className="text-md font-bold uppercase tracking-wider text-[#2f2a85]/70">
+                                Année
+                            </dt>
+                            <dd className="mt-2 font-semibold text-[#2f2a85]">{jpo.id}</dd>
+                        </div>
+                        <div>
+                            <dt className="text-md font-bold uppercase tracking-wider text-[#2f2a85]/70">
+                                Date
+                            </dt>
+                            <dd className="mt-2 font-semibold text-[#2f2a85]">{jpo.date}</dd>
+                        </div>
+                        <div>
+                            <dt className="text-md font-bold uppercase tracking-wider text-[#2f2a85]/70">
+                                Adresse
+                            </dt>
+                            <dd className="mt-2 font-semibold leading-6 text-[#2f2a85]">
+                                Université Gustave Eiffel
+                                <br />
+                                17 rue Jablinot, 77100 Meaux
                             </dd>
                         </div>
                     </dl>

@@ -11,7 +11,7 @@ import { MdOutlineAdminPanelSettings } from "react-icons/md";
 import { HiMiniBars3BottomRight } from "react-icons/hi2";
 import { IoHome } from "react-icons/io5";
 
-// import logo from "../images/logo_univ_eiffel_bleu.webp"
+import logo from "../images/mmi_logo_bleu.svg";
 
 // Classes partagées
 const focusClassName = "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white";
@@ -104,9 +104,8 @@ export default function Navbar() {
         <nav className="bg-white" aria-label="Navigation principale">
             <div className="flex flex-wrap items-center justify-between shadow-md lg:flex-nowrap lg:items-stretch lg:pl-8 xl:pl-20">
                 <div className="flex w-full items-center justify-between lg:w-auto">
-                    <Link to="/" className="focus-visible:outline-2 focus-visible:outline-mmi-bleu">
-                        {/* <img src={logo} alt="Logo" className="h-12 p-2 w-auto" /> */}
-                        faire un logo departement MMI
+                    <Link to="/" className="block px-4 py-3 focus-visible:outline-2 focus-visible:outline-mmi-bleu lg:px-0">
+                        <img src={logo} alt="BUT MMI Meaux - Accueil" className="h-8 w-auto sm:h-9" />
                     </Link>
                     <button
                         type="button"

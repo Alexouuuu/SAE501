@@ -3,13 +3,21 @@
 import { Link } from "react-router-dom";
 
 import img from "../../../images/paccueil/code1.webp";
+import patternGauche from "../../../images/svg/pattern-side-left.svg";
 
 import { FaLocationArrow } from "react-icons/fa";
 
 export default function PrecisionFormation() {
     return (
-        <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-            <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
+        <section className="relative bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+            {/* motif svg collé au bord gauche */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-48 -bottom-36 left-0 w-1/2 bg-no-repeat"
+                style={{ backgroundImage: `url(${patternGauche})`, backgroundSize: "100% 100%" }}
+            />
+
+            <div className="relative mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
 
                 <div className="flex aspect-4/3 items-center justify-center rounded-2xl bg-slate-100 text-center text-slate-500">
                     <img
