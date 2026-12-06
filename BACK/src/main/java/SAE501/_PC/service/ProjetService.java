@@ -15,7 +15,7 @@ import java.util.List;
 @Transactional 
 public class ProjetService {
     
-    private static final int Longueur_max = 255; //taille des colonnes titre et imgURL
+    private static final int Longueur_max = 255; //taille des colonnes titre
     
     private final ProjetRepo projetRepo;
     private final UtilisateurRepo utilisateurRepo;

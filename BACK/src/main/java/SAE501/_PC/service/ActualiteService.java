@@ -14,7 +14,7 @@ import java.util.List;
 @Transactional //si une exception est levée, rien n'est enregistré en base
 public class ActualiteService {
 
-    private static final int LONGUEUR_MAX = 255; //taille des colonnes titre et imgURL
+    private static final int LONGUEUR_MAX = 255; //taille des colonnes titre
 
     private final ActualiteRepo actualiteRepo;
     private final UtilisateurRepo utilisateurRepo; //vérifier que l'auteur existe
