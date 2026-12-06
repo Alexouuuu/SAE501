@@ -19,10 +19,12 @@ public class EvenementService {
     
     private final EvenementRepo evenementRepo;
     private final JpoRepo jpoRepo;
+    private final ImageService imageService;
     
-    public EvenementService(EvenementRepo evenementRepo, JpoRepo jpoRepo) {
+    public EvenementService(EvenementRepo evenementRepo, JpoRepo jpoRepo, ImageService imageService) {
         this.evenementRepo = evenementRepo;
         this.jpoRepo = jpoRepo;
+        this.imageService = imageService;
     }
     
     @Transactional(readOnly = true)
@@ -55,6 +57,7 @@ public class EvenementService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "La JPO n'existe pas");
         }
         verifierDates(debut, fin);
+        imageService.verifierExistence(idsIMG);
         return evenementRepo.save(new Evenement(titre.trim(),type,debut,fin,description,salle,capaciteMax, idJpo, idsIMG));
     }
     
@@ -64,6 +67,7 @@ public class EvenementService {
         if ( capaciteMax != null && capaciteMax > 0 && capaciteMax < evenement.getNbrInscripts()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Il ne peut pas y avoir plus d'inscrits que la capacité maximum.");
         }
+        imageService.verifierExistence(idsIMG);
         evenement.modifierEvenement(titre.trim(), type, description, salle, capaciteMax, idsIMG);
         return evenementRepo.save(evenement);
     }

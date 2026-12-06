@@ -19,10 +19,12 @@ public class ProjetService {
     
     private final ProjetRepo projetRepo;
     private final UtilisateurRepo utilisateurRepo;
+    private final ImageService imageService;
     
-    public ProjetService(ProjetRepo projetRepo, UtilisateurRepo utilisateurRepo) {
+    public ProjetService(ProjetRepo projetRepo, UtilisateurRepo utilisateurRepo, ImageService imageService) {
         this.projetRepo = projetRepo;
         this.utilisateurRepo = utilisateurRepo;
+        this.imageService = imageService;
     }
     
     @Transactional(readOnly = true)
@@ -55,12 +57,14 @@ public class ProjetService {
         if(!utilisateurRepo.existsById(idAuteur)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,"L'auteur n'existe pas.");
         }
+        imageService.verifierExistence(idsIMG);
         return projetRepo.save(new Projet(titre.trim(), contenu, type, lienExterne, idAuteur, idsIMG));
     }
     
     public Projet modifier(Long idProjet, String titre, String contenu, TypeProjet type, String lienExterne, List<Long> idsIMG) {
         verifier(titre, lienExterne);
         Projet projet = trouver(idProjet);
+        imageService.verifierExistence(idsIMG); // vérifier avant de modifier
         projet.modifierProjet(titre.trim(), contenu, type, lienExterne, idsIMG);
         return projetRepo.save(projet);
     }

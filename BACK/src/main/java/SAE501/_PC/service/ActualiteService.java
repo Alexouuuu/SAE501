@@ -18,10 +18,12 @@ public class ActualiteService {
 
     private final ActualiteRepo actualiteRepo;
     private final UtilisateurRepo utilisateurRepo; //vérifier que l'auteur existe
+    private final ImageService imageService;
 
-    public ActualiteService(ActualiteRepo actualiteRepo, UtilisateurRepo utilisateurRepo) {
+    public ActualiteService(ActualiteRepo actualiteRepo, UtilisateurRepo utilisateurRepo, ImageService imageService) {
         this.actualiteRepo = actualiteRepo;
         this.utilisateurRepo = utilisateurRepo;
+        this.imageService = imageService;
     }
 
     // ---------- Lecture ----------
@@ -62,12 +64,14 @@ public class ActualiteService {
         if (!utilisateurRepo.existsById(idAuteur)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'auteur n'existe pas.");
         }
+        imageService.verifierExistence(idsIMG);
         return actualiteRepo.save(new Actualite(titre.trim(), contenu,idAuteur,idsIMG));
     }
 
     public Actualite modifier(Long idActualite, String titre, String contenu, List<Long> idsIMG) {
         verifier(titre);
         Actualite actualite = trouver(idActualite);
+        imageService.verifierExistence(idsIMG);
         actualite.modifierActualite(titre.trim(), contenu, idsIMG);
         return actualiteRepo.save(actualite);
     }
