@@ -12,6 +12,7 @@ import { HiMiniBars3BottomRight } from "react-icons/hi2";
 import { IoHome } from "react-icons/io5";
 
 import logo from "../images/mmi_logo_bleu.svg";
+import logoEiffel from "../images/logo_univ_eiffel_bleu.webp";
 
 // Classes partagées
 const focusClassName = "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white";
@@ -104,9 +105,14 @@ export default function Navbar() {
         <nav className="bg-white" aria-label="Navigation principale">
             <div className="flex flex-wrap items-center justify-between shadow-md lg:flex-nowrap lg:items-stretch lg:pl-8 xl:pl-20">
                 <div className="flex w-full items-center justify-between lg:w-auto">
-                    <Link to="/" className="block px-4 py-3 focus-visible:outline-2 focus-visible:outline-mmi-bleu lg:px-0">
-                        <img src={logo} alt="BUT MMI Meaux - Accueil" className="h-8 w-auto sm:h-9" />
-                    </Link>
+                    {/* Logo MMI (lien accueil) | trait de séparation | logo de l'université */}
+                    <div className="flex items-center gap-3 px-4 py-3 sm:gap-4 lg:px-0">
+                        <Link to="/" className="block shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mmi-bleu">
+                            <img src={logo} alt="BUT MMI Meaux - Accueil" className="h-7 w-auto sm:h-9" />
+                        </Link>
+                        <span aria-hidden="true" className="h-8 w-px shrink-0 bg-mmi-bleu/40 sm:h-10" />
+                        <img src={logoEiffel} alt="Université Gustave Eiffel" className="h-6 w-auto sm:h-8" />
+                    </div>
                     <button
                         type="button"
                         className="cursor-pointer p-3 text-2xl text-black focus-visible:outline-2 focus-visible:outline-mmi-bleu lg:hidden"

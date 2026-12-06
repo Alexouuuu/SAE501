@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FaPause, FaPlay } from "react-icons/fa";
 
-import video from "../../../images/ressourcesMeaux/VideoLandingJPO.mp4";
+import video from "../../../images/videos/VideoLandingJPO.mp4";
 
 export default function JPOHero() {
     const videoRef = useRef(null);
