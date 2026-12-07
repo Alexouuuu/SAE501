@@ -145,7 +145,7 @@ export default function Enseignements() {
     }, []);
 
     return (
-        <section id="decouvrir-formation" ref={sectionRef} className="relative h-screen w-full overflow-hidden text-white bg-black/20">
+        <section id="decouvrir-formation" ref={sectionRef} className="relative h-svh w-full overflow-hidden text-white bg-black/20">
             <div
                 ref={introRef}
                 className="absolute inset-0 z-20 flex items-center justify-center bg-white px-6 text-center text-slate-950 sm:px-10"
@@ -197,25 +197,26 @@ export default function Enseignements() {
                     </div>
 
                     <div className="relative z-10 flex min-w-0 max-w-full flex-col items-start">
-                        <div className="flex w-fit max-w-full flex-col gap-1 rounded-xl bg-black/50 p-4 backdrop-blur-sm sm:p-6">
-                            <span className="text-2xl text-white/80">{enseignement.logo}</span>
-                            <h2 className="max-w-full wrap-break-word text-[clamp(1.5rem,10vw,2.5rem)] font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl">
+                        <div className="flex w-fit max-w-full flex-col gap-1 rounded-xl bg-black/50 px-4 py-3 backdrop-blur-sm sm:p-6">
+                            <span className="text-xl text-white/80 sm:text-2xl">{enseignement.logo}</span>
+                            <h2 className="max-w-full wrap-break-word text-[clamp(1.75rem,9vw,2.5rem)] font-extrabold leading-tight tracking-tight sm:text-6xl sm:leading-none md:text-7xl lg:text-8xl xl:text-9xl">
                                 {enseignement.matiere}
                             </h2>
                             {enseignement.soustitre && (
-                                <span className="text-lg font-light text-white/80 sm:text-xl lg:text-3xl">
+                                <span className="text-base font-light text-white/80 sm:text-xl lg:text-3xl">
                                     {enseignement.soustitre}
                                 </span>
                             )}
                         </div>
                     </div>
 
-                    <div className="absolute left-1/2 top-1/2 z-10 w-[calc(100%-2.5rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 text-center sm:relative sm:left-auto sm:top-auto sm:ml-auto sm:mt-auto sm:w-full sm:max-w-lg sm:translate-x-0 sm:translate-y-0 sm:pb-4 sm:text-right lg:max-w-2xl">
-                        <div className="inline-block max-w-full rounded-xl bg-black/50 p-4 backdrop-blur-sm sm:p-6">
-                            <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white drop-shadow-lg sm:mb-4 sm:text-sm">
+                    {/* Mobile : bloc pleine largeur en bas, aligné à gauche. Desktop : en bas à droite */}
+                    <div className="relative z-10 mt-auto w-full sm:ml-auto sm:max-w-lg sm:pb-4 sm:text-right lg:max-w-2xl">
+                        <div className="max-w-full rounded-xl bg-black/50 p-4 backdrop-blur-sm sm:inline-block sm:p-6">
+                            <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-white drop-shadow-lg sm:mb-4 sm:text-sm sm:tracking-[0.25em]">
                                 <strong>En BUT MMI</strong>, on vous apprend à
                             </h3>
-                            <p className="text-pretty text-xl font-medium leading-relaxed tracking-wide text-white drop-shadow-lg sm:text-base md:text-lg lg:text-xl xl:text-2xl">
+                            <p className="text-pretty text-base font-medium leading-relaxed text-white drop-shadow-lg sm:tracking-wide md:text-lg lg:text-xl xl:text-2xl">
                                 {enseignement.description}
                             </p>
                         </div>

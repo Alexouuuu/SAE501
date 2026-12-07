@@ -14,10 +14,10 @@ export default function JPOActivites() {
 
     return (
         <section className="relative bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-            {/* motif svg sur la gauche */}
+            {/* motif svg sur la gauche (masqué sur mobile) */}
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-48 -bottom-36 left-0 w-1/2 bg-no-repeat"
+                className="pointer-events-none absolute hidden md:block -top-48 -bottom-36 left-0 w-1/2 bg-no-repeat"
                 style={{ backgroundImage: `url(${patternGauche})`, backgroundSize: "100% 100%" }}
             />
 

@@ -72,7 +72,7 @@ export default function Footer() {
                     <div className="mb-8 grid grid-cols-1 text-center xl:mb-0 xl:min-h-80 xl:grid-cols-2 xl:items-center xl:text-left">
                         <div className="grid grid-cols-2 gap-12 sm:grid-cols-4 xl:col-start-2">
                             <div>
-                                <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">PAGES</h4>
+                                <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">LE SITE</h4>
                                 <ul className="m-2 space-y-4 font-medium">
                                     {liens.map((lien) => (
                                         <li key={lien.id}>
@@ -84,7 +84,7 @@ export default function Footer() {
                                 </ul>
                             </div>
                             <div>
-                                <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">JPO</h4>
+                                <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">LA JPO</h4>
                                 <ul className="m-2 space-y-4 font-medium">
                                     {JPO.map((jpokey) => (
                                         <li key={jpokey.id}>
@@ -97,7 +97,7 @@ export default function Footer() {
                             </div>
 
                             <div>
-                                <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">VOTRE ESPACE</h4>
+                                <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">COMPTE</h4>
                                 <ul className="m-2 space-y-4 font-medium">
                                     {liensPersos.map((lien) => (
                                         <li key={lien.id}>
