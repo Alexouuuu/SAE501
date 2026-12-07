@@ -11,7 +11,6 @@ import org.springframework.web.server.ResponseStatusException;
 import SAE501._PC.enums.Genre;
 import SAE501._PC.enums.Role;
 import SAE501._PC.entity.Utilisateur;
-import SAE501._PC.repository.AdresseRepo;
 import SAE501._PC.repository.UtilisateurRepo;
 
 @Service 
@@ -21,11 +20,9 @@ public class UtilisateurService {
     private final static int Longueur_max = 255;
     
     private final UtilisateurRepo utilisateurRepo;
-    private final AdresseRepo adresseRepo;
     
-    public UtilisateurService(UtilisateurRepo utilisateurRepo, AdresseRepo adresseRepo) {
+    public UtilisateurService(UtilisateurRepo utilisateurRepo) {
         this.utilisateurRepo = utilisateurRepo;
-        this.adresseRepo = adresseRepo;
     }
     
     @Transactional(readOnly = true)
@@ -47,7 +44,7 @@ public class UtilisateurService {
         if (!email.equalsIgnoreCase(utilisateur.getEmail()) && utilisateurRepo.existsByEmailIgnoreCase(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'email est déjà utilisé.");
         }
-        utilisateur.modifierProfil(prenom, nom, genre, dateNaissance, email);
+        utilisateur.modifierProfil(prenom.trim(), nom.trim(), genre, dateNaissance, email.trim());
         return utilisateurRepo.save(utilisateur);
     }
     
