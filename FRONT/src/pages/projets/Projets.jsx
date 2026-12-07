@@ -60,7 +60,7 @@ export default function Projets() {
                             columnWidth={350}
                             gap={14}
                             radius={12}
-                            animateFrom="top"
+                            animateFrom="bottom"
                             hoverEffect="lift"
                             captions="always"
                             lightbox
