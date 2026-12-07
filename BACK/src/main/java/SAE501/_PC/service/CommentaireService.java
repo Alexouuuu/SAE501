@@ -53,6 +53,9 @@ public class CommentaireService {
         if(!utilisateurRepo.existsById(idAuteur)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'auteur n'existe pas.");
         }
+        if(idEvenement == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'evenement est obligatoire.");
+        }
         if(!evenementRepo.existsById(idEvenement)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'evenement n'existe pas.");
         }

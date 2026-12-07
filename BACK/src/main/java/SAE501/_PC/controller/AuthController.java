@@ -47,11 +47,14 @@ public class AuthController {
         if (email.length() > 254 || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"L'adresse email est invalide.");
         }
-        if (donnees.password().length() < 8) { //vérifier longueur mdp
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le mot de passe doit contenir au moins 8 caractères.");
+        if (donnees.password().length() < 8 || donnees.password().length() > 72) { //vérifier longueur mdp (BCrypt ignore au-delà de 72)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le mot de passe doit contenir entre 8 et 72 caractères.");
+        }
+        if (tropLong(donnees.prenom()) || tropLong(donnees.nom()) || tropLong(donnees.adresse()) || tropLong(donnees.complementAdresse()) || tropLong(donnees.codePostal()) || tropLong(donnees.ville())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Un des champs dépasse 255 caractères.");
         }
         if (donnees.dateNaissance() != null && donnees.dateNaissance().isAfter(LocalDate.now())) { //vérifier date de naissance
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Date trop éloignée");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La date de naissance ne peut pas être dans le futur.");
         }
         if (utilisateurRepo.existsByEmailIgnoreCase(email)) { // vérifier utilisation d'un email
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'adresse email est déjà utilisée.");
@@ -119,6 +122,10 @@ public class AuthController {
     @ResponseStatus(HttpStatus.NO_CONTENT) //appelle la méthode fermer pour detruire la session
     public void logout(HttpServletRequest request) {
         sessionAuth.fermer(request.getSession(false));
+    }
+
+    private boolean tropLong(String valeur) {
+        return valeur != null && valeur.trim().length() > 255;
     }
 
     // Retire les espaces autour ; chaîne vide -> null
