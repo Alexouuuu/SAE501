@@ -7,7 +7,7 @@ import SAE501._PC.entity.InscriptionJPO;
 import SAE501._PC.enums.StatutInscription;
 
 public interface InscriptionJpoRepo extends JpaRepository<InscriptionJPO, Long>{
-    List<InscriptionJPO> findByIdJpoOrderByDateInscriptionAsc();
-    List<InscriptionJPO> findByIdUtilisateurOrderByDateInscriptionDesc();
-    boolean existsByIdUtilisateurAndIdJpoAndStatutAnnuleNot(StatutInscription statutInscription);
+    List<InscriptionJPO> findByIdJpoOrderByDateInscriptionAsc(Long idJpo);
+    List<InscriptionJPO> findByIdUtilisateurOrderByDateInscriptionDesc(Long idUtilisateur);
+    boolean existsByIdUtilisateurAndIdJpoAndStatutInscriptionNot(Long idUtilisateur, Long idJpo, StatutInscription statutInscription);
 }
