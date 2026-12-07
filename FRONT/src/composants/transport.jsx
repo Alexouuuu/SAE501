@@ -31,7 +31,7 @@ const MODES = [
         illustration: imgCommun,
         infos: [
             "Transilien ligne P depuis Paris Gare de l'Est",
-            "Bus depuis la gare de Meaux",
+            "Bus",
             "Horaires sur Île-de-France Mobilités",
         ],
         lien: itineraire("transit"),
@@ -42,7 +42,7 @@ const MODES = [
         titre: "Vélos / Trottinettes",
         illustration: imgVelo,
         infos: [
-            "Location longue durée Véligo (vélo électrique)",
+            "Location",
             "Itinéraire cyclable calculé sur Google Maps",
         ],
         lien: itineraire("bicycling"),

@@ -15,28 +15,41 @@ import imgLeCube from "../../../images/paccueil/petudiants/lecube.webp";
 import imgPortfolio from "../../../images/paccueil/petudiants/adamP.webp";
 import imgGlobe from "../../../images/paccueil/petudiants/globe.webp";
 
-// A remplacer par les vrais projets 
+// A remplacer par les vrais projets
+// Champs de la BDD : idProjet, titre, contenu, datePublication, statutProjet, type, imgURL, lienExterne, idAuteur
 const projets = [
     {
-        id: 1,
+        idProjet: 1,
         titre: "Le Cube",
+        contenu: "",
+        datePublication: null,
+        statutProjet: "publié",
         type: "Webdocumentaire",
-        img: imgLeCube,
-        url: "https://mloks77.github.io/SAE302-LeCube/",
+        imgURL: imgLeCube,
+        lienExterne: "https://mloks77.github.io/SAE302-LeCube/",
+        idAuteur: null,
     },
     {
-        id: 2,
+        idProjet: 2,
         titre: "Adam Gosmat",
+        contenu: "",
+        datePublication: null,
+        statutProjet: "publié",
         type: "Portfolio",
-        img: imgPortfolio,
-        url: "https://adamgosmat.com/",
+        imgURL: imgPortfolio,
+        lienExterne: "https://adamgosmat.com/",
+        idAuteur: null,
     },
     {
-        id: 3,
+        idProjet: 3,
         titre: "Globe collaboratif 3D",
+        contenu: "",
+        datePublication: null,
+        statutProjet: "publié",
         type: "Site collaboratif",
-        img: imgGlobe,
-        url: "https://globemmi2.netlify.app/",
+        imgURL: imgGlobe,
+        lienExterne: "https://globemmi2.netlify.app/",
+        idAuteur: null,
     },
 ];
 
@@ -87,7 +100,7 @@ const focusClair = "focus-visible:outline-2 focus-visible:outline-offset-4 focus
 function FenetreProjet({ projet, grand = false }) {
     return (
         <a
-            href={projet.url}
+            href={projet.lienExterne}
             target="_blank"
             rel="noopener noreferrer"
             className={`group flex flex-col overflow-hidden rounded-lg bg-white text-mmi-texte ${focusClair}`}
@@ -96,11 +109,11 @@ function FenetreProjet({ projet, grand = false }) {
             <div aria-hidden="true" className={`bg-mmi-bleu-pale ${grand ? "px-3.5 py-2.5" : "px-3 py-2"}`}>
                 <div className={`flex items-center gap-2 truncate rounded-full bg-white text-mmi-texte-doux ${grand ? "px-3 py-1.5 text-sm" : "px-2.5 py-1 text-xs"}`}>
                     <FiLock size={12} strokeWidth={2.2} className="shrink-0" />
-                    <span className="truncate">{adresseLisible(projet.url)}</span>
+                    <span className="truncate">{adresseLisible(projet.lienExterne)}</span>
                 </div>
             </div>
             <img
-                src={projet.img}
+                src={projet.imgURL}
                 alt=""
                 loading="lazy"
                 className={`w-full object-cover ${grand ? "aspect-16/10" : "aspect-16/8"}`}
@@ -120,8 +133,6 @@ export default function ProjetsActualites() {
     const grilleRef = useRef(null);
     const colonneActusRef = useRef(null);
 
-    // Grand écran : la colonne actualités reste à l'écran pendant qu'on fait défiler les projets.
-    // (position: sticky ne fonctionne pas sous ScrollSmoother, d'où l'épinglage ScrollTrigger)
     useEffect(() => {
         const mm = gsap.matchMedia();
         mm.add("(min-width: 1024px)", () => {
@@ -183,7 +194,7 @@ export default function ProjetsActualites() {
                         <FenetreProjet projet={projetVedette} grand />
                         <div className="grid gap-5 sm:grid-cols-2">
                             {autresProjets.map((projet) => (
-                                <FenetreProjet key={projet.id} projet={projet} />
+                                <FenetreProjet key={projet.idProjet} projet={projet} />
                             ))}
                         </div>
                     </div>
