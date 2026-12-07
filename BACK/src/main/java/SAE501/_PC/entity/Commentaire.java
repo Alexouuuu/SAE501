@@ -44,8 +44,8 @@ public class Commentaire {
 
     public void modifierContenu(String contenu) { this.contenu = contenu; }
 
-    public void publier() { this.statutCommentaire = StatutCommentaire.PUBLIE; }
-    public void masquer() { this.statutCommentaire = StatutCommentaire.MASQUE; }
+    public void publierCommentaire() { this.statutCommentaire = StatutCommentaire.PUBLIE; }
+    public void masquerCommentaire() { this.statutCommentaire = StatutCommentaire.MASQUE; }
     // Suppression logique : la ligne reste en base avec le statut SUPPRIME pour garder en archive
-    public void supprimer() { this.statutCommentaire = StatutCommentaire.SUPPRIME; }
+    public void supprimerCommentaire() { this.statutCommentaire = StatutCommentaire.SUPPRIME; }
 }

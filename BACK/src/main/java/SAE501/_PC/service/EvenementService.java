@@ -1,7 +1,6 @@
 package SAE501._PC.service;
 
 import SAE501._PC.entity.Evenement;
-import SAE501._PC.entity.JPO;
 import SAE501._PC.repository.EvenementRepo;
 import SAE501._PC.repository.JpoRepo;
 import org.springframework.http.HttpStatus;

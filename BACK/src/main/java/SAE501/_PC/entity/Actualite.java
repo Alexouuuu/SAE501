@@ -25,6 +25,7 @@ public class Actualite {
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "actualite_image", joinColumns = @JoinColumn(name="id_actualite"))
     @Column(name="id_img")
+    @OrderColumn(name ="position")
     private List<Long> idsIMG = new ArrayList<>();
     
     // Une actualité a un seul auteur (1..1) ; un utilisateur peut écrire plusieurs actualités (1..*)
