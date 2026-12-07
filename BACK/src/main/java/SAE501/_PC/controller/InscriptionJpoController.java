@@ -20,7 +20,7 @@ public class InscriptionJpoController {
         this.sessionAuth = sessionAuth;
     }
 
-    // Nouveau : pas de JSON, tout est dans l'URL (la JPO) et la session (l'utilisateur)
+    // pas de JSON, tout est dans l'URL (la JPO) et la session (l'utilisateur)
     @PostMapping("/jpo/{idJpo}")
     @ResponseStatus(HttpStatus.CREATED)
     public InscriptionJPO inscrire(@PathVariable Long idJpo, HttpServletRequest request) {

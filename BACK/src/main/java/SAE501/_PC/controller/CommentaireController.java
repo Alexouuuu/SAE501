@@ -32,7 +32,7 @@ public class CommentaireController {
         return commentaireService.listerTous();
     }
 
-    // Nouveau : pas besoin d'être admin, juste connecté -> utilisateurId renvoie 401 si personne n'est connecté
+    //pas besoin d'être admin, juste connecté -> utilisateurId renvoie une erreur si personne n'est connecté
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Commentaire creer(@RequestBody CommentaireRequest donnees, HttpServletRequest request) {

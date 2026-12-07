@@ -50,7 +50,7 @@ public class EvenementController {
         return evenementService.modifier(idEvenement, donnees.titre(), donnees.type(), donnees.description(), donnees.salle(), donnees.capaciteMax(), donnees.idsIMG());
     }
 
-    // Nouveau : un PATCH peut aussi recevoir un JSON, ici juste les 2 dates
+    // un PATCH peut aussi recevoir un JSON, ici juste les 2 dates
     @PatchMapping("/{idEvenement}/reprogrammer")
     public Evenement reprogrammer(@PathVariable Long idEvenement, @RequestBody ReprogrammerRequest donnees, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));

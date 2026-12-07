@@ -24,7 +24,7 @@ public class UtilisateurController {
         this.sessionAuth = sessionAuth;
     }
 
-    // Nouveau : "/moi" = l'utilisateur connecté. Pas d'id dans l'URL, sinon on pourrait modifier le profil de quelqu'un d'autre
+    // "/moi" = l'utilisateur connecté. Pas d'id dans l'URL, sinon on pourrait modifier le profil de quelqu'un d'autre
     @GetMapping("/moi")
     public Utilisateur monProfil(HttpServletRequest request) {
         Long idUtilisateur = sessionAuth.utilisateurId(request.getSession(false));
@@ -50,7 +50,7 @@ public class UtilisateurController {
         return utilisateurService.modifierIsInteresse(idUtilisateur, Boolean.TRUE.equals(donnees.isInteresse()));
     }
 
-    // Nouveau : @RequestParam lit un paramètre après le "?" de l'URL -> GET /api/utilisateurs/admin?role=ADMIN
+    // @RequestParam lit un paramètre après le "?" de l'URL -> GET /api/utilisateurs/admin?role=ADMIN
     @GetMapping("/admin")
     public List<Utilisateur> listerParRole(@RequestParam Role role, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
