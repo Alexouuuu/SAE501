@@ -7,7 +7,7 @@ import SAE501._PC.entity.InscriptionEvenement;
 import SAE501._PC.enums.StatutInscription;
 
 public interface InscriptionEvenementRepo extends JpaRepository<InscriptionEvenement, Long>{
-    List<InscriptionEvenement> findByIdJpoOrderByIdInscriptionEvenementAsc(Long idEvenement);
+    List<InscriptionEvenement> findByIdEvenementOrderByIdInscriptionEvenementAsc(Long idEvenement);
     List<InscriptionEvenement> findByIdUtilisateurOrderByIdInscriptionEvenementDesc(Long idUtilisateur);
     boolean existsByIdUtilisateurAndIdEvenementAndStatutInscriptionNot(Long idUtilisateur, Long idEvenement, StatutInscription statutInscription);
 }
