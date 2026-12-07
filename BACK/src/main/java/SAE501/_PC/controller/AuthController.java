@@ -44,7 +44,7 @@ public class AuthController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le nom, prénom, l'email et le mot de passe sont obligatoires.");
         }
         String email = donnees.email().trim().toLowerCase(Locale.ROOT); //vérifier format email
-        if (email.length() > 254 || !email.matches("^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$")) {
+        if (email.length() > 254 || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"L'adresse email est invalide.");
         }
         if (donnees.password().length() < 8) { //vérifier longueur mdp
