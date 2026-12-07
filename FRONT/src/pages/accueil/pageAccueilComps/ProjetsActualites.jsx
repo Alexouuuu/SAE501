@@ -2,7 +2,7 @@
 // Les projets sont des sites web : chacun est présenté dans une fenêtre de navigateur
 // qui affiche sa vraie adresse. Les actualités forment une liste datée, à côté.
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaLocationArrow } from "react-icons/fa";
 import { FiLock } from "react-icons/fi";
@@ -14,6 +14,8 @@ gsap.registerPlugin(ScrollTrigger);
 import imgLeCube from "../../../images/paccueil/petudiants/lecube.webp";
 import imgPortfolio from "../../../images/paccueil/petudiants/adamP.webp";
 import imgGlobe from "../../../images/paccueil/petudiants/globe.webp";
+import imgLeMans from "../../../images/paccueil/petudiants/lemans.webp";
+import imgDatasense from "../../../images/paccueil/petudiants/datasense.webp";
 
 // A remplacer par les vrais projets
 // Champs de la BDD : idProjet, titre, contenu, datePublication, statutProjet, type, imgURL, lienExterne, idAuteur
@@ -51,7 +53,42 @@ const projets = [
         lienExterne: "https://globemmi2.netlify.app/",
         idAuteur: null,
     },
+    {
+        idProjet: 4,
+        titre: "Le circuit du Mans",
+        contenu: "",
+        datePublication: null,
+        statutProjet: "publié",
+        type: "3D",
+        imgURL: imgLeMans,
+        lienExterne: "https://sae401-circuit-24h-du-mans.vercel.app/circuit2.html",
+        idAuteur: null,
+    },
+    {
+        idProjet: 5,
+        titre: "Datasense",
+        contenu: "",
+        datePublication: null,
+        statutProjet: "publié",
+        type: "Datavisualisation",
+        imgURL: imgDatasense,
+        lienExterne: "https://dataviz-datasense.alwaysdata.net",
+        idAuteur: null,
+    },
 ];
+
+// Nombre de projets montrés sur l'accueil (les autres sont sur la page Projets)
+const NB_PROJETS_ACCUEIL = 3;
+
+// Mélange de Fisher-Yates, puis on garde les `nombre` premiers
+function tirerAuHasard(liste, nombre) {
+    const melange = [...liste];
+    for (let i = melange.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [melange[i], melange[j]] = [melange[j], melange[i]];
+    }
+    return melange.slice(0, nombre);
+}
 
 // A remplacer par les vraies actualités
 const articles = [
@@ -163,7 +200,9 @@ export default function ProjetsActualites() {
         ...datees.filter((a) => a.jours < 0).sort((a, b) => b.date - a.date),
     ];
 
-    const [projetVedette, ...autresProjets] = projets;
+    // Tirage fait une seule fois à l'affichage de la section, pas à chaque rendu
+    const [projetsAffiches] = useState(() => tirerAuHasard(projets, NB_PROJETS_ACCUEIL));
+    const [projetVedette, ...autresProjets] = projetsAffiches;
 
     return (
         <section aria-labelledby="projets-actus-titre" className="bg-mmi-bleu-profond px-5 py-14 text-white sm:px-8 sm:py-16 lg:px-12">

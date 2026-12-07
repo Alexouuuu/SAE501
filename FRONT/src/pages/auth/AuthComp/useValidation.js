@@ -28,8 +28,9 @@ export default function useValidation(regleSupp) {
         return messageNatif(champ) || (regleSupp && regleSupp(champ.name, formulaire)) || "";
     }
 
-    function champsValidables(formulaire) {
-        return Array.from(formulaire.elements).filter(
+    // `conteneur` : le formulaire ou un <fieldset> (les deux exposent `.elements`)
+    function champsValidables(conteneur) {
+        return Array.from(conteneur.elements).filter(
             (champ) => champ.name && champ.willValidate
         );
     }
@@ -40,10 +41,10 @@ export default function useValidation(regleSupp) {
         if (!champ.name || !champ.willValidate || champ.type === "checkbox") return;
         if (champ.value === "" && !erreurs[champ.name]) return;
 
-        setErreurs((actuelles) => ({
-            ...actuelles,
-            [champ.name]: erreurDe(champ, event.currentTarget),
-        }));
+        // Calculé tout de suite : React remet `event.currentTarget` à null après l'événement,
+        // il ne doit donc pas être lu dans la fonction passée à setErreurs (exécutée plus tard)
+        const message = erreurDe(champ, event.currentTarget);
+        setErreurs((actuelles) => ({ ...actuelles, [champ.name]: message }));
     }
 
     // Pendant la saisie : on met à jour uniquement les champs déjà en erreur
@@ -61,20 +62,19 @@ export default function useValidation(regleSupp) {
         });
     }
 
-    // À l'envoi : valide tout et place le focus sur le premier champ en erreur
-    function validerTout(formulaire) {
+    // À l'envoi : valide les champs de `portee` (tout le formulaire par défaut, ou une seule étape)
+    // et place le focus sur le premier champ en erreur. Les erreurs hors de `portee` sont conservées.
+    function validerTout(formulaire, portee = formulaire) {
         const nouvelles = {};
         let premier = null;
 
-        champsValidables(formulaire).forEach((champ) => {
+        champsValidables(portee).forEach((champ) => {
             const message = erreurDe(champ, formulaire);
-            if (message) {
-                nouvelles[champ.name] = message;
-                premier = premier || champ;
-            }
+            nouvelles[champ.name] = message;
+            if (message) premier = premier || champ;
         });
 
-        setErreurs(nouvelles);
+        setErreurs((actuelles) => ({ ...actuelles, ...nouvelles }));
         if (premier) premier.focus();
         return !premier;
     }

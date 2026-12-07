@@ -57,8 +57,8 @@ export default function Navbar() {
     const { pathname } = useLocation();
 
     const RoleAdmin = true; // = false : cache admin
-    const IsInscrit = true; // true = cache page d'inscription ( S'inscrire a la jpo )
-    const IsConnected = true; // false = cache mon espace
+    const IsInscrit = false; // true = cache page d'inscription ( S'inscrire a la jpo )
+    const IsConnected = false; // false = cache mon espace
     // attention c une double verif, faut mettre double true pour afficher l'autre etat
 
     // Ferme les menus à chaque changement de page (y compris bouton retour du navigateur)

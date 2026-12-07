@@ -1,11 +1,17 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Champ, { Facultatif, fieldClassName } from "./Champ";
 import CaseACocher from "./CaseACocher";
+import IndicateurEtapes from "./IndicateurEtapes";
 import MessageInfo from "./MessageInfo";
 import useValidation from "./useValidation";
 
-const legendClassName = "text-base font-semibold text-gray-900";
+const ETAPES = ["Identifiants", "Informations", "Validation"];
+
+const boutonPrincipalClassName =
+    "flex-1 cursor-pointer rounded-md bg-[#212684] px-5 py-3 font-semibold text-white transition hover:bg-[#3c3792] focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2";
+const boutonSecondaireClassName =
+    "flex-1 cursor-pointer rounded-md border border-[#212684] bg-white px-5 py-3 font-semibold text-[#212684] transition hover:bg-[#212684]/5 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2";
 
 function verifierConfirmation(nom, formulaire) {
     if (
@@ -17,15 +23,58 @@ function verifierConfirmation(nom, formulaire) {
     return "";
 }
 
+// Une étape = un fieldset
+// pour que les valeurs saisies soient conservées quand on navigue entre elles.
+function Etape({ numero, etapeActive, titre, children }) {
+    return (
+        <fieldset data-etape={numero} hidden={numero !== etapeActive} className="space-y-5">
+            <legend tabIndex={-1} className="focus:outline-none">
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">
+                    Étape {numero + 1} sur {ETAPES.length}
+                </span>
+                <span className="mt-1 block text-base font-semibold text-gray-900">{titre}</span>
+            </legend>
+            {children}
+        </fieldset>
+    );
+}
+
 export default function Inscription() {
     const [message, setMessage] = useState("");
+    const [etape, setEtape] = useState(0);
     const { erreurs, surSortie, surSaisie, validerTout } = useValidation(verifierConfirmation);
     const genreId = useId();
+    const formulaireRef = useRef(null);
+    // Le focus n'est déplacé qu'après une action de l'utilisateur
+    const focusEtapeRef = useRef(false);
+    const derniereEtape = etape === ETAPES.length - 1;
+
+    // Place le focus sur le titre de la nouvelle étape
+    useEffect(() => {
+        if (!focusEtapeRef.current) return;
+        focusEtapeRef.current = false;
+        formulaireRef.current?.querySelector(`[data-etape="${etape}"] legend`)?.focus();
+    }, [etape]);
+
+    function allerA(index) {
+        setMessage("");
+        focusEtapeRef.current = true;
+        setEtape(index);
+    }
 
     function handleSubmit(event) {
         event.preventDefault();
         setMessage("");
-        if (!validerTout(event.currentTarget)) return;
+        const formulaire = event.currentTarget;
+        const etapeCourante = formulaire.querySelector(`[data-etape="${etape}"]`);
+
+        // On ne valide que les champs de l'étape affichée
+        if (!validerTout(formulaire, etapeCourante)) return;
+
+        if (!derniereEtape) {
+            allerA(etape + 1);
+            return;
+        }
 
         setMessage("La création de compte n'est pas encore disponible. Merci de réessayer plus tard.");
     }
@@ -37,15 +86,19 @@ export default function Inscription() {
                 Tous les champs sont obligatoires, sauf mention « facultatif ».
             </p>
 
+            <div className="mt-7">
+                <IndicateurEtapes etapes={ETAPES} etapeActive={etape} onAllerA={allerA} />
+            </div>
+
             <form
-                className="mt-7 space-y-8"
+                ref={formulaireRef}
+                className="mt-8 space-y-8"
                 noValidate
                 onSubmit={handleSubmit}
                 onBlur={surSortie}
                 onChange={surSaisie}
             >
-                <fieldset className="space-y-5">
-                    <legend className={legendClassName}>Vos identifiants</legend>
+                <Etape numero={0} etapeActive={etape} titre="Vos identifiants">
                     <div className="grid gap-5 sm:grid-cols-2">
                         <Champ label="Prénom" name="prenom" autoComplete="given-name" erreur={erreurs.prenom} />
                         <Champ label="Nom" name="nom" autoComplete="family-name" erreur={erreurs.nom} />
@@ -73,10 +126,9 @@ export default function Inscription() {
                         autoComplete="new-password"
                         erreur={erreurs.passwordConfirmation}
                     />
-                </fieldset>
+                </Etape>
 
-                <fieldset className="space-y-5">
-                    <legend className={legendClassName}>Vos informations</legend>
+                <Etape numero={1} etapeActive={etape} titre="Vos informations">
                     <div className="grid items-start gap-5 sm:grid-cols-2">
                         <Champ
                             label="Date de naissance"
@@ -126,9 +178,9 @@ export default function Inscription() {
                         />
                         <Champ label="Ville" name="ville" autoComplete="address-level2" erreur={erreurs.ville} />
                     </div>
-                </fieldset>
+                </Etape>
 
-                <div className="space-y-4">
+                <Etape numero={2} etapeActive={etape} titre="Validation de votre inscription">
                     <CaseACocher name="interesseFormation">
                         Je souhaite être comptabilisé parmi les personnes intéressées par la formation.
                         <Facultatif />
@@ -147,14 +199,18 @@ export default function Inscription() {
                             </Link>.
                         </CaseACocher>
                     </div>
-                </div>
+                </Etape>
 
-                <button
-                    type="submit"
-                    className="w-full cursor-pointer rounded-md bg-[#212684] px-5 py-3 font-semibold text-white transition hover:bg-[#3c3792] focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2"
-                >
-                    Créer mon compte
-                </button>
+                <div className="flex gap-3">
+                    {etape > 0 && (
+                        <button type="button" onClick={() => allerA(etape - 1)} className={boutonSecondaireClassName}>
+                            Précédent
+                        </button>
+                    )}
+                    <button type="submit" className={boutonPrincipalClassName}>
+                        {derniereEtape ? "Créer mon compte" : "Suivant"}
+                    </button>
+                </div>
             </form>
 
             {message && <MessageInfo>{message}</MessageInfo>}
