@@ -41,13 +41,13 @@ public class UtilisateurService {
         return utilisateurRepo.findByRoleOrderByNomAsc(role);
     }
     
-    public Utilisateur modifierProfil(Long idUtilisateur, String prenom, String nom, Enum Genre, LocalDate dateNaissance, String email) {
+    public Utilisateur modifierProfil(Long idUtilisateur, String prenom, String nom, Genre genre, LocalDate dateNaissance, String email) {
         verifier(prenom,nom,email);
         Utilisateur utilisateur = trouver(idUtilisateur);
         if (!email.equalsIgnoreCase(utilisateur.getEmail()) && utilisateurRepo.existsByEmailIgnoreCase(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'email est déjà utilisé.");
         }
-        utilisateur.modifierProfil(prenom, nom, Genre, dateNaissance, email);
+        utilisateur.modifierProfil(prenom, nom, genre, dateNaissance, email);
         return utilisateurRepo.save(utilisateur);
     }
     
