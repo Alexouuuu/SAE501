@@ -51,18 +51,18 @@ public class InscriptionJpoService {
     }
     
     public InscriptionJPO inscrire(Long idUtilisateur, Long idJpo) {
-        JPO jpo = jpoRepo.findById(idJpo).orElseThrow(() ->  introuvable());
-        if (!jpo.isInscriptionPossible()) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Les inscriptions sont fermées.");
-        }
-        if (jpo.getDate().isBefore(LocalDate.now())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "La Jpo est déjà passée.");
-        }
+        JPO jpo = jpoRepo.findById(idJpo).orElseThrow(() ->  new ResponseStatusException(HttpStatus.NOT_FOUND, "La JPO n'existe pas."));
         if (!utilisateurRepo.existsById(idUtilisateur)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'utilisateur n'existe pas.");
         }
         if (inscriptionJpoRepo.existsByIdUtilisateurAndIdJpoAndStatutInscriptionNot(idUtilisateur,idJpo,StatutInscription.ANNULEE)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'utilisateur est déjà inscrit.");
+        }
+        if (!jpo.isInscriptionPossible()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Les inscriptions sont fermées.");
+        }
+        if (jpo.getDate().isBefore(LocalDate.now())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La Jpo est déjà passée.");
         }
         return inscriptionJpoRepo.save(new InscriptionJPO(idUtilisateur, idJpo));
     }
