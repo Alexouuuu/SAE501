@@ -7,7 +7,7 @@ import HeroFormation from "./FormationsComps/HeroFormation";
 import DomainesFormation from "./FormationsComps/DomainesFormation";
 import VideoFormation from "./FormationsComps/VideoFormation";
 import OrientationFormation from "./FormationsComps/OrientationFormation";
-import LiensFormation from "./FormationsComps/LiensFormation";
+import FAQ from "../accueil/pageAccueilComps/FAQ"
 
 import SeparatorHaut from "../../composants/separatorhaut";
 import SeparatorBas from "../../composants/separatorbas";
@@ -55,7 +55,7 @@ export default function Formation() {
             </div>
             <div className="fadeInOnScroll">
                 <Espacement />
-                <LiensFormation />
+                <FAQ/>
                 <Espacement />
             </div>
 

@@ -14,8 +14,7 @@ const boutonSecondaire = "group gap-3 whitespace-nowrap inline-flex min-h-12 ite
 export default function LandingAccueil({
     titre = "BUT MMI. JPO 2026",
     soustitre = "L'université Gustave Eiffel vous ouvre ses portes pour découvrir la formation BUT MMI à l'IUT de Meaux.",
-    date = "Date et horaires à confirmer",
-    adresse = "17 rue Jablinot, 77100 Meaux",
+    date = "30 JANVIER 2027",
     backgroundImage = bg,
 }) {
     return (
@@ -39,7 +38,6 @@ export default function LandingAccueil({
 
                     <p className="mt-6 leading-7">
                         <span className="block text-lg font-bold sm:text-xl">{date}</span>
-                        <span className="block text-white/90">{adresse}</span>
                     </p>
 
                     <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">

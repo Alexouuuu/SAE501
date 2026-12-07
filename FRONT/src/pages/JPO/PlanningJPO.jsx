@@ -124,7 +124,7 @@ export default function JPOPlanning() {
                             Université Gustave Eiffel, 17 rue Jablinot, 77100 Meaux
                         </p>
                         <p className="leading-7 text-blue-100">
-                            Date à confirmer. Ce programme est provisoire.
+                            30 JANVIER 2027
                         </p>
                     </div>
                     <EtatInscription />

@@ -3,9 +3,9 @@ import { FaLocationArrow } from "react-icons/fa";
 import "../JPO.css";
 
 const jpo = {
-    id: "2026",
+    id: "2027",
     titre: "Journée Portes Ouvertes MMI",
-    date: "Date à confirmer",
+    date: "30 JANVIER 2027",
     inscriptionPossible: true, // false = affiche bouton auth
 };
 
