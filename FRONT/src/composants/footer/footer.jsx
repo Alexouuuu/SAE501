@@ -10,9 +10,12 @@ import logoBlanc from "../../images/mmi_logo_blanc.svg";
 
 import "./footer.css";
 
-// const [isLoggedIn, setIsLoggedIn] = useState(false);
+// session
+import { useAuth } from "../../session/useAuth";
 
 export default function Footer() {
+    const { estAdmin } = useAuth(); // false si personne n'est connecté ou si ce n'est pas un admin
+
     const liens = [
         { id: 1, name: 'Accueil', url: '/' },
         { id: 2, name: 'La formation', url: '/MMI/formation' },
@@ -27,10 +30,14 @@ export default function Footer() {
         { id: 2, name: 'Programme de la JPO', url: '/JPO/planning-jpo' },
     ]
 
-    // a adapter suivant la connexion ou pas
     const liensPersos = [
         { id: 1, name: 'Mon Espace', url: '/mon-espace' },
     ];
+
+    // lien vers le dashboard seulement pour un admin connecté
+    if (estAdmin) {
+        liensPersos.push({ id: 2, name: 'Dashboard admin', url: '/admin/dashboard' });
+    }
 
     const liensdroits = [
         { id: 1, name: 'CGU', url: '/cgu' },
