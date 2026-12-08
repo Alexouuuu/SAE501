@@ -11,71 +11,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-import imgLeCube from "../../../images/paccueil/petudiants/lecube.webp";
-import imgPortfolio from "../../../images/paccueil/petudiants/adamP.webp";
-import imgGlobe from "../../../images/paccueil/petudiants/globe.webp";
-import imgLeMans from "../../../images/paccueil/petudiants/lemans.webp";
-import imgDatasense from "../../../images/paccueil/petudiants/datasense.webp";
-
-// A remplacer par les vrais projets
-// Champs de la BDD : idProjet, titre, contenu, datePublication, statutProjet, type, imgURL, lienExterne, idAuteur
-const projets = [
-    {
-        idProjet: 1,
-        titre: "Le Cube",
-        contenu: "",
-        datePublication: null,
-        statutProjet: "publié",
-        type: "Webdocumentaire",
-        imgURL: imgLeCube,
-        lienExterne: "https://mloks77.github.io/SAE302-LeCube/",
-        idAuteur: null,
-    },
-    {
-        idProjet: 2,
-        titre: "Adam Gosmat",
-        contenu: "",
-        datePublication: null,
-        statutProjet: "publié",
-        type: "Portfolio",
-        imgURL: imgPortfolio,
-        lienExterne: "https://adamgosmat.com/",
-        idAuteur: null,
-    },
-    {
-        idProjet: 3,
-        titre: "Globe collaboratif 3D",
-        contenu: "",
-        datePublication: null,
-        statutProjet: "publié",
-        type: "Site collaboratif",
-        imgURL: imgGlobe,
-        lienExterne: "https://globemmi2.netlify.app/",
-        idAuteur: null,
-    },
-    {
-        idProjet: 4,
-        titre: "Le circuit du Mans",
-        contenu: "",
-        datePublication: null,
-        statutProjet: "publié",
-        type: "3D",
-        imgURL: imgLeMans,
-        lienExterne: "https://sae401-circuit-24h-du-mans.vercel.app/circuit2.html",
-        idAuteur: null,
-    },
-    {
-        idProjet: 5,
-        titre: "Datasense",
-        contenu: "",
-        datePublication: null,
-        statutProjet: "publié",
-        type: "Datavisualisation",
-        imgURL: imgDatasense,
-        lienExterne: "https://dataviz-datasense.alwaysdata.net",
-        idAuteur: null,
-    },
-];
+import { actualitesApi } from "../../../services/api";
+import { chargerProjets } from "../../../services/projets";
 
 // Nombre de projets montrés sur l'accueil (les autres sont sur la page Projets)
 const NB_PROJETS_ACCUEIL = 3;
@@ -90,34 +27,13 @@ function tirerAuHasard(liste, nombre) {
     return melange.slice(0, nombre);
 }
 
-// A remplacer par les vraies actualités
-const articles = [
-    {
-        idArticle: 1,
-        titre: "Journée portes ouvertes",
-        contenu: "Venez découvrir le BUT MMI et rencontrer les étudiants et enseignants.",
-        datePublication: "2026-12-15",
-    },
-    {
-        idArticle: 2,
-        titre: "Projet tutoré de jeu vidéo",
-        contenu: "Les étudiants de 3e année présentent leur nouveau projet.",
-        datePublication: "2026-12-02",
-    },
-    {
-        idArticle: 3,
-        titre: "Nuit de l'Info",
-        contenu: "12 heures pour concevoir une application web en équipe.",
-        datePublication: "2026-11-20",
-    },
-];
-
 const UN_JOUR = 24 * 60 * 60 * 1000;
 
-// "2026-12-15" -> date locale à minuit (évite le décalage UTC)
+// Le back envoie un Instant
 function lireDate(texte) {
-    const [annee, mois, jour] = texte.split("-").map(Number);
-    return new Date(annee, mois - 1, jour);
+    const date = new Date(texte);
+    date.setHours(0, 0, 0, 0);
+    return date;
 }
 
 const formaterDate = (date) =>
@@ -187,10 +103,28 @@ export default function ProjetsActualites() {
         return () => mm.revert();
     }, []);
 
+    // null = en cours de chargement
+    const [projetsAffiches, setProjetsAffiches] = useState(null);
+    const [articles, setArticles] = useState(null);
+
+    useEffect(() => {
+        chargerProjets()
+            .then((projets) => setProjetsAffiches(tirerAuHasard(projets.filter((p) => p.lienExterne), NB_PROJETS_ACCUEIL)))
+            .catch(() => setProjetsAffiches([]));
+
+        actualitesApi.listerPubliees()
+            .then((actualites) => setArticles(actualites.filter((a) => a.datePublication)))
+            .catch(() => setArticles([]));
+    }, []);
+
+    useEffect(() => {
+        ScrollTrigger.refresh();
+    }, [projetsAffiches, articles]);
+
     const aujourdHui = new Date();
     aujourdHui.setHours(0, 0, 0, 0);
 
-    const datees = articles.map((article) => {
+    const datees = (articles ?? []).map((article) => {
         const date = lireDate(article.datePublication);
         return { ...article, date, jours: Math.round((date - aujourdHui) / UN_JOUR) };
     });
@@ -200,9 +134,7 @@ export default function ProjetsActualites() {
         ...datees.filter((a) => a.jours < 0).sort((a, b) => b.date - a.date),
     ];
 
-    // Tirage fait une seule fois à l'affichage de la section, pas à chaque rendu
-    const [projetsAffiches] = useState(() => tirerAuHasard(projets, NB_PROJETS_ACCUEIL));
-    const [projetVedette, ...autresProjets] = projetsAffiches;
+    const [projetVedette, ...autresProjets] = projetsAffiches ?? [];
 
     return (
         <section aria-labelledby="projets-actus-titre" className="bg-mmi-bleu-profond px-5 py-14 text-white sm:px-8 sm:py-16 lg:px-12">
@@ -230,12 +162,22 @@ export default function ProjetsActualites() {
                                 <FaLocationArrow aria-hidden="true" className="mt-0.5 text-xs transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none" />
                             </Link>
                         </div>
-                        <FenetreProjet projet={projetVedette} grand />
-                        <div className="grid gap-5 sm:grid-cols-2">
-                            {autresProjets.map((projet) => (
-                                <FenetreProjet key={projet.idProjet} projet={projet} />
-                            ))}
-                        </div>
+                        {projetsAffiches === null ? (
+                            <p className="py-10 text-white/70">Chargement des projets…</p>
+                        ) : projetVedette ? (
+                            <>
+                                <FenetreProjet projet={projetVedette} grand />
+                                {autresProjets.length > 0 && (
+                                    <div className="grid gap-5 sm:grid-cols-2">
+                                        {autresProjets.map((projet) => (
+                                            <FenetreProjet key={projet.idProjet} projet={projet} />
+                                        ))}
+                                    </div>
+                                )}
+                            </>
+                        ) : (
+                            <p className="border-y border-white/25 py-5 text-white/80">Aucun projet pour le moment.</p>
+                        )}
                     </div>
 
                     {/* Actualités : en premier sur mobile (la JPO reste visible), épinglée sur grand écran */}
@@ -250,32 +192,38 @@ export default function ProjetsActualites() {
                                 <FaLocationArrow aria-hidden="true" className="mt-0.5 text-xs transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none" />
                             </Link>
                         </div>
-                        <ol className="border-b border-white/25">
-                            {actus.map((article, index) => {
-                                const aVenir = article.jours >= 0;
-                                return (
-                                    <li key={article.idArticle} className="flex flex-col gap-1.5 border-t border-white/25 py-5">
-                                        <p className="flex flex-wrap items-center gap-3 text-sm font-semibold">
-                                            <time dateTime={article.datePublication} className={aVenir ? "text-white" : "text-white/80"}>
-                                                {formaterDate(article.date)}
-                                            </time>
-                                            {aVenir && (
-                                                <span className="rounded-full bg-mmi-vert-clair px-2.5 py-0.5 text-xs font-bold text-mmi-texte">
-                                                    {delaiAvant(article.jours)}
-                                                </span>
-                                            )}
-                                        </p>
-                                        <Link
-                                            to={`/MMI/actus/${article.idArticle}`}
-                                            className={`w-fit font-bold leading-snug underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:decoration-mmi-vert-clair motion-reduce:transition-none ${focusClair} ${index === 0 && aVenir ? "text-xl" : "text-lg"}`}
-                                        >
-                                            {article.titre}
-                                        </Link>
-                                        <p className="leading-relaxed text-white/80">{article.contenu}</p>
-                                    </li>
-                                );
-                            })}
-                        </ol>
+                        {articles === null ? (
+                            <p className="py-10 text-white/70">Chargement des actualités…</p>
+                        ) : actus.length === 0 ? (
+                            <p className="border-y border-white/25 py-5 text-white/80">Aucune actualité pour le moment.</p>
+                        ) : (
+                            <ol className="border-b border-white/25">
+                                {actus.map((article, index) => {
+                                    const aVenir = article.jours >= 0;
+                                    return (
+                                        <li key={article.idActualite} className="flex flex-col gap-1.5 border-t border-white/25 py-5">
+                                            <p className="flex flex-wrap items-center gap-3 text-sm font-semibold">
+                                                <time dateTime={article.datePublication} className={aVenir ? "text-white" : "text-white/80"}>
+                                                    {formaterDate(article.date)}
+                                                </time>
+                                                {aVenir && (
+                                                    <span className="rounded-full bg-mmi-vert-clair px-2.5 py-0.5 text-xs font-bold text-mmi-texte">
+                                                        {delaiAvant(article.jours)}
+                                                    </span>
+                                                )}
+                                            </p>
+                                            <Link
+                                                to={`/MMI/actus/${article.idActualite}`}
+                                                className={`w-fit font-bold leading-snug underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:decoration-mmi-vert-clair motion-reduce:transition-none ${focusClair} ${index === 0 && aVenir ? "text-xl" : "text-lg"}`}
+                                            >
+                                                {article.titre}
+                                            </Link>
+                                            <p className="line-clamp-3 leading-relaxed text-white/80">{article.contenu}</p>
+                                        </li>
+                                    );
+                                })}
+                            </ol>
+                        )}
                     </div>
                 </div>
             </div>

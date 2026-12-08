@@ -7,41 +7,10 @@ import { HiArrowDownLeft } from "react-icons/hi2";
 import { FaRegFolderOpen } from "react-icons/fa";
 
 import Masonry from "../../composants/masonry";
-import { projetsApi, imagesApi } from "../../services/api";
+import { chargerProjets } from "../../services/projets";
 
 import patternGauche from "../../images/svg/pattern-side-left.svg";
 import patternDroite from "../../images/svg/pattern-side.svg";
-import placeholder from "../../images/placeholder.webp";
-
-// import.meta.glob (Vite) importe toutes les images du dossier -> { "lecube.webp": url, "globe.webp": url, ... }
-const imagesProjets = Object.fromEntries(
-    Object.entries(import.meta.glob("../../images/paccueil/petudiants/*", { eager: true, import: "default" }))
-        .map(([chemin, url]) => [chemin.split("/").pop(), url])
-);
-
-const LIBELLES_TYPE = {
-    SITE_WEB: "Site web",
-    AUDIOVISUEL: "Audiovisuel",
-    DESIGN_GRAPHIQUE: "Design graphique",
-    JEU_VIDEO: "Jeu vidéo",
-    COMMUNICATION: "Communication",
-    MODELISATION_3D: "3D",
-    AUTRE: "Autre",
-};
-
-// le back ne renvoie que les ids des images
-async function chargerProjets() {
-    const projets = await projetsApi.listerPublies();
-    return Promise.all(projets.map(async (projet) => {
-        const idImage = projet.idsIMG[0];
-        const image = idImage ? await imagesApi.trouver(idImage) : null;
-        return {
-            ...projet,
-            type: LIBELLES_TYPE[projet.type] ?? projet.type,
-            imgURL: imagesProjets[image?.path] ?? placeholder,
-        };
-    }));
-}
 
 export default function Projets() {
     const [tousLesProjets, setTousLesProjets] = useState([]);
