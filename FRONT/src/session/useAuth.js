@@ -1,13 +1,3 @@
-// principe d'utilisation :
-
-// a l'import dans un composant :
-
-// import { useAuth } from "../context/useAuth";
-// const { utilisateur, estConnecte, estAdmin, chargement, login, register, logout } = useAuth();
-// {estConnecte ? <p>Bonjour {utilisateur.prenom}</p> : <Link to="/auth">Se connecter</Link>}
-
-// ---------------
-
 import { createContext, useContext } from "react";
 
 // Contexte partagé dans tout le site

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../../context/useAuth";
+import { useAuth } from "../../../session/useAuth";
 import Champ from "./Champ";
 import MessageInfo from "./MessageInfo";
 import useValidation from "./useValidation";
@@ -17,15 +17,15 @@ export default function Connexion({ onCreateAccount }) {
     async function handleSubmit(event) {
         event.preventDefault();
         setMessage("");
-        const formulaire = event.currentTarget; // à lire avant le await (React le remet à null ensuite)
+        const formulaire = event.currentTarget; // à lire avant le await, puis remet en null
         if (!validerTout(formulaire)) return;
 
         const { email, password } = formulaire.elements;
         try {
             const utilisateur = await login(email.value, password.value);
-            navigate(utilisateur.role === "ADMIN" ? "/admin/dashboard" : "/mon-espace");
+            navigate(utilisateur.role === "ADMIN" ? "/admin/dashboard" : "/");
         } catch (erreur) {
-            setMessage(erreur.message); // message du back, ex. "Email ou mot de passe incorrect."
+            setMessage(erreur.message); // pour gestion d'error
         }
     }
 

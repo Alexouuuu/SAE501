@@ -2,6 +2,16 @@ import { useEffect, useState } from "react";
 import { authApi } from "../services/api";
 import { AuthContext } from "./useAuth";
 
+// principe d'utilisation :
+
+// a l'import dans un composant :
+
+// import { useAuth } from "../context/useAuth";
+// const { utilisateur, estConnecte, estAdmin, chargement, login, register, logout } = useAuth();
+// {estConnecte ? <p>Bonjour {utilisateur.prenom}</p> : <Link to="/auth">Se connecter</Link>}
+
+// ---------------
+
 // garde en mémoire l'utilisateur connecté
 export default function AuthProvider({ children }) {
     const [utilisateur, setUtilisateur] = useState(null); // null = personne n'est connecté

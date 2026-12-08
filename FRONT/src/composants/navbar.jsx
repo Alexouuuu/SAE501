@@ -10,15 +10,16 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 import { MdOutlineAdminPanelSettings } from "react-icons/md";
 import { HiMiniBars3BottomRight } from "react-icons/hi2";
 import { IoHome } from "react-icons/io5";
-
-import { useAuth } from "../context/useAuth";
-
 import logo from "../images/mmi_logo_bleu.svg";
 import logoEiffel from "../images/logo_univ_eiffel_bleu.webp";
+
+// auth
+import { useAuth } from "../session/useAuth";
 
 // Classes partagées
 const focusClassName = "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white";
 const itemClassName = `inline-flex h-full w-full min-w-0 cursor-pointer items-center justify-center gap-1.5 px-3 py-2.5 text-center text-sm text-white transition-[background-color,color,box-shadow] duration-300 lg:w-auto lg:text-base ${focusClassName}`;
+
 // Trait bas : vert clair au survol, vert foncé pour la page actuelle
 const itemBleuClassName = `${itemClassName} bg-mmi-bleu hover:bg-mmi-bleu-fonce hover:shadow-[inset_0_-4px_0_var(--color-mmi-vert-clair)]`;
 const itemActifClassName = "bg-mmi-bleu-fonce shadow-[inset_0_-4px_0_var(--color-mmi-vert)]";
@@ -53,17 +54,18 @@ const Compte = { nom: 'Mon espace', url: '/mon-espace' }
 const JPOinscription = { nom: "S'inscrire à la JPO", url: '/auth?mode=inscription' }
 
 export default function Navbar() {
+    // etats menus
     const [openMenu, setOpenMenu] = useState(null);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const menusRef = useRef(null);
     const { pathname } = useLocation();
 
-    const { estConnecte, estAdmin } = useAuth(); // vient du back (cookie de session)
+    // session
+    const { estConnecte, estAdmin } = useAuth(); 
 
     const RoleAdmin = estAdmin; // false : cache admin
     const IsInscrit = false; // true = cache page d'inscription ( S'inscrire a la jpo )
     const IsConnected = estConnecte; // false = cache mon espace
-    // attention c une double verif, faut mettre double true pour afficher l'autre etat
 
     // Ferme les menus à chaque changement de page (y compris bouton retour du navigateur)
     const [cheminPrecedent, setCheminPrecedent] = useState(pathname);

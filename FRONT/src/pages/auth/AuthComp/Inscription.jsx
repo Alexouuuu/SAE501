@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../../../context/useAuth";
+import { useAuth } from "../../../session/useAuth";
 import Champ, { Facultatif, fieldClassName } from "./Champ";
 import CaseACocher from "./CaseACocher";
 import IndicateurEtapes from "./IndicateurEtapes";
@@ -48,6 +48,7 @@ export default function Inscription() {
     const formulaireRef = useRef(null);
     const { register } = useAuth();
     const navigate = useNavigate();
+
     // Le focus n'est déplacé qu'après une action de l'utilisateur
     const focusEtapeRef = useRef(false);
     const derniereEtape = etape === ETAPES.length - 1;
@@ -71,7 +72,6 @@ export default function Inscription() {
         const formulaire = event.currentTarget;
         const etapeCourante = formulaire.querySelector(`[data-etape="${etape}"]`);
 
-        // On ne valide que les champs de l'étape affichée
         if (!validerTout(formulaire, etapeCourante)) return;
 
         if (!derniereEtape) {
@@ -79,7 +79,7 @@ export default function Inscription() {
             return;
         }
 
-        // Dernière étape : on récupère tous les champs (les noms correspondent à InscriptionRequest du back)
+        // Dernière étape
         const champs = Object.fromEntries(new FormData(formulaire));
         try {
             await register({
@@ -87,7 +87,7 @@ export default function Inscription() {
                 prenom: champs.prenom,
                 email: champs.email,
                 password: champs.password,
-                genre: champs.genre,                  // "femme", "non-precise"... converti par le back
+                genre: champs.genre,                  
                 dateNaissance: champs.dateNaissance,  // "2005-03-14"
                 adresse: champs.adresse,
                 complementAdresse: champs.complementAdresse,
@@ -97,7 +97,7 @@ export default function Inscription() {
             });
             navigate("/mon-espace");
         } catch (erreur) {
-            setMessage(erreur.message); // ex. "L'adresse email est déjà utilisée."
+            setMessage(erreur.message);
         }
     }
 
