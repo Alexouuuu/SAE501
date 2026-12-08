@@ -921,7 +921,7 @@ const Masonry = ({
                 onError={() => markLoaded(id)}
               />
             </span>
-            {/* ADAPTÉ : sur la tuile, titre + type/date (la description complète reste dans la lightbox) */}
+            {/* ADAPTÉ : sur la tuile, titre + type/date (le contenu n'est affiché que dans la lightbox) */}
             {captionMode !== 'none' && (item.title || item.meta) && (
               <span className={CAPTION} data-mode={captionMode}>
                 {item.title && <span className={TITLE}>{item.title}</span>}

@@ -18,12 +18,12 @@ import { useAuth } from "../session/useAuth";
 
 // Classes partagées
 const focusClassName = "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white";
-const itemClassName = `inline-flex h-full w-full min-w-0 cursor-pointer items-center justify-center gap-1.5 px-3 py-2.5 text-center text-sm text-white transition-[background-color,color,box-shadow] duration-300 lg:w-auto lg:text-base ${focusClassName}`;
+const itemClassName = `inline-flex h-full w-full min-w-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap px-4 py-3.5 text-center text-base text-white transition-[background-color,color,box-shadow] duration-300 lg:w-auto lg:px-3 lg:text-base xl:px-4 xl:text-lg ${focusClassName}`;
 
 // Trait bas : vert clair au survol, vert foncé pour la page actuelle
 const itemBleuClassName = `${itemClassName} bg-mmi-bleu hover:bg-mmi-bleu-fonce hover:shadow-[inset_0_-4px_0_var(--color-mmi-vert-clair)]`;
 const itemActifClassName = "bg-mmi-bleu-fonce shadow-[inset_0_-4px_0_var(--color-mmi-vert)]";
-const sousItemClassName = "block whitespace-normal border-l-3 border-transparent px-3 py-2 text-center text-base text-black transition-colors duration-100 hover:border-mmi-bleu hover:bg-gray-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-mmi-bleu lg:whitespace-nowrap lg:text-left";
+const sousItemClassName = "block whitespace-normal border-l-3 border-transparent px-4 py-2.5 text-center text-base text-black transition-colors duration-100 hover:border-mmi-bleu hover:bg-gray-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-mmi-bleu lg:whitespace-nowrap lg:text-left";
 const sousItemActifClassName = "border-mmi-bleu bg-gray-100 font-semibold";
 
 const MENUS = [
@@ -112,16 +112,16 @@ export default function Navbar() {
             <div className="flex flex-wrap items-center justify-between shadow-md lg:flex-nowrap lg:items-stretch lg:pl-8 xl:pl-20">
                 <div className="flex w-full items-center justify-between lg:w-auto">
                     {/* Logo MMI (lien accueil) | trait de séparation | logo de l'université */}
-                    <div className="flex items-center gap-2 px-3 py-2 sm:gap-3 lg:px-0">
+                    <div className="flex items-center gap-2.5 px-3 py-3 sm:gap-4 lg:px-0">
                         <Link to="/" className="block shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mmi-bleu">
-                            <img src={logo} alt="BUT MMI Meaux - Accueil" className="h-6 w-auto sm:h-7" />
+                            <img src={logo} alt="BUT MMI Meaux - Accueil" className="h-7 w-auto sm:h-9" />
                         </Link>
-                        <span aria-hidden="true" className="h-6 w-px shrink-0 bg-mmi-bleu/40 sm:h-8" />
-                        <img src={logoEiffel} alt="Université Gustave Eiffel" className="h-5 w-auto sm:h-6" />
+                        <span aria-hidden="true" className="h-7 w-px shrink-0 bg-mmi-bleu/40 sm:h-10" />
+                        <img src={logoEiffel} alt="Université Gustave Eiffel" className="h-6 w-auto sm:h-8" />
                     </div>
                     <button
                         type="button"
-                        className="cursor-pointer p-2 text-xl text-black focus-visible:outline-2 focus-visible:outline-mmi-bleu lg:hidden"
+                        className="cursor-pointer p-2.5 text-2xl text-black focus-visible:outline-2 focus-visible:outline-mmi-bleu lg:hidden"
                         aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
                         aria-expanded={mobileMenuOpen}
                         aria-controls="navigation-links"
@@ -160,13 +160,13 @@ export default function Navbar() {
                                     {menu.nom}
                                     <RiArrowDropDownLine
                                         aria-hidden="true"
-                                        className={`absolute right-3 text-xl transition-transform duration-200 lg:static ${ouvert ? 'rotate-180' : ''}`}
+                                        className={`absolute right-3 text-2xl transition-transform duration-200 lg:static ${ouvert ? 'rotate-180' : ''}`}
                                     />
                                 </button>
 
                                 <ul
                                     id={`${menu.id}-menu`}
-                                    className={`${ouvert ? 'block lg:visible lg:opacity-100' : 'hidden lg:block lg:invisible lg:opacity-0'} w-full bg-white transition-opacity lg:absolute lg:left-0 lg:top-full lg:z-20 lg:w-auto lg:min-w-44 lg:shadow-lg`}
+                                    className={`${ouvert ? 'block lg:visible lg:opacity-100' : 'hidden lg:block lg:invisible lg:opacity-0'} w-full bg-white transition-opacity lg:absolute lg:left-0 lg:top-full lg:z-20 lg:w-auto lg:min-w-52 lg:shadow-lg`}
                                 >
                                     {menu.pages.map((page) => (
                                         <li key={page.id}>
@@ -223,7 +223,7 @@ export default function Navbar() {
                     ) : IsInscrit === true && IsConnected === true ? (
                         <li className="flex">
                             {/* Simple indicateur d'état, non cliquable */}
-                            <span className="inline-flex h-full w-full min-w-0 cursor-default items-center justify-center gap-1.5 bg-mmi-vert px-3 py-2.5 text-center text-sm font-bold text-white lg:w-auto lg:text-base">
+                            <span className="inline-flex h-full w-full min-w-0 cursor-default items-center justify-center gap-2 whitespace-nowrap bg-mmi-vert px-4 py-3.5 text-center text-base font-bold text-white lg:w-auto lg:px-3 lg:text-base xl:px-4 xl:text-lg">
                                 <FaCheck aria-hidden="true" />
                                 Inscrit à la JPO
                             </span>

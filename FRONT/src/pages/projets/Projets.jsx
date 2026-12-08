@@ -1,33 +1,61 @@
+import { useEffect, useState } from "react";
 import TitreProps from "../../composants/titreProps";
 import Filarial from "../../composants/filArial";
 import BannerHead from "../../composants/bannerHead";
+import Loading from "../../composants/loading";
 import { HiArrowDownLeft } from "react-icons/hi2";
 import { FaRegFolderOpen } from "react-icons/fa";
+
 import Masonry from "../../composants/masonry";
-import { projets } from "../../services/projets";
+import { projetsApi, imagesApi } from "../../services/api";
+
 import patternGauche from "../../images/svg/pattern-side-left.svg";
 import patternDroite from "../../images/svg/pattern-side.svg";
+import placeholder from "../../images/placeholder.webp";
 
-import imgLeCube from "../../images/paccueil/petudiants/lecube.webp";
-import imgPortfolio from "../../images/paccueil/petudiants/adamP.webp";
-import imgGlobe from "../../images/paccueil/petudiants/globe.webp";
-import imgLeMans from "../../images/paccueil/petudiants/lemans.webp";
-import imgDatasense from "../../images/paccueil/petudiants/datasense.webp";
+// import.meta.glob (Vite) importe toutes les images du dossier -> { "lecube.webp": url, "globe.webp": url, ... }
+const imagesProjets = Object.fromEntries(
+    Object.entries(import.meta.glob("../../images/paccueil/petudiants/*", { eager: true, import: "default" }))
+        .map(([chemin, url]) => [chemin.split("/").pop(), url])
+);
 
-// utilisé placeholder en attendant
-// idProjet, titre, contenu, datePublication, statutProjet, type, imgURL, lienExterne, idAuteur
+const LIBELLES_TYPE = {
+    SITE_WEB: "Site web",
+    AUDIOVISUEL: "Audiovisuel",
+    DESIGN_GRAPHIQUE: "Design graphique",
+    JEU_VIDEO: "Jeu vidéo",
+    COMMUNICATION: "Communication",
+    MODELISATION_3D: "3D",
+    AUTRE: "Autre",
+};
 
-const projetsExistants = [
-    { idProjet: 101, titre: "Le Cube", contenu: "", datePublication: null, statutProjet: "publié", type: "Webdocumentaire", imgURL: imgLeCube, lienExterne: "https://mloks77.github.io/SAE302-LeCube/", idAuteur: null },
-    { idProjet: 102, titre: "Adam Gosmat", contenu: "", datePublication: null, statutProjet: "publié", type: "Portfolio", imgURL: imgPortfolio, lienExterne: "https://adamgosmat.com/", idAuteur: null },
-    { idProjet: 103, titre: "Globe collaboratif 3D", contenu: "", datePublication: null, statutProjet: "publié", type: "Site collaboratif", imgURL: imgGlobe, lienExterne: "https://globemmi2.netlify.app/", idAuteur: null },
-    { idProjet: 104, titre: "Le circuit du Mans", contenu: "", datePublication: null, statutProjet: "publié", type: "3D", imgURL: imgLeMans, lienExterne: "https://sae401-circuit-24h-du-mans.vercel.app/circuit2.html", idAuteur: null },
-    { idProjet: 105, titre: "Datasense", contenu: "", datePublication: null, statutProjet: "publié", type: "Datavisualisation", imgURL: imgDatasense, lienExterne: "https://dataviz-datasense.alwaysdata.net", idAuteur: null },
-];
-const tousLesProjets = [...projetsExistants, ...projets];
+// le back ne renvoie que les ids des images
+async function chargerProjets() {
+    const projets = await projetsApi.listerPublies();
+    return Promise.all(projets.map(async (projet) => {
+        const idImage = projet.idsIMG[0];
+        const image = idImage ? await imagesApi.trouver(idImage) : null;
+        return {
+            ...projet,
+            type: LIBELLES_TYPE[projet.type] ?? projet.type,
+            imgURL: imagesProjets[image?.path] ?? placeholder,
+        };
+    }));
+}
 
 export default function Projets() {
-    const estVide = tousLesProjets.length === 0;
+    const [tousLesProjets, setTousLesProjets] = useState([]);
+    const [chargement, setChargement] = useState(true);
+    const [erreur, setErreur] = useState(null);
+
+    useEffect(() => {
+        chargerProjets()
+            .then(setTousLesProjets)
+            .catch((e) => setErreur(e.message))
+            .finally(() => setChargement(false));
+    }, []);
+
+    const estVide = !chargement && tousLesProjets.length === 0;
 
     return (
         <section className="flex min-h-screen flex-col">
@@ -54,29 +82,33 @@ export default function Projets() {
                         <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-mmi-bleu sm:text-4xl lg:text-5xl">
                             Des projets étudiants
                         </h2>
-                        {!estVide && (
+                        {!estVide && !chargement && (
                             <HiArrowDownLeft aria-hidden="true" className="shrink-0 text-3xl text-mmi-bleu sm:text-6xl lg:text-5xl" />
                         )}
                     </div>
 
                     <div className="flex flex-1 flex-col px-5 pb-16 sm:px-8 lg:px-12">
-                        {estVide ? (
-                            // Aucun projet : même encadré que le programme vide de la JPO
+                        {chargement ? (
+                            <Loading />
+                        ) : estVide ? (
+                            // Aucun projet (ou back injoignable) = même encadré que le programme vide de la JPO
                             <div className="flex flex-1 flex-col items-center justify-center rounded-xl border-2 border-dashed border-mmi-bleu/30 bg-mmi-bleu/5 px-6 py-12 text-center">
                                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mmi-bleu text-white">
                                     <FaRegFolderOpen aria-hidden="true" className="h-7 w-7" />
                                 </span>
                                 <p className="mt-5 text-xl font-bold text-mmi-bleu sm:text-2xl">
-                                    Aucun projet pour le moment
+                                    {erreur ? "Impossible de charger les projets" : "Aucun projet pour le moment"}
                                 </p>
-                                <p className="mt-2 text-slate-600">Les projets des étudiants seront bientôt publiés ici</p>
+                                <p className="mt-2 text-slate-600">
+                                    {erreur ? "Merci de réessayer plus tard." : "Les projets des étudiants seront bientôt publiés ici"}
+                                </p>
                             </div>
                         ) : (
                             <Masonry
                                 projets={tousLesProjets}
                                 columnWidth={350}
-                                gap={14}
-                                radius={12}
+                                gap={16}
+                                radius={8}
                                 animateFrom="bottom"
                                 hoverEffect="lift"
                                 captions="always"

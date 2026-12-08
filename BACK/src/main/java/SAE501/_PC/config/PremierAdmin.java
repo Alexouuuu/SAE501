@@ -5,13 +5,14 @@ import SAE501._PC.enums.Role;
 import SAE501._PC.repository.UtilisateurRepo;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Optional;
 
 @Component
+@Order(1) // (1) -> pour que les projets par défault sur le site soient push
 public class PremierAdmin implements CommandLineRunner {
     private final UtilisateurRepo utilisateurRepo;
     private final String adminEmail;
