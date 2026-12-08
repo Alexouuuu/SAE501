@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../../context/useAuth";
 import Champ, { Facultatif, fieldClassName } from "./Champ";
 import CaseACocher from "./CaseACocher";
 import IndicateurEtapes from "./IndicateurEtapes";
@@ -45,6 +46,8 @@ export default function Inscription() {
     const { erreurs, surSortie, surSaisie, validerTout } = useValidation(verifierConfirmation);
     const genreId = useId();
     const formulaireRef = useRef(null);
+    const { register } = useAuth();
+    const navigate = useNavigate();
     // Le focus n'est déplacé qu'après une action de l'utilisateur
     const focusEtapeRef = useRef(false);
     const derniereEtape = etape === ETAPES.length - 1;
@@ -62,7 +65,7 @@ export default function Inscription() {
         setEtape(index);
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
         setMessage("");
         const formulaire = event.currentTarget;
@@ -76,7 +79,26 @@ export default function Inscription() {
             return;
         }
 
-        setMessage("La création de compte n'est pas encore disponible. Merci de réessayer plus tard.");
+        // Dernière étape : on récupère tous les champs (les noms correspondent à InscriptionRequest du back)
+        const champs = Object.fromEntries(new FormData(formulaire));
+        try {
+            await register({
+                nom: champs.nom,
+                prenom: champs.prenom,
+                email: champs.email,
+                password: champs.password,
+                genre: champs.genre,                  // "femme", "non-precise"... converti par le back
+                dateNaissance: champs.dateNaissance,  // "2005-03-14"
+                adresse: champs.adresse,
+                complementAdresse: champs.complementAdresse,
+                codePostal: champs.codePostal,
+                ville: champs.ville,
+                interesseFormation: champs.interesseFormation === "on", // case cochée = "on"
+            });
+            navigate("/mon-espace");
+        } catch (erreur) {
+            setMessage(erreur.message); // ex. "L'adresse email est déjà utilisée."
+        }
     }
 
     return (

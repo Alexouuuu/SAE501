@@ -11,6 +11,8 @@ import { MdOutlineAdminPanelSettings } from "react-icons/md";
 import { HiMiniBars3BottomRight } from "react-icons/hi2";
 import { IoHome } from "react-icons/io5";
 
+import { useAuth } from "../context/useAuth";
+
 import logo from "../images/mmi_logo_bleu.svg";
 import logoEiffel from "../images/logo_univ_eiffel_bleu.webp";
 
@@ -56,9 +58,11 @@ export default function Navbar() {
     const menusRef = useRef(null);
     const { pathname } = useLocation();
 
-    const RoleAdmin = true; // = false : cache admin
+    const { estConnecte, estAdmin } = useAuth(); // vient du back (cookie de session)
+
+    const RoleAdmin = estAdmin; // false : cache admin
     const IsInscrit = false; // true = cache page d'inscription ( S'inscrire a la jpo )
-    const IsConnected = false; // false = cache mon espace
+    const IsConnected = estConnecte; // false = cache mon espace
     // attention c une double verif, faut mettre double true pour afficher l'autre etat
 
     // Ferme les menus à chaque changement de page (y compris bouton retour du navigateur)

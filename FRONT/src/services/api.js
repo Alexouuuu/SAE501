@@ -56,13 +56,15 @@ const patch = (chemin, body) => requete(chemin, { method: "PATCH", body });
 const del = (chemin) => requete(chemin, { method: "DELETE" });
 
 
+// -----------------------------------------------------------------------------
+
 // api d'authentification (/api/auth) 
 // donnees inscription : { nom, prenom, email, password, genre, dateNaissance, adresse, complementAdresse, codePostal, ville, interesseFormation }
 
 export const authApi = {
     register: (donnees) => post("/api/auth/register", donnees),
     login: (email, password) => post("/api/auth/login", { email, password }),
-    session: () => get("/api/auth/session"), // renvoie null si personne n'est connecté
+    session: () => get("/api/auth/session"), // erreur 401 si personne n'est connecté (géré dans AuthProvider)
     logout: () => post("/api/auth/logout"),
 };
 

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../../context/useAuth";
 import Champ from "./Champ";
 import MessageInfo from "./MessageInfo";
 import useValidation from "./useValidation";
@@ -9,13 +11,22 @@ const lienClassName =
 export default function Connexion({ onCreateAccount }) {
     const [message, setMessage] = useState("");
     const { erreurs, surSortie, surSaisie, validerTout } = useValidation();
+    const { login } = useAuth();
+    const navigate = useNavigate();
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
         setMessage("");
-        if (!validerTout(event.currentTarget)) return;
+        const formulaire = event.currentTarget; // à lire avant le await (React le remet à null ensuite)
+        if (!validerTout(formulaire)) return;
 
-        setMessage("Le service de connexion n'est pas encore disponible. Merci de réessayer plus tard.");
+        const { email, password } = formulaire.elements;
+        try {
+            const utilisateur = await login(email.value, password.value);
+            navigate(utilisateur.role === "ADMIN" ? "/admin/dashboard" : "/mon-espace");
+        } catch (erreur) {
+            setMessage(erreur.message); // message du back, ex. "Email ou mot de passe incorrect."
+        }
     }
 
     return (
