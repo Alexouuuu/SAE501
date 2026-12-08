@@ -14,7 +14,7 @@ import "./footer.css";
 import { useAuth } from "../../session/useAuth";
 
 export default function Footer() {
-    const { estAdmin } = useAuth(); // false si personne n'est connecté ou si ce n'est pas un admin
+    const { estConnecte, estAdmin } = useAuth(); // estAdmin vaut false si personne n'est connecté
 
     const liens = [
         { id: 1, name: 'Accueil', url: '/' },
@@ -31,12 +31,15 @@ export default function Footer() {
     ]
 
     const liensPersos = [
-        { id: 1, name: 'Mon Espace', url: '/mon-espace' },
     ];
 
     // lien vers le dashboard seulement pour un admin connecté
     if (estAdmin) {
         liensPersos.push({ id: 2, name: 'Dashboard admin', url: '/admin/dashboard' });
+    }
+
+    if (estConnecte) {
+        liensPersos.push({ id: 1, name: 'Mon Espace', url: '/mon-espace'})
     }
 
     const liensdroits = [
@@ -77,7 +80,8 @@ export default function Footer() {
 
                     {/* Navigation */}
                     <div className="mb-8 grid grid-cols-1 text-center xl:mb-0 xl:min-h-80 xl:grid-cols-2 xl:items-center xl:text-left">
-                        <div className="grid grid-cols-2 gap-12 sm:grid-cols-4 xl:col-start-2">
+                        {/* 4 colonnes si connecté (avec COMPTE), sinon 3 pour ne pas laisser de trou */}
+                        <div className={`grid grid-cols-2 gap-12 xl:col-start-2 ${estConnecte ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
                             <div>
                                 <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">LE SITE</h4>
                                 <ul className="m-2 space-y-4 font-medium">
@@ -103,19 +107,23 @@ export default function Footer() {
                                 </ul>
                             </div>
 
-                            <div>
-                                <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">COMPTE</h4>
-                                <ul className="m-2 space-y-4 font-medium">
-                                    {liensPersos.map((lien) => (
-                                        <li key={lien.id}>
-                                            <Link to={lien.url} className="OnHoverLeftBorderAppear inline-block cursor-pointer py-2 px-2 text-base">
-                                                {lien.name}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <div className="flex flex-col items-center text-center text-white xl:items-start xl:text-left">
+                            {/* colonne COMPTE seulement si connecté */}
+                            {estConnecte && (
+                                <div>
+                                    <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">COMPTE</h4>
+                                    <ul className="m-2 space-y-4 font-medium">
+                                        {liensPersos.map((lien) => (
+                                            <li key={lien.id}>
+                                                <Link to={lien.url} className="OnHoverLeftBorderAppear inline-block cursor-pointer py-2 px-2 text-base">
+                                                    {lien.name}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            <div className={`flex flex-col items-center text-center text-white xl:items-start xl:text-left ${estConnecte ? "" : "col-span-2 sm:col-span-1"}`}>
                                 <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">CONTACT</h4>
                                 <ul className="m-2 space-y-4 font-medium">
                                     {liencontact.map((lien) => (
