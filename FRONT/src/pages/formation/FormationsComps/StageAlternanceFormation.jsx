@@ -75,7 +75,7 @@ export default function StageAlternanceFormation() {
                                     </h3>
                                     {stage.alternance && (
                                         <span className="rounded-full bg-mmi-vert px-3 py-1 text-sm font-bold">
-                                            ou en alternance
+                                            ou en alternance sur l'année
                                         </span>
                                     )}
                                 </div>

@@ -37,7 +37,7 @@ const planDuSiteData = [
         categories: [{
             titre: "Gestion du Compte",
             liens: [
-                { nom: "Connexion", route: "/auth", visible: ({ estConnecte }) => !estConnecte },
+                { nom: "Authentification", route: "/auth", visible: ({ estConnecte }) => !estConnecte },
                 { nom: "S'inscrire à la JPO", route: "/auth?mode=inscription", visible: ({ estConnecte, inscriptionsOuvertes }) => !estConnecte && inscriptionsOuvertes },
                 { nom: "Mon espace", route: "/mon-espace", visible: ({ estConnecte }) => estConnecte },
                 { nom: "Dashboard admin", route: "/admin/dashboard", visible: ({ estAdmin }) => estAdmin },

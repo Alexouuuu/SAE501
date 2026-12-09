@@ -11,6 +11,7 @@ export default function JPOActivites() {
         .sort((a, b) => a.debut - b.debut || a.fin - b.fin)
         .slice(0, NB_APERCU);
     const estVide = Evenement.length === 0;
+    const nbRestantes = Evenement.length - apercu.length;
 
     return (
         <section className="relative bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
@@ -58,26 +59,48 @@ export default function JPOActivites() {
                     </div>
                 )}
 
-                <ul className={estVide ? "hidden" : "md:order-1"}>
-                    {apercu.map((evenement) => (
-                        <li key={evenement.idEvenement} className="border-t border-[#2f2a85]/20 first:border-t-0">
-                            <Link
-                                to={`/JPO/planning-jpo/${evenement.idEvenement}`}
-                                className="group grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f2a85] sm:grid-cols-[8rem_1fr]"
-                            >
-                                <span className="text-lg font-extrabold text-[#2f2a85] sm:text-xl">
-                                    {evenement.debut} h - {evenement.fin} h
-                                </span>
-                                <span>
-                                    <span className="block text-xl font-bold leading-snug text-slate-900 group-hover:underline group-hover:underline-offset-4 sm:text-2xl">
-                                        {evenement.titre}
+                <div className={estVide ? "hidden" : "md:order-1"}>
+                    <ul>
+                        {apercu.map((evenement) => (
+                            <li key={evenement.idEvenement} className="border-t border-[#2f2a85]/20 first:border-t-0">
+                                <Link
+                                    to={`/JPO/planning-jpo/${evenement.idEvenement}`}
+                                    className="group grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f2a85] sm:grid-cols-[8rem_1fr]"
+                                >
+                                    <span className="text-lg font-extrabold text-[#2f2a85] sm:text-xl">
+                                        {evenement.debut} h - {evenement.fin} h
                                     </span>
-                                    <span className="mt-1 block text-slate-600">Salle {evenement.salle}</span>
+                                    <span>
+                                        <span className="block text-xl font-bold leading-snug text-slate-900 group-hover:underline group-hover:underline-offset-4 sm:text-2xl">
+                                            {evenement.titre}
+                                        </span>
+                                        <span className="mt-1 block text-slate-600">Salle {evenement.salle}</span>
+                                    </span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+
+                    {/* Indique que la liste n'est qu'un aperçu du programme */}
+                    {nbRestantes > 0 && (
+                        <Link
+                            to="/JPO/planning-jpo"
+                            className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t-2 border-dashed border-[#2f2a85]/25 pt-4 text-[#2f2a85] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f2a85]"
+                        >
+                            <span className="flex items-center gap-3">
+                                <span className="rounded-full bg-[#2f2a85] px-3 py-1 text-sm font-bold text-white">
+                                    +{nbRestantes}
                                 </span>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
+                                <span className="font-semibold group-hover:underline group-hover:underline-offset-4">
+                                    {nbRestantes === 1 ? "autre activité" : "autres activités"} au programme
+                                </span>
+                            </span>
+                            <span className="text-sm text-slate-600">
+                                {apercu.length} sur {Evenement.length} affichées
+                            </span>
+                        </Link>
+                    )}
+                </div>
             </div>
         </section>
     );
