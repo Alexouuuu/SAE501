@@ -3,7 +3,7 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
 // icons
-import { FaTimes, FaUser, FaCheck } from "react-icons/fa";
+import { FaTimes, FaUser, FaCheck, FaLock } from "react-icons/fa";
 import { useEffect, useRef, useState } from 'react';
 import { IoIosSchool } from "react-icons/io";
 import { RiArrowDropDownLine } from "react-icons/ri";
@@ -15,6 +15,7 @@ import logoEiffel from "../images/logo_univ_eiffel_bleu.webp";
 
 // auth
 import { useAuth } from "../session/useAuth";
+import { useJpo } from "../session/useJpo";
 
 // Classes partagées
 const focusClassName = "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white";
@@ -51,6 +52,7 @@ const Accueil = { nom: 'Accueil', url: '/' }
 const Contact = { nom: 'Contact', url: '/contact' }
 const Admin = { nom: 'Admin', url: '/admin/dashboard' }
 const Compte = { nom: 'Mon espace', url: '/mon-espace' }
+const Connexion = { nom: 'Connexion', url: '/auth' }
 const JPOinscription = { nom: "S'inscrire à la JPO", url: '/auth?mode=inscription' }
 
 export default function Navbar() {
@@ -62,6 +64,7 @@ export default function Navbar() {
 
     // session
     const { estConnecte, estAdmin } = useAuth(); 
+    const { chargement: chargementJpo, inscriptionsOuvertes } = useJpo();
 
     const RoleAdmin = estAdmin; // false : cache admin
     const IsInscrit = false; // true = cache page d'inscription ( S'inscrire a la jpo )
@@ -216,7 +219,25 @@ export default function Navbar() {
                         </li>
                     )}
 
-                    {IsInscrit === false && IsConnected === false ? (
+                    {/* Pas connecté : accès à la connexion (le seul accès à /auth quand la JPO est fermée) */}
+                    {IsConnected === false && (
+                        <li className="flex">
+                            <NavLink to={Connexion.url} className={classeLien} onClick={fermerMenus}>
+                                <FaUser aria-hidden="true" />
+                                {/* icône seule entre lg et xl (manque de place), le texte reste lu par les lecteurs d'écran */}
+                                <span className="lg:sr-only xl:not-sr-only">{Connexion.nom}</span>
+                            </NavLink>
+                        </li>
+                    )}
+
+                    {IsConnected === false && !chargementJpo && !inscriptionsOuvertes ? (
+                        <li className="flex">
+                            <span className="inline-flex h-full w-full min-w-0 cursor-default items-center justify-center gap-2 whitespace-nowrap bg-red-700 px-4 py-3.5 text-center text-base text-white lg:w-auto lg:px-3 lg:text-base xl:px-4 xl:text-lg">
+                                <FaLock aria-hidden="true" />
+                                JPO Fermée
+                            </span>
+                        </li>
+                    ) : IsInscrit === false && IsConnected === false && !chargementJpo ? (
                         <li className="flex">
                             <NavLink
                                 to={JPOinscription.url}

@@ -80,12 +80,15 @@ export default function Connexion({ onCreateAccount }) {
 
             {message && <MessageInfo>{message}</MessageInfo>}
 
-            <p className="mt-5 text-center text-sm text-gray-600">
-                Pas encore de compte ?{" "}
-                <button type="button" className={lienClassName} onClick={onCreateAccount}>
-                    Créer un compte
-                </button>
-            </p>
+            {/* Pas de lien vers l'inscription quand elle n'est pas disponible (JPO fermée) */}
+            {onCreateAccount && (
+                <p className="mt-5 text-center text-sm text-gray-600">
+                    Pas encore de compte ?{" "}
+                    <button type="button" className={lienClassName} onClick={onCreateAccount}>
+                        Créer un compte
+                    </button>
+                </p>
+            )}
         </div>
     );
 }
