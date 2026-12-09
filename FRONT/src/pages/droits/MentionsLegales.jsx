@@ -102,7 +102,7 @@ export default function MentionsLegales() {
                             <p className="text-sm">
                                 Ce site a été réalisé dans le cadre de la SAÉ 501 du BUT MMI par : 
                             </p>
-                            <ul className="list-disc pl-10 text-xs space-y-1 pt-2">
+                            <ul className="list-disc pl-6 text-xs space-y-1 pt-2">
                                 <li>Sebastian Chisiu - Chef d'équipe</li>
                                 <li>Maxime Derènes</li>
                                 <li>Témi Kergastel</li>
@@ -111,11 +111,12 @@ export default function MentionsLegales() {
                             <p className="text-sm py-2">
                                 Sous la supervision de :
                             </p>
-                            <ul className="list-disc pl-10 text-xs space-y-1">
+                            <ul className="list-disc pl-6 text-xs space-y-1">
                                 <li>Laroussi Reda - Développement Back</li>
                                 <li>Boucetta Cherifa - Développement Back</li>
                                 <li>El Korchi Mohammed - Développement Front</li>
                                 <li>Louise-Alexandrine Patrick - Développement 3D</li>
+                                <li>Nguyen Minh Duc - Gestion de projet</li>
                             </ul>
                         </section>
                         <section className="pt-3">
