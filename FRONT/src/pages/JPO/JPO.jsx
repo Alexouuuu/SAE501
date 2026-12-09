@@ -32,7 +32,7 @@ export default function JPO() {
         <section ref={JPORef}>
             <TitreProps titre={"JPO"} />
             <JPOHero />
-            <Filarial titrePage={"JPO"} />
+            <Filarial titrePage={"Journée Portes     Ouvertes"} />
 
             <JPOInfos /> {/*pas besoin de l'anim car on le voit direct*/}
 

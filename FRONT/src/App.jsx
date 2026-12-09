@@ -82,6 +82,7 @@ function App() {
               <Route path="/JPO/jpo-details" element={<JPO />} />
               <Route path="/JPO/planning-jpo" element={<PlanningJPO />} />
               <Route path="/JPO/planning-jpo/:idEvenement" element={<EvenementsInfos />} />
+
               <Route path="/MMI/formation" element={<Formation />} />
               <Route path="/MMI/projets" element={<Projets />} />
 
