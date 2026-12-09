@@ -40,7 +40,7 @@ export default function Formation() {
             <AnimationMMI />
 
             <div className="fadeInOnScroll">
-                <SeparatorHaut />
+                <SeparatorHaut/>
                 <OrientationFormation /> {/*a refaire*/}
                 <SeparatorBas />
             </div>

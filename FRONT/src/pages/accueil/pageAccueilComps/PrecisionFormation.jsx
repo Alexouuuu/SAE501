@@ -3,19 +3,14 @@
 import { Link } from "react-router-dom";
 
 import img from "../../../images/paccueil/code1.webp";
-import patternGauche from "../../../images/svg/pattern-side-left.svg";
+import { Motif } from "../../../composants/motifsCotes";
 
 import { FaLocationArrow } from "react-icons/fa";
 
 export default function PrecisionFormation() {
     return (
         <section className="relative bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-            {/* motif svg collé au bord gauche (masqué sur mobile) */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute hidden md:block -top-48 -bottom-36 left-0 w-1/2 bg-no-repeat"
-                style={{ backgroundImage: `url(${patternGauche})`, backgroundSize: "100% 100%" }}
-            />
+            <Motif cote="gauche" className="hidden md:block -top-48 -bottom-36 w-1/2" />
 
             <div className="relative mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
 

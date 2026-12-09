@@ -6,6 +6,8 @@ import { FaRegCalendarAlt } from "react-icons/fa";
 import "./JPO.css";
 import { Evenement } from "./evenements";
 
+import MotifsCotes from "../../composants/motifsCotes";
+
 // Valeurs provisoires
 const estConnecte = false;
 const nbrInscrits = 0;
@@ -111,7 +113,7 @@ export default function JPOPlanning() {
     const creneaux = grouperParCreneau(Evenement);
 
     return (
-        <section>
+        <section className="flex min-h-screen flex-col">
             <TitreProps titre="Programme de la JPO" />
             <BannerHead />
             <Filarial titrePage="Programme de la JPO" />
@@ -131,31 +133,37 @@ export default function JPOPlanning() {
                 </div>
             </header>
 
-            <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-                {creneaux.length === 0 && <ProgrammeVide />}
+            {/* flex-1 : la zone (et donc les motifs) va jusqu'au footer, même avec peu d'activités */}
+            <div className="relative flex-1">
+                {/* motifs svg sur les côtés, hors du max-w-7xl */}
+                <MotifsCotes />
 
-                {creneaux.map((creneau) => (
-                    <section
-                        key={creneau.cle}
-                        aria-labelledby={`creneau-${creneau.cle}`}
-                        className="grid gap-5 border-t-2 border-[#212684] py-8 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-[16rem_1fr] lg:gap-10"
-                    >
-                        <div>
-                            <h2 id={`creneau-${creneau.cle}`} className="text-2xl font-extrabold tracking-tight text-[#212684] sm:text-3xl">
-                                {creneau.debut} h – {creneau.fin} h
-                            </h2>
-                            <p className="mt-1 text-gray-600">
-                                {creneau.evenements.length} {creneau.evenements.length === 1 ? "activité" : "activités"}
-                            </p>
-                        </div>
-                        <ul className="grid gap-4">
-                            {creneau.evenements.map((evenement) => (
-                                <Activite key={evenement.idEvenement} evenement={evenement} />
-                            ))}
-                        </ul>
-                    </section>
-                ))}
-                {/*rajouter une pagination*/}
+                <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+                    {creneaux.length === 0 && <ProgrammeVide />}
+
+                    {creneaux.map((creneau) => (
+                        <section
+                            key={creneau.cle}
+                            aria-labelledby={`creneau-${creneau.cle}`}
+                            className="grid gap-5 border-t-2 border-[#212684] py-8 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-[16rem_1fr] lg:gap-10"
+                        >
+                            <div>
+                                <h2 id={`creneau-${creneau.cle}`} className="text-2xl font-extrabold tracking-tight text-[#212684] sm:text-3xl">
+                                    {creneau.debut} h – {creneau.fin} h
+                                </h2>
+                                <p className="mt-1 text-gray-600">
+                                    {creneau.evenements.length} {creneau.evenements.length === 1 ? "activité" : "activités"}
+                                </p>
+                            </div>
+                            <ul className="grid gap-4">
+                                {creneau.evenements.map((evenement) => (
+                                    <Activite key={evenement.idEvenement} evenement={evenement} />
+                                ))}
+                            </ul>
+                        </section>
+                    ))}
+                    {/*rajouter une pagination*/}
+                </div>
             </div>
         </section>
     );

@@ -1,5 +1,5 @@
 import { FaArrowUpRightFromSquare, FaCheck, FaLocationDot } from "react-icons/fa6";
-import patternDroite from "../../../images/svg/pattern-side.svg";
+import { Motif } from "../../../composants/motifsCotes";
 
 // Seul le parcours proposé à Meaux est décrit
 const parcoursMeaux = {
@@ -54,11 +54,7 @@ function Liste({ titre, elements }) {
 export default function DomainesFormation() {
     return (
         <section aria-labelledby="parcours-titre" className="relative scroll-mt-8 bg-white px-5 py-14 sm:px-8 sm:py-16 lg:px-12">
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-56 -bottom-32 right-0 hidden w-1/2 bg-no-repeat md:block"
-                style={{ backgroundImage: `url(${patternDroite})`, backgroundSize: "cover", backgroundPosition: "right top", maskImage: "linear-gradient(to left, #000 50%, transparent)" }}
-            />
+            <Motif cote="droite" className="hidden md:block -top-56 -bottom-32 w-1/2" />
 
             <div className="relative mx-auto max-w-7xl">
                 <header className="max-w-3xl">
