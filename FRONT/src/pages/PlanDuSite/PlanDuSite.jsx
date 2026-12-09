@@ -5,8 +5,11 @@ import Filarial from "../../composants/filArial";
 import BannerHead from "../../composants/bannerHead";
 
 import { Link } from "react-router-dom";
+import { useAuth } from "../../session/useAuth";
+import { useJpo } from "../../session/useJpo";
 
-
+// visible (optionnel) : le lien n'est affiché que si la condition est vraie,
+// comme dans la navbar et le footer (selon la connexion et l'état de la JPO)
 const planDuSiteData = [
     {
         id: 1,
@@ -23,7 +26,7 @@ const planDuSiteData = [
         }, {
             titre: "Évènements & Contact",
             liens: [
-                { nom: "Journée Porte Ouverte", route: "/JPO/jpo-details" },
+                { nom: "Journée Portes Ouvertes", route: "/JPO/jpo-details" },
                 { nom: "Programme de la JPO", route: "/JPO/planning-jpo" },
                 { nom: "Nous contacter", route: "/contact" },
             ]
@@ -34,8 +37,10 @@ const planDuSiteData = [
         categories: [{
             titre: "Gestion du Compte",
             liens: [
-                { nom: "Mon espace", route: "/mon-espace" },
-                { nom: "S'inscrire à la JPO", route: "/auth?mode=inscription" },
+                { nom: "Connexion", route: "/auth", visible: ({ estConnecte }) => !estConnecte },
+                { nom: "S'inscrire à la JPO", route: "/auth?mode=inscription", visible: ({ estConnecte, inscriptionsOuvertes }) => !estConnecte && inscriptionsOuvertes },
+                { nom: "Mon espace", route: "/mon-espace", visible: ({ estConnecte }) => estConnecte },
+                { nom: "Dashboard admin", route: "/admin/dashboard", visible: ({ estAdmin }) => estAdmin },
             ]
         }, {
             titre: "Navigation",
@@ -63,28 +68,44 @@ const planDuSiteData = [
 ];
 
 export default function PlanDuSite() {
+    const { estConnecte, estAdmin } = useAuth();
+    const { inscriptionsOuvertes } = useJpo();
+    const etat = { estConnecte, estAdmin, inscriptionsOuvertes };
+
     return (
         <section>
             <TitreProps titre={"Plan du site"} />
             <BannerHead />
             <Filarial titrePage={"Plan du site"} />
-            <div className="w-[85%] max-w-7xl mx-auto my-10">
+            <nav aria-label="Plan du site" className="w-[85%] max-w-7xl mx-auto my-10">
                 {planDuSiteData.map((section, index) => (
                     <div key={section.id}>
-                        <h2 className="text-3xl font-bold text-gray-800 mb-8">{section.titreSection}</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">{section.categories.map((cat, catIndex) => (
-                            <div key={catIndex} className="flex flex-col">
-                                <h3 className="text-sm font-semibold text-gray-800 mb-3">{cat.titre}</h3>
-                                <div className="flex flex-col gap-1.5 mb-8">{cat.liens.map((lien, lienIndex) => (
-                                    <Link key={lienIndex} to={lien.route} className="text-sm text-gray-600 hover:text-black hover:underline">{lien.nom}</Link>
-                                ))}
-                                </div></div>
-                        ))}
+                        <h2 className="text-3xl font-bold text-mmi-bleu mb-8">{section.titreSection}</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            {section.categories.map((cat) => (
+                                <div key={cat.titre} className="flex flex-col">
+                                    <h3 className="text-sm font-semibold text-mmi-bleu mb-3">{cat.titre}</h3>
+                                    <ul className="flex flex-col gap-1.5 mb-8">
+                                        {cat.liens
+                                            .filter((lien) => !lien.visible || lien.visible(etat))
+                                            .map((lien) => (
+                                                <li key={lien.route}>
+                                                    <Link
+                                                        to={lien.route}
+                                                        className="text-sm text-mmi-texte-doux hover:text-mmi-bleu hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mmi-bleu"
+                                                    >
+                                                        {lien.nom}
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                    </ul>
+                                </div>
+                            ))}
                         </div>
                         {index < planDuSiteData.length - 1 && (<hr className="border-gray-300 mb-8" />)}
                     </div>
                 ))}
-            </div>
+            </nav>
         </section>
     );
 }
