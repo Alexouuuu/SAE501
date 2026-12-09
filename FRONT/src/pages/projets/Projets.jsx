@@ -7,6 +7,7 @@ import { HiArrowDownLeft } from "react-icons/hi2";
 import { FaRegFolderOpen } from "react-icons/fa";
 
 import Masonry from "../../composants/masonry";
+
 import { chargerProjets } from "../../services/projets";
 
 import patternGauche from "../../images/svg/pattern-side-left.svg";

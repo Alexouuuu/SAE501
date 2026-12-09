@@ -25,19 +25,18 @@ export default function LandingAccueil({
                     alt=""
                     className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
                 />
-                {/* Voile uni sur petit écran, plus dense à gauche (côté texte) sur grand écran */}
+                
                 <div className="absolute inset-0 -z-10 bg-[#2f2a85]/80 lg:bg-transparent lg:bg-linear-to-r lg:from-[#2f2a85]/90 lg:via-[#2f2a85]/70 lg:to-[#2f2a85]/40" />
 
                 <div className="mx-auto w-full max-w-[100rem] px-6 text-left text-white sm:px-10 md:px-16">
+                    <p className="mb-6 inline-block rounded-full bg-mmi-vert px-4 py-1.5 text-lg font-bold tracking-wide text-white">
+                        {date}
+                    </p>
                     <h1 className="max-w-4xl text-balance text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-[5.25rem] 2xl:text-8xl">
                         {titre}
                     </h1>
                     <p className="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg xl:text-xl">
                         {soustitre}
-                    </p>
-
-                    <p className="mt-6 leading-7">
-                        <span className="block text-lg font-bold sm:text-xl">{date}</span>
                     </p>
 
                     <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">

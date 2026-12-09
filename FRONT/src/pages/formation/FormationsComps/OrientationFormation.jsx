@@ -16,7 +16,7 @@ export default function OrientationFormation() {
     return (
         <section className="bg-[#2f2a85] px-5 py-14 text-white sm:px-8 sm:py-16 lg:px-12">
             <div className="mx-auto max-w-7xl">
-                <h2 className="text-balance text-3xl font-bold sm:text-4xl">De Parcoursup à l’après-BUT</h2>
+                <h2 className="text-center text-3xl font-bold sm:text-4xl">De Parcoursup à l’après-BUT</h2>
 
                 <ol className="mt-10 grid lg:mt-14 lg:grid-cols-[5fr_3fr_5fr]">
                     <Etape titre="Candidater">

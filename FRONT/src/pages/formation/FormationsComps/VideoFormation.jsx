@@ -10,7 +10,7 @@ export default function VideoFormation() {
                         À découvrir en images
                     </p>
                     <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-                        La formation en vidéo
+                        Le déroulement de la formation
                     </h2>
                     <div aria-hidden="true" className="mt-3 h-1 w-16 rounded-full bg-white" />
                     <p className="mt-6 text-lg text-white">

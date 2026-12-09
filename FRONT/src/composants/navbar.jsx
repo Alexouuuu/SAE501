@@ -117,7 +117,14 @@ export default function Navbar() {
                             <img src={logo} alt="BUT MMI Meaux - Accueil" className="h-7 w-auto sm:h-9" />
                         </Link>
                         <span aria-hidden="true" className="h-7 w-px shrink-0 bg-mmi-bleu/40 sm:h-10" />
-                        <img src={logoEiffel} alt="Université Gustave Eiffel" className="h-6 w-auto sm:h-8" />
+                        <a
+                            href="https://www.univ-gustave-eiffel.fr"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mmi-bleu"
+                        >
+                            <img src={logoEiffel} alt="Université Gustave Eiffel (s'ouvre dans un nouvel onglet)" className="h-6 w-auto sm:h-8" />
+                        </a>
                     </div>
                     <button
                         type="button"

@@ -8,9 +8,12 @@ import DomainesFormation from "./FormationsComps/DomainesFormation";
 import VideoFormation from "./FormationsComps/VideoFormation";
 import OrientationFormation from "./FormationsComps/OrientationFormation";
 import FAQ from "../accueil/pageAccueilComps/FAQ"
+import MaterielFormation from "./FormationsComps/MaterielFormation";
+import StageAlternanceFormation from "./FormationsComps/StageAlternanceFormation";
 
 import SeparatorHaut from "../../composants/separatorhaut";
 import SeparatorBas from "../../composants/separatorbas";
+
 
 // bonus
 import TitreProps from "../../composants/titreProps";
@@ -35,7 +38,7 @@ export default function Formation() {
             <Filarial titrePage="La formation" />
 
             <AnimationMMI />
-            
+
             <div className="fadeInOnScroll">
                 <SeparatorHaut />
                 <OrientationFormation /> {/*a refaire*/}
@@ -53,13 +56,24 @@ export default function Formation() {
                 <VideoFormation />
                 <SeparatorBas />
             </div>
+
             <div className="fadeInOnScroll">
                 <Espacement />
-                <FAQ/>
+                <MaterielFormation />
                 <Espacement />
             </div>
 
-            {/*faudra rajouter des espacements, c'est trop proches les sections*/}
+            <div className="fadeInOnScroll">
+                <SeparatorHaut />
+                <StageAlternanceFormation />
+                <SeparatorBas />
+            </div>
+
+            <div className="fadeInOnScroll">
+                <Espacement />
+                <FAQ />
+                <Espacement />
+            </div>
 
         </section>
     );

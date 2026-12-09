@@ -1,178 +1,126 @@
-import { useState } from "react";
-import { FaArrowUpRightFromSquare, FaChevronLeft, FaChevronRight } from "react-icons/fa6";
+import { FaArrowUpRightFromSquare, FaCheck, FaLocationDot } from "react-icons/fa6";
+import patternDroite from "../../../images/svg/pattern-side.svg";
 
-const parcours = [
-    {
-        titre: "Développement web et dispositifs interactifs",
-        aMeaux: true,
-        objectif:
-            "Concevoir et développer des sites, des applications et des dispositifs numériques interactifs.",
-        competences: [
-            "Intégration et développement front-end et back-end",
-            "Création d’applications mobiles",
-            "Conception de services web et de dispositifs interactifs",
-        ],
-        debouches: [
-            "Développeur·se web",
-            "Développeur·se mobile",
-            "Webmaster",
-            "Intégrateur·rice de réalité virtuelle / dispositifs interactifs",
-        ],
-        lien: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-metiers-du-multimedia-et-de-l-internet-parcours-developpement-web-et-dispositifs-interactifs",
-    },
+// Seul le parcours proposé à Meaux est décrit
+const parcoursMeaux = {
+    titre: "Développement web et dispositifs interactifs",
+    objectif:
+        "Concevoir et développer des sites, des applications et des dispositifs numériques interactifs.",
+    competences: [
+        "Intégration et développement web",
+        "Création d’applications mobiles",
+        "Conception de services web et de dispositifs interactifs",
+    ],
+    debouches: [
+        "Développeur·se web",
+        "Développeur·se mobile",
+        "Webmaster",
+        "Intégrateur·rice de réalité virtuelle / dispositifs interactifs",
+    ],
+    lien: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-metiers-du-multimedia-et-de-l-internet-parcours-developpement-web-et-dispositifs-interactifs",
+};
+
+// Les autres parcours : juste le nom et le lien Onisep
+const autresParcours = [
     {
         titre: "Création numérique",
-        objectif:
-            "Développer une expression visuelle, sonore et graphique pour donner vie à des contenus et des univers numériques.",
-        competences: [
-            "Conception graphique et UX/UI design",
-            "Audiovisuel, image et son",
-            "Motion design et sound design",
-        ],
-        debouches: [
-            "Graphiste ou webdesigner",
-            "Motion designer",
-            "Monteur·se vidéo",
-            "Technicien·ne audiovisuel ou animateur·rice 2D/3D",
-        ],
         lien: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-metiers-du-multimedia-et-de-l-internet-parcours-creation-numerique",
     },
     {
         titre: "Stratégie de communication numérique et design d’expérience",
-        objectif:
-            "Imaginer des stratégies de communication numérique et concevoir des expériences adaptées aux besoins des utilisateurs.",
-        competences: [
-            "Marketing digital et community management",
-            "Analyse des besoins et ergonomie web",
-            "Gestion et pilotage de projet",
-        ],
-        debouches: [
-            "Chargé·e de communication digitale",
-            "Community manager",
-            "Chef·fe de projet digital ou UX designer",
-            "Designer·euse d'interaction",
-        ],
         lien: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-metiers-du-multimedia-et-de-l-internet-parcours-strategie-de-communication-numerique-et-design-d-experience",
     },
-
 ];
 
-export default function DomainesFormation() {
-    const [parcoursActif, setParcoursActif] = useState(0);
+const iconeLienExterne =
+    "shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none";
 
-    // Le carrousel boucle : après le dernier parcours, on revient au premier.
-    const changerParcours = (pas) => {
-        setParcoursActif((actuel) => (actuel + pas + parcours.length) % parcours.length);
-    };
-
-    const classeFleche =
-        "flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#2f2a85] text-white transition hover:bg-[#24206b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f2a85]";
-
+function Liste({ titre, elements }) {
     return (
-        <section className="scroll-mt-8 bg-white px-5 py-14 sm:px-8 sm:py-16 lg:px-12">
-            <div className="mx-auto max-w-7xl">
+        <div>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white/70">{titre}</h4>
+            <ul className="mt-3 space-y-2.5 leading-6 text-white">
+                {elements.map((element) => (
+                    <li key={element} className="flex gap-3">
+                        <FaCheck aria-hidden="true" className="mt-1 shrink-0 text-mmi-vert-clair" />
+                        {element}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+export default function DomainesFormation() {
+    return (
+        <section aria-labelledby="parcours-titre" className="relative scroll-mt-8 bg-white px-5 py-14 sm:px-8 sm:py-16 lg:px-12">
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-56 -bottom-32 right-0 hidden w-1/2 bg-no-repeat md:block"
+                style={{ backgroundImage: `url(${patternDroite})`, backgroundSize: "cover", backgroundPosition: "right top", maskImage: "linear-gradient(to left, #000 50%, transparent)" }}
+            />
+
+            <div className="relative mx-auto max-w-7xl">
                 <header className="max-w-3xl">
-                    <h2 className="mt-3 text-3xl font-bold text-gray-900 sm:text-4xl">
+                    <h2 id="parcours-titre" className="text-3xl font-bold text-gray-900 sm:text-4xl">
                         Trois parcours, un seul à Meaux
                     </h2>
-                    <p className="mt-6 text-lg text-black">
-                        À Meaux, l’IUT propose le parcours{" "}
-                        <strong>{parcours.find((item) => item.aMeaux)?.titre}</strong>.
+                    <p className="mt-5 text-lg leading-8 text-mmi-texte-doux">
+                        Le BUT MMI se décline en trois parcours, celui de Meaux n'en propose qu'un :
                     </p>
                 </header>
 
-                <div role="region" aria-roledescription="carrousel" aria-label="Parcours du BUT MMI" className="mt-8">
-                    <div className="flex items-center gap-3 rounded-t-2xl bg-gray-100 p-4 sm:gap-6">
-                        <button type="button" onClick={() => changerParcours(-1)} aria-label="Parcours précédent" className={classeFleche}>
-                            <FaChevronLeft aria-hidden="true" />
-                        </button>
-
-                        {/* Titres superposés : les flèches ne bougent pas d’un parcours à l’autre. */}
-                        <div className="grid min-w-0 flex-1 text-center" aria-live="polite">
-                            {parcours.map((item, index) => (
-                                <div
-                                    key={item.titre}
-                                    className={`col-start-1 row-start-1 self-center ${parcoursActif === index ? "" : "invisible"}`}
-                                >
-                                    <h3 className="text-balance text-lg font-extrabold leading-snug text-gray-900 sm:text-2xl">
-                                        {item.titre}
-                                    </h3>
-                                    {/* Pill pleine si le parcours est proposé à Meaux, discrète sinon */}
-                                    <p
-                                        className={`mt-2 inline-flex rounded-full px-4 py-1 text-sm font-bold ${
-                                            item.aMeaux
-                                                ? "bg-[#2f2a85] text-white"
-                                                : "border-2 border-gray-300 text-gray-600"
-                                        }`}
-                                    >
-                                        {item.aMeaux ? "Proposé à Meaux" : "Non proposé à Meaux"}
-                                    </p>
-                                </div>
-                            ))}
+                {/* Parcours proposé à Meaux, mis en avant */}
+                <article className="mt-10 grid overflow-hidden rounded-2xl bg-mmi-bleu-profond text-white lg:grid-cols-[1.1fr_1fr]">
+                    <div className="flex flex-col items-start gap-6 p-7 sm:p-10 lg:p-12">
+                        <p className="inline-flex items-center gap-2 rounded-full bg-mmi-vert px-4 py-1.5 text-sm font-bold text-white">
+                            <FaLocationDot aria-hidden="true" />
+                            Proposé à Meaux
+                        </p>
+                        <h3 className="text-balance text-3xl font-extrabold leading-tight sm:text-4xl">
+                            {parcoursMeaux.titre}
+                        </h3>
+                        <p className="max-w-xl text-lg leading-8 text-white/85">
+                            {parcoursMeaux.objectif}
+                        </p>
+                        <div className="mt-auto pt-2">
+                            <a
+                                href={parcoursMeaux.lien}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group inline-flex min-h-12 items-center gap-3 rounded-md bg-white px-5 font-semibold text-mmi-bleu-profond transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                            >
+                                En savoir plus sur l’Onisep
+                                <span className="sr-only"> (s’ouvre dans un nouvel onglet)</span>
+                                <FaArrowUpRightFromSquare aria-hidden="true" className={`text-sm ${iconeLienExterne}`} />
+                            </a>
                         </div>
-
-                        <button type="button" onClick={() => changerParcours(1)} aria-label="Parcours suivant" className={classeFleche}>
-                            <FaChevronRight aria-hidden="true" />
-                        </button>
                     </div>
 
-                    <article className="grid overflow-hidden rounded-b-2xl border border-t-0 border-gray-200 bg-white shadow-sm">
-                        {/* Les panneaux sont superposés : la hauteur reste celle du plus grand. */}
-                        {parcours.map((item, index) => (
-                            <div
-                                key={item.titre}
-                                className={`col-start-1 row-start-1 grid md:grid-cols-2 ${parcoursActif === index ? "" : "invisible"}`}
-                            >
-                                <div className="flex flex-col items-start p-6 sm:p-8 lg:p-10">
-                                    <p className="text-lg leading-7 text-gray-600">
-                                        {item.objectif}
-                                    </p>
-                                    <a
-                                        href={item.lien}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="group mx-auto mt-8 inline-flex items-center justify-center gap-3 bg-[#2f2a85] px-5 py-3 font-semibold text-white transition hover:bg-[#24206b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f2a85] md:mx-0 md:mt-auto"
-                                    >
-                                        En savoir plus sur le site de l'Onisep
-                                        <FaArrowUpRightFromSquare
-                                            aria-hidden="true"
-                                            className="mt-1 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                        />
-                                    </a>
-                                </div>
+                    <div className="grid content-center gap-8 bg-white/8 p-7 sm:grid-cols-2 sm:p-10 lg:grid-cols-1 lg:p-12">
+                        <Liste titre="Compétences clés" elements={parcoursMeaux.competences} />
+                        <Liste titre="Exemples de débouchés" elements={parcoursMeaux.debouches} />
+                    </div>
+                </article>
 
-                                <div className="grid content-center gap-7 bg-gray-50 p-6 sm:p-8 lg:p-10">
-                                    <div>
-                                        <h4 className="font-bold text-gray-900">Compétences clés</h4>
-                                        <ul className="mt-3 space-y-2 text-base leading-6 text-gray-600">
-                                            {item.competences.map((competence) => (
-                                                <li key={competence} className="flex gap-2">
-                                                    <span aria-hidden="true" className="font-bold text-lg text-[#2f2a85]">•</span>
-                                                    {competence}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <h4 className="font-bold text-gray-900">Exemples de débouchés</h4>
-                                        <ul className="mt-3 space-y-2 text-base leading-6 text-gray-600">
-                                            {item.debouches.map((debouche) => (
-                                                <li key={debouche} className="flex gap-2">
-                                                    <span aria-hidden="true" className="font-bold text-lg text-[#2f2a85]">•</span>
-                                                    {debouche}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
+                {/* Les deux autres parcours : nom + lien vers l'Onisep */}
+                <div className="mt-6">
+                    <ul className="mt-5 grid gap-4 md:grid-cols-2">
+                        {autresParcours.map((item) => (
+                            <li key={item.titre} className="flex">
+                                <a
+                                    href={item.lien}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group flex w-full items-center justify-between gap-4 rounded-xl border border-gray-200 bg-[#f6f5fa] px-6 py-5 font-bold text-mmi-bleu-profond transition-colors hover:border-mmi-bleu hover:bg-mmi-bleu-pale focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mmi-bleu sm:text-lg"
+                                >
+                                    {item.titre}
+                                    <span className="sr-only"> : voir sur l’Onisep (s’ouvre dans un nouvel onglet)</span>
+                                    <FaArrowUpRightFromSquare aria-hidden="true" className={iconeLienExterne} />
+                                </a>
+                            </li>
                         ))}
-                    </article>
-
-                    {/* Position du parcours affiché sur le total */}
-                    <p className="mt-3 text-right text-sm font-semibold text-gray-600">
-                        <span className="text-[#2f2a85]">{parcoursActif + 1}</span> / {parcours.length}
-                    </p>
+                    </ul>
                 </div>
             </div>
         </section>
