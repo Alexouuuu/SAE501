@@ -1,3 +1,6 @@
+// commencé par Seb , à terminer par Témi 
+// continue en utilisant la meme structure
+
 function PolitiqueCookie() {
     return ( 
     <>

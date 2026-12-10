@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ConditionsGen from "./droitsComps/ConditionsGen";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -80,7 +81,7 @@ export default function CGU() {
                     <hr className="border-gray-300 my-3" />
 
                     <article>
-                        <LoremIpsum />
+                        <ConditionsGen />
                     </article>
                 </section>
             </div>
