@@ -4,7 +4,7 @@ import TitreProps from "../../composants/titreProps";
 import Filarial from "../../composants/filArial";
 import Connexion from "./AuthComp/Connexion";
 import Inscription from "./AuthComp/Inscription";
-import BannerHead from "../../composants/bannerHead";
+import photoIUT from "../../images/IUT.webp";
 
 const ONGLETS = [
     { id: "connexion", label: "Connexion" },
@@ -20,25 +20,26 @@ export default function Authentification() {
         setSearchParams(nouveauMode === "inscription" ? { mode: "inscription" } : {}, { replace: true });
     }
 
-    // Navigation clavier entre les onglets (flèches gauche / droite)
-    function handleKeyDown(event) {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        event.preventDefault();
-        const suivant = isInscription ? "connexion" : "inscription";
-        changerMode(suivant);
-        document.getElementById(`onglet-${suivant}`)?.focus();
-    }
-
     // Affichage de la page
     return (
         <section>
             <TitreProps titre="Connexion et inscription" />
-            <BannerHead />
+            
             <Filarial titrePage={"Connexion et inscription"} />
 
-            <section className="max-w-7xl mx-auto px-4 py-8 sm:px-8 sm:py-12 lg:py-16">
-                <div className="grid overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm lg:grid-cols-[0.8fr_1.2fr]">
-                    <aside className="flex flex-col justify-between bg-[#212684] p-6 text-white sm:p-10">
+            <section className="w-full">
+                <div className="grid min-h-[calc(100svh-2.5rem)] lg:grid-cols-[0.8fr_1.2fr]">
+                    <aside className="relative isolate flex flex-col justify-between overflow-hidden bg-[#212684] p-6 text-white sm:p-10 lg:px-16 lg:py-20">
+                        <img
+                            src={photoIUT}
+                            alt=""
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-[40%_center] opacity-35 mix-blend-luminosity"
+                        />
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-[#212684]/90 via-[#212684]/60 to-[#212684]/85"
+                        />
                         <div>
                             <p className="text-sm font-semibold uppercase tracking-[0.18em]">
                                 Journée portes ouvertes
@@ -66,7 +67,7 @@ export default function Authentification() {
                         </div>
                     </aside>
 
-                    <div className="p-6 sm:p-10">
+                    <div className="mx-auto w-full max-w-2xl p-6 sm:p-10 lg:py-20">
                         <div
                             role="tablist"
                             aria-label="Choisir entre connexion et création de compte"
@@ -84,7 +85,6 @@ export default function Authentification() {
                                         aria-controls="panneau-auth"
                                         tabIndex={actif ? 0 : -1}
                                         onClick={() => changerMode(onglet.id)}
-                                        onKeyDown={handleKeyDown}
                                         className={`min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition ${actif
                                             ? "bg-[#212684] text-white"
                                             : "bg-gray-100 text-gray-700 hover:bg-gray-200"

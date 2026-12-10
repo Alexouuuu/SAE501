@@ -62,7 +62,7 @@ function App() {
     const smoother = ScrollSmoother.create({
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
-      smooth: 1,
+      smooth: 0.7,
       effects: true,
       smoothTouch: 0.1,
     })
