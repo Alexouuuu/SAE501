@@ -4,6 +4,7 @@ import Navbar from './composants/navbar'
 import Footer from './composants/footer/footer'
 import GoUpArrow from './composants/GoUpArrow'
 import OpenMenu from './composants/OpenMenu'
+import TransitionPage from './composants/TransitionPage'
 
 import NotFound from './pages/404/notfound'
 
@@ -110,6 +111,8 @@ function App() {
         <OpenMenu/>
         <GoUpArrow />
       </div>
+      {/* hors de #smooth-wrapper pour rester fixe à l'écran */}
+      <TransitionPage />
     </BrowserRouter>
   )
 }
