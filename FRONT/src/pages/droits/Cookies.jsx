@@ -3,13 +3,13 @@ import TitreProps from "../../composants/titreProps";
 import Filarial from "../../composants/filArial";
 import BannerHead from "../../composants/bannerHead";
 
-import LoremIpsum from "../../composants/loremIpsum";
 import Espacement from "../../composants/espacement"
 
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import PolitiqueCookie from "./droitsComps/PolitiqueCookie";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,7 +79,7 @@ export default function Cookies() {
                     <hr className="my-3 border-gray-300"/>
 
                     <article>
-                        <LoremIpsum />
+                        <PolitiqueCookie />
                     </article>
                 </section>
             </div>

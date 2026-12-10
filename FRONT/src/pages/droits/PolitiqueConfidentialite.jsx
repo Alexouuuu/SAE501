@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import TableauPolitiqueConf from "../../composants/tableauPolitiqueConf";
+import TableauPolitiqueConf from "./droitsComps/tableauPolitiqueConf";
 
 gsap.registerPlugin(ScrollTrigger);
 

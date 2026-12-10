@@ -33,8 +33,8 @@ public class ProjetsParDefaut implements CommandLineRunner {
         new ProjetDefaut("Le Cube", "Par Maxime Derènes, Témi Kergastel et Sébastian Chisiu", TypeProjet.SITE_WEB, "https://mloks77.github.io/SAE302-LeCube/", "lecube.webp"),
         new ProjetDefaut("Adam Gosmat", "Par Adam Gosmat", TypeProjet.SITE_WEB, "https://adamgosmat.com/", "adamP.webp"),
         new ProjetDefaut("Globe collaboratif 3D", "Par plusieurs élèves en MMI2", TypeProjet.SITE_WEB, "https://globemmi2.netlify.app/", "globe.webp"),
-        new ProjetDefaut("Le circuit du Mans", "Par Mailys Morel et Maxime Monnerat", TypeProjet.MODELISATION_3D, "https://sae401-circuit-24h-du-mans.vercel.app/circuit2.html", "lemans.webp"),
-        new ProjetDefaut("Datasense", "Par Mailys Morel et Maxime Monnerat", TypeProjet.SITE_WEB, "https://dataviz-datasense.alwaysdata.net", "datasense.webp")
+        new ProjetDefaut("Le circuit du Mans", "Par Mailys Borel et Maxime Monnerat", TypeProjet.MODELISATION_3D, "https://sae401-circuit-24h-du-mans.vercel.app/circuit2.html", "lemans.webp"),
+        new ProjetDefaut("Datasense", "Par Mailys Borel et Maxime Monnerat", TypeProjet.SITE_WEB, "https://dataviz-datasense.alwaysdata.net", "datasense.webp")
     );
 
     private final ProjetRepo projetRepo;

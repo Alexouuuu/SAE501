@@ -8,7 +8,7 @@ const parcoursMeaux = {
         "Concevoir et développer des sites, des applications et des dispositifs numériques interactifs.",
     competences: [
         "Intégration et développement web",
-        "Création d’applications mobiles",
+        "Création d'applications mobiles",
         "Conception de services web et de dispositifs interactifs",
     ],
     debouches: [
@@ -27,7 +27,7 @@ const autresParcours = [
         lien: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-metiers-du-multimedia-et-de-l-internet-parcours-creation-numerique",
     },
     {
-        titre: "Stratégie de communication numérique et design d’expérience",
+        titre: "Création numérique & Création de contenu",
         lien: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-metiers-du-multimedia-et-de-l-internet-parcours-strategie-de-communication-numerique-et-design-d-experience",
     },
 ];
@@ -86,8 +86,8 @@ export default function DomainesFormation() {
                                 rel="noopener noreferrer"
                                 className="group inline-flex min-h-12 items-center gap-3 rounded-md bg-white px-5 font-semibold text-mmi-bleu-profond transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                             >
-                                En savoir plus sur l’Onisep
-                                <span className="sr-only"> (s’ouvre dans un nouvel onglet)</span>
+                                En savoir plus sur l'Onisep
+                                <span className="sr-only"> (Nouvel Onglet)</span>
                                 <FaArrowUpRightFromSquare aria-hidden="true" className={`text-sm ${iconeLienExterne}`} />
                             </a>
                         </div>
@@ -111,7 +111,7 @@ export default function DomainesFormation() {
                                     className="group flex w-full items-center justify-between gap-4 rounded-xl border border-gray-200 bg-[#f6f5fa] px-6 py-5 font-bold text-mmi-bleu-profond transition-colors hover:border-mmi-bleu hover:bg-mmi-bleu-pale focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mmi-bleu sm:text-lg"
                                 >
                                     {item.titre}
-                                    <span className="sr-only"> : voir sur l’Onisep (s’ouvre dans un nouvel onglet)</span>
+                                    <span className="sr-only"> : voir sur l'Onisep (Nouvel Onglet)</span>
                                     <FaArrowUpRightFromSquare aria-hidden="true" className={iconeLienExterne} />
                                 </a>
                             </li>
