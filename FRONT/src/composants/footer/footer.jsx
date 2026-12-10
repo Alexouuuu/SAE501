@@ -21,6 +21,7 @@ export default function Footer() {
 
     const liens = [
         { id: 1, name: 'Accueil', url: '/' },
+        { id: 6, name: 'Visite guidée', url: '/visite-guidee' },
         { id: 2, name: 'La formation', url: '/MMI/formation' },
         { id: 3, name: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
         { id: 4, name: 'Projets MMI', url: '/MMI/projets' },

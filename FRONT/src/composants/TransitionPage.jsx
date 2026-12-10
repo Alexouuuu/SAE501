@@ -32,7 +32,7 @@ export default function TransitionPage() {
             .to(fond, { yPercent: -100, duration: 0.6, ease: "power3.inOut" }, "-=0.5")
             .set([rideau, fond], { autoAlpha: 0 });
         // < 1 ralentit toute la transition, > 1 l'accélère
-        tl.timeScale(0.8);
+        tl.timeScale(1.1);
 
         return () => tl.kill();
     }, [pathname]);

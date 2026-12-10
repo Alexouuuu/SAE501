@@ -49,6 +49,7 @@ const MENUS = [
 ];
 
 const Accueil = { nom: 'Accueil', url: '/' }
+const VisiteGuidee = { nom: 'Visite guidée', url: '/visite-guidee' }
 const Contact = { nom: 'Contact', url: '/contact' }
 const Admin = { nom: 'Admin', url: '/admin/dashboard' }
 const Compte = { nom: 'Mon espace', url: '/mon-espace' }
@@ -150,6 +151,12 @@ export default function Navbar() {
                         <NavLink to={Accueil.url} end className={classeLien} onClick={fermerMenus}>
                             <IoHome aria-hidden="true" />
                             {Accueil.nom}
+                        </NavLink>
+                    </li>
+
+                    <li className="flex">
+                        <NavLink to={VisiteGuidee.url} className={classeLien} onClick={fermerMenus}>
+                            {VisiteGuidee.nom}
                         </NavLink>
                     </li>
 

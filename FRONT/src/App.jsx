@@ -10,6 +10,7 @@ import NotFound from './pages/404/notfound'
 
 import Accueil from './pages/accueil/accueil';
 import VisiteVirtuelle from './pages/visiteVirtuelle/visiteVirtuelle';
+import VisiteGuidee from './pages/visite/visiteGuidee';
 import JPO from './pages/JPO/JPO';
 import PlanningJPO from './pages/JPO/PlanningJPO';
 import EvenementsInfos from './pages/JPO/evenementsInfos';
@@ -80,6 +81,7 @@ function App() {
           <main className="min-h-screen">
             <Routes>
               <Route path="/" element={<Accueil />} />
+              <Route path="/visite-guidee" element={<VisiteGuidee />} />
               <Route path="/MMI/visite-virtuelle" element={<VisiteVirtuelle />} />
               <Route path="/JPO/jpo-details" element={<JPO />} />
               <Route path="/JPO/planning-jpo" element={<PlanningJPO />} />

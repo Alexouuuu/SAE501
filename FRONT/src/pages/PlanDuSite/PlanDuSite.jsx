@@ -18,6 +18,7 @@ const planDuSiteData = [
             titre: "Découverte",
             liens: [
                 { nom: "Accueil", route: "/" },
+                { nom: "Visite guidée", route: "/visite-guidee" },
                 { nom: "La Formation", route: "/MMI/formation" },
                 { nom: "Visite Virtuelle", route: "/MMI/visite-virtuelle" },
                 { nom: "Actualités", route: "/MMI/actus" },
