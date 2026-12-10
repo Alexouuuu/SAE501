@@ -9,15 +9,14 @@ const BLEU = "#3c3792";
 const VERT = "#00936e";
 
 const ITEMS = [
-    { label: "Accueil", href: "/", rotation: 8, hoverBg: VERT },
-    { label: "La formation", href: "/MMI/formation", rotation: -8, hoverBg: BLEU },
-    { label: "Visite virtuelle", href: "/MMI/visite-virtuelle", rotation: 8, hoverBg: VERT },
-    { label: "La JPO", href: "/JPO/jpo-details", rotation: -8, hoverBg: BLEU },
-    { label: "Actualités", href: "/MMI/actus", rotation: 8, hoverBg: VERT },
-    { label: "Projets", href: "/MMI/projets", rotation: 8, hoverBg: BLEU },
+    { label: "Accueil", href: "/", rotation: 6, hoverBg: VERT },
+    { label: "La formation", href: "/MMI/formation", rotation: -6, hoverBg: BLEU },
+    { label: "Visite virtuelle", href: "/MMI/visite-virtuelle", rotation: 6, hoverBg: VERT },
+    { label: "La JPO", href: "/JPO/jpo-details", rotation: -6, hoverBg: BLEU },
+    { label: "Actualités", href: "/MMI/actus", rotation: 6, hoverBg: VERT },
+    { label: "Projets", href: "/MMI/projets", rotation: 6, hoverBg: BLEU },
 ];
 
-// Ajoutée en dernier, seulement pour un utilisateur connecté
 const MON_ESPACE = { label: "Mon espace", href: "/mon-espace", rotation: 8, hoverBg: BLEU };
 
 export default function BubbleMenu({
@@ -31,7 +30,6 @@ export default function BubbleMenu({
     animationDuration = 0.5,
     staggerDelay = 0.12,
 }) {
-    // Les bulles restent affichées le temps de l'animation de fermeture
     const { estConnecte } = useAuth();
     const liste = items ?? (estConnecte ? [...ITEMS, MON_ESPACE] : ITEMS);
 
@@ -80,8 +78,17 @@ export default function BubbleMenu({
 
     return (
         <>
-            {/* Contournement des limites de Tailwind (repris de React Bits) */}
             <style>{`
+                .bubble-menu-items .pill-link {
+                    border: 3px solid var(--color-mmi-bleu);
+                    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+                    transition: background .3s ease-in-out, color .3s ease-in-out, border-color .3s ease-in-out, box-shadow .3s ease-in-out;
+                }
+                .bubble-menu-items .pill-link:hover,
+                .bubble-menu-items .pill-link:focus-visible {
+                    border-color: #ffffff;
+                    box-shadow: 0 0 0 2px var(--color-mmi-texte), 0 4px 14px rgba(0, 0, 0, 0.10);
+                }
                 .bubble-menu-items .pill-list .pill-col:nth-child(4):nth-last-child(2) {
                     margin-left: calc(100% / 6);
                 }
@@ -89,12 +96,11 @@ export default function BubbleMenu({
                     margin-left: calc(100% / 3);
                 }
                 @media (min-width: 900px) {
-                    /* Espace entre les bulles inclinées pour qu'elles ne se chevauchent pas */
                     .bubble-menu-items .pill-list {
-                        row-gap: 2.5rem;
+                        row-gap: 3rem;
                     }
                     .bubble-menu-items .pill-list .pill-col {
-                        padding: 0 0.75rem;
+                        padding: 0 1.5rem;
                     }
                     .bubble-menu-items .pill-link {
                         transform: rotate(var(--item-rot));
@@ -145,7 +151,6 @@ export default function BubbleMenu({
                 id={id}
                 className="bubble-menu-items invisible fixed inset-0 z-1000 flex justify-center overflow-y-auto"
             >
-                {/* Fond : un clic en dehors des bulles ferme le menu */}
                 <div aria-hidden="true" onClick={onClose} className="fixed inset-0 bg-mmi-texte/40 backdrop-blur-sm" />
 
                 <nav aria-label="Menu rapide" className="relative my-auto w-full">
@@ -156,16 +161,16 @@ export default function BubbleMenu({
                                     to={item.href}
                                     onClick={onClose}
                                     ref={(el) => { bullesRef.current[idx] = el; }}
-                                    className="pill-link relative box-border flex w-full items-center justify-center overflow-hidden whitespace-nowrap rounded-[999px] no-underline shadow-[0_4px_14px_rgba(0,0,0,0.10)] outline-none transition-[background,color] duration-300 ease-in-out"
+                                    className="pill-link relative box-border flex w-full items-center justify-center overflow-hidden whitespace-nowrap rounded-[999px] no-underline outline-none"
                                     style={{
                                         "--item-rot": `${item.rotation ?? 0}deg`,
                                         "--hover-bg": item.hoverBg ?? "#f3f4f6",
                                         "--hover-color": item.hoverColor ?? "#ffffff",
                                         background: menuBg,
                                         color: menuContentColor,
-                                        minHeight: "var(--pill-min-h, 160px)",
-                                        padding: "clamp(1.5rem, 3vw, 8rem) 0",
-                                        fontSize: "clamp(1.5rem, 4vw, 4rem)",
+                                        minHeight: "var(--pill-min-h, 140px)",
+                                        padding: "clamp(1.25rem, 2.6vw, 7rem) 0",
+                                        fontSize: "clamp(1.4rem, 3.6vw, 3.6rem)",
                                         fontWeight: 600,
                                         lineHeight: 0,
                                         willChange: "transform",

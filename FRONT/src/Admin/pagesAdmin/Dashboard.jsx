@@ -7,7 +7,7 @@ import JPOGestion from "../CategoriesAdmin/JPOgestion";
 import UsersGestion from "../CategoriesAdmin/UsersGestion";
 import CommentsGestion from "../CategoriesAdmin/CommentsGestion";
 import Stats from "../CategoriesAdmin/Stats";
-import Articles from "../CategoriesAdmin/Articles";
+import Actualites from "../CategoriesAdmin/Actualites";
 import Projets from "../CategoriesAdmin/ProjetsAdmin";
 
 import { useState } from "react";
@@ -21,7 +21,7 @@ export default function DashBoardAdmin() {
         { id: "utilisateurs", label: "Utilisateurs", Icon: FaUsers },
         { id: "commentaires", label: "Commentaires", Icon: FaComments },
         { id: "stats", label: "Statistiques", Icon: FaChartBar },
-        { id: "articles", label: "Articles", Icon: MdArticle },
+        { id: "actualites", label: "Actualités", Icon: MdArticle },
         { id: "projets", label: "Projets", Icon: FaLaptopCode },
     ];
 
@@ -77,7 +77,7 @@ export default function DashBoardAdmin() {
                             {section === "utilisateurs" && <UsersGestion />}
                             {section === "commentaires" && <CommentsGestion />}
                             {section === "stats" && <Stats />}
-                            {section === "articles" && <Articles />}
+                            {section === "actualites" && <Actualites />}
                             {section === "projets" && <Projets />}
                         </div>
                     </div>

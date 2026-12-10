@@ -1,11 +1,7 @@
-// Composant Masonry provenant de React Bits : https://reactbits.dev/components/masonry?draggable=false
-// Code d'origine (refs mises à jour pendant le rendu, performance.now() pour les animations) :
-// règles React Compiler du lint désactivées pour ce fichier seulement, le composant fonctionne tel quel.
-/* eslint-disable react-hooks/refs, react-hooks/purity, react-hooks/set-state-in-effect, react-hooks/preserve-manual-memoization */
+// https://reactbits.dev/components/masonry?draggable=false
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-// ADAPTÉ : react-icons au lieu de @hugeicons/react
 import { HiArrowUpRight, HiChevronLeft, HiChevronRight, HiXMark } from 'react-icons/hi2';
 
 const ROOT = 'group/masonry relative w-full';
@@ -19,7 +15,6 @@ const IMAGE =
   'pointer-events-none block h-full w-full object-cover opacity-0 select-none [-webkit-user-drag:none] [transition:opacity_0.5s_ease,transform_0.8s_cubic-bezier(0.2,0.8,0.2,1)] data-[loaded]:opacity-100 group-data-[hover=zoom]/masonry:group-hover/item:[transform:scale(1.07)]';
 const CAPTION =
   'pointer-events-none absolute right-0 bottom-0 left-0 flex flex-col gap-0.5 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.02)_15%,rgba(0,0,0,0.08)_30%,rgba(0,0,0,0.18)_45%,rgba(0,0,0,0.3)_60%,rgba(0,0,0,0.42)_75%,rgba(0,0,0,0.5)_88%,rgba(0,0,0,0.54)_100%)] px-3.5 pt-10 pb-3 text-white [transition:opacity_0.35s_ease,transform_0.5s_cubic-bezier(0.2,0.8,0.2,1)] data-[mode=hover]:[transform:translateY(6px)] data-[mode=hover]:opacity-0 data-[mode=hover]:group-hover/item:[transform:none] data-[mode=hover]:group-hover/item:opacity-100 data-[mode=hover]:group-focus-visible/card:[transform:none] data-[mode=hover]:group-focus-visible/card:opacity-100';
-// ADAPTÉ : titre un peu plus grand (text-base au lieu de text-sm) pour être lisible sans survol
 const TITLE = 'text-base leading-[1.3] font-semibold tracking-[-0.01em]';
 const TEXT = 'text-xs leading-[1.4] opacity-80';
 const GHOST = 'pointer-events-none absolute top-0 left-0';
@@ -43,7 +38,6 @@ const HOVER_EFFECTS = ['zoom', 'lift', 'tilt', 'none'];
 const CAPTION_MODES = ['hover', 'always', 'none'];
 const EASE = 'cubic-bezier(0.2, 0.9, 0.2, 1)';
 
-// ADAPTÉ : conversion d'un projet (champs de la BDD) en tuile attendue par le composant
 const AUCUN_PROJET = [];
 const formaterDate = date =>
   date ? new Date(date).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : '';
@@ -52,8 +46,8 @@ const versTuile = projet => ({
   img: projet.imgURL,
   title: projet.titre,
   alt: projet.titre,
-  description: projet.contenu, // affiché dans la lightbox
-  meta: [projet.type, formaterDate(projet.datePublication)].filter(Boolean).join(' · '), // affiché sur la tuile
+  description: projet.contenu,
+  meta: [projet.type, formaterDate(projet.datePublication)].filter(Boolean).join(' · '),
   url: projet.lienExterne || undefined
 });
 
@@ -137,7 +131,7 @@ const slotsFor = (others, dragged, width, columns, columnWidth, gap, measured) =
 };
 
 const Masonry = ({
-  projets = AUCUN_PROJET, // ADAPTÉ : « projets » (champs BDD) au lieu de « items »
+  projets = AUCUN_PROJET,
   columns = 'auto',
   columnWidth = 240,
   gap = 12,
@@ -150,16 +144,15 @@ const Masonry = ({
   revealOnScroll = true,
   hoverEffect = 'zoom',
   focusOnHover = false,
-  captions = 'always', // ADAPTÉ : infos visibles sans survol (au lieu de 'hover')
+  captions = 'always',
   parallax = 0,
   lightbox = true,
-  draggable = false, // ADAPTÉ : désactivé par défaut (au lieu de true)
+  draggable = false,
   onItemClick,
   onReorder,
   className = '',
   style
 }) => {
-  // ADAPTÉ : les projets sont convertis en tuiles, le reste du composant est inchangé
   const items = useMemo(() => projets.map(versTuile), [projets]);
   const rootRef = useRef(null);
   const nodes = useRef(new Map());
@@ -921,7 +914,6 @@ const Masonry = ({
                 onError={() => markLoaded(id)}
               />
             </span>
-            {/* ADAPTÉ : sur la tuile, titre + type/date (le contenu n'est affiché que dans la lightbox) */}
             {captionMode !== 'none' && (item.title || item.meta) && (
               <span className={CAPTION} data-mode={captionMode}>
                 {item.title && <span className={TITLE}>{item.title}</span>}
@@ -1009,14 +1001,12 @@ const Masonry = ({
                 {openItem.description && <span className={BOX_MUTED}>{openItem.description}</span>}
                 {openItem.url && (
                   <a href={openItem.url} target="_blank" rel="noopener noreferrer">
-                    {/* ADAPTÉ : texte en français */}
                     Voir le projet
                     <HiArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 )}
               </div>
             )}
-            {/* ADAPTÉ : libellés en français + icônes react-icons */}
             <button
               type="button"
               className={BOX_CLOSE}

@@ -1,7 +1,7 @@
 
 // maxime derènes
 
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { FaYoutube } from "react-icons/fa6"; // https://www.youtube.com/@iutmlv6116
 import { AiFillInstagram } from "react-icons/ai"; // https://www.instagram.com/but_mmi_meaux?utm_source=ig_web_button_share_sheet&srtk=ZDNlZDc0MzIxNw==
 import { FaLinkedin } from "react-icons/fa";
@@ -15,9 +15,13 @@ import { useAuth } from "../../session/useAuth";
 
 export default function Footer() {
     const { estConnecte, estAdmin } = useAuth(); // estAdmin vaut false si personne n'est connecté
+    // Ni trait décoratif ni bordure haute sur la page d'authentification : le bandeau bleu pleine page touche le footer
+    const { pathname } = useLocation();
+    const afficheTrait = pathname !== "/auth";
 
     const liens = [
         { id: 1, name: 'Accueil', url: '/' },
+        { id: 6, name: 'Visite guidée', url: '/visite-guidee' },
         { id: 2, name: 'La formation', url: '/MMI/formation' },
         { id: 3, name: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
         { id: 4, name: 'Projets MMI', url: '/MMI/projets' },
@@ -65,8 +69,8 @@ export default function Footer() {
 
     return (
         <footer>
-            <hr className="mx-auto w-24 h-1 bg-[#2f2a85] rounded-full mb-1 border-0" />
-            <section className="relative overflow-hidden bg-[#3c3796] border-t border-gray-200 pt-16 pb-8 text-gray-600">
+            {afficheTrait && <hr className="mx-auto w-24 h-1 bg-[#2f2a85] rounded-full mb-1 border-0" />}
+            <section className={`relative overflow-hidden bg-[#3c3796] ${afficheTrait ? "border-t border-gray-200" : ""} pt-16 pb-8 text-gray-600`}>
                 {/* Motif de fond derrière les liens */}
                 <div className="footer-pattern pointer-events-none absolute inset-0" aria-hidden="true" />
                 {/* Fond de la zone carte et séparation diagonale */}

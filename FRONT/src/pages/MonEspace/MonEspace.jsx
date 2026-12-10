@@ -2,20 +2,18 @@ import TitreProps from "../../composants/titreProps"
 import Filarial from "../../composants/filArial";
 import BannerHead from "../../composants/bannerHead";
 
-import EventsInscriptionsList from "./MonEspaceComps/EventsInscriptionsList"
 import JPOInscriptionsList from "./MonEspaceComps/JPOInscriptionsList";
 import PlanningCreation from "./MonEspaceComps/PlanningCreation";
 import SettingsUsers from "./MonEspaceComps/SettingsUsers";
 
 import { useState } from "react";
-import { FaCalendarAlt, FaClipboardList, FaListAlt, FaUserCog } from "react-icons/fa";
+import { FaCalendarAlt, FaClipboardList, FaUserCog } from "react-icons/fa";
 
 export default function MonEspace() {
     const [section, setSection] = useState("parametres");
     const sections = [
         { id: "parametres", label: "Paramètres", Icon: FaUserCog },
-        { id: "planning", label: "Mon planning", Icon: FaListAlt },
-        { id: "evenements", label: "Mes événements", Icon: FaCalendarAlt },
+        { id: "planning", label: "Mon planning", Icon: FaCalendarAlt },
         { id: "jpo", label: "Mes inscriptions JPO", Icon: FaClipboardList },
     ];
     return (
@@ -67,7 +65,6 @@ export default function MonEspace() {
                         >
                             {section === "parametres" && <SettingsUsers />}
                             {section === "planning" && <PlanningCreation />}
-                            {section === "evenements" && <EventsInscriptionsList />}
                             {section === "jpo" && <JPOInscriptionsList />}
                         </div>
                     </div>
