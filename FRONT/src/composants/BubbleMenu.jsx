@@ -3,24 +3,28 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
+import { useAuth } from "../session/useAuth";
 
 const BLEU = "#3c3792";
 const VERT = "#00936e";
 
 const ITEMS = [
+    { label: "Accueil", href: "/", rotation: 8, hoverBg: VERT },
     { label: "La formation", href: "/MMI/formation", rotation: -8, hoverBg: BLEU },
     { label: "Visite virtuelle", href: "/MMI/visite-virtuelle", rotation: 8, hoverBg: VERT },
-    { label: "Projets", href: "/MMI/projets", rotation: 8, hoverBg: BLEU },
-    { label: "Actualités", href: "/MMI/actus", rotation: 8, hoverBg: VERT },
     { label: "La JPO", href: "/JPO/jpo-details", rotation: -8, hoverBg: BLEU },
-    { label: "Contact", href: "/contact", rotation: -8, hoverBg: VERT },
+    { label: "Actualités", href: "/MMI/actus", rotation: 8, hoverBg: VERT },
+    { label: "Projets", href: "/MMI/projets", rotation: 8, hoverBg: BLEU },
 ];
+
+// Ajoutée en dernier, seulement pour un utilisateur connecté
+const MON_ESPACE = { label: "Mon espace", href: "/mon-espace", rotation: 8, hoverBg: BLEU };
 
 export default function BubbleMenu({
     id,
     open,
     onClose,
-    items = ITEMS,
+    items,
     menuBg = "#ffffff",
     menuContentColor = BLEU,
     animationEase = "back.out(1.5)",
@@ -28,6 +32,9 @@ export default function BubbleMenu({
     staggerDelay = 0.12,
 }) {
     // Les bulles restent affichées le temps de l'animation de fermeture
+    const { estConnecte } = useAuth();
+    const liste = items ?? (estConnecte ? [...ITEMS, MON_ESPACE] : ITEMS);
+
     const [affiche, setAffiche] = useState(open);
     if (open && !affiche) setAffiche(true);
 
@@ -136,14 +143,14 @@ export default function BubbleMenu({
             <div
                 ref={overlayRef}
                 id={id}
-                className="bubble-menu-items invisible fixed inset-0 z-1000 flex items-center justify-center overflow-y-auto"
+                className="bubble-menu-items invisible fixed inset-0 z-1000 flex justify-center overflow-y-auto"
             >
                 {/* Fond : un clic en dehors des bulles ferme le menu */}
                 <div aria-hidden="true" onClick={onClose} className="fixed inset-0 bg-mmi-texte/40 backdrop-blur-sm" />
 
-                <nav aria-label="Menu rapide" className="relative w-full">
-                    <ul className="pill-list mx-auto m-0 flex w-full max-w-[1600px] list-none flex-wrap gap-x-0 gap-y-1 px-6">
-                        {items.map((item, idx) => (
+                <nav aria-label="Menu rapide" className="relative my-auto w-full">
+                    <ul className="pill-list mx-auto m-0 flex w-full justify-center max-w-[1600px] list-none flex-wrap gap-x-0 gap-y-1 px-6">
+                        {liste.map((item, idx) => (
                             <li key={item.href} className="pill-col box-border flex items-stretch justify-center flex-[0_0_calc(100%/3)]">
                                 <Link
                                     to={item.href}
