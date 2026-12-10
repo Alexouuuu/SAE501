@@ -3,6 +3,7 @@
 import Navbar from './composants/navbar'
 import Footer from './composants/footer/footer'
 import GoUpArrow from './composants/GoUpArrow'
+import OpenMenu from './composants/OpenMenu'
 
 import NotFound from './pages/404/notfound'
 
@@ -106,6 +107,7 @@ function App() {
           </main>
           <Footer />
         </div>
+        <OpenMenu/>
         <GoUpArrow />
       </div>
     </BrowserRouter>

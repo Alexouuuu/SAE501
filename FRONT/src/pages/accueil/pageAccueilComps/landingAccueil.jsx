@@ -44,7 +44,7 @@ export default function LandingAccueil({
                             to="/auth"
                             className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-md bg-[#00936e] px-7 text-xl font-bold transition-colors hover:bg-[#92c56e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
-                            S’inscrire à la JPO
+                            Créer un compte pour la JPO
                             <FaLocationArrow
                                 aria-hidden="true"
                                 className="mt-1 transform transition-transform duration-300 group-hover:rotate-45"
