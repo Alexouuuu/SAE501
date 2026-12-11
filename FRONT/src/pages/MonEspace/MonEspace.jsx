@@ -4,15 +4,15 @@ import BannerHead from "../../composants/bannerHead";
 
 import JPOInscriptionsList from "./MonEspaceComps/JPOInscriptionsList";
 import PlanningCreation from "./MonEspaceComps/PlanningCreation";
-import SettingsUsers from "./MonEspaceComps/SettingsUsers";
+import MesInformations from "./MonEspaceComps/MesInformations";
 
 import { useState } from "react";
 import { FaCalendarAlt, FaClipboardList, FaUserCog } from "react-icons/fa";
 
 export default function MonEspace() {
-    const [section, setSection] = useState("parametres");
+    const [section, setSection] = useState("informations");
     const sections = [
-        { id: "parametres", label: "Paramètres", Icon: FaUserCog },
+        { id: "informations", label: "Mes informations", Icon: FaUserCog },
         { id: "planning", label: "Mon planning", Icon: FaCalendarAlt },
         { id: "jpo", label: "Mes inscriptions JPO", Icon: FaClipboardList },
     ];
@@ -63,7 +63,7 @@ export default function MonEspace() {
                             aria-labelledby={`${section}-tab`}
                             tabIndex={0}
                         >
-                            {section === "parametres" && <SettingsUsers />}
+                            {section === "informations" && <MesInformations />}
                             {section === "planning" && <PlanningCreation />}
                             {section === "jpo" && <JPOInscriptionsList />}
                         </div>

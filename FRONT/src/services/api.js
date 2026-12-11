@@ -78,6 +78,8 @@ export const utilisateursApi = {
     modifierProfil: (donnees) => put("/api/utilisateurs/moi", donnees),
     modifierPassword: (ancien, nouveau) => patch("/api/utilisateurs/moi/password", { ancien, nouveau }),
     modifierIsInteresse: (isInteresse) => patch("/api/utilisateurs/moi/interesse", { isInteresse }),
+    monAdresse: () => get("/api/utilisateurs/moi/adresse"),
+    modifierAdresse: (donnees) => put("/api/utilisateurs/moi/adresse", donnees),
 
     // admin (role : "VISITEUR" ou "ADMIN")
     listerParRole: (role) => get(`/api/utilisateurs/admin?role=${encodeURIComponent(role)}`),
