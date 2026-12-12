@@ -78,6 +78,9 @@ export default function useValidation(regleSupp) {
         if (premier) premier.focus();
         return !premier;
     }
+    
+    // Efface toutes les erreurs affichées, par ex quand on rouvre un formulaire après "Annuler" (utilisé dans mes informations)
+    const reinitialiser = () => setErreurs({});
 
-    return { erreurs, surSortie, surSaisie, validerTout };
+    return { erreurs, surSortie, surSaisie, validerTout, reinitialiser };
 }
