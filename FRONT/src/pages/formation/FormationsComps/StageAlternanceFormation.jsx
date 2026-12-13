@@ -3,9 +3,9 @@ import { FaBriefcase } from "react-icons/fa";
 const stages = [
     {
         annee: "BUT 1",
-        duree: "2 semaines",
+        duree: "2 semaines ou +",
         min: 2,
-        max: 2,
+        max: 8,
         texte: "Une première immersion en entreprise pour découvrir les métiers du numérique.",
     },
     {
