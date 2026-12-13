@@ -30,7 +30,7 @@ export default function JPOancienne() {
                     <span aria-hidden="true" className="pointer-events-none absolute z-10 -bottom-4 -left-4 h-12 w-12 rounded-bl-2xl border-b-4 border-l-4 border-white sm:h-16 sm:w-16" />
                     <iframe
                         className="block aspect-video w-full rounded-xl"
-                        src="https://www.youtube.com/embed/OU2niH-FJI4"
+                        src="https://www.youtube-nocookie.com/embed/OU2niH-FJI4"
                         title="Vidéo de présentation de la formation MMI"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen

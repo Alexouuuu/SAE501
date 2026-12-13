@@ -53,7 +53,7 @@ function PolitiqueCookie() {
                             <td className="p-3">Requis</td>
                         </tr>
                         <tr className="border-b border-gray-200">
-                            <th className="p-3 font-semibold"></th>
+                            <th className="p-3 font-semibold">[nom de la clé utilisée]</th>
                             <td className="p-3">Site BUT MMI</td>
                             <td className="p-3">Mémoriser votre choix concernant les cookies de Google</td>
                             <td className="p-3">6 mois</td>
