@@ -2,6 +2,9 @@ package SAE501._PC.service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -10,7 +13,13 @@ import org.springframework.web.server.ResponseStatusException;
 
 import SAE501._PC.enums.Genre;
 import SAE501._PC.enums.Role;
+import SAE501._PC.dto.UtilisateurAdminResponse;
+import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.Utilisateur;
+import SAE501._PC.repository.AdresseRepo;
+import SAE501._PC.repository.CommentaireRepo;
+import SAE501._PC.repository.InscriptionEvenementRepo;
+import SAE501._PC.repository.InscriptionJpoRepo;
 import SAE501._PC.repository.UtilisateurRepo;
 
 @Service 
@@ -20,9 +29,23 @@ public class UtilisateurService {
     private final static int Longueur_max = 255;
     
     private final UtilisateurRepo utilisateurRepo;
+    private final AdresseRepo adresseRepo;
+    private final InscriptionJpoRepo inscriptionJpoRepo;
+    private final InscriptionEvenementRepo inscriptionEvenementRepo;
+    private final CommentaireRepo commentaireRepo;
     
-    public UtilisateurService(UtilisateurRepo utilisateurRepo) {
+    public UtilisateurService(
+        UtilisateurRepo utilisateurRepo,
+        AdresseRepo adresseRepo,
+        InscriptionJpoRepo inscriptionJpoRepo,
+        InscriptionEvenementRepo inscriptionEvenementRepo,
+        CommentaireRepo commentaireRepo
+    ) {
         this.utilisateurRepo = utilisateurRepo;
+        this.adresseRepo = adresseRepo;
+        this.inscriptionJpoRepo = inscriptionJpoRepo;
+        this.inscriptionEvenementRepo = inscriptionEvenementRepo;
+        this.commentaireRepo = commentaireRepo;
     }
     
     @Transactional(readOnly = true)
@@ -36,6 +59,51 @@ public class UtilisateurService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le role ne peut etre nul.");
         }
         return utilisateurRepo.findByRoleOrderByNomAsc(role);
+    }
+
+    @Transactional(readOnly = true)
+    public List<UtilisateurAdminResponse> listerTousAdmin() {
+        List<Utilisateur> utilisateurs = utilisateurRepo.findAllByOrderByNomAscPrenomAsc();
+        List<Long> idsAdresse = utilisateurs.stream()
+            .map(Utilisateur::getIdAdresse)
+            .filter(Objects::nonNull)
+            .distinct()
+            .toList();
+        Map<Long, Adresse> adresses = adresseRepo.findAllById(idsAdresse).stream()
+            .collect(Collectors.toMap(Adresse::getIdAdresse, adresse -> adresse));
+
+        return utilisateurs.stream()
+            .map(utilisateur -> {
+                Adresse adresse = adresses.get(utilisateur.getIdAdresse());
+                return new UtilisateurAdminResponse(
+                    utilisateur.getIdUtilisateur(),
+                    utilisateur.getPrenom(),
+                    utilisateur.getNom(),
+                    utilisateur.getDateNaissance(),
+                    utilisateur.getEmail(),
+                    utilisateur.getGenre(),
+                    adresse == null ? null : adresse.getAdresse(),
+                    adresse == null ? null : adresse.getComplementAdresse(),
+                    adresse == null ? null : adresse.getCodePostal(),
+                    adresse == null ? null : adresse.getVille(),
+                    utilisateur.getRole()
+                );
+            })
+            .toList();
+    }
+
+    public void supprimer(Long idUtilisateur) {
+        Utilisateur utilisateur = trouver(idUtilisateur);
+        Long idAdresse = utilisateur.getIdAdresse();
+
+        inscriptionJpoRepo.deleteByIdUtilisateur(idUtilisateur);
+        inscriptionEvenementRepo.deleteByIdUtilisateur(idUtilisateur);
+        commentaireRepo.deleteByIdAuteur(idUtilisateur);
+        utilisateurRepo.delete(utilisateur);
+
+        if (idAdresse != null && !utilisateurRepo.existsByIdAdresse(idAdresse)) {
+            adresseRepo.deleteById(idAdresse);
+        }
     }
     
     public Utilisateur modifierProfil(Long idUtilisateur, String prenom, String nom, Genre genre, LocalDate dateNaissance, String email) {
