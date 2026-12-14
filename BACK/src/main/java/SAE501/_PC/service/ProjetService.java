@@ -3,13 +3,17 @@ package SAE501._PC.service;
 import SAE501._PC.entity.Projet;
 import SAE501._PC.enums.StatutProjet;
 import SAE501._PC.enums.TypeProjet;
+import SAE501._PC.repository.ActualiteRepo;
+import SAE501._PC.repository.EvenementRepo;
 import SAE501._PC.repository.ProjetRepo;
 import SAE501._PC.repository.UtilisateurRepo;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-import java.util.List; 
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Objects;
 
 @Service 
 @Transactional 
@@ -18,18 +22,28 @@ public class ProjetService {
     private static final int Longueur_max = 255; //taille des colonnes titre
     
     private final ProjetRepo projetRepo;
+    private final ActualiteRepo actualiteRepo;
+    private final EvenementRepo evenementRepo;
     private final UtilisateurRepo utilisateurRepo;
     private final ImageService imageService;
     
-    public ProjetService(ProjetRepo projetRepo, UtilisateurRepo utilisateurRepo, ImageService imageService) {
+    public ProjetService(
+        ProjetRepo projetRepo,
+        ActualiteRepo actualiteRepo,
+        EvenementRepo evenementRepo,
+        UtilisateurRepo utilisateurRepo,
+        ImageService imageService
+    ) {
         this.projetRepo = projetRepo;
+        this.actualiteRepo = actualiteRepo;
+        this.evenementRepo = evenementRepo;
         this.utilisateurRepo = utilisateurRepo;
         this.imageService = imageService;
     }
     
     @Transactional(readOnly = true)
     public List<Projet> listerAllProjets() {
-        return projetRepo.findAll();
+        return projetRepo.findByStatutProjetNotOrderByDatePublicationDesc(StatutProjet.SUPPRIME);
     }
     
     @Transactional(readOnly = true)
@@ -39,7 +53,11 @@ public class ProjetService {
     
     @Transactional(readOnly = true)
     public Projet trouver(Long idProjet) {
-        return projetRepo.findById(idProjet).orElseThrow(() -> introuvable());
+        Projet projet = projetRepo.findById(idProjet).orElseThrow(() -> introuvable());
+        if (projet.getStatutProjet() == StatutProjet.SUPPRIME) {
+            throw introuvable();
+        }
+        return projet;
     }
     
     @Transactional(readOnly = true)
@@ -52,21 +70,57 @@ public class ProjetService {
     }
     
     // mettre tous les attributs présents dans le constructeur de l'entité
-    public Projet creerProjet(String titre, String contenu, TypeProjet type, String lienExterne, Long idAuteur, List<Long> idsIMG) {
+    public Projet creerProjet(
+        String titre,
+        String contenu,
+        List<TypeProjet> types,
+        String lienExterne,
+        Long idAuteur,
+        List<Long> idsIMG,
+        LocalDate datePublication
+    ) {
         verifier(titre, lienExterne);
         if(!utilisateurRepo.existsById(idAuteur)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,"L'auteur n'existe pas.");
         }
+        List<TypeProjet> typesVerifies = verifierTypes(types);
         imageService.verifierExistence(idsIMG);
-        return projetRepo.save(new Projet(titre.trim(), contenu, type, lienExterne, idAuteur, idsIMG));
+        Projet projet = new Projet(titre.trim(), contenu, typesVerifies, lienExterne, idAuteur, idsIMG);
+        projet.modifierDatePublication(datePublication);
+        return projetRepo.save(projet);
     }
     
-    public Projet modifier(Long idProjet, String titre, String contenu, TypeProjet type, String lienExterne, List<Long> idsIMG) {
+    public Projet modifier(
+        Long idProjet,
+        String titre,
+        String contenu,
+        List<TypeProjet> types,
+        String lienExterne,
+        List<Long> idsIMG,
+        LocalDate datePublication
+    ) {
         verifier(titre, lienExterne);
         Projet projet = trouver(idProjet);
+        List<TypeProjet> typesVerifies = verifierTypes(types);
         imageService.verifierExistence(idsIMG); // vérifier avant de modifier
-        projet.modifierProjet(titre.trim(), contenu, type, lienExterne, idsIMG);
+        projet.modifierProjet(titre.trim(), contenu, typesVerifies, lienExterne, idsIMG);
+        projet.modifierDatePublication(datePublication);
         return projetRepo.save(projet);
+    }
+
+    public void supprimer(Long idProjet) {
+        Projet projet = trouver(idProjet);
+        List<Long> images = projet.supprimerProjet().stream().distinct().toList();
+        projetRepo.save(projet);
+        projetRepo.flush();
+        projetRepo.supprimerImages(idProjet);
+        for (Long idImage : images) {
+            if (projetRepo.compterUtilisationsImage(idImage) == 0
+                && actualiteRepo.compterUtilisationsImage(idImage) == 0
+                && evenementRepo.compterUtilisationsImage(idImage) == 0) {
+                imageService.supprimer(idImage);
+            }
+        }
     }
     
     public Projet publier(Long idProjet) {
@@ -94,6 +148,13 @@ public class ProjetService {
         if ( lienExterne != null && lienExterne.length() > Longueur_max) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le lien externe est trop long.");
         }
+    }
+
+    private List<TypeProjet> verifierTypes(List<TypeProjet> types) {
+        if (types == null || types.isEmpty() || types.stream().anyMatch(Objects::isNull)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Sélectionnez au moins une catégorie.");
+        }
+        return types.stream().distinct().toList();
     }
     
     private ResponseStatusException introuvable() {

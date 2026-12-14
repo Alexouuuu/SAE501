@@ -21,15 +21,25 @@ export const LIBELLES_TYPE = {
     AUTRE: "Autre",
 };
 
+export async function chargerImageProjet(projet) {
+    const idImage = projet.idsIMG?.[0];
+    const image = idImage ? await imagesApi.trouver(idImage) : null;
+    return { idImage: idImage ?? null, cheminImage: image?.path ?? "" };
+}
+
 export async function chargerProjets() {
     const projets = await projetsApi.listerPublies();
     return Promise.all(projets.map(async (projet) => {
-        const idImage = projet.idsIMG[0];
-        const image = idImage ? await imagesApi.trouver(idImage) : null;
+        const { idImage, cheminImage } = await chargerImageProjet(projet);
+        const imgURL = cheminImage.startsWith("upload:")
+            ? imagesApi.fichier(idImage)
+            : imagesProjets[cheminImage] ?? placeholder;
+        const typeCodes = projet.types?.length ? projet.types : projet.type ? [projet.type] : [];
         return {
             ...projet,
-            type: LIBELLES_TYPE[projet.type] ?? projet.type,
-            imgURL: imagesProjets[image?.path] ?? placeholder,
+            typeCodes,
+            type: typeCodes.map((type) => LIBELLES_TYPE[type] ?? type).join(", "),
+            imgURL,
         };
     }));
 }

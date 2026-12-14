@@ -2,6 +2,7 @@ package SAE501._PC.controller;
 
 import SAE501._PC.dto.ProjetRequest;
 import SAE501._PC.entity.Projet;
+import SAE501._PC.enums.TypeProjet;
 import SAE501._PC.service.ProjetService;
 import SAE501._PC.service.SessionAuth;
 import jakarta.servlet.http.HttpServletRequest;
@@ -48,13 +49,29 @@ public class ProjetController {
     public Projet creer(@RequestBody ProjetRequest donnees, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
         Long idAuteur = sessionAuth.utilisateurId(request.getSession(false));
-        return projetService.creerProjet(donnees.titre(), donnees.contenu(), donnees.type(), donnees.lienExterne(), idAuteur, donnees.idsIMG());
+        return projetService.creerProjet(
+            donnees.titre(),
+            donnees.contenu(),
+            types(donnees),
+            donnees.lienExterne(),
+            idAuteur,
+            donnees.idsIMG(),
+            donnees.datePublication()
+        );
     }
 
     @PutMapping("/{idProjet}")
     public Projet modifier(@PathVariable Long idProjet, @RequestBody ProjetRequest donnees, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
-        return projetService.modifier(idProjet, donnees.titre(), donnees.contenu(), donnees.type(), donnees.lienExterne(), donnees.idsIMG());
+        return projetService.modifier(
+            idProjet,
+            donnees.titre(),
+            donnees.contenu(),
+            types(donnees),
+            donnees.lienExterne(),
+            donnees.idsIMG(),
+            donnees.datePublication()
+        );
     }
 
     @PatchMapping("/{idProjet}/publier")
@@ -67,5 +84,19 @@ public class ProjetController {
     public Projet archiver(@PathVariable Long idProjet, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
         return projetService.archiver(idProjet);
+    }
+
+    @DeleteMapping("/{idProjet}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Long idProjet, HttpServletRequest request) {
+        sessionAuth.exigerAdmin(request.getSession(false));
+        projetService.supprimer(idProjet);
+    }
+
+    private List<TypeProjet> types(ProjetRequest donnees) {
+        if (donnees.types() != null) {
+            return donnees.types();
+        }
+        return donnees.type() == null ? null : List.of(donnees.type());
     }
 }

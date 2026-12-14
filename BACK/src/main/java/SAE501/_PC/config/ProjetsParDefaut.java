@@ -26,15 +26,15 @@ public class ProjetsParDefaut implements CommandLineRunner {
     private static final Logger log = LoggerFactory.getLogger(ProjetsParDefaut.class);
 
     // image = nom du fichier : les images restent dans le front (FRONT/src/images/paccueil/petudiants)
-    private record ProjetDefaut(String titre, String contenu, TypeProjet type, String lienExterne, String image) {}
+    private record ProjetDefaut(String cle, String titre, String contenu, TypeProjet type, String lienExterne, String image) {}
 
     // Dans l'ordre d'affichage sur le site
     private static final List<ProjetDefaut> PROJETS = List.of(
-        new ProjetDefaut("Le Cube", "Par Maxime Derènes, Témi Kergastel et Sébastian Chisiu", TypeProjet.SITE_WEB, "https://mloks77.github.io/SAE302-LeCube/", "lecube.webp"),
-        new ProjetDefaut("Adam Gosmat", "Par Adam Gosmat", TypeProjet.SITE_WEB, "https://adamgosmat.com/", "adamP.webp"),
-        new ProjetDefaut("Globe collaboratif 3D", "Par plusieurs élèves en MMI2", TypeProjet.SITE_WEB, "https://globemmi2.netlify.app/", "globe.webp"),
-        new ProjetDefaut("Le circuit du Mans", "Par Mailys Borel, Océane lufundu et Maxime Monnerat", TypeProjet.MODELISATION_3D, "https://sae401-circuit-24h-du-mans.vercel.app/circuit2.html", "lemans.webp"),
-        new ProjetDefaut("Datasense", "Par Mailys Borel, Sofiane Saidj, Rayane Adjaoud et Maxime Monnerat", TypeProjet.SITE_WEB, "https://dataviz-datasense.alwaysdata.net", "datasense.webp")
+        new ProjetDefaut("LE_CUBE", "Le Cube", "Par Maxime Derènes, Témi Kergastel et Sébastian Chisiu", TypeProjet.SITE_WEB, "https://mloks77.github.io/SAE302-LeCube/", "lecube.webp"),
+        new ProjetDefaut("ADAM_GOSMAT", "Adam Gosmat", "Par Adam Gosmat", TypeProjet.SITE_WEB, "https://adamgosmat.com/", "adamP.webp"),
+        new ProjetDefaut("GLOBE_COLLABORATIF_3D", "Globe collaboratif 3D", "Par plusieurs élèves en MMI2", TypeProjet.SITE_WEB, "https://globemmi2.netlify.app/", "globe.webp"),
+        new ProjetDefaut("CIRCUIT_DU_MANS", "Le circuit du Mans", "Par Mailys Borel, Océane lufundu et Maxime Monnerat", TypeProjet.MODELISATION_3D, "https://sae401-circuit-24h-du-mans.vercel.app/circuit2.html", "lemans.webp"),
+        new ProjetDefaut("DATASENSE", "Datasense", "Par Mailys Borel, Sofiane Saidj, Rayane Adjaoud et Maxime Monnerat", TypeProjet.SITE_WEB, "https://dataviz-datasense.alwaysdata.net", "datasense.webp")
     );
 
     private final ProjetRepo projetRepo;
@@ -59,14 +59,19 @@ public class ProjetsParDefaut implements CommandLineRunner {
         // À l'envers : les projets publiés sont triés du plus récent au plus ancien,
         // donc le premier de la liste doit être publié en dernier pour s'afficher en premier
         for (ProjetDefaut defaut : PROJETS.reversed()) {
-            Optional<Projet> existant = projetRepo.findFirstByTitreIgnoreCase(defaut.titre());
+            Optional<Projet> existant = projetRepo.findFirstByCleDefaut(defaut.cle());
+            if (existant.isEmpty()) {
+                existant = projetRepo.findFirstByTitreIgnoreCase(defaut.titre());
+            }
             if (existant.isPresent()) { // déjà créé lors d'un démarrage précédent
+                existant.get().definirCleDefaut(defaut.cle());
                 completerContenu(existant.get(), defaut.contenu());
                 continue;
             }
 
             Image image = imageRepo.save(new Image(defaut.image()));
             Projet projet = new Projet(defaut.titre(), defaut.contenu(), defaut.type(), defaut.lienExterne(), idAuteur, List.of(image.getIdIMG()));
+            projet.definirCleDefaut(defaut.cle());
             projet.publierProjet();
             projetRepo.save(projet);
         }
@@ -75,7 +80,7 @@ public class ProjetsParDefaut implements CommandLineRunner {
     // Projet créé avant l'ajout des contenus : on remplit le contenu seulement s'il est vide (on n'écrase pas une modif de l'admin)
     private void completerContenu(Projet projet, String contenu) {
         if (projet.getContenu() != null && !projet.getContenu().isBlank()) { return; }
-        projet.modifierProjet(projet.getTitre(), contenu, projet.getType(), projet.getLienExterne(), projet.getIdsIMG());
+        projet.modifierProjet(projet.getTitre(), contenu, projet.getTypes(), projet.getLienExterne(), projet.getIdsIMG());
         projetRepo.save(projet);
     }
 }

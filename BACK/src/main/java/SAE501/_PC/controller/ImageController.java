@@ -6,6 +6,9 @@ import SAE501._PC.service.ImageService;
 import SAE501._PC.service.SessionAuth;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -30,5 +33,21 @@ public class ImageController {
     public Image creer(@RequestBody ImageRequest donnees, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
         return imageService.creer(donnees.path());
+    }
+
+    @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    public Image importer(@RequestPart("file") MultipartFile fichier, HttpServletRequest request) {
+        sessionAuth.exigerAdmin(request.getSession(false));
+        return imageService.importer(fichier);
+    }
+
+    @GetMapping("/{idImage}/fichier")
+    public ResponseEntity<byte[]> telecharger(@PathVariable Long idImage) {
+        ImageService.ImageFichier fichier = imageService.telecharger(idImage);
+        return ResponseEntity.ok()
+            .contentType(MediaType.parseMediaType(fichier.typeMedia()))
+            .header("X-Content-Type-Options", "nosniff")
+            .body(fichier.contenu());
     }
 }

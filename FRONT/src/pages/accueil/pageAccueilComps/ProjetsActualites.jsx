@@ -17,16 +17,6 @@ import { chargerProjets } from "../../../services/projets";
 // Nombre de projets montrés sur l'accueil (les autres sont sur la page Projets)
 const NB_PROJETS_ACCUEIL = 3;
 
-// Mélange de Fisher-Yates, puis on garde les `nombre` premiers
-function tirerAuHasard(liste, nombre) {
-    const melange = [...liste];
-    for (let i = melange.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [melange[i], melange[j]] = [melange[j], melange[i]];
-    }
-    return melange.slice(0, nombre);
-}
-
 const UN_JOUR = 24 * 60 * 60 * 1000;
 
 // Le back envoie un Instant
@@ -51,20 +41,18 @@ const adresseLisible = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "
 const focusClair = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
 function FenetreProjet({ projet, grand = false }) {
-    return (
-        <a
-            href={projet.lienExterne}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`group flex flex-col overflow-hidden rounded-lg bg-white text-mmi-texte ${focusClair}`}
-        >
+    const classes = `group flex flex-col overflow-hidden rounded-lg bg-white text-mmi-texte ${projet.lienExterne ? focusClair : ""}`;
+    const contenu = (
+        <>
             {/* Barre d'adresse : la vraie URL du projet */}
-            <div aria-hidden="true" className={`bg-mmi-bleu-pale ${grand ? "px-3.5 py-2.5" : "px-3 py-2"}`}>
-                <div className={`flex items-center gap-2 truncate rounded-full bg-white text-mmi-texte-doux ${grand ? "px-3 py-1.5 text-sm" : "px-2.5 py-1 text-xs"}`}>
-                    <FiLock size={12} strokeWidth={2.2} className="shrink-0" />
-                    <span className="truncate">{adresseLisible(projet.lienExterne)}</span>
+            {projet.lienExterne && (
+                <div aria-hidden="true" className={`bg-mmi-bleu-pale ${grand ? "px-3.5 py-2.5" : "px-3 py-2"}`}>
+                    <div className={`flex items-center gap-2 truncate rounded-full bg-white text-mmi-texte-doux ${grand ? "px-3 py-1.5 text-sm" : "px-2.5 py-1 text-xs"}`}>
+                        <FiLock size={12} strokeWidth={2.2} className="shrink-0" />
+                        <span className="truncate">{adresseLisible(projet.lienExterne)}</span>
+                    </div>
                 </div>
-            </div>
+            )}
             <img
                 src={projet.imgURL}
                 alt=""
@@ -77,8 +65,16 @@ function FenetreProjet({ projet, grand = false }) {
                 </span>
                 <span className="text-sm text-mmi-texte-doux">{projet.type}</span>
             </div>
-            <span className="sr-only"> (s'ouvre dans un nouvel onglet)</span>
+            {projet.lienExterne && <span className="sr-only"> (s'ouvre dans un nouvel onglet)</span>}
+        </>
+    );
+
+    return projet.lienExterne ? (
+        <a href={projet.lienExterne} target="_blank" rel="noopener noreferrer" className={classes}>
+            {contenu}
         </a>
+    ) : (
+        <div className={classes}>{contenu}</div>
     );
 }
 
@@ -109,7 +105,11 @@ export default function ProjetsActualites() {
 
     useEffect(() => {
         chargerProjets()
-            .then((projets) => setProjetsAffiches(tirerAuHasard(projets.filter((p) => p.lienExterne), NB_PROJETS_ACCUEIL)))
+            .then((projets) => setProjetsAffiches(
+                projets
+                    .sort((a, b) => new Date(b.datePublication ?? 0) - new Date(a.datePublication ?? 0))
+                    .slice(0, NB_PROJETS_ACCUEIL)
+            ))
             .catch(() => setProjetsAffiches([]));
 
         actualitesApi.listerPubliees()

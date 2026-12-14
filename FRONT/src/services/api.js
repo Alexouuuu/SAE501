@@ -24,10 +24,11 @@
 // }
 
 async function requete(chemin, { method = "GET", body } = {}) {
+    const corpsFormulaire = typeof FormData !== "undefined" && body instanceof FormData;
     const reponse = await fetch(chemin, {
         method,
-        headers: body !== undefined ? { "Content-Type": "application/json" } : {},
-        body: body !== undefined ? JSON.stringify(body) : undefined,
+        headers: body !== undefined && !corpsFormulaire ? { "Content-Type": "application/json" } : {},
+        body: corpsFormulaire ? body : body !== undefined ? JSON.stringify(body) : undefined,
     });
 
     // On lit le texte
@@ -123,6 +124,7 @@ export const projetsApi = {
     modifier: (idProjet, donnees) => put(`/api/projets/${idProjet}`, donnees),
     publier: (idProjet) => patch(`/api/projets/${idProjet}/publier`),
     archiver: (idProjet) => patch(`/api/projets/${idProjet}/archiver`),
+    supprimer: (idProjet) => del(`/api/projets/${idProjet}`),
 };
 
 
@@ -211,7 +213,13 @@ export const commentairesApi = {
 export const imagesApi = {
     // public
     trouver: (idImage) => get(`/api/images/${idImage}`),
+    fichier: (idImage) => `/api/images/${idImage}/fichier`,
 
     // admin
     creer: (path) => post("/api/images", { path }),
+    importer: (fichier) => {
+        const donnees = new FormData();
+        donnees.append("file", fichier);
+        return post("/api/images/upload", donnees);
+    },
 };
