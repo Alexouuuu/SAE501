@@ -82,8 +82,10 @@ export const utilisateursApi = {
     modifierAdresse: (donnees) => put("/api/utilisateurs/moi/adresse", donnees),
 
     // admin (role : "VISITEUR" ou "ADMIN")
+    listerTousAdmin: () => get("/api/utilisateurs/admin/tous"),
     listerParRole: (role) => get(`/api/utilisateurs/admin?role=${encodeURIComponent(role)}`),
     trouver: (idUtilisateur) => get(`/api/utilisateurs/admin/${idUtilisateur}`),
+    supprimer: (idUtilisateur) => del(`/api/utilisateurs/admin/${idUtilisateur}`),
     changerRole: (idUtilisateur, role) => patch(`/api/utilisateurs/${idUtilisateur}/role`, { role }),
 };
 

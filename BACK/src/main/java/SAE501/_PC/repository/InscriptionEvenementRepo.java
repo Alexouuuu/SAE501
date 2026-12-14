@@ -10,4 +10,5 @@ public interface InscriptionEvenementRepo extends JpaRepository<InscriptionEvene
     List<InscriptionEvenement> findByIdEvenementOrderByIdInscriptionEvenementAsc(Long idEvenement);
     List<InscriptionEvenement> findByIdUtilisateurOrderByIdInscriptionEvenementDesc(Long idUtilisateur);
     boolean existsByIdUtilisateurAndIdEvenementAndStatutInscriptionNot(Long idUtilisateur, Long idEvenement, StatutInscription statutInscription);
+    void deleteByIdUtilisateur(Long idUtilisateur);
 }

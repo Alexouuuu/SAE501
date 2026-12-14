@@ -9,4 +9,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CommentaireRepo extends JpaRepository<Commentaire, Long>{
     List<Commentaire> findByIdEvenementAndStatutCommentaireOrderByDateCreationDesc(Long idEvenement, StatutCommentaire statutCommentaire);
+    void deleteByIdAuteur(Long idAuteur);
 }

@@ -4,11 +4,14 @@ import SAE501._PC.dto.InteresseRequest;
 import SAE501._PC.dto.PasswordRequest;
 import SAE501._PC.dto.ProfilRequest;
 import SAE501._PC.dto.RoleRequest;
+import SAE501._PC.dto.UtilisateurAdminResponse;
 import SAE501._PC.entity.Utilisateur;
 import SAE501._PC.enums.Role;
 import SAE501._PC.service.SessionAuth;
 import SAE501._PC.service.UtilisateurService;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -57,6 +60,12 @@ public class UtilisateurController {
         return utilisateurService.listerParRole(role);
     }
 
+    @GetMapping("/admin/tous")
+    public List<UtilisateurAdminResponse> listerTousAdmin(HttpServletRequest request) {
+        sessionAuth.exigerAdmin(request.getSession(false));
+        return utilisateurService.listerTousAdmin();
+    }
+
     @GetMapping("/admin/{idUtilisateur}")
     public Utilisateur trouver(@PathVariable Long idUtilisateur, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
@@ -67,5 +76,19 @@ public class UtilisateurController {
     public Utilisateur changerRole(@PathVariable Long idUtilisateur, @RequestBody RoleRequest donnees, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
         return utilisateurService.changerRole(idUtilisateur, donnees.role());
+    }
+
+    @DeleteMapping("/admin/{idUtilisateur}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Long idUtilisateur, HttpServletRequest request) {
+        Long idAdmin = sessionAuth.utilisateurId(request.getSession(false));
+        sessionAuth.exigerAdmin(request.getSession(false));
+        if (idAdmin.equals(idUtilisateur)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Vous ne pouvez pas supprimer votre propre compte."
+            );
+        }
+        utilisateurService.supprimer(idUtilisateur);
     }
 }
