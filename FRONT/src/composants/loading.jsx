@@ -9,5 +9,3 @@ export default function Loading() {
         </div>
     );
 }
-
-// a utiliser pour le chargement d'un composant quand le state est en false, mais il faudrait utiliser des squelettes

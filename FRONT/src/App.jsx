@@ -23,6 +23,7 @@ import MonEspace from './pages/MonEspace/MonEspace';
 import Authentification from './pages/auth/auth';
 
 import DashBoardAdmin from './Admin/pagesAdmin/Dashboard';
+import RouteProtegee from './session/RouteProtegee';
 
 import CGU from './pages/droits/CGU';
 import Cookies from './pages/droits/Cookies';
@@ -93,10 +94,11 @@ function App() {
               <Route path="/MMI/actus" element={<Actualites />} />
               <Route path="/MMI/actus/:slug" element={<ArticleDetails />} />
 
-              <Route path="/mon-espace" element={<MonEspace />} />
+              {/*routeprotege empêche d'y accéder sans le token de connexion*/}
+              <Route path="/mon-espace" element={<RouteProtegee><MonEspace /></RouteProtegee>} />
               <Route path="/auth" element={<Authentification />} />
 
-              <Route path="/admin/dashboard" element={<DashBoardAdmin />} />
+              <Route path="/admin/dashboard" element={<RouteProtegee admin><DashBoardAdmin /></RouteProtegee>} />
 
               <Route path="/cgu" element={<CGU />} />
               <Route path="/cookies" element={<Cookies />} />

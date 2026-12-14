@@ -45,7 +45,7 @@ export default function Contact() {
                                 <MdAlternateEmail size={30} />
                             </div>
                             <h3 className="text-xl font-semibold">Email</h3>
-                            <p className="text-sm text-white mt-1">example.jpo@gmail.com</p>
+                            <p className="text-sm text-white mt-1">mmi.meaux.iut@listes.univ-eiffel.fr</p>
                         </div>
                         <div className="flex flex-col bg-[#00936e] rounded-md items-center justify-center p-6 text-center gap-3">
                             <div className="mb-2">
