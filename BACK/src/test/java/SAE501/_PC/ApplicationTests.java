@@ -2,9 +2,11 @@ package SAE501._PC;
 
 import SAE501._PC.enums.Role;
 import SAE501._PC.enums.TypeProjet;
+import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.Image;
 import SAE501._PC.service.ImageService;
 import SAE501._PC.service.ProjetService;
+import SAE501._PC.service.UtilisateurService;
 import SAE501._PC.repository.ImageRepo;
 import SAE501._PC.repository.ProjetRepo;
 import SAE501._PC.repository.UtilisateurRepo;
@@ -39,6 +41,9 @@ class ApplicationTests {
 
 	@Autowired
 	private ProjetRepo projetRepo;
+
+	@Autowired
+	private UtilisateurService utilisateurService;
 
 	@Test
 	void contextLoads() {
@@ -133,6 +138,27 @@ class ApplicationTests {
 			org.springframework.web.server.ResponseStatusException.class,
 			() -> service.importer(new MockMultipartFile("file", "photo.svg", "image/svg+xml", "<svg/>".getBytes()))
 		);
+	}
+
+	@Test
+	@Transactional
+	void adressePeutEtreAjouteeEtRelueDepuisLeProfil() {
+		Long idUtilisateur = utilisateurRepo.findByRoleOrderByNomAsc(Role.ADMIN).get(0).getIdUtilisateur();
+
+		Adresse creee = utilisateurService.modifierAdresse(
+			idUtilisateur,
+			"12 rue des Lilas",
+			null,
+			"77100",
+			"Meaux"
+		);
+		Adresse relue = utilisateurService.trouverAdresse(idUtilisateur);
+
+		assertEquals(creee.getIdAdresse(), relue.getIdAdresse());
+		assertEquals("12 rue des Lilas", relue.getAdresse());
+		assertEquals("77100", relue.getCodePostal());
+		assertEquals("Meaux", relue.getVille());
+		assertEquals(creee.getIdAdresse(), utilisateurService.trouver(idUtilisateur).getIdAdresse());
 	}
 
 }

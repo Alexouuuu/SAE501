@@ -52,6 +52,55 @@ public class UtilisateurService {
     public Utilisateur trouver(Long idUtilisateur) {
         return utilisateurRepo.findById(idUtilisateur).orElseThrow(() -> introuvable());
     }
+
+    @Transactional(readOnly = true)
+    public Adresse trouverAdresse(Long idUtilisateur) {
+        Utilisateur utilisateur = trouver(idUtilisateur);
+        if (utilisateur.getIdAdresse() == null) {
+            return null;
+        }
+        return adresseRepo.findById(utilisateur.getIdAdresse()).orElse(null);
+    }
+
+    public Adresse modifierAdresse(
+        Long idUtilisateur,
+        String adresse,
+        String complementAdresse,
+        String codePostal,
+        String ville
+    ) {
+        verifierAdresse(adresse, complementAdresse, codePostal, ville);
+        Utilisateur utilisateur = trouver(idUtilisateur);
+        Adresse adresseExistante = utilisateur.getIdAdresse() == null
+            ? null
+            : adresseRepo.findById(utilisateur.getIdAdresse()).orElse(null);
+        String adresseNettoyee = adresse.trim();
+        String complementNettoye = complementAdresse == null || complementAdresse.isBlank()
+            ? null
+            : complementAdresse.trim();
+        String codePostalNettoye = codePostal.trim();
+        String villeNettoyee = ville.trim();
+
+        if (adresseExistante == null) {
+            adresseExistante = adresseRepo.save(new Adresse(
+                adresseNettoyee,
+                complementNettoye,
+                codePostalNettoye,
+                villeNettoyee
+            ));
+            utilisateur.definirIdAdresse(adresseExistante.getIdAdresse());
+            utilisateurRepo.save(utilisateur);
+            return adresseExistante;
+        }
+
+        adresseExistante.modifierAdresse(
+            adresseNettoyee,
+            complementNettoye,
+            codePostalNettoye,
+            villeNettoyee
+        );
+        return adresseRepo.save(adresseExistante);
+    }
     
     @Transactional(readOnly = true)
     public List<Utilisateur> listerParRole(Role role){
@@ -153,6 +202,7 @@ public class UtilisateurService {
         if (nom == null || nom.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Le nom ne peut pas etre vide.");
         }
+
         if (prenom == null || prenom.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Le prénom ne peut pas etre vide.");
         }
@@ -167,6 +217,24 @@ public class UtilisateurService {
         }
         if (email.trim().length() > Longueur_max) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'email est trop long.");
+        }
+    }
+
+    private void verifierAdresse(String adresse, String complementAdresse, String codePostal, String ville) {
+        if (adresse == null || adresse.isBlank() || codePostal == null || ville == null || ville.isBlank()) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "L'adresse, le code postal et la ville sont obligatoires."
+            );
+        }
+        if (adresse.trim().length() > Longueur_max
+            || (complementAdresse != null && complementAdresse.trim().length() > Longueur_max)
+            || codePostal.trim().length() > Longueur_max
+            || ville.trim().length() > Longueur_max) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Un champ d'adresse dépasse 255 caractères.");
+        }
+        if (!codePostal.trim().matches("[0-9]{5}")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le code postal doit contenir 5 chiffres.");
         }
     }
     
