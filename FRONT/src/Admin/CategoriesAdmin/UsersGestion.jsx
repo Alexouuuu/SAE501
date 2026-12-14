@@ -78,7 +78,7 @@ export default function UsersGestion() {
                                         .join(", ");
 
                                     return (
-                                        <tr key={personne.idUtilisateur} className="align-top text-slate-700">
+                                        <tr key={personne.idUtilisateur} className="align-middle text-slate-700">
                                             <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">{personne.nom}</td>
                                             <td className="whitespace-nowrap px-4 py-3">{personne.prenom}</td>
                                             <td className="whitespace-nowrap px-4 py-3">{afficherValeur(personne.dateNaissance)}</td>

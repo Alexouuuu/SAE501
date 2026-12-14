@@ -237,7 +237,7 @@ export default function Navbar() {
                                     <RiArrowDropDownLine aria-hidden="true" className={`absolute right-3 text-2xl transition-transform duration-200 lg:static ${ouvert ? 'rotate-180' : ''}`} />
                                 </button>
 
-                                <ul id="compte-menu" className={`${ouvert ? 'block lg:visible lg:opacity-100' : 'hidden lg:block lg:invisible lg:opacity-0'} w-full bg-white transition-opacity lg:absolute lg:right-0 lg:top-full lg:z-20 lg:w-auto lg:min-w-52 lg:shadow-lg`} >
+                                <ul id="compte-menu" className={`${ouvert ? 'block lg:visible lg:opacity-100' : 'hidden lg:block lg:invisible lg:opacity-0'} w-full bg-white transition-opacity lg:absolute lg:right-0 lg:top-full lg:z-20 lg:min-w-max lg:shadow-lg`} >
                                     <li>
                                         <NavLink to={Compte.url} onClick={fermerMenus} className={({isActive}) => `${sousItemClassName} ${isActive ? sousItemActifClassName : ''}`} >Mon Espace</NavLink>
                                     </li>

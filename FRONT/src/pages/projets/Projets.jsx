@@ -27,6 +27,9 @@ export default function Projets() {
     }, []);
 
     const estVide = !chargement && tousLesProjets.length === 0;
+    // Seules les catégories utilisées par au moins un projet sont proposées dans le filtre
+    const typesPresents = new Set(tousLesProjets.flatMap((projet) => projet.typeCodes));
+    const categoriesDisponibles = Object.entries(LIBELLES_TYPE).filter(([type]) => typesPresents.has(type));
     const projetsFiltres = tousLesProjets
         .filter((projet) => !categorie || projet.typeCodes.includes(categorie))
         .sort((a, b) => {
@@ -67,7 +70,7 @@ export default function Projets() {
                                         className="mt-1 block min-w-48 rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal"
                                     >
                                         <option value="">Toutes les catégories</option>
-                                        {Object.entries(LIBELLES_TYPE).map(([type, libelle]) => (
+                                        {categoriesDisponibles.map(([type, libelle]) => (
                                             <option key={type} value={type}>{libelle}</option>
                                         ))}
                                     </select>
@@ -79,8 +82,8 @@ export default function Projets() {
                                         onChange={(event) => setOrdreDate(event.target.value)}
                                         className="mt-1 block min-w-56 rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal"
                                     >
-                                        <option value="desc">Décroissant — plus récent d’abord</option>
-                                        <option value="asc">Croissant — plus ancien d’abord</option>
+                                        <option value="desc">Plus récent</option>
+                                        <option value="asc">Plus ancien</option>
                                     </select>
                                 </label>
                             </div>
@@ -88,7 +91,6 @@ export default function Projets() {
                         {chargement ? (
                             <Loading />
                         ) : estVide ? (
-                            // Aucun projet (ou back injoignable) = même encadré que le programme vide de la JPO
                             <div className="mx-auto flex w-full max-w-2xl flex-col items-center rounded-xl border-2 border-dashed border-mmi-bleu/30 bg-mmi-bleu/5 px-6 py-12 text-center sm:px-12 sm:py-16">
                                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mmi-bleu text-white">
                                     <FaRegFolderOpen aria-hidden="true" className="h-7 w-7" />
