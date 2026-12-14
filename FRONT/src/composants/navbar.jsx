@@ -1,9 +1,9 @@
 // maxime derènes
 
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation , useNavigate} from 'react-router-dom';
 
 // icons
-import { FaTimes, FaUser, FaCheck, FaLock } from "react-icons/fa";
+import { FaTimes, FaUser, FaCheck, FaLock , FaSignOutAlt} from "react-icons/fa";
 import { useEffect, useRef, useState } from 'react';
 import { IoIosSchool } from "react-icons/io";
 import { RiArrowDropDownLine } from "react-icons/ri";
@@ -56,6 +56,7 @@ const Compte = { nom: 'Mon espace', url: '/mon-espace' }
 const Connexion = { nom: 'Authentification', url: '/auth' }
 const JPOinscription = { nom: "S'inscrire à la JPO", url: '/auth?mode=inscription' }
 
+
 export default function Navbar() {
     // etats menus
     const [openMenu, setOpenMenu] = useState(null);
@@ -64,8 +65,9 @@ export default function Navbar() {
     const { pathname } = useLocation();
 
     // session
-    const { estConnecte, estAdmin } = useAuth(); 
+    const { estConnecte, estAdmin , logout} = useAuth(); 
     const { chargement: chargementJpo, inscriptionsOuvertes } = useJpo();
+    const navigate = useNavigate();
 
     const RoleAdmin = estAdmin; // false : cache admin
     const IsInscrit = false; // true = cache page d'inscription ( S'inscrire a la jpo )
@@ -108,6 +110,12 @@ export default function Navbar() {
         setOpenMenu(null);
         setMobileMenuOpen(false);
     };
+
+    const seDeconnecter = async () => {
+        fermerMenus();
+        await logout();
+        navigate('/');
+    }
 
     const classeLien = ({ isActive }) => `${itemBleuClassName} ${isActive ? itemActifClassName : ''}`;
 
@@ -217,15 +225,33 @@ export default function Navbar() {
                         </li>
                     )}
 
-                    {IsConnected === true && (
-                        <li className="flex">
-                            <NavLink to={Compte.url} className={classeLien} onClick={fermerMenus}>
-                                <FaUser aria-hidden="true" />
-                                {Compte.nom}
-                            </NavLink>
-                        </li>
-                    )}
+                    {IsConnected === true && (() => {
+                        const ouvert = openMenu === 'compte';
+                        const contientPageActive = pathname.startsWith(Compte.url);
 
+                        return (
+                            <li className="relative flex flex-col lg:flex-row">
+                                <button id="compte-bouton" type="button" className={`${itemBleuClassName} relative lg:static ${contientPageActive ? itemActifClassName : ''}`} aria-expanded={ouvert} aria-controls="compte-menu" onClick={() => setOpenMenu(ouvert ? null : "compte")} >
+                                    <FaUser aria-hidden="true" />
+                                    {Compte.nom}
+                                    <RiArrowDropDownLine aria-hidden="true" className={`absolute right-3 text-2xl transition-transform duration-200 lg:static ${ouvert ? 'rotate-180' : ''}`} />
+                                </button>
+
+                                <ul id="compte-menu" className={`${ouvert ? 'block lg:visible lg:opacity-100' : 'hidden lg:block lg:invisible lg:opacity-0'} w-full bg-white transition-opacity lg:absolute lg:right-0 lg:top-full lg:z-20 lg:w-auto lg:min-w-52 lg:shadow-lg`} >
+                                    <li>
+                                        <NavLink to={Compte.url} onClick={fermerMenus} className={({isActive}) => `${sousItemClassName} ${isActive ? sousItemActifClassName : ''}`} >Mon Espace</NavLink>
+                                    </li>
+                                    <li>
+                                        <button type="button" onClick={seDeconnecter} className={`${sousItemClassName} inline-flex w-full cursor-pointer items-center justify-center gap-2 text-red-700 hover:border-red-700 lg:justify-start`} >
+                                            <FaSignOutAlt aria-hidden="true" />
+                                            Se Déconnecter
+                                        </button>
+                                    </li>
+                                </ul>
+                            </li>
+                        );
+                    })()}
+                    
                     {/* Pas connecté : accès à la connexion (le seul accès à /auth quand la JPO est fermée) */}
                     {IsConnected === false && (
                         <li className="flex">

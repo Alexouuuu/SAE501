@@ -46,7 +46,7 @@ export default function Adresse() {
     if (etat === "chargement") {
         contenu = <p className="text-gray-600">Chargement…</p>;
     } else if (etat === "erreur") {
-        contenu = <Alerte type="erreur">Votre adresse n’est pas disponible pour le moment.</Alerte>;
+        contenu = <Alerte type="erreur">Votre adresse n'est pas disponible pour le moment.</Alerte>;
     } else if (edition.enEdition) {
         contenu = (
             <form className="space-y-5" noValidate onSubmit={handleSubmit} onBlur={surSortie} onChange={surSaisie}>
@@ -59,7 +59,7 @@ export default function Adresse() {
                     autoFocus
                 />
                 <Champ
-                    label="Complément d’adresse"
+                    label="Complément d'adresse"
                     name="complementAdresse"
                     autoComplete="address-line2"
                     required={false}
@@ -94,7 +94,7 @@ export default function Adresse() {
         contenu = (
             <dl className="grid gap-5 sm:grid-cols-2">
                 <Info label="Adresse" valeur={adresse.adresse} />
-                <Info label="Complément d’adresse" valeur={adresse.complementAdresse} />
+                <Info label="Complément d'adresse" valeur={adresse.complementAdresse} />
                 <Info label="Code postal" valeur={adresse.codePostal} />
                 <Info label="Ville" valeur={adresse.ville} />
             </dl>
