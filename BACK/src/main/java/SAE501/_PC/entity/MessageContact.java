@@ -38,4 +38,5 @@ public class MessageContact {
     public Instant getDateEnvoi() { return this.dateEnvoi; }
     public boolean isLu() { return this.lu; }
     
+    public boolean lire() { return this.lu = true;}
 }
