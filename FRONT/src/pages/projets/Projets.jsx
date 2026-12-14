@@ -11,6 +11,7 @@ import Masonry from "../../composants/masonry";
 import { chargerProjets, LIBELLES_TYPE } from "../../services/projets";
 
 import MotifsCotes from "../../composants/motifsCotes";
+import SelectFiltre from "../../composants/SelectFiltre";
 
 export default function Projets() {
     const [tousLesProjets, setTousLesProjets] = useState([]);
@@ -62,30 +63,16 @@ export default function Projets() {
                     <div className="flex flex-1 flex-col px-5 pb-16 sm:px-8 lg:px-12">
                         {!chargement && !estVide && (
                             <div className="mb-6 flex flex-wrap items-end gap-4">
-                                <label className="text-sm font-semibold text-slate-700">
-                                    Catégorie
-                                    <select
-                                        value={categorie}
-                                        onChange={(event) => setCategorie(event.target.value)}
-                                        className="mt-1 block min-w-48 rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal"
-                                    >
-                                        <option value="">Toutes les catégories</option>
-                                        {categoriesDisponibles.map(([type, libelle]) => (
-                                            <option key={type} value={type}>{libelle}</option>
-                                        ))}
-                                    </select>
-                                </label>
-                                <label className="text-sm font-semibold text-slate-700">
-                                    Trier par date
-                                    <select
-                                        value={ordreDate}
-                                        onChange={(event) => setOrdreDate(event.target.value)}
-                                        className="mt-1 block min-w-56 rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal"
-                                    >
-                                        <option value="desc">Plus récent</option>
-                                        <option value="asc">Plus ancien</option>
-                                    </select>
-                                </label>
+                                <SelectFiltre label="Catégorie" value={categorie} onChange={setCategorie}>
+                                    <option value="">Toutes les catégories</option>
+                                    {categoriesDisponibles.map(([type, libelle]) => (
+                                        <option key={type} value={type}>{libelle}</option>
+                                    ))}
+                                </SelectFiltre>
+                                <SelectFiltre label="Trier par date" value={ordreDate} onChange={setOrdreDate} largeur="min-w-56">
+                                    <option value="desc">Plus récent</option>
+                                    <option value="asc">Plus ancien</option>
+                                </SelectFiltre>
                             </div>
                         )}
                         {chargement ? (

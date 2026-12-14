@@ -60,6 +60,7 @@ export default function PolitiqueConfidentialite() {
                         <Link
                             key={lien.id}
                             to={lien.lien}
+                            state={{ sansTransition: true }}
                             onClick={() => setActivePage(lien.lien)}
                             aria-current={activePage === lien.lien ? "page" : undefined}
                             className={`mb-2 block rounded px-3 py-2 hover:underline ${

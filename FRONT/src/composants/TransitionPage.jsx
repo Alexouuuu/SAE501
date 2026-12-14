@@ -6,17 +6,18 @@ import { gsap } from "gsap";
 import logoBlanc from "../images/mmi_logo_blanc.svg";
 
 export default function TransitionPage() {
-    const { pathname } = useLocation();
+    const { pathname, state } = useLocation();
+    // <Link to="..." state={{ sansTransition: true }}>
+    const sansTransition = state?.sansTransition === true;
     const rideauRef = useRef(null);
     const fondRef = useRef(null);
     const logoRef = useRef(null);
     const cheminPrecedent = useRef(pathname);
 
     useLayoutEffect(() => {
-        // Pas d'animation au premier chargement du site
         if (cheminPrecedent.current === pathname) return;
         cheminPrecedent.current = pathname;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (sansTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
         const rideau = rideauRef.current;
         const fond = fondRef.current;
@@ -35,7 +36,7 @@ export default function TransitionPage() {
         tl.timeScale(1.1);
 
         return () => tl.kill();
-    }, [pathname]);
+    }, [pathname, sansTransition]);
 
     return (
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-2000">

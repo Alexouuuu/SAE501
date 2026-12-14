@@ -21,6 +21,9 @@ export const LIBELLES_TYPE = {
     AUTRE: "Autre",
 };
 
+// Codes de catégorie d'un projet (anciens projets : un seul champ `type`).
+export const typesDuProjet = (projet) => projet.types?.length ? projet.types : projet.type ? [projet.type] : [];
+
 export async function chargerImageProjet(projet) {
     const idImage = projet.idsIMG?.[0];
     const image = idImage ? await imagesApi.trouver(idImage) : null;
@@ -34,7 +37,7 @@ export async function chargerProjets() {
         const imgURL = cheminImage.startsWith("upload:")
             ? imagesApi.fichier(idImage)
             : imagesProjets[cheminImage] ?? placeholder;
-        const typeCodes = projet.types?.length ? projet.types : projet.type ? [projet.type] : [];
+        const typeCodes = typesDuProjet(projet);
         return {
             ...projet,
             typeCodes,
