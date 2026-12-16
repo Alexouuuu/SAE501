@@ -30,6 +30,8 @@ import Cookies from './pages/droits/Cookies';
 import MentionsLegales from './pages/droits/MentionsLegales'
 import PolitiqueConfidentialite from './pages/droits/PolitiqueConfidentialite';
 
+import SondageJPO from './pages/Sondage/sondage'
+
 import Contact from './pages/contact/contact';
 import PlanDuSite from './pages/PlanDuSite/PlanDuSite';
 
@@ -104,6 +106,8 @@ function App() {
               <Route path="/cookies" element={<Cookies />} />
               <Route path="/mentions-legales" element={<MentionsLegales />} />
               <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
+
+              <Route path="/sondage" element={<SondageJPO />} />
 
               <Route path="/contact" element={<Contact />} />
               <Route path="/planDuSite" element={<PlanDuSite />} />

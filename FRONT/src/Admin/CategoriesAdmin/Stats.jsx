@@ -8,6 +8,10 @@ export default function Stats() {
         <section className="max-w-7xl">
             <h2 className="text-2xl font-bold text-gray-900">Statistiques des comptes</h2>
             <p className="mt-1 text-gray-600">Les statistiques</p>
+            <h2 className="text-2xl font-bold text-gray-900">ChartJS</h2>
+            <p className="mt-1 text-gray-600">Mettre les stats de chartjs</p>
+            <h2 className="text-2xl font-bold text-gray-900">Sondage</h2>
+            <p className="mt-1 text-gray-600">Mettre les résultats du sondage de fin de JPO</p>
         </section>
     );
 }
