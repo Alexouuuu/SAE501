@@ -19,6 +19,10 @@ function pagesVisibles(page, totalPages) {
     return pages;
 }
 
+// Pour le moment, la pagination permet juste de découper ce qui est charger, on charge tout
+// vu que le site est pas aussi gros cela poserait pas problème sur des choses comme les projets mais pour des trucs
+// comme les utilisateurs ça pourrait devenir lourd
+
 // <Pagination page={page} totalPages={5} onChange={setPage} />   (page commence à 1)
 export default function Pagination({ page, totalPages, onChange, className = "" }) {
     if (totalPages <= 1) return null;
