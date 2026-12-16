@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import TitreProps from "../../composants/titreProps";
 import Filarial from "../../composants/filArial";
 import BannerHead from "../../composants/bannerHead";
@@ -12,6 +13,9 @@ import { chargerProjets, LIBELLES_TYPE } from "../../services/projets";
 
 import MotifsCotes from "../../composants/motifsCotes";
 import SelectFiltre from "../../composants/SelectFiltre";
+import Pagination from "../../composants/pagination";
+
+const PROJETS_PAR_PAGE = 10;
 
 export default function Projets() {
     const [tousLesProjets, setTousLesProjets] = useState([]);
@@ -19,6 +23,8 @@ export default function Projets() {
     const [erreur, setErreur] = useState(null);
     const [categorie, setCategorie] = useState("");
     const [ordreDate, setOrdreDate] = useState("desc");
+    const [page, setPage] = useState(1);
+    const listeRef = useRef(null);
 
     useEffect(() => {
         chargerProjets()
@@ -38,6 +44,23 @@ export default function Projets() {
             const dateB = b.datePublication ? Date.parse(b.datePublication) : 0;
             return ordreDate === "asc" ? dateA - dateB : dateB - dateA;
         });
+    const totalPages = Math.ceil(projetsFiltres.length / PROJETS_PAR_PAGE);
+    const projetsPage = projetsFiltres.slice((page - 1) * PROJETS_PAR_PAGE, page * PROJETS_PAR_PAGE);
+
+    // Changer de filtre ou de tri ramène à la première page
+    function filtrer(setFiltre, valeur) {
+        setFiltre(valeur);
+        setPage(1);
+    }
+
+    // Changer de page remonte en haut de la liste
+    function changerPage(nouvellePage) {
+        setPage(nouvellePage);
+        const anime = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const smoother = ScrollSmoother.get();
+        if (smoother) smoother.scrollTo(listeRef.current, anime, "top 32px");
+        else listeRef.current?.scrollIntoView({ behavior: anime ? "smooth" : "auto" });
+    }
 
     return (
         <section className="flex min-h-screen flex-col">
@@ -60,16 +83,16 @@ export default function Projets() {
                         )}
                     </div>
 
-                    <div className="flex flex-1 flex-col px-5 pb-16 sm:px-8 lg:px-12">
+                    <div ref={listeRef} className="flex flex-1 flex-col px-5 pb-16 sm:px-8 lg:px-12">
                         {!chargement && !estVide && (
                             <div className="mb-6 flex flex-wrap items-end gap-4">
-                                <SelectFiltre label="Catégorie" value={categorie} onChange={setCategorie}>
+                                <SelectFiltre label="Catégorie" value={categorie} onChange={(valeur) => filtrer(setCategorie, valeur)}>
                                     <option value="">Toutes les catégories</option>
                                     {categoriesDisponibles.map(([type, libelle]) => (
                                         <option key={type} value={type}>{libelle}</option>
                                     ))}
                                 </SelectFiltre>
-                                <SelectFiltre label="Trier par date" value={ordreDate} onChange={setOrdreDate} largeur="min-w-56">
+                                <SelectFiltre label="Trier par date" value={ordreDate} onChange={(valeur) => filtrer(setOrdreDate, valeur)} largeur="min-w-56">
                                     <option value="desc">Plus récent</option>
                                     <option value="asc">Plus ancien</option>
                                 </SelectFiltre>
@@ -92,17 +115,20 @@ export default function Projets() {
                         ) : projetsFiltres.length === 0 ? (
                             <p className="py-8 text-center text-gray-600">Aucun projet ne correspond à ces filtres.</p>
                         ) : (
-                            <Masonry
-                                projets={projetsFiltres}
-                                columnWidth={450}
-                                gap={16}
-                                radius={8}
-                                animateFrom="bottom"
-                                hoverEffect="lift"
-                                captions="always"
-                                lightbox
-                                draggable={false}
-                            />
+                            <>
+                                <Masonry
+                                    projets={projetsPage}
+                                    columnWidth={450}
+                                    gap={16}
+                                    radius={8}
+                                    animateFrom="bottom"
+                                    hoverEffect="lift"
+                                    captions="always"
+                                    lightbox
+                                    draggable={false}
+                                />
+                                <Pagination page={page} totalPages={totalPages} onChange={changerPage} className="mt-12" />
+                            </>
                         )}
 
                     </div>

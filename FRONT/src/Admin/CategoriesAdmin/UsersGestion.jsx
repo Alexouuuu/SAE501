@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { FaTrash } from "react-icons/fa";
 import { utilisateursApi } from "../../services/api";
 import { useAuth } from "../../session/useAuth";
+import Pagination from "../../composants/pagination";
+
+const UTILISATEURS_PAR_PAGE = 10;
 
 const afficherValeur = (valeur) => valeur || "—";
 
@@ -12,6 +15,7 @@ export default function UsersGestion() {
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState("");
     const [suppressionEnCours, setSuppressionEnCours] = useState(null);
+    const [page, setPage] = useState(1);
 
     useEffect(() => {
         utilisateursApi.listerTousAdmin()
@@ -37,7 +41,13 @@ export default function UsersGestion() {
         }
     }
 
-    // il faudra créer une pagination
+    const totalPages = Math.ceil(utilisateurs.length / UTILISATEURS_PAR_PAGE);
+    const pageCourante = Math.min(page, Math.max(totalPages, 1));
+    const utilisateursPage = utilisateurs.slice(
+        (pageCourante - 1) * UTILISATEURS_PAR_PAGE,
+        pageCourante * UTILISATEURS_PAR_PAGE
+    );
+
     return (
         <section className="max-w-full">
             <h2 className="text-2xl font-bold text-gray-900">Gestion des utilisateurs</h2>
@@ -51,9 +61,10 @@ export default function UsersGestion() {
 
             {chargement ? (
                 <p className="mt-6 text-gray-600" role="status">Chargement des utilisateurs…</p>
-            ) : !erreur && (
+            ) : (
                 utilisateurs.length === 0 ? (
-                    <p className="mt-6 text-gray-600">Aucun utilisateur à afficher.</p>
+                    // Si le chargement a échoué, le message d'erreur suffit
+                    !erreur && <p className="mt-6 text-gray-600">Aucun utilisateur à afficher.</p>
                 ) : (
                     <div className="mt-6 overflow-x-auto rounded-lg border border-slate-200">
                         <table className="w-full border-collapse text-left text-sm">
@@ -71,7 +82,7 @@ export default function UsersGestion() {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-200">
-                                {utilisateurs.map((personne) => {
+                                {utilisateursPage.map((personne) => {
                                     const estAdministrateurConnecte = personne.idUtilisateur === administrateur?.idUtilisateur;
                                     const adresse = [personne.adresse, personne.complementAdresse, personne.codePostal]
                                         .filter(Boolean)
@@ -110,6 +121,8 @@ export default function UsersGestion() {
                     </div>
                 )
             )}
+
+            <Pagination page={pageCourante} totalPages={totalPages} onChange={setPage} className="mt-6" />
         </section>
     );
 }

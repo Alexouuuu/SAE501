@@ -3,11 +3,13 @@ import { FaPlus } from "react-icons/fa";
 import { imagesApi, projetsApi } from "../../services/api";
 import { chargerImageProjet, LIBELLES_TYPE, typesDuProjet } from "../../services/projets";
 import SelectFiltre from "../../composants/SelectFiltre";
+import Pagination from "../../composants/pagination";
 import Alerte from "./composantsAdmin/Alerte";
 import FormulaireProjet from "./composantsAdmin/FormulaireProjet";
 import TableauProjets from "./composantsAdmin/TableauProjets";
 
 const RETOUR_VIDE = { erreur: "", message: "" };
+const PROJETS_PAR_PAGE = 10;
 
 // Ajoute à un projet renvoyé par le back le chemin de son image.
 const avecImage = async (projet) => ({ ...projet, ...(await chargerImageProjet(projet)) });
@@ -15,11 +17,12 @@ const avecImage = async (projet) => ({ ...projet, ...(await chargerImageProjet(p
 export default function ProjetsAdmin() {
     const [projets, setProjets] = useState([]);
     const [filtreType, setFiltreType] = useState("");
-    // null : formulaire fermé. { projet: null } : ajout. { projet } : modification.
+    
     const [edition, setEdition] = useState(null);
     const [chargement, setChargement] = useState(true);
     const [occupe, setOccupe] = useState(false);
     const [retour, setRetour] = useState(RETOUR_VIDE);
+    const [page, setPage] = useState(1);
 
     useEffect(() => {
         let ignore = false;
@@ -40,7 +43,7 @@ export default function ProjetsAdmin() {
         };
     }, []);
 
-    // Lance une action sur l'API et affiche son résultat. Renvoie true si elle a réussi.
+    // Lance une action sur l'API et affiche son résultat
     async function executer(action, messageSucces) {
         setOccupe(true);
         setRetour(RETOUR_VIDE);
@@ -56,7 +59,6 @@ export default function ProjetsAdmin() {
         }
     }
 
-    // Remplace un projet de la liste par sa version à jour, sans tout recharger.
     function mettreAJour(projetAJour) {
         setProjets((liste) => liste.map((projet) =>
             projet.idProjet === projetAJour.idProjet ? { ...projet, ...projetAJour } : projet
@@ -75,8 +77,13 @@ export default function ProjetsAdmin() {
             const enregistre = await avecImage(projet
                 ? await projetsApi.modifier(projet.idProjet, { ...donnees, idsIMG })
                 : await projetsApi.creer({ ...donnees, idsIMG }));
-            if (projet) mettreAJour(enregistre);
-            else setProjets((liste) => [...liste, enregistre]);
+            if (projet) {
+                mettreAJour(enregistre);
+            } else {
+                // Le nouveau projet est ajouté à la fin : on va sur la dernière page pour le voir
+                setProjets((liste) => [...liste, enregistre]);
+                setPage(Math.ceil((projets.length + 1) / PROJETS_PAR_PAGE));
+            }
         }, projet ? "Le projet a été modifié." : "Le projet a été ajouté en brouillon.");
 
         if (reussi) setEdition(null);
@@ -102,6 +109,10 @@ export default function ProjetsAdmin() {
     const projetsFiltres = filtreType
         ? projets.filter((projet) => typesDuProjet(projet).includes(filtreType))
         : projets;
+    const totalPages = Math.ceil(projetsFiltres.length / PROJETS_PAR_PAGE);
+
+    const pageCourante = Math.min(page, Math.max(totalPages, 1));
+    const projetsPage = projetsFiltres.slice((pageCourante - 1) * PROJETS_PAR_PAGE, pageCourante * PROJETS_PAR_PAGE);
     const pluriel = projets.length > 1 ? "s" : "";
 
     return (
@@ -138,7 +149,15 @@ export default function ProjetsAdmin() {
                 <p className="text-sm text-slate-600">
                     {projets.length} projet{pluriel} géré{pluriel}
                 </p>
-                <SelectFiltre label="Filtrer par catégorie" value={filtreType} onChange={setFiltreType} largeur="min-w-56">
+                <SelectFiltre
+                    label="Filtrer par catégorie"
+                    value={filtreType}
+                    onChange={(type) => {
+                        setFiltreType(type);
+                        setPage(1);
+                    }}
+                    largeur="min-w-56"
+                >
                     <option value="">Toutes les catégories</option>
                     {Object.entries(LIBELLES_TYPE).map(([type, libelle]) => (
                         <option key={type} value={type}>{libelle}</option>
@@ -152,13 +171,15 @@ export default function ProjetsAdmin() {
                 <p className="mt-5 text-slate-600">Aucun projet dans cette catégorie.</p>
             ) : (
                 <TableauProjets
-                    projets={projetsFiltres}
+                    projets={projetsPage}
                     occupe={occupe}
                     onModifier={ouvrirFormulaire}
                     onChangerStatut={changerStatut}
                     onSupprimer={supprimer}
                 />
             )}
+
+            <Pagination page={pageCourante} totalPages={totalPages} onChange={setPage} className="mt-6" />
         </section>
     );
 }
