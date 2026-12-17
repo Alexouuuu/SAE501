@@ -1,13 +1,18 @@
 package SAE501._PC.service;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import SAE501._PC.dto.CommentaireResponse;
 import SAE501._PC.entity.Commentaire;
+import SAE501._PC.entity.Utilisateur;
 import SAE501._PC.enums.StatutCommentaire;
 import SAE501._PC.repository.CommentaireRepo;
 import SAE501._PC.repository.EvenementRepo;
@@ -16,6 +21,8 @@ import SAE501._PC.repository.UtilisateurRepo;
 @Service 
 @Transactional 
 public class CommentaireService {
+    
+    private static final int Octets_max = 255;
     
     private final CommentaireRepo commentaireRepo;
     private final UtilisateurRepo utilisateurRepo;
@@ -38,14 +45,38 @@ public class CommentaireService {
     }
     
     @Transactional(readOnly = true)
-    public List<Commentaire> listerParEvenement(Long idEvenement) {
+    public List<CommentaireResponse> listerParEvenement(Long idEvenement) {
         if(idEvenement == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'identifiant ne peut etre nul.");
         }
         if(!evenementRepo.existsById(idEvenement)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'evenement avec cet identifiant n'existe pas.");
         }
-        return commentaireRepo.findByIdEvenementAndStatutCommentaireOrderByDateCreationDesc(idEvenement, StatutCommentaire.PUBLIE);
+        List<Commentaire> commentaires = commentaireRepo.findByIdEvenementAndStatutCommentaireOrderByDateCreationDesc(idEvenement, StatutCommentaire.PUBLIE);
+        // Tous les auteurs en une seule requête
+        List<Long> idsAuteur = commentaires.stream().map(Commentaire::getIdAuteur).distinct().toList();
+        Map<Long, Utilisateur> auteurs = utilisateurRepo.findAllById(idsAuteur).stream()
+            .collect(Collectors.toMap(Utilisateur::getIdUtilisateur, auteur -> auteur));
+
+        return commentaires.stream()
+            .map(commentaire -> new CommentaireResponse(
+                commentaire.getIdCommentaire(),
+                commentaire.getContenu(),
+                commentaire.getDateCreation(),
+                commentaire.getIdAuteur(),
+                nomPublic(auteurs.get(commentaire.getIdAuteur()))
+            ))
+            .toList();
+    }
+    
+    private String nomPublic(Utilisateur auteur) {
+        if (auteur == null || auteur.getPrenom() == null) {
+            return "Utilisateur";
+        }
+        String nom = auteur.getNom();
+        return nom == null || nom.isBlank()
+            ? auteur.getPrenom()
+            : auteur.getPrenom() + " " + nom.trim().substring(0, 1).toUpperCase() + ".";
     }
     
     public Commentaire creer(String contenu, Long idAuteur, Long idEvenement) {
@@ -110,6 +141,9 @@ public class CommentaireService {
     private void verifier(String contenu) {
         if (contenu == null || contenu.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le contenu ne peut etre vide.");
+        }
+        if (contenu.getBytes(StandardCharsets.UTF_8).length > Octets_max) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le commentaire est trop long.");
         }
     }
     

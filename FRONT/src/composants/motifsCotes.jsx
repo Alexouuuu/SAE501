@@ -2,7 +2,7 @@
 import patternGauche from "../images/svg/pattern-side-left.svg";
 import patternDroite from "../images/svg/pattern-side.svg";
 
-const ECHELLE = 1.3;
+const ECHELLE = 0.85;
 const TAILLE = `${720 * ECHELLE}px ${1020 * ECHELLE}px`;
 
 // Placement par défaut : la marge hors du max-w-7xl.
@@ -20,7 +20,7 @@ export function Motif({ cote, className = PLACEMENT_PAGE }) {
                 backgroundSize: TAILLE,
                 backgroundRepeat: "repeat-y",
                 backgroundPosition: gauche ? "left top" : "right top",
-                maskImage: `linear-gradient(to ${gauche ? "right" : "left"}, #000 55%, transparent)`,
+                maskImage: `linear-gradient(to ${gauche ? "right" : "left"}, #000 35%, transparent 80%)`,
             }}
         />
     );

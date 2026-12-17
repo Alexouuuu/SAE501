@@ -17,6 +17,9 @@ import { chargerProjets } from "../../../services/projets";
 // Nombre de projets montrés sur l'accueil (les autres sont sur la page Projets)
 const NB_PROJETS_ACCUEIL = 3;
 
+// Espace laissé au-dessus des actualités quand elles suivent le scroll (32 px = 2rem)
+const MARGE_HAUT_ACTUS = 32;
+
 const UN_JOUR = 24 * 60 * 60 * 1000;
 
 // Le back envoie un Instant
@@ -86,11 +89,15 @@ export default function ProjetsActualites() {
         const mm = gsap.matchMedia();
         mm.add("(min-width: 1024px)", () => {
             const colonne = colonneActusRef.current;
+            // useFadeInOnScroll décale la section vers le bas avant son apparition :
+            // on retire ce décalage, sinon il mange la marge du haut
+            const fondu = colonne.closest(".fadeInOnScroll");
+            const decalage = () => (fondu ? gsap.getProperty(fondu, "y") : 0);
             ScrollTrigger.create({
                 trigger: colonne,
-                start: "top top+=32",
+                start: () => `top-=${decalage()} top+=${MARGE_HAUT_ACTUS}`,
                 endTrigger: grilleRef.current,
-                end: () => `bottom top+=${32 + colonne.offsetHeight}`,
+                end: () => `bottom-=${decalage()} top+=${MARGE_HAUT_ACTUS + colonne.offsetHeight}`,
                 pin: true,
                 pinSpacing: false,
                 invalidateOnRefresh: true,

@@ -7,12 +7,16 @@ import SAE501._PC.enums.Role;
 import SAE501._PC.enums.TypeProjet;
 import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.Image;
+import SAE501._PC.service.CommentaireService;
 import SAE501._PC.service.ImageService;
+import SAE501._PC.repository.EvenementRepo;
+import SAE501._PC.entity.Evenement;
 import SAE501._PC.service.ProjetService;
 import SAE501._PC.service.UtilisateurService;
 import SAE501._PC.repository.ImageRepo;
 import SAE501._PC.repository.ProjetRepo;
 import SAE501._PC.repository.UtilisateurRepo;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
@@ -47,6 +51,12 @@ class ApplicationTests {
 
 	@Autowired
 	private UtilisateurService utilisateurService;
+
+	@Autowired
+	private CommentaireService commentaireService;
+
+	@Autowired
+	private EvenementRepo evenementRepo;
 
 	@Test
 	void contextLoads() {
@@ -162,6 +172,32 @@ class ApplicationTests {
 		assertEquals("77100", relue.getCodePostal());
 		assertEquals("Meaux", relue.getVille());
 		assertEquals(creee.getIdAdresse(), utilisateurService.trouver(idUtilisateur).getIdAdresse());
+	}
+
+	@Test
+	@Transactional
+	void commentaireEstVisibleApresValidationAvecLeNomAbregeDeLAuteur() {
+		Long idAuteur = utilisateurRepo.save(new Utilisateur(
+			"Paul", "Martin", null, null, "paul@test.fr", "motdepasse", Role.VISITEUR, null
+		)).getIdUtilisateur();
+		Instant debut = Instant.parse("2027-01-30T13:00:00Z");
+		Long idEvenement = evenementRepo.save(new Evenement(
+			"Atelier", "Atelier", debut, debut.plusSeconds(3600), null, "312", 30, 1L, null
+		)).getIdEvenement();
+
+		Long idCommentaire = commentaireService.creer("Super atelier", idAuteur, idEvenement).getIdCommentaire();
+		Assertions.assertTrue(commentaireService.listerParEvenement(idEvenement).isEmpty());
+
+		commentaireService.publier(idCommentaire);
+		var publies = commentaireService.listerParEvenement(idEvenement);
+		assertEquals(1, publies.size());
+		assertEquals("Paul M.", publies.get(0).auteur());
+		assertEquals("Super atelier", publies.get(0).contenu());
+
+		Assertions.assertThrows(
+			org.springframework.web.server.ResponseStatusException.class,
+			() -> commentaireService.creer("é".repeat(128), idAuteur, idEvenement)
+		);
 	}
 
 	private UtilisateurAdminRequest compte(String email, String adresse, String codePostal, String ville, Role role) {
