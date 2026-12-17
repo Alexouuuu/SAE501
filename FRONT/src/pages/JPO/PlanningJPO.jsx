@@ -5,11 +5,11 @@ import { Link } from "react-router-dom";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import "./JPO.css";
 import { Evenement } from "./evenements";
+import { useAuth } from "../../session/useAuth";
 
 import MotifsCotes from "../../composants/motifsCotes";
 
-// Valeurs provisoires
-const estConnecte = false;
+// Valeur provisoire
 const nbrInscrits = 0;
 
 // Regroupe les activités par créneau horaire, du plus tôt au plus tard
@@ -30,6 +30,10 @@ function grouperParCreneau(evenements) {
 }
 
 function EtatInscription() {
+    const { chargement, estConnecte } = useAuth();
+
+    if (chargement) return null;
+
     let message = "Connectez-vous pour vous inscrire aux activités.";
     if (estConnecte) {
         message = nbrInscrits === 0
@@ -41,7 +45,7 @@ function EtatInscription() {
         <div className="border-t border-white/25 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
             <p className="max-w-xs leading-7">{message}</p>
             <Link
-                to={estConnecte ? "/mon-espace" : "/auth"}
+                to={estConnecte ? "/mon-espace?onglet=jpo" : "/auth"}
                 className="mt-4 inline-flex min-h-11 items-center rounded-md bg-white px-5 font-semibold text-[#212684] transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
                 {estConnecte ? "Voir mes inscriptions" : "Se connecter"}
@@ -50,7 +54,7 @@ function EtatInscription() {
     );
 }
 
-// Une activité : la plaque de salle à gauche permet de la repérer sur place
+// la plaque de salle à gauche permet de la repérer sur place
 function Activite({ evenement }) {
     return (
         <li>
@@ -133,9 +137,9 @@ export default function JPOPlanning() {
                 </div>
             </header>
 
-            {/* flex-1 : la zone (et donc les motifs) va jusqu'au footer, même avec peu d'activités */}
+
             <div className="relative flex-1">
-                {/* motifs svg sur les côtés, hors du max-w-7xl */}
+
                 <MotifsCotes />
 
                 <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
@@ -162,7 +166,7 @@ export default function JPOPlanning() {
                             </ul>
                         </section>
                     ))}
-                    {/*rajouter une pagination*/}
+                    {/*rajouter une pagination ?*/}
                 </div>
             </div>
         </section>
