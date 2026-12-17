@@ -7,23 +7,10 @@ import ActiviteGalerie from "./JPOcomps/ActiviteGalerie";
 import ActiviteInscription from "./JPOcomps/ActiviteInscription";
 import ActiviteCommentaires from "./JPOcomps/ActiviteCommentaires";
 import { chargerActivite } from "../../services/activites";
+import { formaterDate, formaterHeure } from "./evenements";
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-
-const PARIS = { timeZone: "Europe/Paris" };
-
-// "Samedi 30 janvier 2027"
-function formaterDate(date) {
-    const texte = date.toLocaleDateString("fr-FR", { ...PARIS, weekday: "long", day: "numeric", month: "long", year: "numeric" });
-    return texte.charAt(0).toUpperCase() + texte.slice(1);
-}
-
-// "16 h" ou "16 h 30", comme dans le programme
-function formaterHeure(date) {
-    const [heures, minutes] = date.toLocaleTimeString("fr-FR", { ...PARIS, hour: "2-digit", minute: "2-digit" }).split(":");
-    return `${Number(heures)} h${minutes === "00" ? "" : ` ${minutes}`}`;
-}
 
 // capaciteMax à 0 ou absente : pas de limite (même règle que le back)
 function decrirePlaces({ capaciteMax, nbrInscripts }) {

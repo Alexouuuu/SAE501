@@ -1,5 +1,16 @@
-// Activités de la JPO, partagées par le programme et la page JPO
-// idEvenement, titre, debut, fin, description, salle, CapaciteMax, nbrInscrits
+// Fonctions partagées par le programme, la page JPO et le détail d'une activité
+
+const PARIS = { timeZone: "Europe/Paris" };
+
+export function formaterDate(date) {
+    const texte = date.toLocaleDateString("fr-FR", { ...PARIS, weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    return texte.charAt(0).toUpperCase() + texte.slice(1);
+}
+
+export function formaterHeure(date) {
+    const [heures, minutes] = date.toLocaleTimeString("fr-FR", { ...PARIS, hour: "2-digit", minute: "2-digit" }).split(":");
+    return `${Number(heures)}\u00a0h${minutes === "00" ? "" : `\u00a0${minutes}`}`;
+}
 
 // Fin de l'URL d'une activité : { idEvenement: 2, titre: "Démonstration des projets" } -> "2-demonstration-des-projets"
 // L'id reste devant car deux activités peuvent avoir le même titre (et Number.parseInt(slug) permet de le retrouver)
@@ -12,6 +23,3 @@ export function slugActivite({ idEvenement, titre }) {
         .replace(/^-|-$/g, "");
     return `${idEvenement}-${texte}`;
 }
-
-// Vide tant que les vraies activités ne sont pas chargées depuis le back
-export const Evenement = [];

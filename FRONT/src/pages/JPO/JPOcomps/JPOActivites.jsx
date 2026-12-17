@@ -1,17 +1,27 @@
 import { Link } from "react-router-dom";
 import { FaLocationArrow, FaRegCalendarAlt } from "react-icons/fa";
-import { Evenement, slugActivite } from "../evenements";
+import { formaterHeure, slugActivite } from "../evenements";
+import useActivites from "../useActivites";
+import Loading from "../../../composants/loading";
 import { Motif } from "../../../composants/motifsCotes";
 
 // Nombre d'activités mises en avant sur la page JPO
 const NB_APERCU = 3;
 
 export default function JPOActivites() {
-    const apercu = [...Evenement]
-        .sort((a, b) => a.debut - b.debut || a.fin - b.fin)
-        .slice(0, NB_APERCU);
-    const estVide = Evenement.length === 0;
-    const nbRestantes = Evenement.length - apercu.length;
+    const { activites, chargement, erreur } = useActivites();
+    const apercu = activites.slice(0, NB_APERCU);
+    const estVide = !chargement && !erreur && activites.length === 0;
+    const nbRestantes = activites.length - apercu.length;
+
+    let texte = "Consultez les horaires et les salles, puis inscrivez-vous aux activités qui vous intéressent.";
+    if (erreur) {
+        texte = "Le programme n’a pas pu être chargé. Merci de réessayer dans quelques instants.";
+    } else if (estVide) {
+        texte = "Le programme de la journée n’est pas encore publié. Les ateliers, démonstrations et visites seront annoncés ici très bientôt.";
+    } else if (!chargement) {
+        texte = `${activites.length} ${activites.length === 1 ? "activité est prévue" : "activités sont prévues"} pendant la journée. ${texte}`;
+    }
 
     return (
         <section className="relative bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
@@ -25,17 +35,7 @@ export default function JPOActivites() {
                     </h2>
                     <div aria-hidden="true" className="mt-3 h-1 w-16 rounded-full bg-[#2f2a85]" />
                     <p className="mt-5 max-w-md text-base leading-7 text-slate-600 sm:text-lg">
-                        {estVide ? (
-                            <>
-                                Le programme de la journée n’est pas encore publié.
-                                Les ateliers, démonstrations et visites seront annoncés ici très bientôt.
-                            </>
-                        ) : (
-                            <>
-                                {Evenement.length} {Evenement.length === 1 ? "activité est prévue" : "activités sont prévues"} pendant la journée.
-                                Consultez les horaires et les salles, puis inscrivez-vous à celles qui vous intéressent.
-                            </>
-                        )}
+                        {texte}
                     </p>
                     {/* si programme vide = envoie vers visite virtuelle, sinon le planniing */}
                     <Link
@@ -60,6 +60,7 @@ export default function JPOActivites() {
                 )}
 
                 <div className={estVide ? "hidden" : "md:order-1"}>
+                    {chargement && <Loading />}
                     <ul>
                         {apercu.map((evenement) => (
                             <li key={evenement.idEvenement} className="border-t border-[#2f2a85]/20 first:border-t-0">
@@ -68,7 +69,7 @@ export default function JPOActivites() {
                                     className="group grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f2a85] sm:grid-cols-[8rem_1fr]"
                                 >
                                     <span className="text-lg font-extrabold text-[#2f2a85] sm:text-xl">
-                                        {evenement.debut} h - {evenement.fin} h
+                                        {formaterHeure(evenement.debut)} – {formaterHeure(evenement.fin)}
                                     </span>
                                     <span>
                                         <span className="block text-xl font-bold leading-snug text-slate-900 group-hover:underline group-hover:underline-offset-4 sm:text-2xl">
@@ -96,7 +97,7 @@ export default function JPOActivites() {
                                 </span>
                             </span>
                             <span className="text-sm text-slate-600">
-                                {apercu.length} sur {Evenement.length} affichées
+                                {apercu.length} sur {activites.length} affichées
                             </span>
                         </Link>
                     )}

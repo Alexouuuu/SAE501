@@ -26,17 +26,19 @@ function choisirJpo(jpos) {
 export default function JpoProvider({ children }) {
     const [jpo, setJpo] = useState(null);
     const [chargement, setChargement] = useState(true);
+    const [erreur, setErreur] = useState(false);
 
     useEffect(() => {
         jposApi.lister()
             .then((jpos) => setJpo(choisirJpo(jpos)))
-            .catch(() => setJpo(null))
+            .catch(() => setErreur(true))
             .finally(() => setChargement(false));
     }, []);
 
     const valeur = {
         jpo, // { idJpo, titre, date, dateJpo, inscriptionPossible } ou null s'il n'y a aucune JPO
         chargement,
+        erreur, // true si le back n'a pas répondu (à ne pas confondre avec "aucune JPO")
         inscriptionsOuvertes: jpo?.inscriptionPossible === true,
     };
 
