@@ -10,12 +10,12 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 import { MdOutlineAdminPanelSettings } from "react-icons/md";
 import { HiMiniBars3BottomRight } from "react-icons/hi2";
 import { IoHome } from "react-icons/io5";
-import logo from "../images/mmi_logo_bleu.svg";
-import logoEiffel from "../images/logo_univ_eiffel_bleu.webp";
+import logo from "../../images/mmi_logo_bleu.svg";
+import logoEiffel from "../../images/logo_univ_eiffel_bleu.webp";
 
 // auth
-import { useAuth } from "../session/useAuth";
-import { useJpo } from "../session/useJpo";
+import { useAuth } from "../../session/useAuth";
+import { useJpo } from "../../session/useJpo";
 
 // Classes partagées
 const focusClassName = "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white";

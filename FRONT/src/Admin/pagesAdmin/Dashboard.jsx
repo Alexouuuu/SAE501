@@ -1,7 +1,7 @@
 // Dashboard admin
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
 
 import JPOGestion from "../CategoriesAdmin/JPOgestion";
 import UsersGestion from "../CategoriesAdmin/UsersGestion";

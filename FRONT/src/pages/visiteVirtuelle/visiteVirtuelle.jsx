@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { FaInfoCircle } from "react-icons/fa";
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
 
 // Aide IA
 // Pour ajouter une vue 360° : copier un bloc et reprendre les valeurs de l'URL Google Maps

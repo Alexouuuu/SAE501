@@ -1,6 +1,6 @@
 // Motifs svg décoratifs sur les côtés.
-import patternGauche from "../images/svg/pattern-side-left.svg";
-import patternDroite from "../images/svg/pattern-side.svg";
+import patternGauche from "../../images/svg/pattern-side-left.svg";
+import patternDroite from "../../images/svg/pattern-side.svg";
 
 const ECHELLE = 0.85;
 const TAILLE = `${720 * ECHELLE}px ${1020 * ECHELLE}px`;

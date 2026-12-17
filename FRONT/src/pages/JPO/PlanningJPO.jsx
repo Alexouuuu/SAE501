@@ -1,7 +1,7 @@
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
-import Loading from "../../composants/loading";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
+import Loading from "../../composants/animations/loading";
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -16,7 +16,7 @@ import { useAuth } from "../../session/useAuth";
 import { useJpo } from "../../session/useJpo";
 import { inscriptionsEvenementApi } from "../../services/api";
 
-import MotifsCotes from "../../composants/motifsCotes";
+import MotifsCotes from "../../composants/miseEnPage/motifsCotes";
 
 // Regroupe les activités (déjà triées) par créneau horaire
 function grouperParCreneau(evenements) {
@@ -188,12 +188,7 @@ export default function JPOPlanning() {
 
                 <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
                     {chargement && <Loading />}
-                    {erreur && (
-                        <p className="rounded-md bg-red-50 px-4 py-3 text-red-700" role="alert">
-                            Le programme n’a pas pu être chargé. Merci de réessayer dans quelques instants.
-                        </p>
-                    )}
-                    {!chargement && !erreur && creneaux.length === 0 && <ProgrammeVide />}
+                    {!chargement && creneaux.length === 0 && <ProgrammeVide />}
 
                     {creneaux.map((creneau) => (
                         <section

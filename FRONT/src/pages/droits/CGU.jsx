@@ -1,10 +1,10 @@
 // Conditions Générales d'Utilisation
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
 
-import LoremIpsum from "../../composants/loremIpsum";
-import Espacement from "../../composants/espacement"
+import LoremIpsum from "../../composants/miseEnPage/loremIpsum";
+import Espacement from "../../composants/miseEnPage/espacement"
 
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";

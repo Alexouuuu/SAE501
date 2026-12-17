@@ -5,12 +5,12 @@ import FAQ from "../accueil/pageAccueilComps/FAQ"
 import JPOancienne from "./JPOcomps/JPOancienne";
 import JPOexplications from "./JPOcomps/JPOexplications";
 
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import Espacement from "../../composants/espacement"
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import Espacement from "../../composants/miseEnPage/espacement"
 
-import SeparatorHaut from "../../composants/separatorhaut";
-import SeparatorBas from "../../composants/separatorbas";
+import SeparatorHaut from "../../composants/miseEnPage/separatorhaut";
+import SeparatorBas from "../../composants/miseEnPage/separatorbas";
 
 // gsap
 // idJPO
@@ -19,7 +19,7 @@ import SeparatorBas from "../../composants/separatorbas";
 // inscription possible
 
 import { useRef } from "react";
-import useFadeInOnScroll from "../../composants/useFadeInOnScroll";
+import useFadeInOnScroll from "../../composants/animations/useFadeInOnScroll";
 
 export default function JPO() {
 

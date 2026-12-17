@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import { utilisateursApi } from "../../services/api";
 import { useAuth } from "../../session/useAuth";
 
-import BarreRecherche from "../../composants/BarreRecherche";
-import Pagination from "../../composants/pagination";
+import BarreRecherche from "../../composants/listes/BarreRecherche";
+import Pagination from "../../composants/listes/pagination";
 import LigneUtilisateur from "./composantsAdmin/LigneUtilisateur";
 
 const UTILISATEURS_PAR_PAGE = 10;

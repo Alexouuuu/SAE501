@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
-import Loading from "../../composants/loading";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
+import Loading from "../../composants/animations/loading";
 
 import { HiArrowDownLeft } from "react-icons/hi2";
 import { FaRegFolderOpen } from "react-icons/fa";
 
-import Masonry from "../../composants/masonry";
+import Masonry from "../../composants/listes/masonry";
 
 import { chargerProjets, LIBELLES_TYPE } from "../../services/projets";
 
-import MotifsCotes from "../../composants/motifsCotes";
-import SelectFiltre from "../../composants/SelectFiltre";
-import Pagination from "../../composants/pagination";
+import MotifsCotes from "../../composants/miseEnPage/motifsCotes";
+import SelectFiltre from "../../composants/listes/SelectFiltre";
+import Pagination from "../../composants/listes/pagination";
 
 const PROJETS_PAR_PAGE = 10;
 

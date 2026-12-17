@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import { FaLocationArrow, FaRegCalendarAlt } from "react-icons/fa";
 import { formaterHeure, slugActivite } from "../evenements";
 import useActivites from "../useActivites";
-import Loading from "../../../composants/loading";
-import { Motif } from "../../../composants/motifsCotes";
+import Loading from "../../../composants/animations/loading";
+import { Motif } from "../../../composants/miseEnPage/motifsCotes";
 
 // Nombre d'activités mises en avant sur la page JPO
 const NB_APERCU = 3;

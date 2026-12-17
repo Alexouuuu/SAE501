@@ -14,7 +14,10 @@ export default function useActivites() {
         let ignore = false;
         chargerActivites(idJpo)
             .then((activites) => ({ activites, erreur: false }))
-            .catch(() => ({ activites: [], erreur: true }))
+            .catch((e) => {
+                console.error("Le programme de la JPO n’a pas pu être chargé :", e);
+                return { activites: [], erreur: true };
+            })
             .then((nouveau) => {
                 if (!ignore) setResultat(nouveau);
             });

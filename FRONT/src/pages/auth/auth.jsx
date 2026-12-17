@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
 import Connexion from "./AuthComp/Connexion";
 import Inscription from "./AuthComp/Inscription";
 import photoIUT from "../../images/IUT.webp";

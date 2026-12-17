@@ -1,5 +1,5 @@
 import { FaArrowUpRightFromSquare, FaCheck, FaLocationDot } from "react-icons/fa6";
-import { Motif } from "../../../composants/motifsCotes";
+import { Motif } from "../../../composants/miseEnPage/motifsCotes";
 
 // Seul le parcours proposé à Meaux est décrit
 const parcoursMeaux = {

@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
-import Espacement from "../../composants/espacement"
-import MapGoogle from "../../composants/mapGoogle";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
+import Espacement from "../../composants/miseEnPage/espacement"
+import MapGoogle from "../../composants/localisation/mapGoogle";
 import FAQ from "../accueil/pageAccueilComps/FAQ"
-import Transport from "../../composants/transport";
+import Transport from "../../composants/localisation/transport";
 
 import { MdAlternateEmail } from "react-icons/md";
 import { BsFillTelephoneFill } from "react-icons/bs";

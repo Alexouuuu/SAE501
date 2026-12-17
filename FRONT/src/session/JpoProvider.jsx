@@ -31,7 +31,10 @@ export default function JpoProvider({ children }) {
     useEffect(() => {
         jposApi.lister()
             .then((jpos) => setJpo(choisirJpo(jpos)))
-            .catch(() => setErreur(true))
+            .catch((e) => {
+                console.error("La JPO n’a pas pu être chargée :", e);
+                setErreur(true);
+            })
             .finally(() => setChargement(false));
     }, []);
 

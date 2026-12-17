@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./useAuth";
-import Loading from "../composants/loading";
+import Loading from "../composants/animations/loading";
 
 // vérifie si on est bien connecté
 

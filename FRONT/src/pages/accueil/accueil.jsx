@@ -9,15 +9,15 @@ import VisiteVirtuelleTeaser from "./pageAccueilComps/visitevirtuelleteaser";
 import VideoIUT from "./pageAccueilComps/videoIUT";
 
 // autres
-import TitreProps from "../../composants/titreProps";
-import Espacement from "../../composants/espacement"
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Espacement from "../../composants/miseEnPage/espacement"
 
-import SeparatorHaut from "../../composants/separatorhaut";
-import SeparatorBas from "../../composants/separatorbas";
+import SeparatorHaut from "../../composants/miseEnPage/separatorhaut";
+import SeparatorBas from "../../composants/miseEnPage/separatorbas";
 // gsap
 
 import { useRef } from "react";
-import useFadeInOnScroll from "../../composants/useFadeInOnScroll";
+import useFadeInOnScroll from "../../composants/animations/useFadeInOnScroll";
 
 export default function Accueil() {
     const accueilRef = useRef(null);

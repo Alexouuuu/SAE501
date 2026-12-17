@@ -5,7 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { FaYoutube } from "react-icons/fa6"; // https://www.youtube.com/@iutmlv6116
 import { AiFillInstagram } from "react-icons/ai"; // https://www.instagram.com/but_mmi_meaux?utm_source=ig_web_button_share_sheet&srtk=ZDNlZDc0MzIxNw==
 import { FaLinkedin } from "react-icons/fa";
-import MapGoogle from "../mapGoogle";
+import MapGoogle from "../localisation/mapGoogle";
 import logoBlanc from "../../images/mmi_logo_blanc.svg";
 
 import "./footer.css";

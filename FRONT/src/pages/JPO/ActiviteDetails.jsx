@@ -1,7 +1,7 @@
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
-import Loading from "../../composants/loading";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
+import Loading from "../../composants/animations/loading";
 
 import ActiviteGalerie from "./JPOcomps/ActiviteGalerie";
 import ActiviteInscription from "./JPOcomps/ActiviteInscription";

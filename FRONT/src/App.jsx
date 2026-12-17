@@ -1,10 +1,10 @@
 
 // import pages
-import Navbar from './composants/navbar'
+import Navbar from './composants/navigation/navbar'
 import Footer from './composants/footer/footer'
-import GoUpArrow from './composants/GoUpArrow'
-import OpenMenu from './composants/OpenMenu'
-import TransitionPage from './composants/TransitionPage'
+import GoUpArrow from './composants/navigation/GoUpArrow'
+import OpenMenu from './composants/navigation/OpenMenu'
+import TransitionPage from './composants/animations/TransitionPage'
 
 import NotFound from './pages/404/notfound'
 
