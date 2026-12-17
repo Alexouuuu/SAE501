@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaLocationArrow, FaRegCalendarAlt } from "react-icons/fa";
-import { Evenement } from "../evenements";
+import { Evenement, slugActivite } from "../evenements";
 import { Motif } from "../../../composants/motifsCotes";
 
 // Nombre d'activités mises en avant sur la page JPO
@@ -64,7 +64,7 @@ export default function JPOActivites() {
                         {apercu.map((evenement) => (
                             <li key={evenement.idEvenement} className="border-t border-[#2f2a85]/20 first:border-t-0">
                                 <Link
-                                    to={`/JPO/planning-jpo/${evenement.idEvenement}`}
+                                    to={`/JPO/planning-jpo/${slugActivite(evenement)}`}
                                     className="group grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f2a85] sm:grid-cols-[8rem_1fr]"
                                 >
                                     <span className="text-lg font-extrabold text-[#2f2a85] sm:text-xl">

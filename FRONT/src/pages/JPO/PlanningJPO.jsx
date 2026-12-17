@@ -4,7 +4,7 @@ import BannerHead from "../../composants/bannerHead";
 import { Link } from "react-router-dom";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import "./JPO.css";
-import { Evenement } from "./evenements";
+import { Evenement, slugActivite } from "./evenements";
 import { useAuth } from "../../session/useAuth";
 
 import MotifsCotes from "../../composants/motifsCotes";
@@ -59,7 +59,7 @@ function Activite({ evenement }) {
     return (
         <li>
             <Link
-                to={`/JPO/planning-jpo/${evenement.idEvenement}`}
+                to={`/JPO/planning-jpo/${slugActivite(evenement)}`}
                 className="group flex overflow-hidden rounded-md border border-[#212684]/20 bg-white transition-colors hover:border-[#212684] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3c3792]"
             >
                 <div className="relative isolate flex w-24 shrink-0 flex-col items-center justify-center bg-[#212684] py-5 text-white transition-colors group-hover:bg-[#3c3792] sm:w-36">

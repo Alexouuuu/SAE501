@@ -13,7 +13,7 @@ import VisiteVirtuelle from './pages/visiteVirtuelle/visiteVirtuelle';
 import VisiteGuidee from './pages/visite/visiteGuidee';
 import JPO from './pages/JPO/JPO';
 import PlanningJPO from './pages/JPO/PlanningJPO';
-import EvenementsInfos from './pages/JPO/evenementsInfos';
+import ActiviteDetails from './pages/JPO/ActiviteDetails';
 import Formation from './pages/formation/formation';
 import Projets from './pages/projets/Projets';
 import Actualites from './pages/actualités/Actualites';
@@ -88,7 +88,7 @@ function App() {
               <Route path="/MMI/visite-virtuelle" element={<VisiteVirtuelle />} />
               <Route path="/JPO/jpo-details" element={<JPO />} />
               <Route path="/JPO/planning-jpo" element={<PlanningJPO />} />
-              <Route path="/JPO/planning-jpo/:idEvenement" element={<EvenementsInfos />} />
+              <Route path="/JPO/planning-jpo/:slug" element={<ActiviteDetails />} />
 
               <Route path="/MMI/formation" element={<Formation />} />
               <Route path="/MMI/projets" element={<Projets />} />

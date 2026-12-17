@@ -1,7 +1,7 @@
 import TitreProps from "../../composants/titreProps";
 import Filarial from "../../composants/filArial";
 import BannerHead from "../../composants/bannerHead";
-export default function evenementsInfos() {
+export default function ActiviteDetails() {
     return (
         <section>
             <TitreProps titre={"Infos Evenements"}></TitreProps>
