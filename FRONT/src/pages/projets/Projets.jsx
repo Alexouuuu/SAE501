@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
+
 import TitreProps from "../../composants/titreProps";
 import Filarial from "../../composants/filArial";
 import BannerHead from "../../composants/bannerHead";
 import Loading from "../../composants/loading";
+
 import { HiArrowDownLeft } from "react-icons/hi2";
 import { FaRegFolderOpen } from "react-icons/fa";
 
