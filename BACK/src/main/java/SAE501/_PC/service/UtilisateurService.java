@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -13,6 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import SAE501._PC.enums.Genre;
 import SAE501._PC.enums.Role;
+import SAE501._PC.dto.UtilisateurAdminRequest;
 import SAE501._PC.dto.UtilisateurAdminResponse;
 import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.Utilisateur;
@@ -122,23 +124,48 @@ public class UtilisateurService {
             .collect(Collectors.toMap(Adresse::getIdAdresse, adresse -> adresse));
 
         return utilisateurs.stream()
-            .map(utilisateur -> {
-                Adresse adresse = adresses.get(utilisateur.getIdAdresse());
-                return new UtilisateurAdminResponse(
-                    utilisateur.getIdUtilisateur(),
-                    utilisateur.getPrenom(),
-                    utilisateur.getNom(),
-                    utilisateur.getDateNaissance(),
-                    utilisateur.getEmail(),
-                    utilisateur.getGenre(),
-                    adresse == null ? null : adresse.getAdresse(),
-                    adresse == null ? null : adresse.getComplementAdresse(),
-                    adresse == null ? null : adresse.getCodePostal(),
-                    adresse == null ? null : adresse.getVille(),
-                    utilisateur.getRole()
-                );
-            })
+            .map(utilisateur -> versReponseAdmin(utilisateur, adresses.get(utilisateur.getIdAdresse())))
             .toList();
+    }
+
+    // Tout est enregistré en une fois, si une valeur est refusée, rien n'est modifié (@Transactional)
+    public UtilisateurAdminResponse modifierParAdmin(Long idAdmin, Long idUtilisateur, UtilisateurAdminRequest donnees) {
+        if (donnees.role() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le role ne peut pas etre nul.");
+        }
+        Utilisateur utilisateur = trouver(idUtilisateur);
+        // Un admin qui se retire ses droits ne pourrait plus se les rendre
+        if (idAdmin.equals(idUtilisateur) && utilisateur.getRole() != donnees.role()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Vous ne pouvez pas modifier votre propre rôle.");
+        }
+
+        String email = donnees.email() == null ? null : donnees.email().trim();
+        modifierProfil(idUtilisateur, donnees.prenom(), donnees.nom(), donnees.genre(), donnees.dateNaissance(), email);
+        utilisateur.changerRole(donnees.role());
+
+        // Un compte sans adresse peut le rester
+        boolean adresseSaisie = Stream.of(donnees.adresse(), donnees.complementAdresse(), donnees.codePostal(), donnees.ville())
+            .anyMatch(valeur -> valeur != null && !valeur.isBlank());
+        if (adresseSaisie || utilisateur.getIdAdresse() != null) {
+            modifierAdresse(idUtilisateur, donnees.adresse(), donnees.complementAdresse(), donnees.codePostal(), donnees.ville());
+        }
+        return versReponseAdmin(utilisateur, trouverAdresse(idUtilisateur));
+    }
+
+    private UtilisateurAdminResponse versReponseAdmin(Utilisateur utilisateur, Adresse adresse) {
+        return new UtilisateurAdminResponse(
+            utilisateur.getIdUtilisateur(),
+            utilisateur.getPrenom(),
+            utilisateur.getNom(),
+            utilisateur.getDateNaissance(),
+            utilisateur.getEmail(),
+            utilisateur.getGenre(),
+            adresse == null ? null : adresse.getAdresse(),
+            adresse == null ? null : adresse.getComplementAdresse(),
+            adresse == null ? null : adresse.getCodePostal(),
+            adresse == null ? null : adresse.getVille(),
+            utilisateur.getRole()
+        );
     }
 
     public void supprimer(Long idUtilisateur) {

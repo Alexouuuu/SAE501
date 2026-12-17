@@ -1,19 +1,13 @@
 import { useEffect, useState } from "react";
-import { FaEdit, FaTrash } from "react-icons/fa";
 
 import { utilisateursApi } from "../../services/api";
 import { useAuth } from "../../session/useAuth";
 
 import BarreRecherche from "../../composants/BarreRecherche";
 import Pagination from "../../composants/pagination";
+import LigneUtilisateur from "./composantsAdmin/LigneUtilisateur";
 
 const UTILISATEURS_PAR_PAGE = 10;
-
-// Boutons d'action carrés : teinte légère au repos, couleur pleine au survol
-const boutonActionClassName =
-    "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40";
-
-const afficherValeur = (valeur) => valeur || "—";
 
 // Minuscules et sans accents : « helene » trouve « Hélène »
 const normaliser = (texte) => texte.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
@@ -29,7 +23,7 @@ function rechercher(utilisateurs, recherche) {
 
 export default function UsersGestion() {
     // Tableau des comptes
-    const { utilisateur: administrateur } = useAuth();
+    const { utilisateur: administrateur, setUtilisateur: setAdministrateur } = useAuth();
     const [utilisateurs, setUtilisateurs] = useState([]);
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState("");
@@ -58,6 +52,18 @@ export default function UsersGestion() {
             setErreur(e.message);
         } finally {
             setSuppressionEnCours(null);
+        }
+    }
+
+    // Remplace le compte dans la liste par la version enregistrée par le back
+    function mettreAJour(compte) {
+        setUtilisateurs((liste) => liste.map((element) =>
+            element.idUtilisateur === compte.idUtilisateur ? compte : element
+        ));
+        // L'admin a modifié son propre compte : on met aussi à jour la session
+        if (compte.idUtilisateur === administrateur?.idUtilisateur) {
+            const { nom, prenom, email, genre, dateNaissance } = compte;
+            setAdministrateur({ ...administrateur, nom, prenom, email, genre, dateNaissance });
         }
     }
 
@@ -118,53 +124,20 @@ export default function UsersGestion() {
                                     <th className="whitespace-nowrap px-4 py-3">Adresse</th>
                                     <th className="whitespace-nowrap px-4 py-3">Ville</th>
                                     <th className="whitespace-nowrap px-4 py-3">Type de compte</th>
-                                    <th className="whitespace-nowrap px-4 py-3">Action</th>
+                                    <th className="sticky right-0 whitespace-nowrap border-l border-slate-200 bg-slate-50 px-4 py-3">Action</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-200">
-                                {utilisateursPage.map((personne) => {
-                                    const estAdministrateurConnecte = personne.idUtilisateur === administrateur?.idUtilisateur;
-                                    const adresse = [personne.adresse, personne.complementAdresse, personne.codePostal]
-                                        .filter(Boolean)
-                                        .join(", ");
-
-                                    return (
-                                        <tr key={personne.idUtilisateur} className="align-middle text-slate-700">
-                                            <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">{personne.nom}</td>
-                                            <td className="whitespace-nowrap px-4 py-3">{personne.prenom}</td>
-                                            <td className="whitespace-nowrap px-4 py-3">{afficherValeur(personne.dateNaissance)}</td>
-                                            <td className="px-4 py-3">{personne.email}</td>
-                                            <td className="whitespace-nowrap px-4 py-3">{afficherValeur(personne.genre)}</td>
-                                            <td className="min-w-52 px-4 py-3">{adresse || "—"}</td>
-                                            <td className="whitespace-nowrap px-4 py-3">{afficherValeur(personne.ville)}</td>
-                                            <td className="whitespace-nowrap px-4 py-3">
-                                                {personne.role === "ADMIN" ? "Administrateur" : "Utilisateur"}
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                <div className="flex items-center gap-2">
-                                                    <button
-                                                        type="button"
-                                                        title="Modifier le compte"
-                                                        aria-label={`Modifier le compte de ${personne.prenom} ${personne.nom}`}
-                                                        className={`${boutonActionClassName} border-mmi-bleu/20 bg-mmi-bleu/5 text-mmi-bleu enabled:hover:border-mmi-bleu enabled:hover:bg-mmi-bleu enabled:hover:text-white focus-visible:outline-mmi-bleu`}
-                                                    >
-                                                        <FaEdit aria-hidden="true" className="h-4 w-4" />
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => supprimerUtilisateur(personne)}
-                                                        disabled={estAdministrateurConnecte || suppressionEnCours !== null}
-                                                        title={estAdministrateurConnecte ? "Vous ne pouvez pas supprimer votre propre compte." : "Supprimer le compte"}
-                                                        aria-label={`Supprimer le compte de ${personne.prenom} ${personne.nom}`}
-                                                        className={`${boutonActionClassName} border-red-200 bg-red-50 text-red-700 enabled:hover:border-red-700 enabled:hover:bg-red-700 enabled:hover:text-white focus-visible:outline-red-700`}
-                                                    >
-                                                        <FaTrash aria-hidden="true" className="h-4 w-4" />
-                                                    </button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
+                                {utilisateursPage.map((personne) => (
+                                    <LigneUtilisateur
+                                        key={personne.idUtilisateur}
+                                        personne={personne}
+                                        estMoi={personne.idUtilisateur === administrateur?.idUtilisateur}
+                                        suppressionBloquee={suppressionEnCours !== null}
+                                        onSupprimer={supprimerUtilisateur}
+                                        onModifie={mettreAJour}
+                                    />
+                                ))}
                             </tbody>
                         </table>
                     </div>

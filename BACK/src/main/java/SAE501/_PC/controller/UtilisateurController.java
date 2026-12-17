@@ -5,6 +5,7 @@ import SAE501._PC.dto.AdresseRequest;
 import SAE501._PC.dto.PasswordRequest;
 import SAE501._PC.dto.ProfilRequest;
 import SAE501._PC.dto.RoleRequest;
+import SAE501._PC.dto.UtilisateurAdminRequest;
 import SAE501._PC.dto.UtilisateurAdminResponse;
 import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.Utilisateur;
@@ -92,6 +93,17 @@ public class UtilisateurController {
     public Utilisateur trouver(@PathVariable Long idUtilisateur, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
         return utilisateurService.trouver(idUtilisateur);
+    }
+
+    @PutMapping("/admin/{idUtilisateur}")
+    public UtilisateurAdminResponse modifierParAdmin(
+        @PathVariable Long idUtilisateur,
+        @RequestBody UtilisateurAdminRequest donnees,
+        HttpServletRequest request
+    ) {
+        sessionAuth.exigerAdmin(request.getSession(false));
+        Long idAdmin = sessionAuth.utilisateurId(request.getSession(false));
+        return utilisateurService.modifierParAdmin(idAdmin, idUtilisateur, donnees);
     }
 
     @PatchMapping("/{idUtilisateur}/role")

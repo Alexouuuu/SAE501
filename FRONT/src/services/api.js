@@ -1,28 +1,3 @@
-
-// toutes les API passent par ici 
-// ça permet d'intercepter et reconvertir en json si possible
-
-// ex d'utilisation dans un fichier :
-
-// import { useEffect, useState } from "react";
-// import { projetsApi } from "../../services/api";
-
-// export default function Projets() {
-//     const [projets, setProjets] = useState([]);       // vide au départ
-//     const [chargement, setChargement] = useState(true);
-//     const [erreur, setErreur] = useState(null);
-
-//     useEffect(() => {
-//         projetsApi.listerPublies()
-//             .then((donnees) => setProjets(donnees))    // la réponse du back arrive ici
-//             .catch((e) => setErreur(e.message))        // message écrit dans le back
-//             .finally(() => setChargement(false));
-//     }, []); // [] = une seule fois, à l'affichage de la page
-
-//     const tousLesProjets = [...projetsExistants, ...projets];
-//     // ... reste du JSX, avec éventuellement {chargement && ...} et {erreur && ...}
-// }
-
 async function requete(chemin, { method = "GET", body } = {}) {
     const corpsFormulaire = typeof FormData !== "undefined" && body instanceof FormData;
     const reponse = await fetch(chemin, {
@@ -86,6 +61,8 @@ export const utilisateursApi = {
     listerTousAdmin: () => get("/api/utilisateurs/admin/tous"),
     listerParRole: (role) => get(`/api/utilisateurs/admin?role=${encodeURIComponent(role)}`),
     trouver: (idUtilisateur) => get(`/api/utilisateurs/admin/${idUtilisateur}`),
+    // donnees : { prenom, nom, dateNaissance, email, genre, adresse, complementAdresse, codePostal, ville, role }
+    modifierParAdmin: (idUtilisateur, donnees) => put(`/api/utilisateurs/admin/${idUtilisateur}`, donnees),
     supprimer: (idUtilisateur) => del(`/api/utilisateurs/admin/${idUtilisateur}`),
     changerRole: (idUtilisateur, role) => patch(`/api/utilisateurs/${idUtilisateur}/role`, { role }),
 };

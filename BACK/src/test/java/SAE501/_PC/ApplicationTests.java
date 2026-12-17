@@ -1,5 +1,8 @@
 package SAE501._PC;
 
+import SAE501._PC.dto.UtilisateurAdminRequest;
+import SAE501._PC.entity.Utilisateur;
+import SAE501._PC.enums.Genre;
 import SAE501._PC.enums.Role;
 import SAE501._PC.enums.TypeProjet;
 import SAE501._PC.entity.Adresse;
@@ -159,6 +162,53 @@ class ApplicationTests {
 		assertEquals("77100", relue.getCodePostal());
 		assertEquals("Meaux", relue.getVille());
 		assertEquals(creee.getIdAdresse(), utilisateurService.trouver(idUtilisateur).getIdAdresse());
+	}
+
+	private UtilisateurAdminRequest compte(String email, String adresse, String codePostal, String ville, Role role) {
+		return new UtilisateurAdminRequest(
+			"Hélène", "Lefèvre", LocalDate.of(2004, 11, 7), email, Genre.FEMME, adresse, null, codePostal, ville, role
+		);
+	}
+
+	@Test
+	@Transactional
+	void adminPeutModifierToutLeCompteDUnUtilisateur() {
+		Long idAdmin = utilisateurRepo.findByRoleOrderByNomAsc(Role.ADMIN).get(0).getIdUtilisateur();
+		Long id = utilisateurRepo.save(new Utilisateur(
+			"Paul", "Martin", null, null, "paul@test.fr", "motdepasse", Role.VISITEUR, null
+		)).getIdUtilisateur();
+
+		// Sans adresse : le compte reste sans adresse
+		var sansAdresse = utilisateurService.modifierParAdmin(idAdmin, id, compte(" helene@test.fr ", "", "", "", Role.VISITEUR));
+		assertEquals("helene@test.fr", sansAdresse.email());
+		assertEquals("Hélène", sansAdresse.prenom());
+		Assertions.assertNull(sansAdresse.ville());
+
+		var complet = utilisateurService.modifierParAdmin(idAdmin, id, compte("helene@test.fr", "1 rue A", "77100", "Meaux", Role.ADMIN));
+		assertEquals("Meaux", complet.ville());
+		assertEquals(Role.ADMIN, complet.role());
+		Assertions.assertTrue(utilisateurService.listerTousAdmin().contains(complet));
+	}
+
+	@Test
+	@Transactional
+	void modificationParAdminRefuseLesValeursInterdites() {
+		Utilisateur admin = utilisateurRepo.findByRoleOrderByNomAsc(Role.ADMIN).get(0);
+		Long idAdmin = admin.getIdUtilisateur();
+		Long id = utilisateurRepo.save(new Utilisateur(
+			"Paul", "Martin", null, null, "paul@test.fr", "motdepasse", Role.VISITEUR, null
+		)).getIdUtilisateur();
+		var erreur = org.springframework.web.server.ResponseStatusException.class;
+
+		// email déjà pris, code postal invalide, rôle absent, propre rôle
+		Assertions.assertThrows(erreur, () -> utilisateurService.modifierParAdmin(idAdmin, id,
+			compte(admin.getEmail(), "", "", "", Role.VISITEUR)));
+		Assertions.assertThrows(erreur, () -> utilisateurService.modifierParAdmin(idAdmin, id,
+			compte("paul@test.fr", "1 rue A", "771", "Meaux", Role.VISITEUR)));
+		Assertions.assertThrows(erreur, () -> utilisateurService.modifierParAdmin(idAdmin, id,
+			compte("paul@test.fr", "", "", "", null)));
+		Assertions.assertThrows(erreur, () -> utilisateurService.modifierParAdmin(idAdmin, idAdmin,
+			compte(admin.getEmail(), "", "", "", Role.VISITEUR)));
 	}
 
 }
