@@ -1,9 +1,9 @@
 // Cookies
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
 
-import Espacement from "../../composants/espacement"
+import Espacement from "../../composants/miseEnPage/espacement"
 
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
@@ -60,6 +60,7 @@ export default function Cookies() {
                         <Link
                             key={lien.id}
                             to={lien.lien}
+                            state={{ sansTransition: true }}
                             onClick={() => setActivePage(lien.lien)}
                             aria-current={activePage === lien.lien ? "page" : undefined}
                             className={`mb-2 block rounded px-3 py-2 hover:underline ${

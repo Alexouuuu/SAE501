@@ -1,3 +1,6 @@
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
 import img1 from "../../images/actualités/portes_ouvertes.webp";
 
 // les variables elles vont etre importées plus tard la c pour remplir
@@ -25,7 +28,9 @@ export default function ArticleDetails({idArticle, datePublication }){
 
     return(
         <section>
-            <TitreProps titre="Programme de la JPO" />
+            <TitreProps titre={titre} />
+            <BannerHead />
+            <Filarial titrePage={titre} parent={{ nom: "Actualités", url: "/MMI/actus" }} />
             <div>
 
                 <p>Article (placeholder)</p>

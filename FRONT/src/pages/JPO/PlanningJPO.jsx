@@ -1,37 +1,80 @@
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
+import Loading from "../../composants/animations/loading";
+
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaRegCalendarAlt } from "react-icons/fa";
+
 import "./JPO.css";
-import { Evenement } from "./evenements";
 
-import MotifsCotes from "../../composants/motifsCotes";
+import { formaterHeure, slugActivite } from "./evenements";
+import useActivites from "./useActivites";
 
-// Valeurs provisoires
-const estConnecte = false;
-const nbrInscrits = 0;
+import { useAuth } from "../../session/useAuth";
+import { useJpo } from "../../session/useJpo";
+import { inscriptionsEvenementApi } from "../../services/api";
 
-// Regroupe les activités par créneau horaire, du plus tôt au plus tard
+import MotifsCotes from "../../composants/miseEnPage/motifsCotes";
+
+// Regroupe les activités (déjà triées) par créneau horaire
 function grouperParCreneau(evenements) {
     const creneaux = new Map();
 
-    [...evenements]
-        .sort((a, b) => a.debut - b.debut || a.fin - b.fin)
-        .forEach((evenement) => {
-            const cle = `${evenement.debut}-${evenement.fin}`;
-            if (!creneaux.has(cle)) {
-                creneaux.set(cle, { cle, debut: evenement.debut, fin: evenement.fin, evenements: [] });
-            }
-            creneaux.get(cle).evenements.push(evenement);
-        });
+    evenements.forEach((evenement) => {
+        const cle = `${evenement.debut.getTime()}-${evenement.fin.getTime()}`;
+        if (!creneaux.has(cle)) {
+            creneaux.set(cle, { cle, debut: evenement.debut, fin: evenement.fin, evenements: [] });
+        }
+        creneaux.get(cle).evenements.push(evenement);
+    });
 
     return [...creneaux.values()];
 }
 
-function EtatInscription() {
+// capaciteMax à 0 ou absente : pas de limite (même règle que le back)
+function decrirePlaces({ capaciteMax, nbrInscripts }) {
+    if (!capaciteMax) return "Places illimitées";
+    const restantes = capaciteMax - nbrInscripts;
+    if (restantes <= 0) return "Complet";
+    if (nbrInscripts === 0) return `${capaciteMax} ${capaciteMax === 1 ? "place" : "places"} au maximum`;
+    return `${restantes} ${restantes === 1 ? "place restante" : "places restantes"} sur ${capaciteMax}`;
+}
+
+function tailleSalle(salle) {
+    if (salle.length <= 4) return "text-4xl sm:text-5xl";
+    if (salle.length <= 8) return "text-lg sm:text-2xl";
+    return "text-xs sm:text-lg";
+}
+
+function EtatInscription({ activites }) {
+    const { chargement, estConnecte } = useAuth();
+    const [inscriptions, setInscriptions] = useState(null); // null = pas encore chargées
+
+    useEffect(() => {
+        if (!estConnecte) return;
+        let ignore = false;
+        inscriptionsEvenementApi.mesInscriptions()
+            .then((liste) => {
+                if (!ignore) setInscriptions(liste.filter((inscription) => inscription.statutInscription !== "ANNULEE"));
+            })
+            .catch(() => {}); 
+        return () => {
+            ignore = true;
+        };
+    }, [estConnecte]);
+
+    if (chargement) return null;
+
     let message = "Connectez-vous pour vous inscrire aux activités.";
-    if (estConnecte) {
+    if (estConnecte && (!inscriptions || !activites)) {
+        message = "";
+    } else if (estConnecte) {
+        // Seulement celles de cette JPO
+        const nbrInscrits = inscriptions.filter(({ idEvenement }) =>
+            activites.some((activite) => activite.idEvenement === idEvenement)
+        ).length;
         message = nbrInscrits === 0
             ? "Vous n’êtes inscrit à aucune activité."
             : `Vous êtes inscrit à ${nbrInscrits} ${nbrInscrits === 1 ? "activité" : "activités"}.`;
@@ -39,9 +82,9 @@ function EtatInscription() {
 
     return (
         <div className="border-t border-white/25 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-            <p className="max-w-xs leading-7">{message}</p>
+            {message && <p className="max-w-xs leading-7">{message}</p>}
             <Link
-                to={estConnecte ? "/mon-espace" : "/auth"}
+                to={estConnecte ? "/mon-espace?onglet=jpo" : "/auth"}
                 className="mt-4 inline-flex min-h-11 items-center rounded-md bg-white px-5 font-semibold text-[#212684] transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
                 {estConnecte ? "Voir mes inscriptions" : "Se connecter"}
@@ -50,23 +93,23 @@ function EtatInscription() {
     );
 }
 
-// Une activité : la plaque de salle à gauche permet de la repérer sur place
+// la plaque de salle à gauche permet de la repérer sur place
 function Activite({ evenement }) {
     return (
         <li>
             <Link
-                to={`/JPO/planning-jpo/${evenement.idEvenement}`}
+                to={`/JPO/planning-jpo/${slugActivite(evenement)}`}
                 className="group flex overflow-hidden rounded-md border border-[#212684]/20 bg-white transition-colors hover:border-[#212684] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3c3792]"
             >
-                <div className="relative isolate flex w-24 shrink-0 flex-col items-center justify-center bg-[#212684] py-5 text-white transition-colors group-hover:bg-[#3c3792] sm:w-36">
+                <div className="relative isolate flex w-24 shrink-0 flex-col items-center justify-center bg-[#212684] px-2 py-5 text-center text-white transition-colors group-hover:bg-[#3c3792] sm:w-36">
                     <span aria-hidden="true" className="jpo-event-pattern absolute inset-0 -z-10 opacity-30" />
                     <span className="text-sm text-blue-100">Salle</span>
-                    <span className="text-4xl font-extrabold tracking-tight sm:text-5xl">{evenement.salle}</span>
+                    <span className={`max-w-full wrap-break-word font-extrabold tracking-tight ${tailleSalle(evenement.salle)}`}>{evenement.salle}</span>
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                     <div>
                         <h3 className="text-lg font-bold text-gray-900 sm:text-xl">{evenement.titre}</h3>
-                        <p className="mt-1 text-sm text-gray-600">{evenement.CapaciteMax} places au maximum</p>
+                        <p className="mt-1 text-sm text-gray-600">{decrirePlaces(evenement)}</p>
                     </div>
                     <span className="shrink-0 text-sm font-semibold text-[#212684] underline underline-offset-4 decoration-[#212684]/30 group-hover:decoration-[#212684]">
                         Voir l’activité
@@ -109,8 +152,13 @@ function ProgrammeVide() {
 }
 
 export default function JPOPlanning() {
-    // Présentation statique du programme JPO
-    const creneaux = grouperParCreneau(Evenement);
+    const { jpo } = useJpo();
+    const { activites, chargement, erreur } = useActivites();
+    const creneaux = grouperParCreneau(activites);
+
+    // Tant qu'aucune JPO n'est créée dans le back, on garde la date prévue
+    let date = chargement || erreur ? "\u00a0" : "30 JANVIER 2027";
+    if (jpo) date = jpo.dateJpo.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }).toUpperCase();
 
     return (
         <section className="flex min-h-screen flex-col">
@@ -126,20 +174,21 @@ export default function JPOPlanning() {
                             Université Gustave Eiffel, 17 rue Jablinot, 77100 Meaux
                         </p>
                         <p className="leading-7 text-blue-100">
-                            30 JANVIER 2027
+                            {date}
                         </p>
                     </div>
-                    <EtatInscription />
+                    <EtatInscription activites={chargement || erreur ? null : activites} />
                 </div>
             </header>
 
-            {/* flex-1 : la zone (et donc les motifs) va jusqu'au footer, même avec peu d'activités */}
+
             <div className="relative flex-1">
-                {/* motifs svg sur les côtés, hors du max-w-7xl */}
+
                 <MotifsCotes />
 
                 <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-                    {creneaux.length === 0 && <ProgrammeVide />}
+                    {chargement && <Loading />}
+                    {!chargement && creneaux.length === 0 && <ProgrammeVide />}
 
                     {creneaux.map((creneau) => (
                         <section
@@ -149,7 +198,7 @@ export default function JPOPlanning() {
                         >
                             <div>
                                 <h2 id={`creneau-${creneau.cle}`} className="text-2xl font-extrabold tracking-tight text-[#212684] sm:text-3xl">
-                                    {creneau.debut} h – {creneau.fin} h
+                                    {formaterHeure(creneau.debut)} – {formaterHeure(creneau.fin)}
                                 </h2>
                                 <p className="mt-1 text-gray-600">
                                     {creneau.evenements.length} {creneau.evenements.length === 1 ? "activité" : "activités"}
@@ -162,7 +211,7 @@ export default function JPOPlanning() {
                             </ul>
                         </section>
                     ))}
-                    {/*rajouter une pagination*/}
+                    {/*rajouter une pagination ?*/}
                 </div>
             </div>
         </section>

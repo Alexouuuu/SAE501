@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
-import { useAuth } from "../session/useAuth";
+import { useAuth } from "../../session/useAuth";
 
 const BLEU = "#3c3792";
 const VERT = "#00936e";
@@ -14,7 +14,6 @@ const ITEMS = [
     { label: "Visite virtuelle", href: "/MMI/visite-virtuelle", rotation: 6, hoverBg: VERT },
     { label: "La JPO", href: "/JPO/jpo-details", rotation: -6, hoverBg: BLEU },
     { label: "Actualités", href: "/MMI/actus", rotation: 6, hoverBg: VERT },
-    { label: "Projets", href: "/MMI/projets", rotation: 6, hoverBg: BLEU },
 ];
 
 const MON_ESPACE = { label: "Mon espace", href: "/mon-espace", rotation: 8, hoverBg: BLEU };

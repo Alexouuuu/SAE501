@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
-import Espacement from "../../composants/espacement"
-import MapGoogle from "../../composants/mapGoogle";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
+import Espacement from "../../composants/miseEnPage/espacement"
+import MapGoogle from "../../composants/localisation/mapGoogle";
 import FAQ from "../accueil/pageAccueilComps/FAQ"
-import Transport from "../../composants/transport";
+import Transport from "../../composants/localisation/transport";
 
 import { MdAlternateEmail } from "react-icons/md";
 import { BsFillTelephoneFill } from "react-icons/bs";
@@ -45,7 +45,7 @@ export default function Contact() {
                                 <MdAlternateEmail size={30} />
                             </div>
                             <h3 className="text-xl font-semibold">Email</h3>
-                            <p className="text-sm text-white mt-1">example.jpo@gmail.com</p>
+                            <p className="text-sm text-white mt-1">mmi.meaux.iut@listes.univ-eiffel.fr</p>
                         </div>
                         <div className="flex flex-col bg-[#00936e] rounded-md items-center justify-center p-6 text-center gap-3">
                             <div className="mb-2">

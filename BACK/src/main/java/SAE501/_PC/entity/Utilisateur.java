@@ -68,4 +68,5 @@ public class Utilisateur {
     public void modifierPassword(String password) { this.password = ENCODEUR.encode(password); }
     public void modifierIsInteresse(Boolean isInteresse) { this.isInteresse = Boolean.TRUE.equals(isInteresse); }
     public void changerRole(Role role) { this.role = role; }
+    public void definirIdAdresse(Long idAdresse) { this.idAdresse = idAdresse; }
 }

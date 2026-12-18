@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
 import Connexion from "./AuthComp/Connexion";
 import Inscription from "./AuthComp/Inscription";
 import photoIUT from "../../images/IUT.webp";
@@ -67,41 +67,43 @@ export default function Authentification() {
                         </div>
                     </aside>
 
-                    <div className="mx-auto w-full max-w-2xl p-6 sm:p-10 lg:py-20">
-                        <div
-                            role="tablist"
-                            aria-label="Choisir entre connexion et création de compte"
-                            className="flex flex-wrap gap-2 border-b border-gray-200 pb-5"
-                        >
-                            {ONGLETS.map((onglet) => {
-                                const actif = mode === onglet.id;
-                                return (
-                                    <button
-                                        key={onglet.id}
-                                        id={`onglet-${onglet.id}`}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={actif}
-                                        aria-controls="panneau-auth"
-                                        tabIndex={actif ? 0 : -1}
-                                        onClick={() => changerMode(onglet.id)}
-                                        className={`min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition ${actif
-                                            ? "bg-[#212684] text-white"
-                                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                                            }`}
-                                    >
-                                        {onglet.label}
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        <div id="panneau-auth" role="tabpanel" aria-labelledby={`onglet-${mode}`}>
-                            {isInscription ? (
-                                <Inscription />
-                            ) : (
-                                <Connexion onCreateAccount={() => changerMode("inscription")} />
-                            )}
+                    <div className="border-y-4 border-mmi-bleu">
+                        <div className="mx-auto w-full max-w-2xl p-6 sm:p-10 lg:py-20">
+                            <div
+                                role="tablist"
+                                aria-label="Choisir entre connexion et création de compte"
+                                className="flex flex-wrap gap-2 border-b border-gray-200 pb-5"
+                            >
+                                {ONGLETS.map((onglet) => {
+                                    const actif = mode === onglet.id;
+                                    return (
+                                        <button
+                                            key={onglet.id}
+                                            id={`onglet-${onglet.id}`}
+                                            type="button"
+                                            role="tab"
+                                            aria-selected={actif}
+                                            aria-controls="panneau-auth"
+                                            tabIndex={actif ? 0 : -1}
+                                            onClick={() => changerMode(onglet.id)}
+                                            className={`min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition ${actif
+                                                ? "bg-[#212684] text-white"
+                                                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                                                }`}
+                                        >
+                                            {onglet.label}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+    
+                            <div id="panneau-auth" role="tabpanel" aria-labelledby={`onglet-${mode}`}>
+                                {isInscription ? (
+                                    <Inscription />
+                                ) : (
+                                    <Connexion onCreateAccount={() => changerMode("inscription")} />
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>

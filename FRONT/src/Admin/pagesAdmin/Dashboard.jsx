@@ -1,7 +1,7 @@
 // Dashboard admin
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
 
 import JPOGestion from "../CategoriesAdmin/JPOgestion";
 import UsersGestion from "../CategoriesAdmin/UsersGestion";
@@ -9,9 +9,10 @@ import CommentsGestion from "../CategoriesAdmin/CommentsGestion";
 import Stats from "../CategoriesAdmin/Stats";
 import Actualites from "../CategoriesAdmin/Actualites";
 import Projets from "../CategoriesAdmin/ProjetsAdmin";
+import ContactGestion from "../CategoriesAdmin/ContactGestion";
 
 import { useState } from "react";
-import { FaCalendarAlt, FaChartBar, FaComments, FaLaptopCode, FaUsers } from "react-icons/fa";
+import { FaCalendarAlt, FaChartBar, FaComments, FaEnvelope, FaLaptopCode, FaUsers } from "react-icons/fa";
 import { MdArticle } from "react-icons/md";
 
 export default function DashBoardAdmin() {
@@ -23,6 +24,7 @@ export default function DashBoardAdmin() {
         { id: "stats", label: "Statistiques", Icon: FaChartBar },
         { id: "actualites", label: "Actualités", Icon: MdArticle },
         { id: "projets", label: "Projets", Icon: FaLaptopCode },
+        { id: "contact", label: "Contact", Icon: FaEnvelope },
     ];
 
     return(
@@ -79,6 +81,7 @@ export default function DashBoardAdmin() {
                             {section === "stats" && <Stats />}
                             {section === "actualites" && <Actualites />}
                             {section === "projets" && <Projets />}
+                            {section === "contact" && <ContactGestion />}
                         </div>
                     </div>
                 </div>

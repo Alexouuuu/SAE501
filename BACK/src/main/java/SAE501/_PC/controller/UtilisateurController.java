@@ -1,16 +1,20 @@
 package SAE501._PC.controller;
 
 import SAE501._PC.dto.InteresseRequest;
+import SAE501._PC.dto.AdresseRequest;
 import SAE501._PC.dto.PasswordRequest;
 import SAE501._PC.dto.ProfilRequest;
 import SAE501._PC.dto.RoleRequest;
+import SAE501._PC.dto.UtilisateurAdminRequest;
 import SAE501._PC.dto.UtilisateurAdminResponse;
+import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.Utilisateur;
 import SAE501._PC.enums.Role;
 import SAE501._PC.service.SessionAuth;
 import SAE501._PC.service.UtilisateurService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -38,6 +42,25 @@ public class UtilisateurController {
     public Utilisateur modifierProfil(@RequestBody ProfilRequest donnees, HttpServletRequest request) {
         Long idUtilisateur = sessionAuth.utilisateurId(request.getSession(false));
         return utilisateurService.modifierProfil(idUtilisateur, donnees.prenom(), donnees.nom(), donnees.genre(), donnees.dateNaissance(), donnees.email());
+    }
+
+    @GetMapping("/moi/adresse")
+    public ResponseEntity<Adresse> monAdresse(HttpServletRequest request) {
+        Long idUtilisateur = sessionAuth.utilisateurId(request.getSession(false));
+        Adresse adresse = utilisateurService.trouverAdresse(idUtilisateur);
+        return adresse == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(adresse);
+    }
+
+    @PutMapping("/moi/adresse")
+    public Adresse modifierAdresse(@RequestBody AdresseRequest donnees, HttpServletRequest request) {
+        Long idUtilisateur = sessionAuth.utilisateurId(request.getSession(false));
+        return utilisateurService.modifierAdresse(
+            idUtilisateur,
+            donnees.adresse(),
+            donnees.complementAdresse(),
+            donnees.codePostal(),
+            donnees.ville()
+        );
     }
 
     @PatchMapping("/moi/password")
@@ -70,6 +93,17 @@ public class UtilisateurController {
     public Utilisateur trouver(@PathVariable Long idUtilisateur, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
         return utilisateurService.trouver(idUtilisateur);
+    }
+
+    @PutMapping("/admin/{idUtilisateur}")
+    public UtilisateurAdminResponse modifierParAdmin(
+        @PathVariable Long idUtilisateur,
+        @RequestBody UtilisateurAdminRequest donnees,
+        HttpServletRequest request
+    ) {
+        sessionAuth.exigerAdmin(request.getSession(false));
+        Long idAdmin = sessionAuth.utilisateurId(request.getSession(false));
+        return utilisateurService.modifierParAdmin(idAdmin, idUtilisateur, donnees);
     }
 
     @PatchMapping("/{idUtilisateur}/role")

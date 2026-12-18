@@ -1,21 +1,21 @@
 // maxime derènes
 
-import { Link, NavLink, useLocation , useNavigate} from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 // icons
-import { FaTimes, FaUser, FaCheck, FaLock , FaSignOutAlt} from "react-icons/fa";
+import { FaTimes, FaUser, FaCheck, FaLock, FaSignOutAlt } from "react-icons/fa";
 import { useEffect, useRef, useState } from 'react';
 import { IoIosSchool } from "react-icons/io";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { MdOutlineAdminPanelSettings } from "react-icons/md";
 import { HiMiniBars3BottomRight } from "react-icons/hi2";
 import { IoHome } from "react-icons/io5";
-import logo from "../images/mmi_logo_bleu.svg";
-import logoEiffel from "../images/logo_univ_eiffel_bleu.webp";
+import logo from "../../images/mmi_logo_bleu.svg";
+import logoEiffel from "../../images/logo_univ_eiffel_bleu.webp";
 
 // auth
-import { useAuth } from "../session/useAuth";
-import { useJpo } from "../session/useJpo";
+import { useAuth } from "../../session/useAuth";
+import { useJpo } from "../../session/useJpo";
 
 // Classes partagées
 const focusClassName = "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white";
@@ -33,9 +33,11 @@ const MENUS = [
         nom: 'BUT MMI',
         pages: [
             { id: 1, nom: 'La formation', url: '/MMI/formation' },
-            { id: 2, nom: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
-            { id: 3, nom: 'Projets MMI', url: '/MMI/projets' },
-            { id: 4, nom: 'Actualités', url: '/MMI/actus' },
+            { id: 2, nom: 'Projets des MMI', url: '/MMI/projets' },
+            { id: 3, nom: 'Actualités', url: '/MMI/actus' },
+            { id: 4, nom: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
+            { id: 5, nom: 'Visite guidée', url: '/visite-guidee' },
+
         ],
     },
     {
@@ -49,7 +51,6 @@ const MENUS = [
 ];
 
 const Accueil = { nom: 'Accueil', url: '/' }
-const VisiteGuidee = { nom: 'Visite guidée', url: '/visite-guidee' }
 const Contact = { nom: 'Contact', url: '/contact' }
 const Admin = { nom: 'Admin', url: '/admin/dashboard' }
 const Compte = { nom: 'Mon espace', url: '/mon-espace' }
@@ -65,7 +66,7 @@ export default function Navbar() {
     const { pathname } = useLocation();
 
     // session
-    const { estConnecte, estAdmin , logout} = useAuth(); 
+    const { estConnecte, estAdmin, logout } = useAuth();
     const { chargement: chargementJpo, inscriptionsOuvertes } = useJpo();
     const navigate = useNavigate();
 
@@ -162,12 +163,6 @@ export default function Navbar() {
                         </NavLink>
                     </li>
 
-                    <li className="flex">
-                        <NavLink to={VisiteGuidee.url} className={classeLien} onClick={fermerMenus}>
-                            {VisiteGuidee.nom}
-                        </NavLink>
-                    </li>
-
                     {MENUS.map((menu) => {
                         const ouvert = openMenu === menu.id;
                         const contientPageActive = menu.pages.some((page) => pathname.startsWith(page.url));
@@ -237,9 +232,9 @@ export default function Navbar() {
                                     <RiArrowDropDownLine aria-hidden="true" className={`absolute right-3 text-2xl transition-transform duration-200 lg:static ${ouvert ? 'rotate-180' : ''}`} />
                                 </button>
 
-                                <ul id="compte-menu" className={`${ouvert ? 'block lg:visible lg:opacity-100' : 'hidden lg:block lg:invisible lg:opacity-0'} w-full bg-white transition-opacity lg:absolute lg:right-0 lg:top-full lg:z-20 lg:w-auto lg:min-w-52 lg:shadow-lg`} >
+                                <ul id="compte-menu" className={`${ouvert ? 'block lg:visible lg:opacity-100' : 'hidden lg:block lg:invisible lg:opacity-0'} w-full bg-white transition-opacity lg:absolute lg:right-0 lg:top-full lg:z-20 lg:min-w-max lg:shadow-lg`} >
                                     <li>
-                                        <NavLink to={Compte.url} onClick={fermerMenus} className={({isActive}) => `${sousItemClassName} ${isActive ? sousItemActifClassName : ''}`} >Mon Espace</NavLink>
+                                        <NavLink to={Compte.url} onClick={fermerMenus} className={({ isActive }) => `${sousItemClassName} ${isActive ? sousItemActifClassName : ''}`} >Mon Espace</NavLink>
                                     </li>
                                     <li>
                                         <button type="button" onClick={seDeconnecter} className={`${sousItemClassName} inline-flex w-full cursor-pointer items-center justify-center gap-2 text-red-700 hover:border-red-700 lg:justify-start`} >
@@ -251,7 +246,7 @@ export default function Navbar() {
                             </li>
                         );
                     })()}
-                    
+
                     {/* Pas connecté : accès à la connexion (le seul accès à /auth quand la JPO est fermée) */}
                     {IsConnected === false && (
                         <li className="flex">

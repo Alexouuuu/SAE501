@@ -1,6 +1,7 @@
 package SAE501._PC.controller;
 
 import SAE501._PC.dto.CommentaireRequest;
+import SAE501._PC.dto.CommentaireResponse;
 import SAE501._PC.entity.Commentaire;
 import SAE501._PC.service.CommentaireService;
 import SAE501._PC.service.SessionAuth;
@@ -22,7 +23,7 @@ public class CommentaireController {
     }
 
     @GetMapping("/evenement/{idEvenement}")
-    public List<Commentaire> listerParEvenement(@PathVariable Long idEvenement) {
+    public List<CommentaireResponse> listerParEvenement(@PathVariable Long idEvenement) {
         return commentaireService.listerParEvenement(idEvenement);
     }
 

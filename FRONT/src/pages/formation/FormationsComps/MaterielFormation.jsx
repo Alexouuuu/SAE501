@@ -1,5 +1,5 @@
 import img from "../../../images/formation/materiel.webp";
-import { Motif } from "../../../composants/motifsCotes";
+import { Motif } from "../../../composants/miseEnPage/motifsCotes";
 
 export default function MaterielFormation() {
     return (

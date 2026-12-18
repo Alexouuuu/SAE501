@@ -1,17 +1,35 @@
 import { useEffect, useState } from "react";
-import { FaTrash } from "react-icons/fa";
+
 import { utilisateursApi } from "../../services/api";
 import { useAuth } from "../../session/useAuth";
 
-const afficherValeur = (valeur) => valeur || "—";
+import BarreRecherche from "../../composants/listes/BarreRecherche";
+import Pagination from "../../composants/listes/pagination";
+import LigneUtilisateur from "./composantsAdmin/LigneUtilisateur";
+
+const UTILISATEURS_PAR_PAGE = 10;
+
+// Minuscules et sans accents : « helene » trouve « Hélène »
+const normaliser = (texte) => texte.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
+function rechercher(utilisateurs, recherche) {
+    const mots = normaliser(recherche).split(/\s+/).filter(Boolean);
+    if (mots.length === 0) return utilisateurs;
+    return utilisateurs.filter(({ nom, prenom, email }) => {
+        const texte = normaliser([nom, prenom, email].filter(Boolean).join(" "));
+        return mots.every((mot) => texte.includes(mot));
+    });
+}
 
 export default function UsersGestion() {
     // Tableau des comptes
-    const { utilisateur: administrateur } = useAuth();
+    const { utilisateur: administrateur, setUtilisateur: setAdministrateur } = useAuth();
     const [utilisateurs, setUtilisateurs] = useState([]);
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState("");
     const [suppressionEnCours, setSuppressionEnCours] = useState(null);
+    const [page, setPage] = useState(1);
+    const [recherche, setRecherche] = useState("");
 
     useEffect(() => {
         utilisateursApi.listerTousAdmin()
@@ -37,7 +55,27 @@ export default function UsersGestion() {
         }
     }
 
-    // il faudra créer une pagination
+    // Remplace le compte dans la liste par la version enregistrée par le back
+    function mettreAJour(compte) {
+        setUtilisateurs((liste) => liste.map((element) =>
+            element.idUtilisateur === compte.idUtilisateur ? compte : element
+        ));
+        // L'admin a modifié son propre compte : on met aussi à jour la session
+        if (compte.idUtilisateur === administrateur?.idUtilisateur) {
+            const { nom, prenom, email, genre, dateNaissance } = compte;
+            setAdministrateur({ ...administrateur, nom, prenom, email, genre, dateNaissance });
+        }
+    }
+
+    const utilisateursTrouves = rechercher(utilisateurs, recherche);
+    const pluriel = utilisateursTrouves.length > 1 ? "s" : "";
+    const totalPages = Math.ceil(utilisateursTrouves.length / UTILISATEURS_PAR_PAGE);
+    const pageCourante = Math.min(page, Math.max(totalPages, 1));
+    const utilisateursPage = utilisateursTrouves.slice(
+        (pageCourante - 1) * UTILISATEURS_PAR_PAGE,
+        pageCourante * UTILISATEURS_PAR_PAGE
+    );
+
     return (
         <section className="max-w-full">
             <h2 className="text-2xl font-bold text-gray-900">Gestion des utilisateurs</h2>
@@ -49,13 +87,32 @@ export default function UsersGestion() {
                 </p>
             )}
 
+            {utilisateurs.length > 0 && (
+                <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+                    <p className="text-sm text-slate-600" role="status">
+                        {utilisateursTrouves.length} compte{pluriel}{recherche.trim() && ` trouvé${pluriel}`}
+                    </p>
+                    <BarreRecherche
+                        label="Rechercher un compte"
+                        placeholder="Nom, prénom ou mail"
+                        value={recherche}
+                        onChange={(texte) => {
+                            setRecherche(texte);
+                            setPage(1);
+                        }}
+                    />
+                </div>
+            )}
+
             {chargement ? (
                 <p className="mt-6 text-gray-600" role="status">Chargement des utilisateurs…</p>
-            ) : !erreur && (
+            ) : (
                 utilisateurs.length === 0 ? (
-                    <p className="mt-6 text-gray-600">Aucun utilisateur à afficher.</p>
+                    !erreur && <p className="mt-6 text-gray-600">Aucun utilisateur à afficher.</p>
+                ) : utilisateursTrouves.length === 0 ? (
+                    <p className="mt-4 text-gray-600">Aucun compte ne correspond à « {recherche.trim()} ».</p>
                 ) : (
-                    <div className="mt-6 overflow-x-auto rounded-lg border border-slate-200">
+                    <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
                         <table className="w-full border-collapse text-left text-sm">
                             <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
                                 <tr>
@@ -67,49 +124,27 @@ export default function UsersGestion() {
                                     <th className="whitespace-nowrap px-4 py-3">Adresse</th>
                                     <th className="whitespace-nowrap px-4 py-3">Ville</th>
                                     <th className="whitespace-nowrap px-4 py-3">Type de compte</th>
-                                    <th className="whitespace-nowrap px-4 py-3">Action</th>
+                                    <th className="sticky right-0 whitespace-nowrap border-l border-slate-200 bg-slate-50 px-4 py-3">Action</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-200">
-                                {utilisateurs.map((personne) => {
-                                    const estAdministrateurConnecte = personne.idUtilisateur === administrateur?.idUtilisateur;
-                                    const adresse = [personne.adresse, personne.complementAdresse, personne.codePostal]
-                                        .filter(Boolean)
-                                        .join(", ");
-
-                                    return (
-                                        <tr key={personne.idUtilisateur} className="align-top text-slate-700">
-                                            <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">{personne.nom}</td>
-                                            <td className="whitespace-nowrap px-4 py-3">{personne.prenom}</td>
-                                            <td className="whitespace-nowrap px-4 py-3">{afficherValeur(personne.dateNaissance)}</td>
-                                            <td className="px-4 py-3">{personne.email}</td>
-                                            <td className="whitespace-nowrap px-4 py-3">{afficherValeur(personne.genre)}</td>
-                                            <td className="min-w-52 px-4 py-3">{adresse || "—"}</td>
-                                            <td className="whitespace-nowrap px-4 py-3">{afficherValeur(personne.ville)}</td>
-                                            <td className="whitespace-nowrap px-4 py-3">
-                                                {personne.role === "ADMIN" ? "Administrateur" : "Utilisateur"}
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => supprimerUtilisateur(personne)}
-                                                    disabled={estAdministrateurConnecte || suppressionEnCours !== null}
-                                                    title={estAdministrateurConnecte ? "Vous ne pouvez pas supprimer votre propre compte." : "Supprimer le compte"}
-                                                    aria-label={`Supprimer le compte de ${personne.prenom} ${personne.nom}`}
-                                                    className="inline-flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
-                                                >
-                                                    <FaTrash aria-hidden="true" />
-                                                    Supprimer
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
+                                {utilisateursPage.map((personne) => (
+                                    <LigneUtilisateur
+                                        key={personne.idUtilisateur}
+                                        personne={personne}
+                                        estMoi={personne.idUtilisateur === administrateur?.idUtilisateur}
+                                        suppressionBloquee={suppressionEnCours !== null}
+                                        onSupprimer={supprimerUtilisateur}
+                                        onModifie={mettreAJour}
+                                    />
+                                ))}
                             </tbody>
                         </table>
                     </div>
                 )
             )}
+
+            <Pagination page={pageCourante} totalPages={totalPages} onChange={setPage} className="mt-6" />
         </section>
     );
 }

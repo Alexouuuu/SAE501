@@ -1,5 +1,5 @@
-import SeparatorHaut from "../../../composants/separatorhaut";
-import SeparatorBas from "../../../composants/separatorbas";
+import SeparatorHaut from "../../../composants/miseEnPage/separatorhaut";
+import SeparatorBas from "../../../composants/miseEnPage/separatorbas";
 
 import { Link } from "react-router-dom";
 

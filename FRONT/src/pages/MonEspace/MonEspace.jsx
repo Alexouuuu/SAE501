@@ -1,21 +1,26 @@
-import TitreProps from "../../composants/titreProps"
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
+import TitreProps from "../../composants/miseEnPage/titreProps"
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
 
 import JPOInscriptionsList from "./MonEspaceComps/JPOInscriptionsList";
 import PlanningCreation from "./MonEspaceComps/PlanningCreation";
 import MesInformations from "./MonEspaceComps/MesInformations";
 
-import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { FaCalendarAlt, FaClipboardList, FaUserCog } from "react-icons/fa";
 
 export default function MonEspace() {
-    const [section, setSection] = useState("informations");
     const sections = [
         { id: "informations", label: "Mes informations", Icon: FaUserCog },
         { id: "planning", label: "Mon planning", Icon: FaCalendarAlt },
         { id: "jpo", label: "Mes inscriptions JPO", Icon: FaClipboardList },
     ];
+
+    // L'onglet est dans l'URL (/mon-espace?onglet=jpo) pour pouvoir y arriver directement par un lien
+    const [searchParams, setSearchParams] = useSearchParams();
+    const onglet = searchParams.get("onglet");
+    const section = sections.some(({ id }) => id === onglet) ? onglet : "informations";
+
     return (
         <section>
             <TitreProps titre={"Mon espace"} />
@@ -43,7 +48,7 @@ export default function MonEspace() {
                                         aria-selected={section === id}
                                         aria-controls={`${id}-panel`}
                                         tabIndex={section === id ? 0 : -1}
-                                        onClick={() => setSection(id)}
+                                        onClick={() => setSearchParams({ onglet: id }, { replace: true })}
                                         className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition-colors ${section === id
                                             ? "bg-[#212684]/10 text-[#212684]"
                                             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"

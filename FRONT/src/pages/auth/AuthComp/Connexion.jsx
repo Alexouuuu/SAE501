@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../../session/useAuth";
 import Champ from "./Champ";
 import MessageInfo from "./MessageInfo";
@@ -13,6 +13,8 @@ export default function Connexion({ onCreateAccount }) {
     const { erreurs, surSortie, surSaisie, validerTout } = useValidation();
     const { login } = useAuth();
     const navigate = useNavigate();
+    // Page demandée avant d'être renvoyé vers la connexion (voir RouteProtegee)
+    const depuis = useLocation().state?.depuis;
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -23,7 +25,8 @@ export default function Connexion({ onCreateAccount }) {
         const { email, password } = formulaire.elements;
         try {
             const utilisateur = await login(email.value, password.value);
-            navigate(utilisateur.role === "ADMIN" ? "/admin/dashboard" : "/");
+            const accueil = utilisateur.role === "ADMIN" ? "/admin/dashboard" : "/";
+            navigate(depuis ?? accueil, { replace: true });
         } catch (erreur) {
             setMessage(erreur.message); // pour gestion d'error
         }

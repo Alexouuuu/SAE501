@@ -34,7 +34,7 @@ export function Info({ label, valeur }) {
 // enregistrer/annuler en bas d'un formulaire
 export function Actions({ envoi, onAnnuler }) {
     return (
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap justify-end gap-3">
             <button type="submit" disabled={envoi} className={boutonPrincipal}>
                 {envoi ? "Enregistrement…" : "Enregistrer"}
             </button>

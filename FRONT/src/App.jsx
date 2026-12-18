@@ -1,10 +1,10 @@
 
 // import pages
-import Navbar from './composants/navbar'
+import Navbar from './composants/navigation/navbar'
 import Footer from './composants/footer/footer'
-import GoUpArrow from './composants/GoUpArrow'
-import OpenMenu from './composants/OpenMenu'
-import TransitionPage from './composants/TransitionPage'
+import GoUpArrow from './composants/navigation/GoUpArrow'
+import OpenMenu from './composants/navigation/OpenMenu'
+import TransitionPage from './composants/animations/TransitionPage'
 
 import NotFound from './pages/404/notfound'
 
@@ -13,7 +13,7 @@ import VisiteVirtuelle from './pages/visiteVirtuelle/visiteVirtuelle';
 import VisiteGuidee from './pages/visite/visiteGuidee';
 import JPO from './pages/JPO/JPO';
 import PlanningJPO from './pages/JPO/PlanningJPO';
-import EvenementsInfos from './pages/JPO/evenementsInfos';
+import ActiviteDetails from './pages/JPO/ActiviteDetails';
 import Formation from './pages/formation/formation';
 import Projets from './pages/projets/Projets';
 import Actualites from './pages/actualités/Actualites';
@@ -23,11 +23,14 @@ import MonEspace from './pages/MonEspace/MonEspace';
 import Authentification from './pages/auth/auth';
 
 import DashBoardAdmin from './Admin/pagesAdmin/Dashboard';
+import RouteProtegee from './session/RouteProtegee';
 
 import CGU from './pages/droits/CGU';
 import Cookies from './pages/droits/Cookies';
 import MentionsLegales from './pages/droits/MentionsLegales'
 import PolitiqueConfidentialite from './pages/droits/PolitiqueConfidentialite';
+
+import SondageJPO from './pages/Sondage/sondage'
 
 import Contact from './pages/contact/contact';
 import PlanDuSite from './pages/PlanDuSite/PlanDuSite';
@@ -85,7 +88,7 @@ function App() {
               <Route path="/MMI/visite-virtuelle" element={<VisiteVirtuelle />} />
               <Route path="/JPO/jpo-details" element={<JPO />} />
               <Route path="/JPO/planning-jpo" element={<PlanningJPO />} />
-              <Route path="/JPO/planning-jpo/:idEvenement" element={<EvenementsInfos />} />
+              <Route path="/JPO/planning-jpo/:slug" element={<ActiviteDetails />} />
 
               <Route path="/MMI/formation" element={<Formation />} />
               <Route path="/MMI/projets" element={<Projets />} />
@@ -93,15 +96,18 @@ function App() {
               <Route path="/MMI/actus" element={<Actualites />} />
               <Route path="/MMI/actus/:slug" element={<ArticleDetails />} />
 
-              <Route path="/mon-espace" element={<MonEspace />} />
+              {/*routeprotege empêche d'y accéder sans le token de connexion*/}
+              <Route path="/mon-espace" element={<RouteProtegee><MonEspace /></RouteProtegee>} />
               <Route path="/auth" element={<Authentification />} />
 
-              <Route path="/admin/dashboard" element={<DashBoardAdmin />} />
+              <Route path="/admin/dashboard" element={<RouteProtegee admin><DashBoardAdmin /></RouteProtegee>} />
 
               <Route path="/cgu" element={<CGU />} />
               <Route path="/cookies" element={<Cookies />} />
               <Route path="/mentions-legales" element={<MentionsLegales />} />
               <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
+
+              <Route path="/sondage" element={<SondageJPO />} />
 
               <Route path="/contact" element={<Contact />} />
               <Route path="/planDuSite" element={<PlanDuSite />} />

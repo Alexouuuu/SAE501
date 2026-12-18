@@ -5,7 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { FaYoutube } from "react-icons/fa6"; // https://www.youtube.com/@iutmlv6116
 import { AiFillInstagram } from "react-icons/ai"; // https://www.instagram.com/but_mmi_meaux?utm_source=ig_web_button_share_sheet&srtk=ZDNlZDc0MzIxNw==
 import { FaLinkedin } from "react-icons/fa";
-import MapGoogle from "../mapGoogle";
+import MapGoogle from "../localisation/mapGoogle";
 import logoBlanc from "../../images/mmi_logo_blanc.svg";
 
 import "./footer.css";
@@ -21,12 +21,14 @@ export default function Footer() {
 
     const liens = [
         { id: 1, name: 'Accueil', url: '/' },
-        { id: 6, name: 'Visite guidée', url: '/visite-guidee' },
         { id: 2, name: 'La formation', url: '/MMI/formation' },
-        { id: 3, name: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
-        { id: 4, name: 'Projets MMI', url: '/MMI/projets' },
-        { id: 5, name: 'Actualités', url: '/MMI/actus'},
-        
+        { id: 3, name: 'Projets MMI', url: '/MMI/projets' },
+        { id: 4, name: 'Actualités', url: '/MMI/actus' },
+        { id: 5, name: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
+        { id: 6, name: 'Visite guidée', url: '/visite-guidee' },
+
+
+
     ];
 
     const JPO = [
@@ -37,13 +39,15 @@ export default function Footer() {
     const liensPersos = [
     ];
 
+
+
+    if (estConnecte) {
+        liensPersos.push({ id: 1, name: 'Mon Espace', url: '/mon-espace' })
+    }
+
     // lien vers le dashboard seulement pour un admin connecté
     if (estAdmin) {
         liensPersos.push({ id: 2, name: 'Dashboard admin', url: '/admin/dashboard' });
-    }
-
-    if (estConnecte) {
-        liensPersos.push({ id: 1, name: 'Mon Espace', url: '/mon-espace'})
     }
 
     const liensdroits = [

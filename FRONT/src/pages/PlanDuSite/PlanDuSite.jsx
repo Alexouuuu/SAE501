@@ -1,15 +1,13 @@
 // sebastian chisiu
 
-import TitreProps from "../../composants/titreProps";
-import Filarial from "../../composants/filArial";
-import BannerHead from "../../composants/bannerHead";
+import TitreProps from "../../composants/miseEnPage/titreProps";
+import Filarial from "../../composants/navigation/filArial";
+import BannerHead from "../../composants/miseEnPage/bannerHead";
 
 import { Link } from "react-router-dom";
 import { useAuth } from "../../session/useAuth";
 import { useJpo } from "../../session/useJpo";
 
-// visible (optionnel) : le lien n'est affiché que si la condition est vraie,
-// comme dans la navbar et le footer (selon la connexion et l'état de la JPO)
 const planDuSiteData = [
     {
         id: 1,
@@ -18,11 +16,13 @@ const planDuSiteData = [
             titre: "Découverte",
             liens: [
                 { nom: "Accueil", route: "/" },
-                { nom: "Visite guidée", route: "/visite-guidee" },
+
                 { nom: "La Formation", route: "/MMI/formation" },
-                { nom: "Visite Virtuelle", route: "/MMI/visite-virtuelle" },
-                { nom: "Actualités", route: "/MMI/actus" },
                 { nom: "Projets MMI", route: "/MMI/projets" },
+                { nom: "Actualités", route: "/MMI/actus" },
+
+                { nom: "Visite guidée", route: "/visite-guidee" },
+                { nom: "Visite Virtuelle", route: "/MMI/visite-virtuelle" },
             ]
         }, {
             titre: "Évènements & Contact",

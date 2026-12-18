@@ -1,53 +1,25 @@
-// Activités de la JPO, partagées par le programme et la page JPO
-// idEvenement, titre, debut, fin, description, salle, CapaciteMax, nbrInscrits
+// Fonctions partagées par le programme, la page JPO et le détail d'une activité
 
-export const Evenement = [
-    {
-        idEvenement: 1,
-        titre: "Ouverture de la JPO",
-        debut: 13,
-        fin: 15,
-        salle: "312",
-        CapaciteMax: 30
-    },
-    {
-        idEvenement: 2,
-        titre: "Démonstration des projets",
-        debut: 16,
-        fin: 20,
-        salle: "B2",
-        CapaciteMax: 30
-    },
-    {
-        idEvenement: 3,
-        titre: "Ateliers MMI",
-        debut: 16,
-        fin: 20,
-        salle: "B3",
-        CapaciteMax: 30
-    },
-    {
-        idEvenement: 4,
-        titre: "Ouverture de la JPO",
-        debut: 14,
-        fin: 15,
-        salle: "312",
-        CapaciteMax: 30
-    },
-    {
-        idEvenement: 5,
-        titre: "Démonstration des projets",
-        debut: 16,
-        fin: 21,
-        salle: "B2",
-        CapaciteMax: 30
-    },
-    {
-        idEvenement: 6,
-        titre: "Ateliers MMI",
-        debut: 12,
-        fin: 20,
-        salle: "B3",
-        CapaciteMax: 30
-    },
-]
+const PARIS = { timeZone: "Europe/Paris" };
+
+export function formaterDate(date) {
+    const texte = date.toLocaleDateString("fr-FR", { ...PARIS, weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    return texte.charAt(0).toUpperCase() + texte.slice(1);
+}
+
+export function formaterHeure(date) {
+    const [heures, minutes] = date.toLocaleTimeString("fr-FR", { ...PARIS, hour: "2-digit", minute: "2-digit" }).split(":");
+    return `${Number(heures)}\u00a0h${minutes === "00" ? "" : `\u00a0${minutes}`}`;
+}
+
+// Fin de l'URL d'une activité : { idEvenement: 2, titre: "Démonstration des projets" } -> "2-demonstration-des-projets"
+// L'id reste devant car deux activités peuvent avoir le même titre (et Number.parseInt(slug) permet de le retrouver)
+export function slugActivite({ idEvenement, titre }) {
+    const texte = titre
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    return `${idEvenement}-${texte}`;
+}
