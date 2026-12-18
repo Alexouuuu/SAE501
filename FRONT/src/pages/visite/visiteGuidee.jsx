@@ -1,6 +1,7 @@
 import TitreProps from "../../composants/titreProps";
 import Filarial from "../../composants/filArial";
 import BannerHead from "../../composants/bannerHead";
+import PlanIUT from "./PlanIUT";
 
 export default function VisiteGuidee() {
     return (
@@ -8,6 +9,7 @@ export default function VisiteGuidee() {
             <TitreProps titre={"Visite Guidée"} />
             <BannerHead />
             <Filarial titrePage={"Visite Guidée"} />
+            <PlanIUT />
         </section>
     )
 }

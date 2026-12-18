@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 380 480" width="760" height="960">
+<rect x="-20" y="0" width="380" height="480" fill="#ffffff"/>
+<g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32,45 L12,345 L75,345" stroke-width="7"/>
+<path d="M100,345 L220,345 L220,312 L318,312 L318,182 L210,182 L200,30" stroke-width="7"/>
+<path d="M55,130 L70,130 L70,72 L198,68" stroke-width="5"/>
+<path d="M35,272 L280,272" stroke-width="5"/>
+<path d="M70,222 L105,222 L105,272" stroke-width="4"/>
+<path d="M215,190 L215,235" stroke-width="3.5"/>
+<path d="M268,185 L268,225" stroke-width="3.5"/>
+<path d="M20,110 L55,112 L52,186 L16,184 Z" stroke-width="3"/>
+<path d="M19.6,122 L54.5,124 M19,134 L54,136 M18.4,146 L53.5,148 M17.8,158 L53,160 M17.2,170 L52.5,172" stroke-width="2"/>
+</g>
+<text x="165" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" text-anchor="middle" fill="#1a1a1a">SOUS-SOL</text>
+</svg>

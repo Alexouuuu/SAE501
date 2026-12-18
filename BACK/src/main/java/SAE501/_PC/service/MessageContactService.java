@@ -48,7 +48,7 @@ public class MessageContactService {
         if (message == null || message.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le message ne peut etre vide.");
         }
-        if (sujet == null || message.isBlank()) {
+        if (sujet == null || sujet.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le sujet ne peut etre vide.");
         }
     }
