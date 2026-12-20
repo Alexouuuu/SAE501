@@ -130,12 +130,12 @@ export default function UsersGestion() {
                             <tbody className="divide-y divide-slate-200">
                                 {utilisateursPage.map((personne) => (
                                     <LigneUtilisateur
-                                        key={personne.idUtilisateur}
-                                        personne={personne}
-                                        estMoi={personne.idUtilisateur === administrateur?.idUtilisateur}
-                                        suppressionBloquee={suppressionEnCours !== null}
-                                        onSupprimer={supprimerUtilisateur}
-                                        onModifie={mettreAJour}
+                                        key={personne.idUtilisateur} // sert à React pour reconnaître chaque ligne
+                                        personne={personne} // sert à afficher les infos du compte
+                                        estMoi={personne.idUtilisateur === administrateur?.idUtilisateur} // sert à empêcher l'admin de supprimer son compte ou changer son rôle
+                                        suppressionBloquee={suppressionEnCours !== null} // sert à désactiver « Supprimer » pendant une suppression
+                                        onSupprimer={supprimerUtilisateur} // sert à supprimer le compte au clic
+                                        onModifie={mettreAJour} // sert à mettre à jour la liste après une modification
                                     />
                                 ))}
                             </tbody>

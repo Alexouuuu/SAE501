@@ -102,7 +102,7 @@ function Onglet({ actif, onClick, children }) {
       type="button"
       onClick={onClick}
       className={
-        "rounded-lg px-4 py-2 text-sm font-semibold " +
+        "cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold " +
         (actif ? "bg-[#212684] text-white" : "text-slate-600 hover:bg-slate-100")
       }
     >
@@ -139,7 +139,7 @@ function LigneInscrit({
           <button
             type="button"
             onClick={onConfirmer}
-            className="inline-flex items-center gap-1 rounded border border-green-300 px-3 py-1.5 text-sm font-semibold text-green-700"
+            className="cursor-pointer inline-flex items-center gap-1 rounded border border-green-300 px-3 py-1.5 text-sm font-semibold text-green-700"
           >
             <FaCheck /> Confirmer
           </button>
@@ -158,7 +158,7 @@ function LigneInscrit({
         <button
           type="button"
           onClick={onSupprimer}
-          className="inline-flex items-center gap-1 rounded border border-red-200 px-3 py-1.5 text-sm text-red-700"
+          className="cursor-pointer inline-flex items-center gap-1 rounded border border-red-200 px-3 py-1.5 text-sm text-red-700"
         >
           <FaTrash /> Supprimer
         </button>
@@ -541,7 +541,7 @@ export default function JPOGestion() {
         <button
           type="button"
           onClick={() => ouvrirFormulaireJpo()}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#212684] px-4 py-2.5 font-semibold text-white hover:bg-[#191d65]"
+          className="cursor-pointer inline-flex items-center gap-2 rounded-lg bg-[#212684] px-4 py-2.5 font-semibold text-white hover:bg-[#191d65]"
         >
           <FaPlus /> Nouvelle JPO
         </button>
@@ -567,7 +567,7 @@ export default function JPOGestion() {
             <button
               type="button"
               onClick={() => setFormJpo(null)}
-              className="text-sm font-semibold text-slate-600 hover:text-slate-900"
+              className="cursor-pointer text-sm font-semibold text-slate-600 hover:text-slate-900"
             >
               Fermer
             </button>
@@ -583,14 +583,14 @@ export default function JPOGestion() {
             <button
               type="submit"
               disabled={envoi}
-              className="rounded-lg bg-[#212684] px-5 py-2.5 font-semibold text-white disabled:opacity-60"
+              className="cursor-pointer disabled:cursor-not-allowed rounded-lg bg-[#212684] px-5 py-2.5 font-semibold text-white disabled:opacity-60"
             >
               {editionJpo ? "Enregistrer" : "Créer"}
             </button>
             <button
               type="button"
               onClick={() => setFormJpo(null)}
-              className="rounded-lg border border-slate-300 px-5 py-2.5"
+              className="cursor-pointer rounded-lg border border-slate-300 px-5 py-2.5"
             >
               Annuler
             </button>
@@ -618,7 +618,7 @@ export default function JPOGestion() {
                   type="button"
                   onClick={() => choisirJpo(jpo)}
                   className={
-                    "w-full rounded-xl border p-4 text-left transition " +
+                    "cursor-pointer w-full rounded-xl border p-4 text-left transition " +
                     (idJpo === jpo.idJpo
                       ? "border-[#212684] bg-[#212684]/5 shadow-sm"
                       : "border-slate-200 hover:border-slate-300")
@@ -669,7 +669,7 @@ export default function JPOGestion() {
                     disabled={envoi}
                     onClick={() => changerInscriptionJpo(jpoSelectionnee)}
                     className={
-                      "rounded-lg border px-3 py-2 text-sm font-semibold " +
+                      "cursor-pointer disabled:cursor-not-allowed rounded-lg border px-3 py-2 text-sm font-semibold " +
                       (jpoSelectionnee.inscriptionPossible
                         ? "border-amber-300 text-amber-800"
                         : "border-green-300 text-green-700")
@@ -680,14 +680,14 @@ export default function JPOGestion() {
                   <button
                     type="button"
                     onClick={() => ouvrirFormulaireJpo(jpoSelectionnee)}
-                    className="inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm"
+                    className="cursor-pointer inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm"
                   >
                     <FaEdit /> Modifier
                   </button>
                   <button
                     type="button"
                     onClick={() => supprimerJpo(jpoSelectionnee)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-sm text-red-700"
+                    className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-sm text-red-700"
                   >
                     <FaTrash /> Supprimer
                   </button>
@@ -702,7 +702,7 @@ export default function JPOGestion() {
                 <button
                   type="button"
                   onClick={() => ouvrirFormulaireActivite()}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#212684] px-3 py-2 text-sm font-semibold text-white"
+                  className="cursor-pointer inline-flex items-center gap-2 rounded-lg bg-[#212684] px-3 py-2 text-sm font-semibold text-white"
                 >
                   <FaPlus /> Ajouter
                 </button>
@@ -743,14 +743,14 @@ export default function JPOGestion() {
                     <button
                       type="submit"
                       disabled={envoi}
-                      className="rounded-lg bg-[#212684] px-5 py-2.5 font-semibold text-white disabled:opacity-60"
+                      className="cursor-pointer disabled:cursor-not-allowed rounded-lg bg-[#212684] px-5 py-2.5 font-semibold text-white disabled:opacity-60"
                     >
                       {editionEvenement ? "Enregistrer" : "Créer"}
                     </button>
                     <button
                       type="button"
                       onClick={() => setFormEvenement(null)}
-                      className="rounded-lg border px-5 py-2.5"
+                      className="cursor-pointer rounded-lg border px-5 py-2.5"
                     >
                       Annuler
                     </button>
@@ -788,21 +788,21 @@ export default function JPOGestion() {
                               setIdActivite(activite.idEvenement);
                               setOngletPresence("activite");
                             }}
-                            className="rounded border border-[#212684]/30 px-3 py-1.5 text-sm font-semibold text-[#212684]"
+                            className="cursor-pointer rounded border border-[#212684]/30 px-3 py-1.5 text-sm font-semibold text-[#212684]"
                           >
                             Inscriptions
                           </button>
                           <button
                             type="button"
                             onClick={() => ouvrirFormulaireActivite(activite)}
-                            className="inline-flex items-center gap-1 rounded border px-3 py-1.5 text-sm"
+                            className="cursor-pointer inline-flex items-center gap-1 rounded border px-3 py-1.5 text-sm"
                           >
                             <FaEdit /> Modifier
                           </button>
                           <button
                             type="button"
                             onClick={() => supprimerEvenement(activite)}
-                            className="inline-flex items-center gap-1 rounded border border-red-200 px-3 py-1.5 text-sm text-red-700"
+                            className="cursor-pointer inline-flex items-center gap-1 rounded border border-red-200 px-3 py-1.5 text-sm text-red-700"
                           >
                             <FaTrash /> Supprimer
                           </button>

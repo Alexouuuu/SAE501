@@ -85,12 +85,12 @@ export default function LigneUtilisateur({ personne, estMoi, suppressionBloquee,
         return (
             <tr className="align-middle text-slate-700">
                 <td className={`${celluleClassName} font-medium text-slate-900`}>{personne.nom}</td>
-                <td className={celluleClassName}>{personne.prenom}</td>
-                <td className={celluleClassName}>{personne.dateNaissance || "—"}</td>
-                <td className="px-4 py-3">{personne.email}</td>
-                <td className={celluleClassName}>{GENRES[personne.genre] ?? "—"}</td>
-                <td className="min-w-52 px-4 py-3">{adresse || "—"}</td>
-                <td className={celluleClassName}>{personne.ville || "—"}</td>
+                <td className={celluleClassName}>{personne.prenom || "..."} </td>
+                <td className={celluleClassName}>{personne.dateNaissance || "..."}</td>
+                <td className="px-4 py-3">{personne.email || "..."}</td>
+                <td className={celluleClassName}>{GENRES[personne.genre] ?? "..."}</td>
+                <td className="min-w-52 px-4 py-3">{adresse || "..."}</td>
+                <td className={celluleClassName}>{personne.ville || "..."}</td>
                 <td className={celluleClassName}>{ROLES[personne.role]}</td>
                 <td className={`${celluleActionClassName} bg-white`}>
                     <div className="flex items-center gap-2">
