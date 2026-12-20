@@ -36,7 +36,6 @@ export default function ResultatsSondage() {
         <>
             <Alerte type="erreur">{erreur}</Alerte>
             <label className="mt-4 block text-sm font-medium text-gray-700">
-                JPO
                 <select
                     value={idJpo}
                     onChange={(e) => setIdJpo(e.target.value)}
