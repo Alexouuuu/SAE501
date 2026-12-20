@@ -39,6 +39,9 @@ import java.util.stream.IntStream;
 public class SondageService {
 
     private static final Logger LOG = LoggerFactory.getLogger(SondageService.class);
+    // TEMPORAIRE (tests en local, sans mail) : autorise à répondre sans le jeton du mail.
+    // Passer à false pour n'accepter que les liens reçus par mail.
+    private static final boolean ACCES_SANS_JETON = true;
     // Heure d'envoi si la JPO n'a pas d'heure de fin.
     private static final LocalTime FIN_PAR_DEFAUT = LocalTime.of(18, 0);
 
@@ -87,24 +90,35 @@ public class SondageService {
     }
 
     public void enregistrer(String jeton, List<String> reponses) {
+        // TEMPORAIRE : réponse sans jeton (page /sondage ouverte directement), rattachée à aucune JPO.
+        if (ACCES_SANS_JETON && (jeton == null || jeton.isBlank())) {
+            reponseRepo.saveAll(construireReponses(null, reponses));
+            return;
+        }
         // Verrou : si le formulaire est envoyé deux fois en même temps, le 2e envoi attend puis est refusé.
-        InscriptionJPO inscription = inscriptionJpoRepo.verrouillerParJetonSondage(jeton).orElseThrow(this::lienInvalide);
+        InscriptionJPO inscription = inscriptionJpoRepo.verrouillerParJetonSondage(jeton == null ? "" : jeton)
+            .orElseThrow(this::lienInvalide);
         if (inscription.isSondageRepondu()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Vous avez déjà répondu à ce sondage.");
         }
+        reponseRepo.saveAll(construireReponses(inscription.getIdJpo(), reponses));
+        inscription.marquerSondageRepondu();
+    }
+
+    // Vérifie les réponses et les transforme en lignes à enregistrer.
+    private List<ReponseSondage> construireReponses(Long idJpo, List<String> reponses) {
         if (reponses == null || reponses.size() != QuestionsSondage.LISTE.size()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Merci de répondre à toutes les questions.");
         }
-        reponseRepo.saveAll(IntStream.range(0, QuestionsSondage.LISTE.size()).mapToObj(i -> {
+        return IntStream.range(0, QuestionsSondage.LISTE.size()).mapToObj(i -> {
             QuestionSondage question = QuestionsSondage.LISTE.get(i);
             String reponse = reponses.get(i);
             // Une réponse est une seule lettre : A pour le 1er choix, B pour le 2e...
             if (reponse == null || reponse.length() != 1 || reponse.charAt(0) < 'A' || reponse.charAt(0) - 'A' >= question.choix().size()) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Réponse invalide.");
             }
-            return new ReponseSondage(inscription.getIdJpo(), question.question(), reponse);
-        }).toList());
-        inscription.marquerSondageRepondu();
+            return new ReponseSondage(idJpo, question.question(), reponse);
+        }).toList();
     }
 
     // Toutes les 10 minutes : envoie le sondage des JPO du jour qui viennent de se terminer.

@@ -10,6 +10,10 @@ import QuestionSondage from "./QuestionSondage";
 import { sondageApi } from "../../services/api";
 import { RiMailSendLine } from "react-icons/ri";
 
+// TEMPORAIRE (tests en local, sans mail) : la page /sondage s'ouvre aussi sans jeton.
+// Passer à false pour n'accepter que les liens reçus par mail (le back a le même réglage).
+const ACCES_SANS_JETON = true;
+
 export default function Sondage() {
     // Le lien du mail ressemble à /sondage?jeton=... : le jeton prouve que la personne était inscrite à la JPO.
     const [parametres] = useSearchParams();
@@ -18,14 +22,16 @@ export default function Sondage() {
     const [questions, setQuestions] = useState([]);
     const [reponses, setReponses] = useState({});
     // "chargement" | "invalide" | "ouvert" | "envoye"
-    const [etat, setEtat] = useState(jeton ? "chargement" : "invalide");
+    const [etat, setEtat] = useState(jeton || ACCES_SANS_JETON ? "chargement" : "invalide");
     const [envoi, setEnvoi] = useState(false);
     const [erreur, setErreur] = useState("");
 
     useEffect(() => {
-        if (!jeton) return;
+        if (!jeton && !ACCES_SANS_JETON) return;
         let ignore = false;
-        Promise.all([sondageApi.lien(jeton), sondageApi.questions()])
+        // Sans jeton (mode temporaire), on saute la vérification du lien.
+        const verification = jeton ? sondageApi.lien(jeton) : Promise.resolve({ dejaRepondu: false });
+        Promise.all([verification, sondageApi.questions()])
             .then(([lien, listeQuestions]) => {
                 if (ignore) return;
                 setQuestions(listeQuestions);
