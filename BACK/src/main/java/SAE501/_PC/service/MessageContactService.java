@@ -30,9 +30,10 @@ public class MessageContactService {
         return messageContactRepo.findById(idMessage).orElseThrow(() -> introuvable());
     }
     
-    public boolean lire(Long idMessage) {
+    public MessageContact lire(Long idMessage) {
         MessageContact messageContact = trouver(idMessage);
-        return messageContact.lire();
+        messageContact.lire();
+        return messageContactRepo.save(messageContact);
     }
     
     private void verifier(String nom, String prenom, String email,String sujet, String message) {
