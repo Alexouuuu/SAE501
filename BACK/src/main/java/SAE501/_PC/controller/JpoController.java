@@ -34,14 +34,15 @@ public class JpoController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public JPO creer(@RequestBody JpoRequest donnees, HttpServletRequest request) {
+        // Seul un admin peut créer une JPO.
         sessionAuth.exigerAdmin(request.getSession(false));
-        return jpoService.creerJpo(donnees.titre(), donnees.date());
+        return jpoService.creerJpo(donnees.titre(), donnees.date(), donnees.heureDebut(), donnees.heureFin(), donnees.lieu());
     }
 
     @PutMapping("/{idJpo}")
     public JPO modifier(@PathVariable Long idJpo, @RequestBody JpoRequest donnees, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
-        return jpoService.modifier(idJpo, donnees.titre(), donnees.date());
+        return jpoService.modifier(idJpo, donnees.titre(), donnees.date(), donnees.heureDebut(), donnees.heureFin(), donnees.lieu());
     }
 
     @PatchMapping("/{idJpo}/ouvrir")
@@ -54,5 +55,12 @@ public class JpoController {
     public JPO fermerInscription(@PathVariable Long idJpo, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
         return jpoService.fermerInscription(idJpo);
+    }
+
+    @DeleteMapping("/{idJpo}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Long idJpo, HttpServletRequest request) {
+        sessionAuth.exigerAdmin(request.getSession(false));
+        jpoService.supprimer(idJpo);
     }
 }

@@ -15,6 +15,8 @@ import SAE501._PC.enums.StatutInscription;
 import SAE501._PC.repository.EvenementRepo;
 import SAE501._PC.repository.InscriptionEvenementRepo;
 import SAE501._PC.repository.UtilisateurRepo;
+import SAE501._PC.repository.JpoRepo;
+import SAE501._PC.repository.InscriptionJpoRepo;
 
 @Service 
 @Transactional 
@@ -23,11 +25,21 @@ public class InscriptionEvenementService {
     private final InscriptionEvenementRepo inscriptionEvenementRepo;
     private final EvenementRepo evenementRepo;
     private final UtilisateurRepo utilisateurRepo;
+    private final JpoRepo jpoRepo;
+    private final InscriptionJpoRepo inscriptionJpoRepo;
     
-    public InscriptionEvenementService(InscriptionEvenementRepo inscriptionEvenementRepo, EvenementRepo evenementRepo, UtilisateurRepo utilisateurRepo) {
+    public InscriptionEvenementService(
+        InscriptionEvenementRepo inscriptionEvenementRepo,
+        EvenementRepo evenementRepo,
+        UtilisateurRepo utilisateurRepo,
+        JpoRepo jpoRepo,
+        InscriptionJpoRepo inscriptionJpoRepo
+    ) {
         this.inscriptionEvenementRepo = inscriptionEvenementRepo;
         this.evenementRepo = evenementRepo;
         this.utilisateurRepo = utilisateurRepo;
+        this.jpoRepo = jpoRepo;
+        this.inscriptionJpoRepo = inscriptionJpoRepo;
     }
     
     @Transactional(readOnly = true)
@@ -52,18 +64,31 @@ public class InscriptionEvenementService {
     }
     
     public InscriptionEvenement inscrire(Long idUtilisateur, Long idEvenement) {
-        Evenement evenement = evenementRepo.findById(idEvenement).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "L'Evenement n'existe pas."));
+        Evenement evenement = evenementRepo.findById(idEvenement).orElseThrow(() ->
+            new ResponseStatusException(HttpStatus.NOT_FOUND, "L'Evenement n'existe pas.")
+        );
         if(!utilisateurRepo.existsById(idUtilisateur)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'Utilisateur n'existe pas.");
+        }
+        // On empêche l'inscription à une activité sans inscription active à la JPO.
+        if (!inscriptionJpoRepo.existsByIdUtilisateurAndIdJpoAndStatutInscriptionNot(
+                idUtilisateur, evenement.getIdJpo(), StatutInscription.ANNULEE)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Inscrivez-vous d'abord à la JPO.");
         }
         if(evenement.getDebut().isBefore(Instant.now())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'evenement est déjà passé.");
         }
         Integer capacite = evenement.getCapaciteMax();
-        if(capacite != null && capacite > 0 && evenement.getNbrInscripts() >= capacite) { // 0 = capacité inconnue = pas de limite
+        if(capacite != null
+            && capacite > 0
+            && evenement.getNbrInscripts() >= capacite) { // 0 = pas de limite
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'evenement est complet.");
         }
-        if(inscriptionEvenementRepo.existsByIdUtilisateurAndIdEvenementAndStatutInscriptionNot(idUtilisateur, idEvenement, StatutInscription.ANNULEE)){
+        if(inscriptionEvenementRepo.existsByIdUtilisateurAndIdEvenementAndStatutInscriptionNot(
+            idUtilisateur,
+            idEvenement,
+            StatutInscription.ANNULEE
+        )) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'utilisateur est déjà inscrit.");
         }
         return inscriptionEvenementRepo.save(new InscriptionEvenement(idUtilisateur, idEvenement));
@@ -81,7 +106,10 @@ public class InscriptionEvenementService {
     public InscriptionEvenement annuler(Long idInscription, Long idUtilisateur, boolean estAdmin) {
         InscriptionEvenement inscriptionEvenement = trouver(idInscription);
         if(!estAdmin && !inscriptionEvenement.getIdUtilisateur().equals(idUtilisateur)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Vous n'etes pas administrateur ni l'utilisateur concerné.");
+            throw new ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "Vous n'etes pas administrateur ni l'utilisateur concerné."
+            );
         }
         if(inscriptionEvenement.getStatutInscription() == StatutInscription.ANNULEE) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'inscription a déjà été annulée.");
@@ -94,7 +122,10 @@ public class InscriptionEvenementService {
     public InscriptionEvenement modifierPresence(Long idInscription, Boolean present) {
         InscriptionEvenement inscriptionEvenement = trouver(idInscription);
         if (inscriptionEvenement.getStatutInscription() == StatutInscription.ANNULEE) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Impossible de noter la présence d'une inscription annulée.");
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Impossible de noter la présence d'une inscription annulée."
+            );
         }
         inscriptionEvenement.modifierPresence(present);
         return inscriptionEvenementRepo.save(inscriptionEvenement);

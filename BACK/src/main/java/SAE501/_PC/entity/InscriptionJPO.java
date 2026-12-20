@@ -3,6 +3,7 @@ package SAE501._PC.entity;
 import SAE501._PC.enums.StatutInscription;
 import java.time.Instant;
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 public class InscriptionJPO {
@@ -14,6 +15,9 @@ public class InscriptionJPO {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private StatutInscription statutInscription = StatutInscription.EN_ATTENTE;
+    // Permet à l'admin de faire l'appel pour cette JPO.
+    @Column(nullable = false)
+    private Boolean present = false;
     // Une inscription concerne un seul utilisateur (1..1) ; un utilisateur peut avoir plusieurs inscriptions (1..*)
     @Column(nullable = false)
     private Long idUtilisateur;
@@ -32,9 +36,12 @@ public class InscriptionJPO {
     public Long getIdInscriptionJpo() { return this.idInscriptionJpo; }
     public Instant getDateInscription() { return this.dateInscription; }
     public StatutInscription getStatutInscription() { return this.statutInscription; }
+    @JsonProperty("present")
+    public Boolean isPresent() { return this.present; }
     public Long getIdUtilisateur() { return this.idUtilisateur; }
     public Long getIdJpo() { return this.idJpo; }
 
     public void confirmer() { this.statutInscription = StatutInscription.CONFIRMEE; }
     public void annuler() { this.statutInscription = StatutInscription.ANNULEE; }
+    public void modifierPresence(Boolean present) { this.present = Boolean.TRUE.equals(present); }
 }

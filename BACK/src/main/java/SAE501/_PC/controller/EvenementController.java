@@ -56,4 +56,12 @@ public class EvenementController {
         sessionAuth.exigerAdmin(request.getSession(false));
         return evenementService.reprogrammer(idEvenement, donnees.debut(), donnees.fin());
     }
+
+    @DeleteMapping("/{idEvenement}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Long idEvenement, HttpServletRequest request) {
+        // L'admin peut supprimer une activité et ses inscriptions.
+        sessionAuth.exigerAdmin(request.getSession(false));
+        evenementService.supprimer(idEvenement);
+    }
 }

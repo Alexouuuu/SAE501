@@ -1,6 +1,7 @@
 package SAE501._PC.controller;
 
 import SAE501._PC.entity.InscriptionJPO;
+import SAE501._PC.dto.PresenceRequest;
 import SAE501._PC.service.InscriptionJpoService;
 import SAE501._PC.service.SessionAuth;
 import jakarta.servlet.http.HttpServletRequest;
@@ -44,6 +45,13 @@ public class InscriptionJpoController {
     public InscriptionJPO confirmer(@PathVariable Long idInscription, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
         return inscriptionJpoService.confirmer(idInscription);
+    }
+
+    @PatchMapping("/{idInscription}/presence")
+    public InscriptionJPO modifierPresence(@PathVariable Long idInscription, @RequestBody PresenceRequest donnees, HttpServletRequest request) {
+        // La case de présence est gérée par l'admin.
+        sessionAuth.exigerAdmin(request.getSession(false));
+        return inscriptionJpoService.modifierPresence(idInscription, donnees.present());
     }
 
     @PatchMapping("/{idInscription}/annuler")

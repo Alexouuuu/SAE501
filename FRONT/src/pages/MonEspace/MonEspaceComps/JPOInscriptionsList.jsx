@@ -1,9 +1,185 @@
-// Mes inscriptions JPO : Récapitulatif des éditions JPO auxquelles l'utilisateur s'est inscrit
-// avec les infos comme heures etc
-export default function JPOInscriptionsList(){
-    return(
-        <section>
-            <h1>JPOInscriptionsList</h1>
-        </section>
+import { useEffect, useState } from "react";
+import { inscriptionsJpoApi, jposApi } from "../../../services/api";
+
+export default function JPOInscriptionsList() {
+  const [jpos, setJpos] = useState([]);
+  const [inscriptions, setInscriptions] = useState([]);
+  const [chargement, setChargement] = useState(true);
+  const [erreur, setErreur] = useState("");
+  const [message, setMessage] = useState("");
+
+  async function charger() {
+    setChargement(true);
+    try {
+      const [listeJpos, listeInscriptions] = await Promise.all([
+        jposApi.lister(),
+        inscriptionsJpoApi.mesInscriptions(),
+      ]);
+      setJpos(
+        [...listeJpos].sort(
+          (a, b) =>
+            new Date(`${a.date}T12:00:00`) - new Date(`${b.date}T12:00:00`),
+        ),
+      );
+      setInscriptions(
+        listeInscriptions.filter(
+          (item) => item.statutInscription !== "ANNULEE",
+        ),
+      );
+    } catch (e) {
+      setErreur(e.message);
+    } finally {
+      setChargement(false);
+    }
+  }
+
+  useEffect(() => {
+    let ignore = false;
+    Promise.all([jposApi.lister(), inscriptionsJpoApi.mesInscriptions()])
+      .then(([listeJpos, listeInscriptions]) => {
+        if (!ignore) {
+          // L'espace utilisateur montre aussi les JPO dans l'ordre chronologique.
+          setJpos(
+            [...listeJpos].sort(
+              (a, b) =>
+                new Date(`${a.date}T12:00:00`) - new Date(`${b.date}T12:00:00`),
+            ),
+          );
+          setInscriptions(
+            listeInscriptions.filter(
+              (item) => item.statutInscription !== "ANNULEE",
+            ),
+          );
+        }
+      })
+      .catch((e) => {
+        if (!ignore) setErreur(e.message);
+      })
+      .finally(() => {
+        if (!ignore) setChargement(false);
+      });
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  async function inscrire(idJpo) {
+    setErreur("");
+    setMessage("");
+    try {
+      await inscriptionsJpoApi.inscrire(idJpo);
+      setMessage("Vous êtes inscrit à cette JPO.");
+      await charger();
+    } catch (e) {
+      setErreur(e.message);
+    }
+  }
+
+  async function annuler(idJpo) {
+    const inscription = inscriptions.find((item) => item.idJpo === idJpo);
+    if (!inscription) return;
+    if (
+      !window.confirm(
+        "Se désinscrire de cette JPO annulera aussi toutes vos activités inscrites. Continuer ?",
+      )
     )
+      return;
+    setErreur("");
+    setMessage("");
+    try {
+      await inscriptionsJpoApi.annuler(inscription.idInscriptionJpo);
+      setMessage("Inscription JPO et activités associées annulées.");
+      await charger();
+    } catch (e) {
+      setErreur(e.message);
+    }
+  }
+
+  function inscrit(idJpo) {
+    return inscriptions.some((item) => item.idJpo === idJpo);
+  }
+
+  return (
+    <section>
+      <h2 className="text-2xl font-bold text-slate-900">
+        Mes inscriptions JPO
+      </h2>
+      <p className="mt-1 text-slate-600">
+        Inscrivez-vous aux éditions proposées ou retirez-vous d’une JPO.
+      </p>
+
+      {erreur && (
+        <p className="mt-4 rounded-lg bg-red-50 p-3 text-red-700">{erreur}</p>
+      )}
+      {message && (
+        <p className="mt-4 rounded-lg bg-green-50 p-3 text-green-700">
+          {message}
+        </p>
+      )}
+
+      {chargement ? (
+        <p className="mt-6 text-slate-600">Chargement…</p>
+      ) : jpos.length === 0 ? (
+        <p className="mt-6 text-slate-600">Aucune JPO n’est disponible.</p>
+      ) : (
+        <div className="mt-6 grid gap-4">
+          {jpos.map((jpo) => {
+            const dejaInscrit = inscrit(jpo.idJpo);
+            return (
+              <article
+                key={jpo.idJpo}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 p-5"
+              >
+                <div>
+                  <h3 className="text-lg font-bold text-slate-900">
+                    {jpo.titre}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">
+                    {new Date(`${jpo.date}T12:00:00`).toLocaleDateString(
+                      "fr-FR",
+                      {
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      },
+                    )}
+                    {jpo.heureDebut ? ` — ${jpo.heureDebut.slice(0, 5)}` : ""}
+                    {jpo.heureFin ? ` à ${jpo.heureFin.slice(0, 5)}` : ""}
+                    {jpo.lieu ? ` — ${jpo.lieu}` : ""}
+                  </p>
+                  {dejaInscrit && (
+                    <p className="mt-2 text-sm font-semibold text-green-700">
+                      Inscription active
+                    </p>
+                  )}
+                </div>
+                {dejaInscrit ? (
+                  <button
+                    type="button"
+                    onClick={() => annuler(jpo.idJpo)}
+                    className="rounded-lg border border-red-200 px-4 py-2 font-semibold text-red-700 hover:bg-red-50"
+                  >
+                    Se désinscrire
+                  </button>
+                ) : jpo.inscriptionPossible ? (
+                  <button
+                    type="button"
+                    onClick={() => inscrire(jpo.idJpo)}
+                    className="rounded-lg bg-[#212684] px-4 py-2 font-semibold text-white hover:bg-[#191d65]"
+                  >
+                    S’inscrire
+                  </button>
+                ) : (
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-600">
+                    Inscriptions fermées
+                  </span>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
 }
