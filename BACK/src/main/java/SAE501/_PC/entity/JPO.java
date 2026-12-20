@@ -18,6 +18,8 @@ public class JPO {
     private LocalDate date;
     @Column(nullable = false)
     private Boolean inscriptionPossible = false;
+    @Column(nullable = false)
+    private Boolean sondageEnvoye = false;
     private LocalTime heureDebut;
     private LocalTime heureFin;
     private String lieu;
@@ -64,4 +66,5 @@ public class JPO {
 
     public void ouvrirInscriptions() { this.inscriptionPossible = true; }
     public void fermerInscriptions() { this.inscriptionPossible = false; }
+    public void marquerSondageEnvoye() { this.sondageEnvoye = true; }
 }
