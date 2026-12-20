@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -59,8 +60,12 @@ public class InscriptionEvenementService {
         return inscriptionEvenementRepo.findByIdUtilisateurOrderByIdInscriptionEvenementDesc(idUtilisateur);
     }
     
+    // READ_COMMITTED : après avoir attendu le verrou, le comptage voit les inscriptions
+    // que l'autre requête vient d'enregistrer.
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public InscriptionEvenement inscrire(Long idUtilisateur, Long idEvenement) {
-        Evenement evenement = evenementRepo.findById(idEvenement).orElseThrow(() ->
+        // Verrou sur l'activité : deux inscriptions simultanées passent l'une après l'autre.
+        Evenement evenement = evenementRepo.verrouiller(idEvenement).orElseThrow(() ->
             new ResponseStatusException(HttpStatus.NOT_FOUND, "L'Evenement n'existe pas.")
         );
         if(!utilisateurRepo.existsById(idUtilisateur)) {
@@ -74,12 +79,6 @@ public class InscriptionEvenementService {
         if(evenement.getDebut().isBefore(Instant.now())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'evenement est déjà passé.");
         }
-        Integer capacite = evenement.getCapaciteMax();
-        if(capacite != null
-            && capacite > 0
-            && evenement.getNbrInscripts() >= capacite) { // 0 = pas de limite
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "L'evenement est complet.");
-        }
         if(inscriptionEvenementRepo.existsByIdUtilisateurAndIdEvenementAndStatutInscriptionNot(
             idUtilisateur,
             idEvenement,
@@ -87,7 +86,31 @@ public class InscriptionEvenementService {
         )) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'utilisateur est déjà inscrit.");
         }
+        Integer capacite = evenement.getCapaciteMax(); // 0 ou vide = pas de limite
+        if(capacite != null && capacite > 0
+            && inscriptionEvenementRepo.countByIdEvenementAndStatutInscriptionNot(idEvenement, StatutInscription.ANNULEE) >= capacite) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "L'evenement est complet.");
+        }
+        verifierPasDeChevauchement(idUtilisateur, evenement);
         return inscriptionEvenementRepo.save(new InscriptionEvenement(idUtilisateur, idEvenement));
+    }
+
+    // Refuse une activité qui a lieu en même temps qu'une autre où la personne est déjà inscrite.
+    private void verifierPasDeChevauchement(Long idUtilisateur, Evenement nouvelle) {
+        List<Long> idsDejaInscrits = inscriptionEvenementRepo
+            .findByIdUtilisateurAndStatutInscriptionNot(idUtilisateur, StatutInscription.ANNULEE)
+            .stream()
+            .map(InscriptionEvenement::getIdEvenement)
+            .toList();
+        for (Evenement autre : evenementRepo.findAllById(idsDejaInscrits)) {
+            // Deux créneaux se chevauchent si chacun commence avant la fin de l'autre.
+            if (nouvelle.getDebut().isBefore(autre.getFin()) && autre.getDebut().isBefore(nouvelle.getFin())) {
+                throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Vous êtes déjà inscrit à « " + autre.getTitre() + " » sur ce créneau."
+                );
+            }
+        }
     }
     
     public InscriptionEvenement confirmer(Long idInscription) {

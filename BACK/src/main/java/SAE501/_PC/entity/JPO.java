@@ -1,7 +1,10 @@
 package SAE501._PC.entity;
 
+import SAE501._PC.config.Fuseau;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.ZonedDateTime;
 import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -20,6 +23,7 @@ public class JPO {
     private Boolean inscriptionPossible = false;
     @Column(nullable = false)
     private Boolean sondageEnvoye = false;
+    // Horaires et lieu facultatifs : le front affiche des valeurs par défaut s'ils sont vides.
     private LocalTime heureDebut;
     private LocalTime heureFin;
     private String lieu;
@@ -27,13 +31,7 @@ public class JPO {
     public JPO() {}
 
     // Une nouvelle JPO est créée avec les inscriptions fermées
-    public JPO(String titre, LocalDate date) {
-        this.titre = titre;
-        this.date = date;
-    }
-
     public JPO(String titre, LocalDate date, LocalTime heureDebut, LocalTime heureFin, String lieu) {
-        // Une JPO garde les infos utiles pour l'affichage et les inscriptions.
         this.titre = titre;
         this.date = date;
         this.heureDebut = heureDebut;
@@ -51,12 +49,28 @@ public class JPO {
     @JsonProperty("inscriptionPossible")
     public Boolean isInscriptionPossible() { return this.inscriptionPossible; }
 
-    public void modifierJpo(String titre, LocalDate date) {
-        this.titre = titre;
-        this.date = date;
+    public boolean estPassee() {
+        return this.date.isBefore(LocalDate.now(Fuseau.PARIS));
+    }
+
+    // Vrai si le créneau [debut, fin] tombe le jour de la JPO et pendant ses horaires (s'ils sont renseignés).
+    public boolean couvre(Instant debut, Instant fin) {
+        ZonedDateTime debutParis = debut.atZone(Fuseau.PARIS);
+        ZonedDateTime finParis = fin.atZone(Fuseau.PARIS);
+        if (!this.date.equals(debutParis.toLocalDate()) || !this.date.equals(finParis.toLocalDate())) {
+            return false;
+        }
+        if (this.heureDebut != null && debutParis.toLocalTime().isBefore(this.heureDebut)) {
+            return false;
+        }
+        return this.heureFin == null || !finParis.toLocalTime().isAfter(this.heureFin);
     }
 
     public void modifierJpo(String titre, LocalDate date, LocalTime heureDebut, LocalTime heureFin, String lieu) {
+        // Nouvelle date : le sondage de fin devra être envoyé ce jour-là.
+        if (!date.equals(this.date)) {
+            this.sondageEnvoye = false;
+        }
         this.titre = titre;
         this.date = date;
         this.heureDebut = heureDebut;

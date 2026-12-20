@@ -9,7 +9,7 @@ import { FaRegCalendarAlt } from "react-icons/fa";
 
 import "./JPO.css";
 
-import { formaterHeure, slugActivite } from "./evenements";
+import { formaterHeure, LIEU_PAR_DEFAUT, slugActivite } from "./evenements";
 import { useAuth } from "../../session/useAuth";
 import {
   evenementsApi,
@@ -416,8 +416,7 @@ export default function JPOPlanning() {
               </select>
             )}
             <p className="mt-4 leading-7 text-blue-50">
-              {jpo?.lieu ??
-                "Université Gustave Eiffel, 17 rue Jablinot, 77100 Meaux"}
+              {jpo?.lieu || LIEU_PAR_DEFAUT}
             </p>
             <p className="leading-7 text-blue-100">{date}</p>
           </div>

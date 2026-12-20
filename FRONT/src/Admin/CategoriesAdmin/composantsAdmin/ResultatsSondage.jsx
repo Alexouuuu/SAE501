@@ -1,25 +1,55 @@
 //seb
 import { useEffect, useState } from "react";
-import { sondageApi } from "../../../services/api";
+import { jposApi, sondageApi } from "../../../services/api";
 import Alerte from "./Alerte";
 
 export default function ResultatsSondage() {
     const [questions, setQuestions] = useState([]);
+    const [jpos, setJpos] = useState([]);
+    const [idJpo, setIdJpo] = useState(""); // "" = toutes les JPO
     const [resultats, setResultats] = useState([]);
     const [erreur, setErreur] = useState("");
 
+    // Questions et liste des JPO (pour le filtre) : une seule fois.
     useEffect(() => {
-        Promise.all([sondageApi.questions(), sondageApi.resultats()])
-            .then(([q, r]) => {
+        Promise.all([sondageApi.questions(), jposApi.lister()])
+            .then(([q, listeJpos]) => {
                 setQuestions(q);
-                setResultats(r);
+                setJpos([...listeJpos].sort((a, b) => new Date(b.date) - new Date(a.date)));
             })
             .catch((e) => setErreur(e.message));
     }, []);
 
+    // Résultats : rechargés à chaque changement de filtre.
+    useEffect(() => {
+        let ignore = false;
+        sondageApi
+            .resultats(idJpo || null)
+            .then((r) => !ignore && setResultats(r))
+            .catch((e) => !ignore && setErreur(e.message));
+        return () => {
+            ignore = true;
+        };
+    }, [idJpo]);
+
     return (
         <>
             <Alerte type="erreur">{erreur}</Alerte>
+            <label className="mt-4 block text-sm font-medium text-gray-700">
+                JPO
+                <select
+                    value={idJpo}
+                    onChange={(e) => setIdJpo(e.target.value)}
+                    className="mt-1 block w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#212684] focus:ring-2 focus:ring-[#212684]/20"
+                >
+                    <option value="">Toutes les JPO</option>
+                    {jpos.map((jpo) => (
+                        <option key={jpo.idJpo} value={jpo.idJpo}>
+                            {jpo.titre} ({jpo.date})
+                        </option>
+                    ))}
+                </select>
+            </label>
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
                 {questions.map(({ question, choix }) => {
                     const nbs = choix.map((_, i) => resultats.find((r) => r.question === question && r.reponse === String.fromCharCode(65 + i))?.total ?? 0);

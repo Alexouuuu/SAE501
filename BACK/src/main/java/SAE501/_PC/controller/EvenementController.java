@@ -1,7 +1,6 @@
 package SAE501._PC.controller;
 
 import SAE501._PC.dto.EvenementRequest;
-import SAE501._PC.dto.ReprogrammerRequest;
 import SAE501._PC.entity.Evenement;
 import SAE501._PC.service.EvenementService;
 import SAE501._PC.service.SessionAuth;
@@ -47,14 +46,7 @@ public class EvenementController {
     @PutMapping("/{idEvenement}")
     public Evenement modifier(@PathVariable Long idEvenement, @RequestBody EvenementRequest donnees, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
-        return evenementService.modifier(idEvenement, donnees.titre(), donnees.type(), donnees.description(), donnees.salle(), donnees.capaciteMax(), donnees.idsIMG());
-    }
-
-    // un PATCH peut aussi recevoir un JSON, ici juste les 2 dates
-    @PatchMapping("/{idEvenement}/reprogrammer")
-    public Evenement reprogrammer(@PathVariable Long idEvenement, @RequestBody ReprogrammerRequest donnees, HttpServletRequest request) {
-        sessionAuth.exigerAdmin(request.getSession(false));
-        return evenementService.reprogrammer(idEvenement, donnees.debut(), donnees.fin());
+        return evenementService.modifier(idEvenement, donnees.titre(), donnees.type(), donnees.debut(), donnees.fin(), donnees.description(), donnees.salle(), donnees.capaciteMax(), donnees.idsIMG());
     }
 
     @DeleteMapping("/{idEvenement}")

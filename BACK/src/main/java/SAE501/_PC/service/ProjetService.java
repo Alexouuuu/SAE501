@@ -19,7 +19,7 @@ import java.util.Objects;
 @Transactional 
 public class ProjetService {
     
-    private static final int Longueur_max = 255; //taille des colonnes titre
+    private static final int LONGUEUR_MAX = 255; //taille des colonnes titre
     
     private final ProjetRepo projetRepo;
     private final ActualiteRepo actualiteRepo;
@@ -142,10 +142,10 @@ public class ProjetService {
         if ( titre == null || titre.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le titre est obligatoire.");
         }
-        if ( titre.trim().length() > Longueur_max) {
+        if ( titre.trim().length() > LONGUEUR_MAX) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le titre est trop long.");
         }
-        if ( lienExterne != null && lienExterne.length() > Longueur_max) {
+        if ( lienExterne != null && lienExterne.length() > LONGUEUR_MAX) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le lien externe est trop long.");
         }
     }

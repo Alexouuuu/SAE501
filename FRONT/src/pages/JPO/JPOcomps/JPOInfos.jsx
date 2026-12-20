@@ -4,6 +4,7 @@ import "../JPO.css";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../../session/useAuth";
 import { inscriptionsJpoApi, jposApi } from "../../../services/api";
+import { LIEU_PAR_DEFAUT } from "../evenements";
 
 export default function JPOInfos() {
   const { estConnecte } = useAuth();
@@ -146,8 +147,7 @@ export default function JPOInfos() {
                         Lieu
                       </dt>
                       <dd className="mt-1 font-semibold">
-                        {jpo.lieu ||
-                          "Université Gustave Eiffel — 17 rue Jablinot, 77100 Meaux"}
+                        {jpo.lieu || LIEU_PAR_DEFAUT}
                       </dd>
                     </div>
                   </dl>

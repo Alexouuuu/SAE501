@@ -28,7 +28,7 @@ import SAE501._PC.repository.UtilisateurRepo;
 @Transactional 
 public class UtilisateurService {
     
-    private final static int Longueur_max = 255;
+    private final static int LONGUEUR_MAX = 255;
     
     private final UtilisateurRepo utilisateurRepo;
     private final AdresseRepo adresseRepo;
@@ -236,13 +236,13 @@ public class UtilisateurService {
         if (email == null || email.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"L'email ne peut pas etre vide.");
         }
-        if (nom.trim().length() > Longueur_max) {
+        if (nom.trim().length() > LONGUEUR_MAX) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le nom est trop long.");
         }
-        if (prenom.trim().length() > Longueur_max) {
+        if (prenom.trim().length() > LONGUEUR_MAX) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le prenom est trop long.");
         }
-        if (email.trim().length() > Longueur_max) {
+        if (email.trim().length() > LONGUEUR_MAX) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'email est trop long.");
         }
     }
@@ -254,10 +254,10 @@ public class UtilisateurService {
                 "L'adresse, le code postal et la ville sont obligatoires."
             );
         }
-        if (adresse.trim().length() > Longueur_max
-            || (complementAdresse != null && complementAdresse.trim().length() > Longueur_max)
-            || codePostal.trim().length() > Longueur_max
-            || ville.trim().length() > Longueur_max) {
+        if (adresse.trim().length() > LONGUEUR_MAX
+            || (complementAdresse != null && complementAdresse.trim().length() > LONGUEUR_MAX)
+            || codePostal.trim().length() > LONGUEUR_MAX
+            || ville.trim().length() > LONGUEUR_MAX) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Un champ d'adresse dépasse 255 caractères.");
         }
         if (!codePostal.trim().matches("[0-9]{5}")) {

@@ -144,8 +144,6 @@ export const evenementsApi = {
   creer: (donnees) => post("/api/evenements", donnees),
   modifier: (idEvenement, donnees) =>
     put(`/api/evenements/${idEvenement}`, donnees),
-  reprogrammer: (idEvenement, debut, fin) =>
-    patch(`/api/evenements/${idEvenement}/reprogrammer`, { debut, fin }),
   supprimer: (idEvenement) => del(`/api/evenements/${idEvenement}`),
 };
 
@@ -225,6 +223,10 @@ export const imagesApi = {
 
 export const sondageApi = {
   questions: () => get("/api/sondage/questions"),
-  repondre: (reponses) => post("/api/sondage", { reponses }),
-  resultats: () => get("/api/sondage/admin"),
+  // jeton = code du lien reçu par mail
+  lien: (jeton) => get(`/api/sondage/lien/${encodeURIComponent(jeton)}`),
+  repondre: (jeton, reponses) => post("/api/sondage", { jeton, reponses }),
+  // admin : sans idJpo = toutes les JPO
+  resultats: (idJpo) =>
+    get(idJpo ? `/api/sondage/admin?idJpo=${idJpo}` : "/api/sondage/admin"),
 };

@@ -1,7 +1,8 @@
 package SAE501._PC.service;
 
-import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -17,6 +18,7 @@ import SAE501._PC.repository.UtilisateurRepo;
 import SAE501._PC.repository.EvenementRepo;
 import SAE501._PC.repository.InscriptionEvenementRepo;
 import SAE501._PC.entity.InscriptionEvenement;
+import SAE501._PC.entity.Evenement;
 
 @Service 
 @Transactional 
@@ -80,7 +82,7 @@ public class InscriptionJpoService {
         if (!jpo.isInscriptionPossible()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Les inscriptions sont fermées.");
         }
-        if (jpo.getDate().isBefore(LocalDate.now())) {
+        if (jpo.estPassee()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "La Jpo est déjà passée.");
         }
         return inscriptionJpoRepo.save(new InscriptionJPO(idUtilisateur, idJpo));
@@ -120,16 +122,15 @@ public class InscriptionJpoService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "L'inscription a déjà été annulée.");
         }
         inscriptionJpo.annuler();
-        Long idProprietaire = inscriptionJpo.getIdUtilisateur();
-        // Une désinscription JPO annule aussi toutes les activités de cette JPO.
-        for (var evenement : evenementRepo.findByIdJpoOrderByDebutAsc(inscriptionJpo.getIdJpo())) {
-            for (InscriptionEvenement inscriptionEvenement :
-                 inscriptionEvenementRepo.findByIdUtilisateurOrderByIdInscriptionEvenementDesc(idProprietaire)) {
-                if (inscriptionEvenement.getIdEvenement().equals(evenement.getIdEvenement())
-                    && inscriptionEvenement.getStatutInscription() != StatutInscription.ANNULEE) {
-                    inscriptionEvenement.annuler();
-                    inscriptionEvenementRepo.save(inscriptionEvenement);
-                }
+        // Une désinscription JPO annule aussi les activités de cette JPO auxquelles la personne était inscrite.
+        Set<Long> activitesDeLaJpo = evenementRepo.findByIdJpoOrderByDebutAsc(inscriptionJpo.getIdJpo())
+            .stream()
+            .map(Evenement::getIdEvenement)
+            .collect(Collectors.toSet());
+        for (InscriptionEvenement inscriptionEvenement : inscriptionEvenementRepo.findByIdUtilisateurAndStatutInscriptionNot(
+                inscriptionJpo.getIdUtilisateur(), StatutInscription.ANNULEE)) {
+            if (activitesDeLaJpo.contains(inscriptionEvenement.getIdEvenement())) {
+                inscriptionEvenement.annuler();
             }
         }
         return inscriptionJpoRepo.save(inscriptionJpo);

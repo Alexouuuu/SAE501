@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional 
 public class ImageService {
     
-    private static final int Longueur_max = 255;
+    private static final int LONGUEUR_MAX = 255;
     private static final int TAILLE_MAX_IMAGE = 10 * 1024 * 1024;
     private static final String PREFIXE_UPLOAD = "upload:";
     private final ImageRepo imageRepo;
@@ -147,7 +147,7 @@ public class ImageService {
         if (path == null || path.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le chemin ne peut etre vide.");
         }
-        if (path.trim().length() > Longueur_max) {
+        if (path.trim().length() > LONGUEUR_MAX) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le chemin est trop long.");
         }
     }

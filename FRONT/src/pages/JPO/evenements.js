@@ -2,6 +2,9 @@
 
 const PARIS = { timeZone: "Europe/Paris" };
 
+// Affiché quand l'admin n'a pas renseigné de lieu pour la JPO.
+export const LIEU_PAR_DEFAUT = "Université Gustave Eiffel — 17 rue Jablinot, 77100 Meaux";
+
 export function formaterDate(date) {
     const texte = date.toLocaleDateString("fr-FR", { ...PARIS, weekday: "long", day: "numeric", month: "long", year: "numeric" });
     return texte.charAt(0).toUpperCase() + texte.slice(1);

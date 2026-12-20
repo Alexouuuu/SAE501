@@ -1,5 +1,6 @@
 //seb
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import TitreProps from "../../composants/miseEnPage/titreProps";
 import BannerHead from "../../composants/miseEnPage/bannerHead";
 import Filarial from "../../composants/navigation/filArial";
@@ -10,23 +11,43 @@ import { sondageApi } from "../../services/api";
 import { RiMailSendLine } from "react-icons/ri";
 
 export default function Sondage() {
+    // Le lien du mail ressemble à /sondage?jeton=... : le jeton prouve que la personne était inscrite à la JPO.
+    const [parametres] = useSearchParams();
+    const jeton = parametres.get("jeton");
+
     const [questions, setQuestions] = useState([]);
     const [reponses, setReponses] = useState({});
-    const [envoye, setEnvoye] = useState(localStorage.getItem("sondageJPO") === "1");
+    // "chargement" | "invalide" | "ouvert" | "envoye"
+    const [etat, setEtat] = useState(jeton ? "chargement" : "invalide");
+    const [envoi, setEnvoi] = useState(false);
     const [erreur, setErreur] = useState("");
 
     useEffect(() => {
-        sondageApi.questions().then(setQuestions).catch((e) => setErreur(e.message));
-    }, []);
+        if (!jeton) return;
+        let ignore = false;
+        Promise.all([sondageApi.lien(jeton), sondageApi.questions()])
+            .then(([lien, listeQuestions]) => {
+                if (ignore) return;
+                setQuestions(listeQuestions);
+                setEtat(lien.dejaRepondu ? "envoye" : "ouvert");
+            })
+            .catch(() => !ignore && setEtat("invalide"));
+        return () => {
+            ignore = true;
+        };
+    }, [jeton]);
 
     async function envoyer(event) {
         event.preventDefault();
+        setEnvoi(true);
+        setErreur("");
         try {
-            await sondageApi.repondre(questions.map((_, i) => reponses[i]));
-            localStorage.setItem("sondageJPO", "1");
-            setEnvoye(true);
+            await sondageApi.repondre(jeton, questions.map((_, i) => reponses[i]));
+            setEtat("envoye");
         } catch (e) {
             setErreur(e.message);
+        } finally {
+            setEnvoi(false);
         }
     }
 
@@ -38,9 +59,12 @@ export default function Sondage() {
             <div className="mx-auto my-10 w-[90%] max-w-4xl rounded-md border border-gray-300 bg-white px-8 py-8 lg:w-[80%]">
                 <h2 className="mb-2 text-3xl font-bold text-gray-900">Votre avis sur la JPO</h2>
                 <p className="mb-6 text-sm italic leading-relaxed text-gray-500">Moins d'une minute, vos réponses sont anonymes.</p>
-                {envoye ? (
-                    <MessageInfo>Merci ! Vos réponses ont bien été enregistrées.</MessageInfo>
-                ) : (
+                {etat === "chargement" && <p className="text-sm text-gray-500">Chargement…</p>}
+                {etat === "invalide" && (
+                    <MessageInfo>Ce lien de sondage n'est pas valide. Utilisez le lien reçu par mail après la JPO.</MessageInfo>
+                )}
+                {etat === "envoye" && <MessageInfo>Merci ! Vos réponses ont bien été enregistrées.</MessageInfo>}
+                {etat === "ouvert" && (
                     <form onSubmit={envoyer} className="flex flex-col gap-8">
                         {questions.map((q, i) => (
                             <QuestionSondage
@@ -55,10 +79,10 @@ export default function Sondage() {
                         <div className="flex justify-end">
                             <button
                                 type="submit"
-                                disabled={!questions.length || Object.keys(reponses).length < questions.length}
+                                disabled={envoi || Object.keys(reponses).length < questions.length}
                                 className="flex cursor-pointer items-center gap-2 rounded-md bg-[#31379A] p-3 text-sm font-medium text-white transition duration-200 hover:bg-[#4146aa] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#31379A]"
                             >
-                                <p>Envoyer</p>
+                                <p>{envoi ? "Envoi…" : "Envoyer"}</p>
                                 <RiMailSendLine />
                             </button>
                         </div>

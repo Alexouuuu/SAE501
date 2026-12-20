@@ -1,5 +1,8 @@
+//Ethan 
+
 import { useEffect, useState } from "react";
 import {
+  FaCheck,
   FaChevronRight,
   FaPlus,
   FaTrash,
@@ -53,9 +56,18 @@ function heureNormalisee(instant) {
     .slice(0, 5);
 }
 
-// Date de la JPO + heure saisie -> date ISO attendue par le back (Instant).
+// Date de la JPO + heure saisie (heure de Paris) -> date ISO attendue par le back (Instant).
+// On ne se fie pas au fuseau du navigateur : on demande le décalage de Paris ce jour-là
+// ("GMT+01:00" en hiver, "GMT+02:00" en été).
 function versIso(date, heure) {
-  return new Date(`${date}T${heure}:00`).toISOString();
+  const decalage = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Paris",
+    timeZoneName: "longOffset",
+  })
+    .formatToParts(new Date(`${date}T12:00:00Z`))
+    .find((partie) => partie.type === "timeZoneName")
+    .value.replace("GMT", "");
+  return new Date(`${date}T${heure}:00${decalage || "+00:00"}`).toISOString();
 }
 
 const trierPar = (cle) => (liste) =>
@@ -100,7 +112,15 @@ function Onglet({ actif, onClick, children }) {
 }
 
 // Une ligne de la liste de présence (JPO ou activité).
-function LigneInscrit({ inscription, utilisateur, className, onPresence, onSupprimer }) {
+function LigneInscrit({
+  inscription,
+  utilisateur,
+  className,
+  onConfirmer,
+  onPresence,
+  onSupprimer,
+}) {
+  const enAttente = inscription.statutInscription === "EN_ATTENTE";
   return (
     <div className={`flex flex-wrap items-center justify-between gap-4 ${className}`}>
       <div>
@@ -114,6 +134,18 @@ function LigneInscrit({ inscription, utilisateur, className, onPresence, onSuppr
         )}
       </div>
       <div className="flex flex-wrap items-center gap-3">
+        {/* L'admin valide chaque inscription faite sur le site. */}
+        {enAttente ? (
+          <button
+            type="button"
+            onClick={onConfirmer}
+            className="inline-flex items-center gap-1 rounded border border-green-300 px-3 py-1.5 text-sm font-semibold text-green-700"
+          >
+            <FaCheck /> Confirmer
+          </button>
+        ) : (
+          <span className="text-sm font-semibold text-green-700">Confirmée</span>
+        )}
         <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-slate-700">
           <input
             type="checkbox"
@@ -145,10 +177,12 @@ export default function JPOGestion() {
   const [inscriptionsJpo, setInscriptionsJpo] = useState([]);
   const [inscriptionsActivite, setInscriptionsActivite] = useState([]);
 
-  // Sélection
-  const [jpoSelectionnee, setJpoSelectionnee] = useState(null);
-  const [activiteSelectionnee, setActiviteSelectionnee] = useState(null);
+  // Sélection : on garde seulement les identifiants, les objets sont retrouvés dans les listes
+  // (ainsi l'affichage est toujours à jour après une modification).
+  const [idJpo, setIdJpo] = useState(null);
+  const [idActivite, setIdActivite] = useState(null);
   const [ongletPresence, setOngletPresence] = useState("jpo");
+  const jpoSelectionnee = jpos.find((jpo) => jpo.idJpo === idJpo) ?? null;
 
   // Formulaires : null = fermé. edition... = objet modifié (null = création).
   const [formJpo, setFormJpo] = useState(null);
@@ -158,6 +192,7 @@ export default function JPOGestion() {
 
   // Retours à l'utilisateur
   const [chargement, setChargement] = useState(true);
+  const [envoi, setEnvoi] = useState(false); // requête en cours : boutons désactivés (pas de double clic)
   const [message, setMessage] = useState("");
   const [erreur, setErreur] = useState("");
 
@@ -173,7 +208,7 @@ export default function JPOGestion() {
       .then((liste) => {
         if (ignore) return;
         setJpos(liste);
-        setJpoSelectionnee(liste[0] ?? null);
+        setIdJpo(liste[0]?.idJpo ?? null);
       })
       .catch((e) => !ignore && setErreur(e.message))
       .finally(() => !ignore && setChargement(false));
@@ -186,68 +221,70 @@ export default function JPOGestion() {
     };
   }, []);
 
-  // Quand la JPO change : ses activités et ses inscriptions.
+  // Quand une autre JPO est choisie : ses activités et ses inscriptions.
   useEffect(() => {
-    if (!jpoSelectionnee) return;
+    if (!idJpo) return;
     let ignore = false;
     Promise.all([
-      evenementsApi.listerParJpo(jpoSelectionnee.idJpo),
-      inscriptionsJpoApi.listerParJpo(jpoSelectionnee.idJpo),
+      evenementsApi.listerParJpo(idJpo),
+      inscriptionsJpoApi.listerParJpo(idJpo),
     ])
       .then(([listeActivites, listeInscriptions]) => {
         if (ignore) return;
         setEvenements(listeActivites);
         setInscriptionsJpo(sansAnnulees(listeInscriptions));
-        // On garde l'activité sélectionnée si elle existe encore, sinon la première.
-        setActiviteSelectionnee(
-          (courante) =>
-            listeActivites.find(
-              (item) => item.idEvenement === courante?.idEvenement,
-            ) ??
-            listeActivites[0] ??
-            null,
-        );
+        setIdActivite(listeActivites[0]?.idEvenement ?? null);
       })
       .catch((e) => !ignore && setErreur(e.message));
     return () => {
       ignore = true;
     };
-  }, [jpoSelectionnee]);
+  }, [idJpo]);
 
-  // Quand l'activité change : ses inscrits.
+  // Quand une autre activité est choisie : ses inscrits.
   useEffect(() => {
-    if (!activiteSelectionnee) return;
+    if (!idActivite) return;
     let ignore = false;
     inscriptionsEvenementApi
-      .listerParEvenement(activiteSelectionnee.idEvenement)
+      .listerParEvenement(idActivite)
       .then((liste) => !ignore && setInscriptionsActivite(sansAnnulees(liste)))
       .catch((e) => !ignore && setErreur(e.message));
     return () => {
       ignore = true;
     };
-  }, [activiteSelectionnee]);
+  }, [idActivite]);
 
   /* ----- Outils internes ----- */
 
-  // Lance une action API : efface les anciens messages, affiche le message
-  // de succès renvoyé par l'action, ou l'erreur du back.
+  // Lance une action API : efface les anciens messages, bloque les boutons pendant
+  // la requête, puis affiche le message de succès renvoyé par l'action ou l'erreur du back.
   async function executer(action) {
     setErreur("");
     setMessage("");
+    setEnvoi(true);
     try {
       const succes = await action();
       if (succes) setMessage(succes);
     } catch (e) {
       setErreur(e.message);
+    } finally {
+      setEnvoi(false);
     }
   }
 
   async function rechargerJpos(idASelectionner) {
     const liste = await listerJposTriees();
     setJpos(liste);
-    setJpoSelectionnee(
-      liste.find((item) => item.idJpo === idASelectionner) ?? liste[0] ?? null,
+    setIdJpo(
+      liste.some((jpo) => jpo.idJpo === idASelectionner)
+        ? idASelectionner
+        : (liste[0]?.idJpo ?? null),
     );
+  }
+
+  // Recharge les activités de la JPO affichée (dates déplacées, nombre d'inscrits...).
+  async function rechargerActivites() {
+    setEvenements(await evenementsApi.listerParJpo(idJpo));
   }
 
   function trouverUtilisateur(idUtilisateur) {
@@ -266,7 +303,7 @@ export default function JPOGestion() {
   /* ----- JPO ----- */
 
   function choisirJpo(jpo) {
-    setJpoSelectionnee(jpo);
+    setIdJpo(jpo.idJpo);
     setFormEvenement(null);
     setEditionEvenement(null);
   }
@@ -294,6 +331,8 @@ export default function JPOGestion() {
       setFormJpo(null);
       setEditionJpo(null);
       await rechargerJpos(enregistree.idJpo);
+      // Changer la date d'une JPO déplace aussi ses activités côté back.
+      if (editionJpo && editionJpo.idJpo === idJpo) await rechargerActivites();
       return editionJpo ? "JPO modifiée." : "JPO créée.";
     });
   }
@@ -314,8 +353,8 @@ export default function JPOGestion() {
       const miseAJour = jpo.inscriptionPossible
         ? await jposApi.fermerInscription(jpo.idJpo)
         : await jposApi.ouvrirInscription(jpo.idJpo);
+      // Seule la JPO change dans la liste : pas besoin de recharger activités et inscriptions.
       setJpos((liste) => remplacer(liste, "idJpo", miseAJour));
-      setJpoSelectionnee(miseAJour);
       return miseAJour.inscriptionPossible
         ? "Inscriptions ouvertes."
         : "Inscriptions fermées.";
@@ -365,19 +404,10 @@ export default function JPOGestion() {
         idJpo: jpoSelectionnee.idJpo,
         idsIMG: editionEvenement?.idsIMG ?? [],
       };
-
-      let enregistre;
-      if (editionEvenement) {
-        // Le back sépare la modification des infos et celle des horaires.
-        await evenementsApi.modifier(editionEvenement.idEvenement, donnees);
-        enregistre = await evenementsApi.reprogrammer(
-          editionEvenement.idEvenement,
-          donnees.debut,
-          donnees.fin,
-        );
-      } else {
-        enregistre = await evenementsApi.creer(donnees);
-      }
+      // Un seul appel : infos et horaires sont enregistrés ensemble, ou pas du tout.
+      const enregistre = editionEvenement
+        ? await evenementsApi.modifier(editionEvenement.idEvenement, donnees)
+        : await evenementsApi.creer(donnees);
 
       setEvenements((liste) =>
         trierActivites(
@@ -401,17 +431,35 @@ export default function JPOGestion() {
       );
       setEvenements(restantes);
       // Si l'activité supprimée était sélectionnée, on passe à la première restante.
-      setActiviteSelectionnee((courante) =>
-        courante?.idEvenement === activite.idEvenement
-          ? (restantes[0] ?? null)
-          : courante,
-      );
+      if (idActivite === activite.idEvenement) {
+        setIdActivite(restantes[0]?.idEvenement ?? null);
+      }
       setFormEvenement(null);
       return "Activité supprimée.";
     });
   }
 
-  /* ----- Présences ----- */
+  /* ----- Présences et confirmations ----- */
+
+  function confirmerInscriptionJpo(inscription) {
+    executer(async () => {
+      const miseAJour = await inscriptionsJpoApi.confirmer(inscription.idInscriptionJpo);
+      setInscriptionsJpo((liste) => remplacer(liste, "idInscriptionJpo", miseAJour));
+      return `Inscription de ${nomInscrit(inscription)} confirmée.`;
+    });
+  }
+
+  function confirmerInscriptionActivite(inscription) {
+    executer(async () => {
+      const miseAJour = await inscriptionsEvenementApi.confirmer(
+        inscription.idInscriptionEvenement,
+      );
+      setInscriptionsActivite((liste) =>
+        remplacer(liste, "idInscriptionEvenement", miseAJour),
+      );
+      return `Inscription de ${nomInscrit(inscription)} confirmée.`;
+    });
+  }
 
   function supprimerInscriptionJpo(inscription) {
     const nom = nomInscrit(inscription);
@@ -426,10 +474,12 @@ export default function JPOGestion() {
       setInscriptionsJpo((liste) =>
         liste.filter((item) => item.idInscriptionJpo !== inscription.idInscriptionJpo),
       );
-      // Le back annule aussi ses activités : on les retire de la liste affichée.
+      // Le back annule aussi ses activités : on les retire de la liste affichée
+      // et on recharge les activités pour mettre à jour les compteurs d'inscrits.
       setInscriptionsActivite((liste) =>
         liste.filter((item) => item.idUtilisateur !== inscription.idUtilisateur),
       );
+      await rechargerActivites();
       return `${nom} a été supprimé des inscriptions à la JPO.`;
     });
   }
@@ -445,6 +495,7 @@ export default function JPOGestion() {
           (item) => item.idInscriptionEvenement !== inscription.idInscriptionEvenement,
         ),
       );
+      await rechargerActivites();
       return `${nom} a été supprimé de l’activité.`;
     });
   }
@@ -531,7 +582,8 @@ export default function JPOGestion() {
           <div className="mt-4 flex gap-3">
             <button
               type="submit"
-              className="rounded-lg bg-[#212684] px-5 py-2.5 font-semibold text-white"
+              disabled={envoi}
+              className="rounded-lg bg-[#212684] px-5 py-2.5 font-semibold text-white disabled:opacity-60"
             >
               {editionJpo ? "Enregistrer" : "Créer"}
             </button>
@@ -567,7 +619,7 @@ export default function JPOGestion() {
                   onClick={() => choisirJpo(jpo)}
                   className={
                     "w-full rounded-xl border p-4 text-left transition " +
-                    (jpoSelectionnee?.idJpo === jpo.idJpo
+                    (idJpo === jpo.idJpo
                       ? "border-[#212684] bg-[#212684]/5 shadow-sm"
                       : "border-slate-200 hover:border-slate-300")
                   }
@@ -614,6 +666,7 @@ export default function JPOGestion() {
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
+                    disabled={envoi}
                     onClick={() => changerInscriptionJpo(jpoSelectionnee)}
                     className={
                       "rounded-lg border px-3 py-2 text-sm font-semibold " +
@@ -689,7 +742,8 @@ export default function JPOGestion() {
                   <div className="flex gap-3 sm:col-span-2">
                     <button
                       type="submit"
-                      className="rounded-lg bg-[#212684] px-5 py-2.5 font-semibold text-white"
+                      disabled={envoi}
+                      className="rounded-lg bg-[#212684] px-5 py-2.5 font-semibold text-white disabled:opacity-60"
                     >
                       {editionEvenement ? "Enregistrer" : "Créer"}
                     </button>
@@ -731,7 +785,7 @@ export default function JPOGestion() {
                           <button
                             type="button"
                             onClick={() => {
-                              setActiviteSelectionnee(activite);
+                              setIdActivite(activite.idEvenement);
                               setOngletPresence("activite");
                             }}
                             className="rounded border border-[#212684]/30 px-3 py-1.5 text-sm font-semibold text-[#212684]"
@@ -781,6 +835,7 @@ export default function JPOGestion() {
                           className="p-4"
                           inscription={inscription}
                           utilisateur={trouverUtilisateur(inscription.idUtilisateur)}
+                          onConfirmer={() => confirmerInscriptionJpo(inscription)}
                           onPresence={(present) => changerPresenceJpo(inscription, present)}
                           onSupprimer={() => supprimerInscriptionJpo(inscription)}
                         />
@@ -797,14 +852,8 @@ export default function JPOGestion() {
                           Activité
                           <select
                             className={CHAMP}
-                            value={activiteSelectionnee?.idEvenement ?? ""}
-                            onChange={(e) =>
-                              setActiviteSelectionnee(
-                                evenements.find(
-                                  (item) => item.idEvenement === Number(e.target.value),
-                                ) ?? null,
-                              )
-                            }
+                            value={idActivite ?? ""}
+                            onChange={(e) => setIdActivite(Number(e.target.value))}
                           >
                             {evenements.map((activite) => (
                               <option key={activite.idEvenement} value={activite.idEvenement}>
@@ -826,6 +875,7 @@ export default function JPOGestion() {
                                 className="py-4"
                                 inscription={inscription}
                                 utilisateur={trouverUtilisateur(inscription.idUtilisateur)}
+                                onConfirmer={() => confirmerInscriptionActivite(inscription)}
                                 onPresence={(present) => changerPresenceActivite(inscription, present)}
                                 onSupprimer={() => supprimerInscriptionActivite(inscription)}
                               />
