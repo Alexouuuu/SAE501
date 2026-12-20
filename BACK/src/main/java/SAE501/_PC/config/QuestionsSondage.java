@@ -15,6 +15,8 @@ public final class QuestionsSondage {
         new QuestionSondage("Le site web vous a-t-il aidé à préparer votre visite ?", List.of("Beaucoup", "Un peu", "Pas vraiment", "Je ne l'ai pas utilisé")),
         new QuestionSondage("Envisagez-vous de candidater en BUT MMI ?", List.of("Oui, certainement", "Probablement", "Je ne sais pas encore", "Non"))
     );
+    
+    // pour ajouter une question : "new QuestionSondage("question", List.of(Réponse A, Réponse B, Réponse C, Réponse D))"
 
     private QuestionsSondage() {}
 }

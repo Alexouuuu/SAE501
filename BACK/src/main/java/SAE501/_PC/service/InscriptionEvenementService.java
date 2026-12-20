@@ -10,7 +10,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import SAE501._PC.entity.Evenement;
 import SAE501._PC.entity.InscriptionEvenement;
-import SAE501._PC.entity.Utilisateur;
 import SAE501._PC.enums.StatutInscription;
 import SAE501._PC.repository.EvenementRepo;
 import SAE501._PC.repository.InscriptionEvenementRepo;
@@ -25,20 +24,17 @@ public class InscriptionEvenementService {
     private final InscriptionEvenementRepo inscriptionEvenementRepo;
     private final EvenementRepo evenementRepo;
     private final UtilisateurRepo utilisateurRepo;
-    private final JpoRepo jpoRepo;
     private final InscriptionJpoRepo inscriptionJpoRepo;
     
     public InscriptionEvenementService(
         InscriptionEvenementRepo inscriptionEvenementRepo,
         EvenementRepo evenementRepo,
         UtilisateurRepo utilisateurRepo,
-        JpoRepo jpoRepo,
         InscriptionJpoRepo inscriptionJpoRepo
     ) {
         this.inscriptionEvenementRepo = inscriptionEvenementRepo;
         this.evenementRepo = evenementRepo;
         this.utilisateurRepo = utilisateurRepo;
-        this.jpoRepo = jpoRepo;
         this.inscriptionJpoRepo = inscriptionJpoRepo;
     }
     
