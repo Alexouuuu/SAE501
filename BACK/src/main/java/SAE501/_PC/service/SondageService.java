@@ -1,6 +1,7 @@
 //seb
 package SAE501._PC.service;
 
+import SAE501._PC.config.QuestionsSondage;
 import SAE501._PC.dto.QuestionSondage;
 import SAE501._PC.dto.ResultatSondage;
 import SAE501._PC.entity.ReponseSondage;
@@ -26,17 +27,6 @@ import java.util.stream.IntStream;
 @Transactional
 public class SondageService {
 
-    private static final String LETTRES = "ABCD";
-    private static final List<QuestionSondage> QUESTIONS = List.of(
-        new QuestionSondage("Comment avez-vous connu la JPO ?", List.of("Réseaux sociaux", "Site web de l'IUT", "Bouche-à-oreille", "Autre")),
-        new QuestionSondage("Quel est votre profil ?", List.of("Lycéen(ne)", "Étudiant(e) en réorientation", "Parent", "Autre")),
-        new QuestionSondage("Êtes-vous satisfait(e) de la JPO ?", List.of("Très satisfait(e)", "Satisfait(e)", "Peu satisfait(e)", "Pas satisfait(e)")),
-        new QuestionSondage("Qu'est-ce qui vous a le plus intéressé ?", List.of("La présentation de la formation", "Les projets étudiants", "La visite des locaux", "Les échanges avec les étudiants")),
-        new QuestionSondage("Les informations reçues étaient-elles claires ?", List.of("Très claires", "Plutôt claires", "Peu claires", "Pas du tout claires")),
-        new QuestionSondage("Le site web vous a-t-il aidé à préparer votre visite ?", List.of("Beaucoup", "Un peu", "Pas vraiment", "Je ne l'ai pas utilisé")),
-        new QuestionSondage("Envisagez-vous de candidater en BUT MMI ?", List.of("Oui, certainement", "Probablement", "Je ne sais pas encore", "Non"))
-    );
-
     private final ReponseSondageRepo reponseRepo;
     private final JpoRepo jpoRepo;
     private final UtilisateurRepo utilisateurRepo;
@@ -61,7 +51,7 @@ public class SondageService {
     }
 
     public List<QuestionSondage> questions() {
-        return QUESTIONS;
+        return QuestionsSondage.LISTE;
     }
 
     @Transactional(readOnly = true)
@@ -70,15 +60,15 @@ public class SondageService {
     }
 
     public void enregistrer(List<String> reponses) {
-        if (reponses == null || reponses.size() != QUESTIONS.size()) {
+        if (reponses == null || reponses.size() != QuestionsSondage.LISTE.size()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Merci de répondre à toutes les questions.");
         }
-        reponseRepo.saveAll(IntStream.range(0, QUESTIONS.size()).mapToObj(i -> {
+        reponseRepo.saveAll(IntStream.range(0, QuestionsSondage.LISTE.size()).mapToObj(i -> {
             String reponse = reponses.get(i);
-            if (reponse == null || reponse.length() != 1 || LETTRES.indexOf(reponse) < 0) {
+            if (reponse == null || reponse.length() != 1 || reponse.charAt(0) < 'A' || reponse.charAt(0) - 'A' >= QuestionsSondage.LISTE.get(i).choix().size()) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Réponse invalide.");
             }
-            return new ReponseSondage(QUESTIONS.get(i).question(), reponse);
+            return new ReponseSondage(QuestionsSondage.LISTE.get(i).question(), reponse);
         }).toList());
     }
 

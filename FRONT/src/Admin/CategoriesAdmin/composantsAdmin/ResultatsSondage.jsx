@@ -22,7 +22,7 @@ export default function ResultatsSondage() {
             <Alerte type="erreur">{erreur}</Alerte>
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
                 {questions.map(({ question, choix }) => {
-                    const nbs = choix.map((_, i) => resultats.find((r) => r.question === question && r.reponse === "ABCD"[i])?.total ?? 0);
+                    const nbs = choix.map((_, i) => resultats.find((r) => r.question === question && r.reponse === String.fromCharCode(65 + i))?.total ?? 0);
                     const total = nbs.reduce((a, b) => a + b, 0);
                     return (
                         <article key={question} className="rounded-xl border border-slate-200 p-4">
