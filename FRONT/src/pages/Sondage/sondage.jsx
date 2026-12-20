@@ -64,7 +64,7 @@ export default function Sondage() {
             <Filarial titrePage={"Sondage JPO"} />
             <div className="mx-auto my-10 w-[90%] max-w-4xl rounded-md border border-gray-300 bg-white px-8 py-8 lg:w-[80%]">
                 <h2 className="mb-2 text-3xl font-bold text-gray-900">Votre avis sur la JPO</h2>
-                <p className="mb-6 text-sm italic leading-relaxed text-gray-500">Moins d'une minute, vos réponses sont anonymes.</p>
+                <p className="mb-6 text-sm italic leading-relaxed text-gray-500">Vos réponses sont anonymisées</p>
                 {etat === "chargement" && <p className="text-sm text-gray-500">Chargement…</p>}
                 {etat === "invalide" && (
                     <MessageInfo>Ce lien de sondage n'est pas valide. Utilisez le lien reçu par mail après la JPO.</MessageInfo>

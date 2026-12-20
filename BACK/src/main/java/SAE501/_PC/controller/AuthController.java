@@ -113,9 +113,11 @@ public class AuthController {
     
     @GetMapping("/session")
     public Utilisateur me(HttpServletRequest request) { //recupere l'utilisateur connecté -> si pas de session renvoie null
-        return sessionAuth.utilisateurConnecte(
-            request.getSession(false)
-        );
+        try {
+            return sessionAuth.utilisateurConnecte(request.getSession(false));
+        } catch (ResponseStatusException e) {
+            return null; // personne n'est connecté : 200 avec un corps vide (pas de 401 dans la console)
+        }
     }
 
     @PostMapping("/logout")
