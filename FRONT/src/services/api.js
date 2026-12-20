@@ -222,3 +222,9 @@ export const imagesApi = {
     return post("/api/images/upload", donnees);
   },
 };
+
+export const sondageApi = {
+  questions: () => get("/api/sondage/questions"),
+  repondre: (reponses) => post("/api/sondage", { reponses }),
+  resultats: () => get("/api/sondage/admin"),
+};
