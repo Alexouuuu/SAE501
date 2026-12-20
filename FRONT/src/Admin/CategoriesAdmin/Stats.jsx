@@ -9,7 +9,8 @@ import ResultatsSondage from "./composantsAdmin/ResultatsSondage";
 export default function Stats() {
     // Affichage des indicateurs et graphiques
     return (
-        <section className="max-w-7xl flex flex-col gap-10">
+        // w-full : la page prend toute la largeur disponible (avant max-w-7xl la limitait)
+        <section className="flex w-full flex-col gap-10">
             <div>
                 <h2 className="text-2xl font-bold text-gray-900">Statistiques des comptes</h2>
                 <p className="mt-1 text-gray-600">Les statistiques</p>
