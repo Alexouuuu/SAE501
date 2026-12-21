@@ -2,6 +2,7 @@
 // formulaires ouverts et actions (créer, modifier, supprimer...).
 
 import { useEffect, useState } from "react";
+import { useConfirmation } from "../../../composants/modal/useConfirmation";
 
 import {
   evenementsApi,
@@ -30,6 +31,7 @@ const API_INSCRIPTIONS = {
 };
 
 export default function useGestionJpo() {
+  const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
   // JPO en cours du site (JpoProvider), relue après chaque changement
   // pour que la page JPO et la navbar soient tout de suite à jour.
   const { rechargerJpo } = useJpo();
@@ -193,9 +195,13 @@ export default function useGestionJpo() {
     });
   }
 
-  function supprimerJpo(jpo) {
-    if (!window.confirm(`Supprimer la JPO « ${jpo.titre} » et toutes ses activités ?`))
-      return;
+  async function supprimerJpo(jpo) {
+    const ok = await confirmer({
+      titre: "Supprimer la JPO",
+      message: `Supprimer la JPO « ${jpo.titre} » et toutes ses activités ?`,
+      libelleConfirmer: "Supprimer",
+    });
+    if (!ok) return;
     executer(async () => {
       await jposApi.supprimer(jpo.idJpo);
       setFormJpo(null);
@@ -278,8 +284,13 @@ export default function useGestionJpo() {
     });
   }
 
-  function supprimerActivite(activite) {
-    if (!window.confirm(`Supprimer l’activité « ${activite.titre} » ?`)) return;
+  async function supprimerActivite(activite) {
+    const ok = await confirmer({
+      titre: "Supprimer l’activité",
+      message: `Supprimer l’activité « ${activite.titre} » ?`,
+      libelleConfirmer: "Supprimer",
+    });
+    if (!ok) return;
     executer(async () => {
       await evenementsApi.supprimer(activite.idEvenement);
       const restantes = evenements.filter(
@@ -315,14 +326,15 @@ export default function useGestionJpo() {
     });
   }
 
-  function supprimerInscription(type, inscription) {
+  async function supprimerInscription(type, inscription) {
     const cle = CLE_INSCRIPTION[type];
     const nom = nomInscrit(inscription);
     const question =
       type === "jpo"
         ? `Supprimer l’inscription de ${nom} à cette JPO ? Ses activités seront aussi annulées.`
         : `Supprimer l’inscription de ${nom} à cette activité ?`;
-    if (!window.confirm(question)) return;
+    const ok = await confirmer({ titre: "Supprimer l’inscription", message: question, libelleConfirmer: "Supprimer" });
+    if (!ok) return;
 
     executer(async () => {
       await API_INSCRIPTIONS[type].annuler(inscription[cle]);

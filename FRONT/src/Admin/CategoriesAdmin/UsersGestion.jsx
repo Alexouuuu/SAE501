@@ -1,6 +1,7 @@
 // Ethan
 
 import { useEffect, useState } from "react";
+import { useConfirmation } from "../../composants/modal/useConfirmation";
 
 import { utilisateursApi } from "../../services/api";
 import { useAuth } from "../../session/useAuth";
@@ -27,6 +28,7 @@ function rechercher(utilisateurs, recherche) {
 
 // Tableau des comptes, avec recherche et pagination
 export default function UsersGestion() {
+    const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
     const { utilisateur: administrateur, setUtilisateur: setAdministrateur } = useAuth();
     const [utilisateurs, setUtilisateurs] = useState([]);
     const [chargement, setChargement] = useState(true);
@@ -43,9 +45,12 @@ export default function UsersGestion() {
     }, []);
 
     async function supprimerUtilisateur(utilisateur) {
-        if (!window.confirm(`Supprimer définitivement le compte de ${utilisateur.prenom} ${utilisateur.nom} ?`)) {
-            return;
-        }
+        const ok = await confirmer({
+            titre: "Supprimer le compte",
+            message: `Supprimer définitivement le compte de ${utilisateur.prenom} ${utilisateur.nom} ?`,
+            libelleConfirmer: "Supprimer",
+        });
+        if (!ok) return;
 
         setSuppressionEnCours(utilisateur.idUtilisateur);
         setErreur("");

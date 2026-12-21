@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { useConfirmation } from "../../../composants/modal/useConfirmation";
 import { inscriptionsJpoApi, jposApi } from "../../../services/api";
 import { useJpo } from "../../../session/useJpo";
 import Spinner from "../../../composants/animations/Spinner";
 
 // Onglet « Mes inscriptions JPO » : s'inscrire ou se désinscrire de chaque JPO
 export default function JPOInscriptionsList() {
+  const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
   // Inscriptions JPO partagées avec le reste du site (page JPO, programme)
   const { rechargerInscriptions } = useJpo();
   const [jpos, setJpos] = useState([]);
@@ -86,12 +88,13 @@ export default function JPOInscriptionsList() {
   async function annuler(idJpo) {
     const inscription = inscriptions.find((item) => item.idJpo === idJpo);
     if (!inscription) return;
-    if (
-      !window.confirm(
-        "Se désinscrire de cette JPO annulera aussi toutes vos activités inscrites. Continuer ?",
-      )
-    )
-      return;
+    const ok = await confirmer({
+      titre: "Se désinscrire de la JPO",
+      message: "Se désinscrire de cette JPO annulera aussi toutes vos activités inscrites. Continuer ?",
+      libelleConfirmer: "Me désinscrire",
+      libelleAnnuler: "Garder mon inscription",
+    });
+    if (!ok) return;
     setErreur("");
     setMessage("");
     try {

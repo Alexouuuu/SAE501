@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useConfirmation } from "../../../composants/modal/useConfirmation";
 import { Link, useLocation } from "react-router-dom";
 import { FaTrash } from "react-icons/fa";
 import { useAuth } from "../../../session/useAuth";
@@ -84,6 +85,7 @@ function FormulaireCommentaire({ idEvenement }) {
 
 // Commentaires publiés d'une activité, paginés
 export default function ActiviteCommentaires({ idEvenement }) {
+    const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
     const { utilisateur, estAdmin } = useAuth();
     const [commentaires, setCommentaires] = useState(null); // null : chargement
     const [erreur, setErreur] = useState("");
@@ -104,7 +106,12 @@ export default function ActiviteCommentaires({ idEvenement }) {
     }, [idEvenement]);
 
     async function supprimer(idCommentaire) {
-        if (!window.confirm("Supprimer ce commentaire ?")) return;
+        const ok = await confirmer({
+            titre: "Supprimer le commentaire",
+            message: "Supprimer ce commentaire ?",
+            libelleConfirmer: "Supprimer",
+        });
+        if (!ok) return;
         setErreur("");
         try {
             await commentairesApi.supprimer(idCommentaire);

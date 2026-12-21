@@ -228,7 +228,7 @@ export default function Enseignements() {
                         )}
                     </div>
 
-                    <div className="relative z-10 mt-auto w-full sm:ml-auto sm:max-w-lg sm:text-right lg:max-w-2xl">
+                    <div className="relative z-10 pr-3 mt-auto w-full sm:ml-auto sm:max-w-lg sm:text-right lg:max-w-2xl">
                         <p data-anim className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-white/85 sm:mb-4 sm:text-sm sm:tracking-[0.25em]">
                             <strong className="text-white">En BUT MMI</strong>, on vous apprend à
                         </p>

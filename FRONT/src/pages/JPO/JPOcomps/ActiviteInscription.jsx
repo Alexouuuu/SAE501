@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useConfirmation } from "../../../composants/modal/useConfirmation";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../../session/useAuth";
 import { inscriptionsEvenementApi } from "../../../services/api";
@@ -13,6 +14,7 @@ const boutonRougeClassName = `${boutonClassName} border-red-200 bg-red-50 text-r
 // Inscription à l'activité.
 // onChange : appelé après une (dés)inscription, pour recompter les places.
 export default function ActiviteInscription({ activite, onChange }) {
+    const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
     const { chargement, estConnecte } = useAuth();
     const { pathname } = useLocation();
     const [inscription, setInscription] = useState(undefined);
@@ -54,8 +56,14 @@ export default function ActiviteInscription({ activite, onChange }) {
 
     const inscrire = () => lancer(() => inscriptionsEvenementApi.inscrire(idEvenement));
 
-    function annuler() {
-        if (!window.confirm("Annuler votre inscription à cette activité ?")) return;
+    async function annuler() {
+        const ok = await confirmer({
+            titre: "Annuler l’inscription",
+            message: "Annuler votre inscription à cette activité ?",
+            libelleConfirmer: "Me désinscrire",
+            libelleAnnuler: "Garder mon inscription",
+        });
+        if (!ok) return;
         lancer(async () => {
             await inscriptionsEvenementApi.annuler(inscription.idInscriptionEvenement);
             return null;

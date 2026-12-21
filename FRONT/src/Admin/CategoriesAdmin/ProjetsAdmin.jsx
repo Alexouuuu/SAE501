@@ -1,6 +1,7 @@
 // Ethan
 
 import { useEffect, useState } from "react";
+import { useConfirmation } from "../../composants/modal/useConfirmation";
 import { FaPlus } from "react-icons/fa";
 import { imagesApi, projetsApi } from "../../services/api";
 import { chargerImageProjet, LIBELLES_TYPE, typesDuProjet } from "../../services/projets";
@@ -18,6 +19,7 @@ const PROJETS_PAR_PAGE = 10;
 const avecImage = async (projet) => ({ ...projet, ...(await chargerImageProjet(projet)) });
 
 export default function ProjetsAdmin() {
+    const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
     const [projets, setProjets] = useState([]);
     const [filtreType, setFiltreType] = useState("");
 
@@ -113,8 +115,13 @@ export default function ProjetsAdmin() {
         }, publie ? "Le projet a été archivé." : "Le projet est maintenant publié.");
     }
 
-    function supprimer(projet) {
-        if (!window.confirm(`Supprimer le projet « ${projet.titre} » ?`)) return;
+    async function supprimer(projet) {
+        const ok = await confirmer({
+            titre: "Supprimer le projet",
+            message: `Supprimer le projet « ${projet.titre} » ?`,
+            libelleConfirmer: "Supprimer",
+        });
+        if (!ok) return;
         return executer(async () => {
             await projetsApi.supprimer(projet.idProjet);
             setProjets((liste) => liste.filter((element) => element.idProjet !== projet.idProjet));
