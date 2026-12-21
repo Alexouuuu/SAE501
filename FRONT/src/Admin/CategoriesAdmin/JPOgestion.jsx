@@ -92,7 +92,7 @@ export default function JPOGestion() {
 
               {formActivite && (
                 <FormulaireActivite
-                  key={formActivite.activite?.idEvenement ?? "nouvelle"}
+                  key={`formulaire-${formActivite.activite?.idEvenement ?? "nouvelle"}`}
                   activite={formActivite.activite}
                   jpo={jpoSelectionnee}
                   envoi={envoi}
@@ -102,7 +102,7 @@ export default function JPOGestion() {
               )}
 
               <ListeActivites
-                key={jpoSelectionnee.idJpo} // repart de la page 1 quand on change de JPO
+                key={`activites-${jpoSelectionnee.idJpo}`} // repart de la page 1 quand on change de JPO (préfixe : clé unique entre voisins)
                 activites={evenements}
                 onInscriptions={voirInscriptions}
                 onModifier={gestion.ouvrirFormActivite}
@@ -110,7 +110,7 @@ export default function JPOGestion() {
               />
 
               <ListesPresence
-                key={jpoSelectionnee.idJpo} // repart de la page 1 quand on change de JPO
+                key={`presences-${jpoSelectionnee.idJpo}`} // repart de la page 1 quand on change de JPO (préfixe : clé unique entre voisins)
                 onglet={ongletPresence}
                 onChangerOnglet={setOngletPresence}
                 inscriptions={gestion.inscriptions}
