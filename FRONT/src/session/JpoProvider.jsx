@@ -62,6 +62,27 @@ export default function JpoProvider({ children }) {
         if (estConnecte) rechargerInscriptions();
     }, [estConnecte, rechargerInscriptions]);
 
+    // Rafraîchit après une validation admin, même si l'utilisateur garde la page ouverte.
+    useEffect(() => {
+        if (!estConnecte) return;
+
+        const intervalle = window.setInterval(rechargerInscriptions, 10000);
+        const actualiserAuRetour = () => {
+            if (document.visibilityState === "visible") {
+                rechargerInscriptions();
+            }
+        };
+
+        window.addEventListener("focus", actualiserAuRetour);
+        document.addEventListener("visibilitychange", actualiserAuRetour);
+
+        return () => {
+            window.clearInterval(intervalle);
+            window.removeEventListener("focus", actualiserAuRetour);
+            document.removeEventListener("visibilitychange", actualiserAuRetour);
+        };
+    }, [estConnecte, rechargerInscriptions]);
+
     // Déconnecté : aucune inscription (on ne garde pas celles du compte précédent)
     const mesInscriptions = estConnecte ? inscriptions : [];
 
