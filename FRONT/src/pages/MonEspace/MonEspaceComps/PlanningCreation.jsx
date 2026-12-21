@@ -5,9 +5,11 @@ import {
   jposApi,
 } from "../../../services/api";
 import Spinner from "../../../composants/animations/Spinner";
+import { useConfirmation } from "../../../composants/modal/useConfirmation";
 
 // Onglet « Mon planning » : activités où l'utilisateur est inscrit, regroupées par JPO
 export default function PlanningCreation() {
+  const confirmer = useConfirmation();
   const [evenements, setEvenements] = useState([]);
   const [inscriptions, setInscriptions] = useState([]);
   const [jpos, setJpos] = useState([]);
@@ -114,6 +116,13 @@ export default function PlanningCreation() {
       (item) => item.idEvenement === evenement.idEvenement,
     );
     if (!inscription) return;
+    const ok = await confirmer({
+      titre: "Se désinscrire de l’activité",
+      message: `Annuler votre inscription à « ${evenement.titre} » ?`,
+      libelleConfirmer: "Me désinscrire",
+      libelleAnnuler: "Garder mon inscription",
+    });
+    if (!ok) return;
     setErreur("");
     try {
       await inscriptionsEvenementApi.annuler(
