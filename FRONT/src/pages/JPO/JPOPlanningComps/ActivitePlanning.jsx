@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaLock } from "react-icons/fa";
 import { useAuth } from "../../../session/useAuth";
+import { useConfirmation } from "../../../composants/modal/useConfirmation";
 import { decrirePlaces, slugActivite } from "../evenements";
 import { tailleSalle } from "../usePlanningJPO";
 
@@ -10,6 +11,7 @@ import { tailleSalle } from "../usePlanningJPO";
 // inscriptionJpo : son inscription à la JPO, requise pour s'inscrire à une activité
 export default function ActivitePlanning({ evenement, inscription, inscriptionJpo, onInscrire, onAnnuler }) {
   const { estConnecte } = useAuth();
+  const confirmer = useConfirmation();
   const [erreur, setErreur] = useState("");
 
   // Lance l'inscription ou la désinscription, et affiche l'erreur du back si elle échoue
@@ -20,6 +22,17 @@ export default function ActivitePlanning({ evenement, inscription, inscriptionJp
     } catch (e) {
       setErreur(e.message);
     }
+  }
+
+  // Désinscription après confirmation dans le modal
+  async function desinscrire() {
+    const ok = await confirmer({
+      titre: "Se désinscrire de l’activité",
+      message: `Annuler votre inscription à « ${evenement.titre} » ?`,
+      libelleConfirmer: "Me désinscrire",
+      libelleAnnuler: "Garder mon inscription",
+    });
+    if (ok) executer(() => onAnnuler(inscription));
   }
 
   return (
@@ -62,7 +75,7 @@ export default function ActivitePlanning({ evenement, inscription, inscriptionJp
               // Déjà inscrit (bordure bleue) : seulement la désinscription
               <button
                 type="button"
-                onClick={() => executer(() => onAnnuler(inscription))}
+                onClick={desinscrire}
                 className="cursor-pointer rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:border-red-700 hover:bg-red-700 hover:text-white"
               >
                 Se désinscrire
