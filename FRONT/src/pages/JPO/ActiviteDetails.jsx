@@ -2,6 +2,7 @@ import TitreProps from "../../composants/miseEnPage/titreProps";
 import Filarial from "../../composants/navigation/filArial";
 import BannerHead from "../../composants/miseEnPage/bannerHead";
 import Loading from "../../composants/animations/loading";
+import MotifsCotes from "../../composants/miseEnPage/motifsCotes";
 
 import ActiviteGalerie from "./JPOcomps/ActiviteGalerie";
 import ActiviteInscription from "./JPOcomps/ActiviteInscription";
@@ -18,7 +19,8 @@ function decrirePlaces({ capaciteMax, nbrInscripts }) {
     const restantes = capaciteMax - nbrInscripts;
     if (restantes <= 0) return "Complet";
     if (nbrInscripts === 0) return `${capaciteMax} au maximum`;
-    return `${restantes} ${restantes === 1 ? "restante" : "restantes"} sur ${capaciteMax}`;
+    // Exemple : "29/30 restantes"
+    return `${restantes}/${capaciteMax} ${restantes === 1 ? "restante" : "restantes"}`;
 }
 
 function Info({ label, children }) {
@@ -77,52 +79,64 @@ export default function ActiviteDetails() {
                 parent={{ nom: "Programme de la JPO", url: "/JPO/planning-jpo" }}
             />
 
-            <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8 sm:py-14">
-                {chargement && <Loading />}
+            {/* relative : les motifs décoratifs se placent sur les côtés de cette zone */}
+            <div className="relative flex-1">
+                <MotifsCotes />
 
-                {!chargement && !activite && (
-                    resultat.erreur
-                        ? <Indisponible titre="Impossible de charger l’activité" texte="Merci de réessayer dans quelques instants." />
-                        : <Indisponible titre="Activité introuvable" texte="Cette activité n’existe pas ou n’est plus au programme." />
-                )}
+                <div className="relative mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+                    {chargement && <Loading />}
 
-                {activite && (
-                    <>
-                        <h1 className="text-balance wrap-break-word text-3xl font-extrabold tracking-tight text-[#212684] sm:text-4xl">{activite.titre}</h1>
+                    {!chargement && !activite && (
+                        resultat.erreur
+                            ? <Indisponible titre="Impossible de charger l’activité" texte="Merci de réessayer dans quelques instants." />
+                            : <Indisponible titre="Activité introuvable" texte="Cette activité n’existe pas ou n’est plus au programme." />
+                    )}
 
-                        <div className="mt-8 grid items-start gap-8 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_20rem] lg:gap-12">
-                            {/* Infos pratiques : sous le titre sur mobile, à droite sur ordinateur */}
-                            <aside aria-label="Informations pratiques" className="rounded-md border border-gray-300 p-6 md:order-last">
-                                <dl className="space-y-3">
-                                    {activite.type && <Info label="Type">{activite.type}</Info>}
-                                    <Info label="Date">{formaterDate(activite.debut)}</Info>
-                                    <Info label="Horaires">{formaterHeure(activite.debut)} - {formaterHeure(activite.fin)}</Info>
-                                    <Info label="Salle">{activite.salle}</Info>
-                                    <Info label="Places">{decrirePlaces(activite)}</Info>
-                                </dl>
-                                <ActiviteInscription
-                                    key={activite.idEvenement}
-                                    activite={activite}
-                                    onChange={() => setVersion((actuelle) => actuelle + 1)}
-                                />
-                            </aside>
+                    {activite && (
+                        <>
+                            <h1 className="text-balance wrap-break-word text-3xl font-extrabold tracking-tight text-[#212684] sm:text-4xl">{activite.titre}</h1>
 
-                            <div className="min-w-0">
-                                {activite.images.length > 0 && (
-                                    <ActiviteGalerie key={activite.idEvenement} images={activite.images} titre={activite.titre} />
-                                )}
-                                <p className="max-w-prose whitespace-pre-line wrap-break-word leading-7 text-gray-700">
-                                    {activite.description?.trim() || "La description de cette activité sera bientôt disponible."}
-                                </p>
+                            <div className="mt-8 grid items-start gap-8 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_20rem] lg:gap-12">
+                                {/* Infos pratiques : sous le titre sur mobile, à droite sur ordinateur */}
+                                <aside aria-label="Informations pratiques" className="rounded-md border border-gray-300 p-6 md:order-last">
+                                    {/* Type en en-tête du bloc : libellé au-dessus, valeur sur toute la largeur
+                                        (les types longs s'affichaient mal dans une ligne libellé / valeur) */}
+                                    {activite.type && (
+                                        <div className="mb-4 border-b border-gray-200 pb-4">
+                                            <p className="text-sm text-gray-600">Type</p>
+                                            <p className="mt-1 wrap-break-word text-lg font-bold text-[#212684]">{activite.type}</p>
+                                        </div>
+                                    )}
+                                    <dl className="space-y-3">
+                                        <Info label="Date">{formaterDate(activite.debut)}</Info>
+                                        <Info label="Horaires">{formaterHeure(activite.debut)} - {formaterHeure(activite.fin)}</Info>
+                                        <Info label="Salle">{activite.salle}</Info>
+                                        <Info label="Places">{decrirePlaces(activite)}</Info>
+                                    </dl>
+                                    <ActiviteInscription
+                                        key={activite.idEvenement}
+                                        activite={activite}
+                                        onChange={() => setVersion((actuelle) => actuelle + 1)}
+                                    />
+                                </aside>
 
-                                <section aria-labelledby="titre-commentaires" className="mt-12">
-                                    <h2 id="titre-commentaires" className="text-2xl font-bold text-[#212684]">Commentaires</h2>
-                                    <ActiviteCommentaires key={activite.idEvenement} idEvenement={activite.idEvenement} />
-                                </section>
+                                <div className="min-w-0">
+                                    {activite.images.length > 0 && (
+                                        <ActiviteGalerie key={activite.idEvenement} images={activite.images} titre={activite.titre} />
+                                    )}
+                                    <p className="whitespace-pre-line wrap-break-word leading-7 text-gray-700">
+                                        {activite.description?.trim() || "La description de cette activité sera bientôt disponible."}
+                                    </p>
+
+                                    <section aria-labelledby="titre-commentaires" className="mt-12">
+                                        <h2 id="titre-commentaires" className="text-2xl font-bold text-[#212684]">Commentaires</h2>
+                                        <ActiviteCommentaires key={activite.idEvenement} idEvenement={activite.idEvenement} />
+                                    </section>
+                                </div>
                             </div>
-                        </div>
-                    </>
-                )}
+                        </>
+                    )}
+                </div>
             </div>
         </section>
     );

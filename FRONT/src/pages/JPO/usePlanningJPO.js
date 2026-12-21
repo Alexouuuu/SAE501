@@ -36,7 +36,8 @@ export function decrirePlaces({ capaciteMax, nbrInscripts }) {
   const restantes = capaciteMax - nbrInscripts;
   if (restantes <= 0) return "Complet";
   if (nbrInscripts === 0) return `${capaciteMax} ${capaciteMax === 1 ? "place" : "places"} au maximum`;
-  return `${restantes} ${restantes === 1 ? "place restante" : "places restantes"} sur ${capaciteMax}`;
+  // Exemple : "29/30 places restantes"
+  return `${restantes}/${capaciteMax} ${restantes === 1 ? "place restante" : "places restantes"}`;
 }
 
 // Taille du texte de la plaque de salle : plus le nom est long, plus il est petit

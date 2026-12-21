@@ -3,8 +3,11 @@ import { Link, useLocation } from "react-router-dom";
 import { FaTrash } from "react-icons/fa";
 import { useAuth } from "../../../session/useAuth";
 import { commentairesApi } from "../../../services/api";
+import Pagination from "../../../composants/listes/pagination";
 
 const LONGUEUR_MAX = 200;
+// Nombre de commentaires affichés par page.
+const COMMENTAIRES_PAR_PAGE = 5;
 
 const formaterDate = (date) =>
     new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
@@ -35,7 +38,7 @@ function FormulaireCommentaire({ idEvenement }) {
 
     if (!estConnecte) {
         return (
-            <p className="mt-8 leading-7 text-gray-700">
+            <p className="mb-8 leading-7 text-gray-700">
                 <Link
                     to="/auth"
                     state={{ depuis: pathname }}
@@ -49,7 +52,7 @@ function FormulaireCommentaire({ idEvenement }) {
     }
 
     return (
-        <form onSubmit={envoyer} className="mt-8">
+        <form onSubmit={envoyer} className="mb-8">
             <label htmlFor="commentaire" className="font-semibold text-gray-900">Votre commentaire</label>
             <textarea
                 id="commentaire"
@@ -81,6 +84,7 @@ export default function ActiviteCommentaires({ idEvenement }) {
     const { utilisateur, estAdmin } = useAuth();
     const [commentaires, setCommentaires] = useState(null); // null : chargement
     const [erreur, setErreur] = useState("");
+    const [page, setPage] = useState(1); // page affichée (commence à 1)
 
     useEffect(() => {
         let ignore = false;
@@ -107,14 +111,27 @@ export default function ActiviteCommentaires({ idEvenement }) {
         }
     }
 
+    // Pagination : on découpe la liste des commentaires par paquets de 5.
+    const totalPages = Math.ceil((commentaires?.length ?? 0) / COMMENTAIRES_PAR_PAGE);
+    // Sécurité : jamais au-delà de la dernière page (après une suppression par exemple).
+    const pageCourante = Math.min(page, Math.max(totalPages, 1));
+    // Exemple : page 2 -> commentaires 6 à 10 (index 5 à 9).
+    const commentairesPage = (commentaires ?? []).slice(
+        (pageCourante - 1) * COMMENTAIRES_PAR_PAGE,
+        pageCourante * COMMENTAIRES_PAR_PAGE
+    );
+
     return (
         <div className="mt-4">
+            {/* Champ pour écrire son commentaire, au-dessus de la liste */}
+            <FormulaireCommentaire idEvenement={idEvenement} />
+
             {erreur && <p className="mb-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{erreur}</p>}
             {commentaires === null && !erreur && <p className="text-gray-600" role="status">Chargement des commentaires…</p>}
             {commentaires?.length === 0 && <p className="leading-7 text-gray-600">Aucun commentaire pour le moment.</p>}
             {commentaires?.length > 0 && (
                 <ul className="divide-y divide-gray-200">
-                    {commentaires.map(({ idCommentaire, idAuteur, auteur, dateCreation, contenu }) => (
+                    {commentairesPage.map(({ idCommentaire, idAuteur, auteur, dateCreation, contenu }) => (
                         <li key={idCommentaire} className="flex items-start justify-between gap-4 py-4">
                             <div className="min-w-0">
                                 <p className="flex flex-wrap items-baseline gap-x-3">
@@ -139,7 +156,8 @@ export default function ActiviteCommentaires({ idEvenement }) {
                 </ul>
             )}
 
-            <FormulaireCommentaire idEvenement={idEvenement} />
+            {/* Boutons de pagination (cachés automatiquement s'il n'y a qu'une page) */}
+            <Pagination page={pageCourante} totalPages={totalPages} onChange={setPage} className="mt-6" />
         </div>
     );
 }

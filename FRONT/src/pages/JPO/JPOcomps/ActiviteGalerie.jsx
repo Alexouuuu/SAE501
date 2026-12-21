@@ -14,13 +14,16 @@ export default function ActiviteGalerie({ images, titre }) {
 
     return (
         <div className="mb-8">
-            <img
-                key={index}
-                src={images[index]}
-                onError={remplacerImage}
-                alt={total > 1 ? `${titre}, photo ${index + 1} sur ${total}` : titre}
-                className="aspect-video w-full rounded-md bg-gray-100 object-cover"
-            />
+            {/* Cadre bleu MMI foncé autour de la grande photo seulement : la marge intérieure est remplie de bleu */}
+            <div className="rounded-lg bg-mmi-bleu-fonce p-2">
+                <img
+                    key={index}
+                    src={images[index]}
+                    onError={remplacerImage}
+                    alt={total > 1 ? `${titre}, photo ${index + 1} sur ${total}` : titre}
+                    className="aspect-video w-full rounded-md bg-gray-100 object-cover"
+                />
+            </div>
 
             {total > 1 && (
                 <ul className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-6">
