@@ -1,7 +1,7 @@
 import { formaterHeure } from "../evenements";
 import ActivitePlanning from "./ActivitePlanning";
 
-// Un créneau horaire du programme (ex. « 9 h – 10 h ») et ses activités.
+// Un créneau horaire du programme (ex. « 9 h - 10 h ») et ses activités.
 export default function CreneauPlanning({ creneau, inscriptions, inscriptionJpo, onInscrire, onAnnuler }) {
   const nombre = creneau.evenements.length;
   return (
@@ -15,7 +15,7 @@ export default function CreneauPlanning({ creneau, inscriptions, inscriptionJpo,
     >
       <div>
         <h2 id={`creneau-${creneau.cle}`} className="text-2xl font-extrabold tracking-tight text-[#212684] sm:text-3xl">
-          {formaterHeure(creneau.debut)} – {formaterHeure(creneau.fin)}
+          {formaterHeure(creneau.debut)} - {formaterHeure(creneau.fin)}
         </h2>
         <p className="mt-1 text-gray-600">
           {nombre} {nombre === 1 ? "activité" : "activités"}

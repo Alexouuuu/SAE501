@@ -22,8 +22,8 @@ export default function EnTetePlanning({ jpos, jpo, onChoisirJpo, activites, ins
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="flex flex-wrap gap-x-3 leading-7">
             <span className="text-blue-50">{jpo?.lieu || LIEU_PAR_DEFAUT}</span>
-            <span aria-hidden="true" className="text-blue-100/60">-</span>
-            <span className="text-blue-100">{dateEnTete(jpo)}</span>
+            <span aria-hidden="true">-</span>
+            <span>{dateEnTete(jpo)}</span>
           </p>
           <EtatInscription activites={activites} inscriptions={inscriptions} />
         </div>

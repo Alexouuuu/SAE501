@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaTimes } from "react-icons/fa";
-import Bouton from "./Bouton";
+import { BOUTON_ICONE, COULEURS_BOUTON } from "../composantsAdmin/boutonsTableau";
 import BoutonsFormulaire from "./BoutonsFormulaire";
 import Champ from "./Champ";
 import { JPO_VIDE, remplir } from "./outilsJpo";
@@ -30,9 +30,16 @@ export default function FormulaireJpo({ jpo, envoi, onEnregistrer, onFermer }) {
     >
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-bold">{jpo ? "Modifier la JPO" : "Créer une JPO"}</h3>
-        <Bouton variante="neutre" Icone={FaTimes} onClick={onFermer}>
-          Fermer
-        </Bouton>
+        {/* Fermer : croix seule, en rouge */}
+        <button
+          type="button"
+          onClick={onFermer}
+          title="Fermer"
+          aria-label="Fermer le formulaire"
+          className={`${BOUTON_ICONE} ${COULEURS_BOUTON.rouge}`}
+        >
+          <FaTimes aria-hidden="true" className="h-4 w-4" />
+        </button>
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Champ label="Nom" className="sm:col-span-2 lg:col-span-2" required value={valeurs.titre} onChange={maj("titre")} />

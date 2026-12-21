@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FaTimes } from "react-icons/fa";
+import { BOUTON_ICONE, COULEURS_BOUTON } from "./boutonsTableau";
 import { LIBELLES_TYPE, typesDuProjet } from "../../../services/projets";
 
 const TYPES_PROJET = Object.keys(LIBELLES_TYPE);
@@ -69,10 +70,11 @@ export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFerme
                 <button
                     type="button"
                     onClick={onFermer}
+                    title="Fermer"
                     aria-label="Fermer le formulaire"
-                    className="cursor-pointer rounded-lg p-2 text-slate-600 hover:bg-slate-200"
+                    className={`${BOUTON_ICONE} ${COULEURS_BOUTON.rouge}`}
                 >
-                    <FaTimes aria-hidden="true" />
+                    <FaTimes aria-hidden="true" className="h-4 w-4" />
                 </button>
             </div>
 

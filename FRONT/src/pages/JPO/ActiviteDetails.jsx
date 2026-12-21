@@ -96,7 +96,7 @@ export default function ActiviteDetails() {
                                 <dl className="space-y-3">
                                     {activite.type && <Info label="Type">{activite.type}</Info>}
                                     <Info label="Date">{formaterDate(activite.debut)}</Info>
-                                    <Info label="Horaires">{formaterHeure(activite.debut)} – {formaterHeure(activite.fin)}</Info>
+                                    <Info label="Horaires">{formaterHeure(activite.debut)} - {formaterHeure(activite.fin)}</Info>
                                     <Info label="Salle">{activite.salle}</Info>
                                     <Info label="Places">{decrirePlaces(activite)}</Info>
                                 </dl>

@@ -76,7 +76,7 @@ export default function JPOActivites() {
                                     className="group grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f2a85] sm:grid-cols-[8rem_1fr]"
                                 >
                                     <span className="text-lg font-extrabold text-[#2f2a85] sm:text-xl">
-                                        {formaterHeure(evenement.debut)} – {formaterHeure(evenement.fin)}
+                                        {formaterHeure(evenement.debut)} - {formaterHeure(evenement.fin)}
                                     </span>
                                     <span>
                                         <span className="block text-xl font-bold leading-snug text-slate-900 group-hover:underline group-hover:underline-offset-4 sm:text-2xl">
