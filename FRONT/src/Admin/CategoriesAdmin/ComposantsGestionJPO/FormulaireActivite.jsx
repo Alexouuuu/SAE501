@@ -34,7 +34,7 @@ export default function FormulaireActivite({ activite, jpo, envoi, onEnregistrer
   return (
     <form
       onSubmit={soumettre}
-      className="mt-4 grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2"
+      className="mt-4 grid gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2"
     >
       <h5 className="text-base font-bold sm:col-span-2">
         {activite ? "Modifier l’activité" : "Nouvelle activité"}

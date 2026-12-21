@@ -1,4 +1,5 @@
 import { FaCheck, FaTrash } from "react-icons/fa";
+import Bouton from "./Bouton";
 
 // Une ligne de la liste de présence (JPO ou activité).
 export default function LigneInscrit({
@@ -23,13 +24,9 @@ export default function LigneInscrit({
       <div className="flex flex-wrap items-center gap-3">
         {/* L'admin valide chaque inscription faite sur le site. */}
         {enAttente ? (
-          <button
-            type="button"
-            onClick={onConfirmer}
-            className="cursor-pointer inline-flex items-center gap-1 rounded border border-green-300 px-3 py-1.5 text-sm font-semibold text-green-700"
-          >
-            <FaCheck /> Confirmer
-          </button>
+          <Bouton variante="succes" Icone={FaCheck} onClick={onConfirmer}>
+            Confirmer
+          </Bouton>
         ) : (
           <span className="text-sm font-semibold text-green-700">Confirmée</span>
         )}
@@ -42,13 +39,9 @@ export default function LigneInscrit({
           />
           Présent
         </label>
-        <button
-          type="button"
-          onClick={onSupprimer}
-          className="cursor-pointer inline-flex items-center gap-1 rounded border border-red-200 px-3 py-1.5 text-sm text-red-700"
-        >
-          <FaTrash /> Supprimer
-        </button>
+        <Bouton variante="danger" Icone={FaTrash} onClick={onSupprimer}>
+          Supprimer
+        </Bouton>
       </div>
     </div>
   );

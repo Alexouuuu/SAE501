@@ -5,6 +5,7 @@ import { FaPlus } from "react-icons/fa";
 
 import Alerte from "./composantsAdmin/Alerte";
 import useGestionJpo from "./ComposantsGestionJPO/useGestionJpo";
+import Bouton from "./ComposantsGestionJPO/Bouton";
 import EnTeteJpo from "./ComposantsGestionJPO/EnTeteJpo";
 import FormulaireActivite from "./ComposantsGestionJPO/FormulaireActivite";
 import FormulaireJpo from "./ComposantsGestionJPO/FormulaireJpo";
@@ -36,13 +37,9 @@ export default function JPOGestion() {
             Sélectionnez une JPO pour gérer ses activités.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => gestion.ouvrirFormJpo()}
-          className="cursor-pointer inline-flex items-center gap-2 rounded-lg bg-[#212684] px-4 py-2.5 font-semibold text-white hover:bg-[#191d65]"
-        >
-          <FaPlus /> Nouvelle JPO
-        </button>
+        <Bouton variante="principal" Icone={FaPlus} onClick={() => gestion.ouvrirFormJpo()}>
+          Nouvelle JPO
+        </Bouton>
       </div>
 
       <Alerte type="erreur">{gestion.erreur}</Alerte>
@@ -73,7 +70,9 @@ export default function JPOGestion() {
           />
 
           {jpoSelectionnee && (
-            <div className="min-w-0">
+            // Partie de droite (JPO sélectionnée) : fond gris pour la détacher de la liste,
+            // ses blocs (en-tête, activités, présences) restent blancs par-dessus.
+            <div className="min-w-0 rounded-2xl border border-slate-200 bg-slate-100 p-4 sm:p-5">
               <EnTeteJpo
                 jpo={jpoSelectionnee}
                 envoi={envoi}
@@ -86,13 +85,9 @@ export default function JPOGestion() {
                 <h4 className="text-lg font-bold text-slate-900">
                   Activités ({evenements.length})
                 </h4>
-                <button
-                  type="button"
-                  onClick={() => gestion.ouvrirFormActivite()}
-                  className="cursor-pointer inline-flex items-center gap-2 rounded-lg bg-[#212684] px-3 py-2 text-sm font-semibold text-white"
-                >
-                  <FaPlus /> Ajouter
-                </button>
+                <Bouton variante="principal" Icone={FaPlus} onClick={() => gestion.ouvrirFormActivite()}>
+                  Ajouter
+                </Bouton>
               </div>
 
               {formActivite && (

@@ -178,7 +178,7 @@ export default function LigneUtilisateur({ personne, estMoi, suppressionBloquee,
                         />
                         <BoutonAction
                             Icone={FaTimes}
-                            couleur="bleu"
+                            couleur="rouge"
                             libelle={`Annuler la modification du compte de ${nomComplet}`}
                             titre="Annuler"
                             disabled={envoi}

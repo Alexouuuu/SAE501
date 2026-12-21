@@ -16,8 +16,8 @@ export default function ListeJpos({ jpos, idJpoSelectionnee, onChoisir }) {
             className={
               "cursor-pointer w-full rounded-xl border p-4 text-left transition " +
               (idJpoSelectionnee === jpo.idJpo
-                ? "border-[#212684] bg-[#212684]/5 shadow-sm"
-                : "border-slate-200 hover:border-slate-300")
+                ? "border-[#212684] bg-white shadow-sm" // sélectionnée : fond blanc comme les autres, bordure bleue
+                : "border-slate-200 bg-white hover:border-slate-300")
             }
           >
             <span className="flex items-start justify-between gap-3">

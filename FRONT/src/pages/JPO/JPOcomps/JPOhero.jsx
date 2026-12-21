@@ -64,8 +64,7 @@ export default function JPOHero() {
           </span>
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg xl:text-xl">
-          Une occasion simple et conviviale de découvrir nos activités et nos
-          formations.
+          Une occasion simple et conviviale de découvrir nos activités et nos formations.
         </p>
       </div>
 

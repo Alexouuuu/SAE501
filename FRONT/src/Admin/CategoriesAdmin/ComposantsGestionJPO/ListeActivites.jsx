@@ -1,9 +1,20 @@
-import { FaEdit, FaTrash } from "react-icons/fa";
+import { FaEdit, FaTrash, FaUsers } from "react-icons/fa";
+import Bouton from "./Bouton";
+
+// Début d'une activité : "30 janv. à 09:00" (heure de Paris)
+// Date et heure formatées séparément, pour éviter la virgule de toLocaleString ("30 janv., 09:00").
+function dateHeure(instant) {
+  const date = new Date(instant);
+  const options = { timeZone: "Europe/Paris" };
+  const jour = date.toLocaleDateString("fr-FR", { ...options, day: "numeric", month: "short" });
+  const heure = date.toLocaleTimeString("fr-FR", { ...options, hour: "2-digit", minute: "2-digit" });
+  return `${jour} à ${heure}`;
+}
 
 // Liste des activités de la JPO sélectionnée.
 export default function ListeActivites({ activites, onInscriptions, onModifier, onSupprimer }) {
   return (
-    <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+    <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
       {activites.length === 0 ? (
         <p className="p-5 text-slate-600">Aucune activité pour cette JPO.</p>
       ) : (
@@ -16,38 +27,21 @@ export default function ListeActivites({ activites, onInscriptions, onModifier, 
               <div className="min-w-0">
                 <p className="font-bold text-slate-900">{activite.titre}</p>
                 <p className="mt-1 text-sm text-slate-600">
-                  {activite.salle} —{" "}
-                  {new Date(activite.debut).toLocaleString("fr-FR", {
-                    day: "numeric",
-                    month: "short",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}{" "}
-                  — {activite.nbrInscripts ?? 0}/{activite.capaciteMax || "∞"} inscrits
+                  {/* Salle - date et heure - nombre d'inscrits */}
+                  {activite.salle} - {dateHeure(activite.debut)} - {activite.nbrInscripts ?? 0}/
+                  {activite.capaciteMax || "∞"} inscrits
                 </p>
               </div>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => onInscriptions(activite)}
-                  className="cursor-pointer rounded border border-[#212684]/30 px-3 py-1.5 text-sm font-semibold text-[#212684]"
-                >
+              <div className="flex flex-wrap gap-2">
+                <Bouton variante="succes" Icone={FaUsers} onClick={() => onInscriptions(activite)}>
                   Inscriptions
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onModifier(activite)}
-                  className="cursor-pointer inline-flex items-center gap-1 rounded border px-3 py-1.5 text-sm"
-                >
-                  <FaEdit /> Modifier
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onSupprimer(activite)}
-                  className="cursor-pointer inline-flex items-center gap-1 rounded border border-red-200 px-3 py-1.5 text-sm text-red-700"
-                >
-                  <FaTrash /> Supprimer
-                </button>
+                </Bouton>
+                <Bouton Icone={FaEdit} onClick={() => onModifier(activite)}>
+                  Modifier
+                </Bouton>
+                <Bouton variante="danger" Icone={FaTrash} onClick={() => onSupprimer(activite)}>
+                  Supprimer
+                </Bouton>
               </div>
             </div>
           ))}

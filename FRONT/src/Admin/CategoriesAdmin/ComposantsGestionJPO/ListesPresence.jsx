@@ -44,7 +44,7 @@ export default function ListesPresence({
     ));
 
   return (
-    <section className="mt-6 rounded-xl border border-slate-200">
+    <section className="mt-6 rounded-xl border border-slate-200 bg-white">
       <div className="flex gap-2 border-b border-slate-200 p-3">
         <Onglet actif={onglet === "jpo"} onClick={() => onChangerOnglet("jpo")}>
           Présence JPO ({inscriptions.jpo.length})
