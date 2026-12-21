@@ -28,6 +28,8 @@ export default function JPOPlanning() {
         onChoisirJpo={planning.choisirJpo}
         activites={chargement || erreur ? null : planning.activites} // null = programme pas encore disponible
         inscriptions={planning.inscriptions}
+        inscriptionJpo={planning.inscriptionJpo}
+        onInscrireJpo={planning.inscrireJpo}
       />
 
       <div className="relative flex-1">

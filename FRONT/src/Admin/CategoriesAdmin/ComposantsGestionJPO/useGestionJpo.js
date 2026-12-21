@@ -2,6 +2,7 @@
 // données du back, sélection, formulaires ouverts et actions (créer, modifier, supprimer...).
 
 import { useEffect, useState } from "react";
+
 import {
   evenementsApi,
   inscriptionsEvenementApi,
@@ -9,6 +10,9 @@ import {
   jposApi,
   utilisateursApi,
 } from "../../../services/api";
+
+import { useJpo } from "../../../session/useJpo";
+
 import {
   CLE_INSCRIPTION,
   listerJposTriees,
@@ -25,6 +29,10 @@ const API_INSCRIPTIONS = {
 };
 
 export default function useGestionJpo() {
+  // JPO en cours de tout le site (JpoProvider) : relue après chaque changement pour que
+  // la page JPO, la navbar... affichent tout de suite les inscriptions ouvertes/fermées.
+  const { rechargerJpo } = useJpo();
+
   // Données venant du back
   const [jpos, setJpos] = useState([]);
   const [evenements, setEvenements] = useState([]);
@@ -50,9 +58,11 @@ export default function useGestionJpo() {
   /* ----- Chargements ----- */
   // Le drapeau "ignore" évite qu'une réponse arrivée en retard
   // (après un changement de sélection) écrase les données affichées.
-
   // Au chargement : la liste des JPO, et les utilisateurs (pour afficher
   // les noms des inscrits). Deux appels séparés : si l'un échoue, l'autre s'affiche.
+
+
+
   useEffect(() => {
     let ignore = false;
     listerJposTriees()
@@ -72,7 +82,7 @@ export default function useGestionJpo() {
     };
   }, []);
 
-  // Quand une autre JPO est choisie : ses activités et ses inscriptions.
+  // Quand une autre JPO est choisie remplace ses activités et ses inscriptions.
   useEffect(() => {
     if (!idJpo) return;
     let ignore = false;
@@ -128,6 +138,7 @@ export default function useGestionJpo() {
   }
 
   async function rechargerJpos(idASelectionner) {
+    rechargerJpo(); // met aussi à jour la JPO en cours du site
     const liste = await listerJposTriees();
     setJpos(liste);
     setIdJpo(
@@ -199,6 +210,7 @@ export default function useGestionJpo() {
         : await jposApi.ouvrirInscription(jpo.idJpo);
       // Seule la JPO change dans la liste : pas besoin de recharger activités et inscriptions.
       setJpos((liste) => remplacer(liste, "idJpo", miseAJour));
+      rechargerJpo(); // le site affiche tout de suite « Ouvertes » / « Fermées »
       return miseAJour.inscriptionPossible
         ? "Inscriptions ouvertes."
         : "Inscriptions fermées.";

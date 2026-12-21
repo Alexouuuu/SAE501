@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FaCheck, FaEdit, FaTimes, FaTrash } from "react-icons/fa";
 import { utilisateursApi } from "../../../services/api";
+import { BOUTON_ICONE, COULEURS_BOUTON } from "./boutonsTableau";
 
 const GENRES = {
     FEMME: "Femme",
@@ -19,18 +20,11 @@ const celluleActionClassName = "sticky right-0 border-l border-slate-200 px-4 py
 const champClassName =
     "block w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-800 outline-none transition-colors enabled:hover:border-mmi-bleu focus:border-mmi-bleu focus:ring-1 focus:ring-mmi-bleu disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500";
 
-// Boutons d'action carrés
-const boutonClassName =
-    "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40";
-const COULEURS = {
-    bleu: "border-mmi-bleu/20 bg-mmi-bleu/5 text-mmi-bleu enabled:hover:border-mmi-bleu enabled:hover:bg-mmi-bleu enabled:hover:text-white focus-visible:outline-mmi-bleu",
-    vert: "border-mmi-vert/30 bg-mmi-vert/10 text-mmi-vert enabled:hover:border-mmi-vert enabled:hover:bg-mmi-vert enabled:hover:text-white focus-visible:outline-mmi-vert",
-    rouge: "border-red-200 bg-red-50 text-red-700 enabled:hover:border-red-700 enabled:hover:bg-red-700 enabled:hover:text-white focus-visible:outline-red-700",
-};
-
+// Bouton d'action carré, icône seule : couleurs communes aux boutons de l'admin (voir boutonsTableau.js).
+// libelle = texte lu par les lecteurs d'écran, titre = infobulle au survol
 function BoutonAction({ Icone, couleur, libelle, titre = libelle, ...props }) {
     return (
-        <button type="button" title={titre} aria-label={libelle} className={`${boutonClassName} ${COULEURS[couleur]}`} {...props}>
+        <button type="button" title={titre} aria-label={libelle} className={`${BOUTON_ICONE} ${COULEURS_BOUTON[couleur]}`} {...props}>
             <Icone aria-hidden="true" className="h-4 w-4" />
         </button>
     );
@@ -168,14 +162,7 @@ export default function LigneUtilisateur({ personne, estMoi, suppressionBloquee,
                 </td>
                 <td className={`${celluleActionClassName} bg-[#f5f5fa]`}>
                     <form id={formId} onSubmit={enregistrer} className="flex items-center gap-2">
-                        <BoutonAction
-                            Icone={FaCheck}
-                            couleur="vert"
-                            type="submit"
-                            libelle={`Enregistrer le compte de ${nomComplet}`}
-                            titre={modifie ? "Enregistrer" : "Aucune modification à enregistrer"}
-                            disabled={!modifie || envoi}
-                        />
+                        {/* Annuler puis Enregistrer, comme dans les formulaires du site */}
                         <BoutonAction
                             Icone={FaTimes}
                             couleur="rouge"
@@ -183,6 +170,14 @@ export default function LigneUtilisateur({ personne, estMoi, suppressionBloquee,
                             titre="Annuler"
                             disabled={envoi}
                             onClick={() => basculerEdition(false)}
+                        />
+                        <BoutonAction
+                            Icone={FaCheck}
+                            couleur="vert"
+                            type="submit"
+                            libelle={`Enregistrer le compte de ${nomComplet}`}
+                            titre={modifie ? "Enregistrer" : "Aucune modification à enregistrer"}
+                            disabled={!modifie || envoi}
                         />
                     </form>
                 </td>

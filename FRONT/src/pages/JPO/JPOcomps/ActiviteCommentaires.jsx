@@ -129,7 +129,7 @@ export default function ActiviteCommentaires({ idEvenement }) {
                                     onClick={() => supprimer(idCommentaire)}
                                     aria-label={`Supprimer le commentaire de ${auteur}`}
                                     title="Supprimer"
-                                    className="shrink-0 cursor-pointer rounded-md p-2 text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-700"
+                                    className="shrink-0 cursor-pointer rounded-md border border-red-200 bg-red-50 p-2 text-red-700 transition-colors hover:border-red-700 hover:bg-red-700 hover:text-white focus-visible:outline-2 focus-visible:outline-red-700"
                                 >
                                     <FaTrash aria-hidden="true" className="h-4 w-4" />
                                 </button>

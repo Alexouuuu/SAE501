@@ -19,9 +19,10 @@ export default function JPOActivites() {
         texte = "Le programme n’a pas pu être chargé. Merci de réessayer dans quelques instants.";
     } else if (estVide) {
         texte = "Le programme de la journée n’est pas encore publié. Les ateliers, démonstrations et visites seront annoncés ici très bientôt.";
-    } else if (!chargement) {
-        texte = `${activites.length} ${activites.length === 1 ? "activité est prévue" : "activités sont prévues"} pendant la journée. ${texte}`;
     }
+
+    // Nombre d'activités, affiché sous le texte une fois le programme chargé
+    const afficherNombre = !chargement && !erreur && !estVide;
 
     return (
         <section className="relative bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
@@ -37,6 +38,12 @@ export default function JPOActivites() {
                     <p className="mt-5 max-w-md text-base leading-7 text-slate-600 sm:text-lg">
                         {texte}
                     </p>
+                    {afficherNombre && (
+                        <p className="mt-3 max-w-md text-base leading-7 text-slate-600 sm:text-lg">
+                            <strong className="font-bold text-[#2f2a85]">{activites.length}</strong>{" "}
+                            {activites.length === 1 ? "activité est prévue" : "activités sont prévues"} pendant la journée.
+                        </p>
+                    )}
                     {/* si programme vide = envoie vers visite virtuelle, sinon le planniing */}
                     <Link
                         to={estVide ? "/MMI/visite-virtuelle" : "/JPO/planning-jpo"}

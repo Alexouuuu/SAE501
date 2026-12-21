@@ -166,14 +166,14 @@ export default function PlanningCreation() {
                     <button
                       type="button"
                       onClick={() => setSelection(evenement)}
-                      className={`w-full rounded-lg border px-3 py-2.5 text-left ${selectionCourante?.idEvenement === evenement.idEvenement ? "border-[#212684] bg-[#212684]/10" : "border-slate-200 hover:bg-slate-50"}`}
+                      className={`w-full cursor-pointer rounded-lg border px-3 py-2.5 text-left ${selectionCourante?.idEvenement === evenement.idEvenement ? "border-[#212684] bg-[#212684]/10" : "border-slate-200 hover:bg-slate-50"}`}
                     >
                       <span className="block text-xs font-bold text-[#212684]">
                         {evenement.debutDate.toLocaleTimeString("fr-FR", {
                           hour: "2-digit",
                           minute: "2-digit",
                         })}{" "}
-                        —{" "}
+                        -{" "}
                         {evenement.finDate.toLocaleTimeString("fr-FR", {
                           hour: "2-digit",
                           minute: "2-digit",
@@ -235,7 +235,7 @@ export default function PlanningCreation() {
                     hour: "2-digit",
                     minute: "2-digit",
                   })}{" "}
-                  —{" "}
+                  -{" "}
                   {selectionCourante.finDate.toLocaleTimeString("fr-FR", {
                     hour: "2-digit",
                     minute: "2-digit",
@@ -265,7 +265,7 @@ export default function PlanningCreation() {
             <button
               type="button"
               onClick={() => desinscrire(selectionCourante)}
-              className="mt-6 rounded-lg border border-red-200 px-4 py-2 font-semibold text-red-700 hover:bg-red-50"
+              className="mt-6 cursor-pointer rounded-lg border border-red-200 bg-red-50 px-4 py-2 font-semibold text-red-700 transition-colors hover:border-red-700 hover:bg-red-700 hover:text-white"
             >
               Se désinscrire de cette activité
             </button>

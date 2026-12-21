@@ -1,6 +1,8 @@
-import { Link } from "react-router-dom";
+import { FaRegCalendarCheck } from "react-icons/fa";
 import { useAuth } from "../../../session/useAuth";
 
+// Petite pastille sous le lieu et la date : nombre d'activités où l'on est inscrit, ou invitation à se connecter.
+// activites = null tant que le programme n'est pas chargé, inscriptions = null tant qu'elles ne sont pas chargées.
 export default function EtatInscription({ activites, inscriptions }) {
   const { chargement, estConnecte } = useAuth();
 
@@ -8,7 +10,7 @@ export default function EtatInscription({ activites, inscriptions }) {
 
   let message = "Connectez-vous pour vous inscrire aux activités.";
   if (estConnecte && (!inscriptions || !activites)) {
-    message = ""; // encore en chargement
+    return null; // encore en chargement
   } else if (estConnecte) {
     // Seulement les inscriptions aux activités de cette JPO
     const nbrInscrits = inscriptions.filter(({ idEvenement }) =>
@@ -21,14 +23,9 @@ export default function EtatInscription({ activites, inscriptions }) {
   }
 
   return (
-    <div className="border-t border-white/25 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-      {message && <p className="max-w-xs leading-7">{message}</p>}
-      <Link
-        to={estConnecte ? "/mon-espace?onglet=jpo" : "/auth"}
-        className="mt-4 inline-flex min-h-11 items-center rounded-md bg-white px-5 font-semibold text-[#212684] transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-      >
-        {estConnecte ? "Voir mes inscriptions" : "Se connecter"}
-      </Link>
-    </div>
+    <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm text-blue-50">
+      <FaRegCalendarCheck aria-hidden="true" />
+      {message}
+    </p>
   );
 }

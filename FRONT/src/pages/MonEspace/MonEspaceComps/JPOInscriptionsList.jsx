@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { inscriptionsJpoApi, jposApi } from "../../../services/api";
+import { useJpo } from "../../../session/useJpo";
 import Spinner from "../../../composants/animations/Spinner";
 
 export default function JPOInscriptionsList() {
+  // Inscriptions JPO partagées avec le reste du site (page JPO, programme)
+  const { rechargerInscriptions } = useJpo();
   const [jpos, setJpos] = useState([]);
   const [inscriptions, setInscriptions] = useState([]);
   const [chargement, setChargement] = useState(true);
@@ -71,6 +74,7 @@ export default function JPOInscriptionsList() {
       await inscriptionsJpoApi.inscrire(idJpo);
       setMessage("Vous êtes inscrit à cette JPO.");
       await charger();
+      rechargerInscriptions();
     } catch (e) {
       setErreur(e.message);
     }
@@ -91,6 +95,7 @@ export default function JPOInscriptionsList() {
       await inscriptionsJpoApi.annuler(inscription.idInscriptionJpo);
       setMessage("Inscription JPO et activités associées annulées.");
       await charger();
+      rechargerInscriptions();
     } catch (e) {
       setErreur(e.message);
     }
@@ -145,9 +150,9 @@ export default function JPOInscriptionsList() {
                         year: "numeric",
                       },
                     )}
-                    {jpo.heureDebut ? ` / ${jpo.heureDebut.slice(0, 5)}` : ""}
+                    {jpo.heureDebut ? ` - ${jpo.heureDebut.slice(0, 5)}` : ""}
                     {jpo.heureFin ? ` à ${jpo.heureFin.slice(0, 5)}` : ""}
-                    {jpo.lieu ? ` / ${jpo.lieu}` : ""}
+                    {jpo.lieu ? ` - ${jpo.lieu}` : ""}
                   </p>
                   {dejaInscrit && (
                     <p className="mt-2 text-sm font-semibold text-green-700">
@@ -159,7 +164,7 @@ export default function JPOInscriptionsList() {
                   <button
                     type="button"
                     onClick={() => annuler(jpo.idJpo)}
-                    className="rounded-lg border border-red-200 px-4 py-2 font-semibold text-red-700 hover:bg-red-50"
+                    className="cursor-pointer rounded-lg border border-red-200 bg-red-50 px-4 py-2 font-semibold text-red-700 transition-colors hover:border-red-700 hover:bg-red-700 hover:text-white"
                   >
                     Se désinscrire
                   </button>
@@ -167,7 +172,7 @@ export default function JPOInscriptionsList() {
                   <button
                     type="button"
                     onClick={() => inscrire(jpo.idJpo)}
-                    className="rounded-lg bg-[#212684] px-4 py-2 font-semibold text-white hover:bg-[#191d65]"
+                    className="cursor-pointer rounded-lg bg-mmi-vert px-4 py-2 font-semibold text-white transition-colors hover:bg-mmi-vert-clair"
                   >
                     S’inscrire
                   </button>

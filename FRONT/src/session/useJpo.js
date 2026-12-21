@@ -4,6 +4,7 @@ import { createContext, useContext } from "react";
 export const JpoContext = createContext(null);
 
 // const { jpo, chargement, inscriptionsOuvertes } = useJpo();
+// Inscription de l'utilisateur à la JPO : const { inscriptionJpo, inscrireJpo, trouverInscription } = useJpo();
 export function useJpo() {
     return useContext(JpoContext);
 }

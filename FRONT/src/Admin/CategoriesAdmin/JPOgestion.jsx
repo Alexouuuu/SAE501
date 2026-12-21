@@ -109,6 +109,7 @@ export default function JPOGestion() {
               />
 
               <ListesPresence
+                key={jpoSelectionnee.idJpo} // repart de la page 1 quand on change de JPO
                 onglet={ongletPresence}
                 onChangerOnglet={setOngletPresence}
                 inscriptions={gestion.inscriptions}

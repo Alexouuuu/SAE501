@@ -1,10 +1,11 @@
 // Logique de la page « Programme de la JPO » : choix de la JPO, ses activités et les inscriptions de l'utilisateur.
-// const { jpos, jpo, choisirJpo, activites, creneaux, chargement, erreur, inscriptions, inscriptionJpo, inscrire, annuler } = usePlanningJPO();
+// const { jpos, jpo, choisirJpo, activites, creneaux, chargement, erreur, inscriptions, inscriptionJpo, inscrireJpo, inscrire, annuler } = usePlanningJPO();
 
 import { useEffect, useState } from "react";
 import { useAuth } from "../../session/useAuth";
+import { useJpo } from "../../session/useJpo";
 import { chargerActivites } from "../../services/activites";
-import { inscriptionsEvenementApi, inscriptionsJpoApi, jposApi } from "../../services/api";
+import { inscriptionsEvenementApi, jposApi } from "../../services/api";
 
 /* ---------- Fonctions utilitaires ---------- */
 
@@ -58,6 +59,8 @@ function jpoParDefaut(triees) {
 
 export default function usePlanningJPO() {
   const { estConnecte } = useAuth();
+  // Inscriptions JPO : partagées avec tout le site (page JPO, Mon espace) via JpoProvider
+  const { trouverInscription, inscrireJpo } = useJpo();
 
   const [jpos, setJpos] = useState([]);
   const [jpo, setJpo] = useState(null); // JPO affichée
@@ -65,10 +68,9 @@ export default function usePlanningJPO() {
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState(false);
 
-  // Inscriptions de l'utilisateur connecté (null = pas encore chargées).
+  // Inscriptions aux activités de l'utilisateur connecté (null = pas encore chargées).
   // Chargées une seule fois ici, puis partagées par toutes les activités de la page.
   const [inscriptions, setInscriptions] = useState(null);
-  const [inscriptionJpo, setInscriptionJpo] = useState(null); // son inscription à la JPO affichée
 
   // 1. Liste des JPO, triées par date (ordre du menu déroulant)
   useEffect(() => {
@@ -114,21 +116,18 @@ export default function usePlanningJPO() {
     };
   }, [jpo]);
 
-  // 3. Inscriptions de l'utilisateur (seulement s'il est connecté)
+  // 3. Inscriptions aux activités de l'utilisateur (seulement s'il est connecté)
   useEffect(() => {
     if (!estConnecte) return;
     let ignore = false;
-    Promise.all([inscriptionsEvenementApi.mesInscriptions(), inscriptionsJpoApi.mesInscriptions()])
-      .then(([listeEvenements, listeJpos]) => {
-        if (ignore) return;
-        setInscriptions(sansAnnulees(listeEvenements));
-        setInscriptionJpo(sansAnnulees(listeJpos).find((item) => item.idJpo === jpo?.idJpo) ?? null);
-      })
+    inscriptionsEvenementApi
+      .mesInscriptions()
+      .then((liste) => !ignore && setInscriptions(sansAnnulees(liste)))
       .catch(() => {}); // sans ses inscriptions, la page reste utilisable
     return () => {
       ignore = true;
     };
-  }, [estConnecte, jpo]);
+  }, [estConnecte]);
 
   // Changement de JPO dans le menu déroulant
   function choisirJpo(idJpo) {
@@ -157,7 +156,8 @@ export default function usePlanningJPO() {
     chargement,
     erreur,
     inscriptions,
-    inscriptionJpo,
+    inscriptionJpo: jpo ? trouverInscription(jpo.idJpo) : null, // son inscription à la JPO affichée
+    inscrireJpo: () => inscrireJpo(jpo.idJpo), // inscription à la JPO affichée
     inscrire,
     annuler,
   };

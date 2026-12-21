@@ -1,5 +1,6 @@
 import { FaArchive, FaEdit, FaTrash } from "react-icons/fa";
 import { LIBELLES_TYPE, typesDuProjet } from "../../../services/projets";
+import { BOUTON_TABLEAU, COULEURS_BOUTON } from "./boutonsTableau";
 
 const LIBELLES_STATUT = {
     BROUILLON: "Brouillon",
@@ -9,7 +10,6 @@ const LIBELLES_STATUT = {
 
 const COLONNES = ["Projet", "Catégorie", "Date", "Statut", "Élèves / description"];
 const celluleClassName = "whitespace-nowrap px-4 py-3";
-const boutonClassName = "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-2 font-medium disabled:cursor-not-allowed disabled:opacity-50";
 
 export default function TableauProjets({ projets, occupe, onModifier, onChangerStatut, onSupprimer }) {
     return (
@@ -50,7 +50,7 @@ export default function TableauProjets({ projets, occupe, onModifier, onChangerS
                                     <button
                                         type="button"
                                         onClick={() => onModifier(projet)}
-                                        className={`${boutonClassName} text-[#212684] hover:bg-[#212684]/10`}
+                                        className={`${BOUTON_TABLEAU} ${COULEURS_BOUTON.bleu}`}
                                     >
                                         <FaEdit aria-hidden="true" />
                                         Modifier
@@ -59,7 +59,8 @@ export default function TableauProjets({ projets, occupe, onModifier, onChangerS
                                         type="button"
                                         onClick={() => onChangerStatut(projet)}
                                         disabled={occupe}
-                                        className={`${boutonClassName} text-slate-700 hover:bg-slate-100`}
+                                        // Archiver en gris, Publier en vert
+                                        className={`${BOUTON_TABLEAU} ${projet.statutProjet === "PUBLIE" ? COULEURS_BOUTON.gris : COULEURS_BOUTON.vert}`}
                                     >
                                         <FaArchive aria-hidden="true" />
                                         {projet.statutProjet === "PUBLIE" ? "Archiver" : "Publier"}
@@ -68,7 +69,7 @@ export default function TableauProjets({ projets, occupe, onModifier, onChangerS
                                         type="button"
                                         onClick={() => onSupprimer(projet)}
                                         disabled={occupe}
-                                        className={`${boutonClassName} text-red-700 hover:bg-red-50`}
+                                        className={`${BOUTON_TABLEAU} ${COULEURS_BOUTON.rouge}`}
                                     >
                                         <FaTrash aria-hidden="true" />
                                         Supprimer
