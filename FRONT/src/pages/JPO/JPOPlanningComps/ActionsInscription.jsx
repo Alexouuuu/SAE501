@@ -8,7 +8,7 @@ const BOUTON =
   "inline-flex min-h-11 items-center justify-center rounded-md px-5 font-semibold transition-colors " +
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
-// Boutons à droite du bandeau bleu, côte à côte :
+// Boutons du bandeau bleu, côte à côte, après le choix de la JPO :
 // « S'inscrire à la JPO » (si besoin) puis « Voir mes inscriptions » (ou « Se connecter »).
 // S'inscrire à la JPO est obligatoire avant de pouvoir s'inscrire à ses activités.
 export default function ActionsInscription({ jpo, inscriptionJpo, onInscrireJpo }) {
@@ -34,7 +34,7 @@ export default function ActionsInscription({ jpo, inscriptionJpo, onInscrireJpo 
   const afficherInscription = jpo && estConnecte && !inscriptionJpo;
 
   return (
-    <div className="flex flex-col items-start gap-2 md:items-end">
+    <div className="flex flex-col items-start gap-2">
       <div className="flex flex-wrap gap-3">
         {afficherInscription &&
           (jpo.inscriptionPossible ? (
