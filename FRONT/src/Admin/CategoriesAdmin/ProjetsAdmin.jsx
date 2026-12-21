@@ -76,10 +76,21 @@ export default function ProjetsAdmin() {
     async function enregistrer({ photo, ...donnees }) {
         const projet = edition.projet;
         const reussi = await executer(async () => {
-            const idsIMG = photo ? [(await imagesApi.importer(photo)).idIMG] : projet?.idsIMG ?? [];
-            const enregistre = await avecImage(projet
-                ? await projetsApi.modifier(projet.idProjet, { ...donnees, idsIMG })
-                : await projetsApi.creer({ ...donnees, idsIMG }));
+            // Nouvelle photo : envoyée d'abord pour récupérer son id (elle remplace l'ancienne,
+            // que le back supprime s'il ne s'en sert plus ailleurs)
+            const idNouvelle = photo ? (await imagesApi.importer(photo)).idIMG : null;
+            const idsIMG = idNouvelle ? [idNouvelle] : projet?.idsIMG ?? [];
+            let enregistre;
+            try {
+                enregistre = await avecImage(projet
+                    ? await projetsApi.modifier(projet.idProjet, { ...donnees, idsIMG })
+                    : await projetsApi.creer({ ...donnees, idsIMG }));
+            } catch (e) {
+                // Échec de l'enregistrement : on supprime la photo déjà envoyée
+                // pour ne pas laisser d'image inutilisée sur le serveur, puis on affiche l'erreur.
+                if (idNouvelle) await imagesApi.supprimer(idNouvelle).catch(() => {});
+                throw e;
+            }
             if (projet) {
                 mettreAJour(enregistre);
             } else {

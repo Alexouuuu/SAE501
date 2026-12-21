@@ -99,6 +99,26 @@ class ApplicationTests {
 
 	@Test
 	@Transactional
+	void anciennePhotoEstSupprimeeQuandOnLaRemplaceDansUnProjet() {
+		Long idAdmin = utilisateurRepo.findByRoleOrderByNomAsc(Role.ADMIN).get(0).getIdUtilisateur();
+		Image ancienne = imageRepo.save(new Image("ancienne-photo.webp"));
+		Image nouvelle = imageRepo.save(new Image("nouvelle-photo.webp"));
+		List<TypeProjet> types = List.of(TypeProjet.SITE_WEB);
+		var projet = projetService.creerProjet(
+			"Projet photo remplacée", null, types, null, idAdmin, List.of(ancienne.getIdIMG()), null
+		);
+
+		projetService.modifier(
+			projet.getIdProjet(), "Projet photo remplacée", null, types, null, List.of(nouvelle.getIdIMG()), null
+		);
+
+		imageRepo.flush();
+		Assertions.assertFalse(imageRepo.existsById(ancienne.getIdIMG()));
+		Assertions.assertTrue(imageRepo.existsById(nouvelle.getIdIMG()));
+	}
+
+	@Test
+	@Transactional
 	void imagePartageeEstSupprimeeSeulementApresLaSuppressionDuDernierProjet() {
 		Long idAdmin = utilisateurRepo.findByRoleOrderByNomAsc(Role.ADMIN).get(0).getIdUtilisateur();
 		Image image = imageRepo.save(new Image("photo-partagee.webp"));

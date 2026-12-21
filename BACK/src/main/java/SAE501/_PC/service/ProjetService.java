@@ -103,9 +103,13 @@ public class ProjetService {
         Projet projet = trouver(idProjet);
         List<TypeProjet> typesVerifies = verifierTypes(types);
         imageService.verifierExistence(idsIMG); // vérifier avant de modifier
+        List<Long> anciennesImages = List.copyOf(projet.getIdsIMG());
         projet.modifierProjet(titre.trim(), contenu, typesVerifies, lienExterne, idsIMG);
         projet.modifierDatePublication(datePublication);
-        return projetRepo.save(projet);
+        Projet enregistre = projetRepo.saveAndFlush(projet); // flush : la table projet_image est à jour
+        // Photo remplacée : l'ancienne est supprimée si elle ne sert plus ailleurs
+        imageService.supprimerSiInutilisees(anciennesImages);
+        return enregistre;
     }
 
     public void supprimer(Long idProjet) {
