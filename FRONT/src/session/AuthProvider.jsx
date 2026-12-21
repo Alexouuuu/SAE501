@@ -2,22 +2,13 @@ import { useEffect, useState } from "react";
 import { authApi } from "../services/api";
 import { AuthContext } from "./useAuth";
 
-// principe d'utilisation :
-
-// a l'import dans un composant :
-
-// import { useAuth } from "../context/useAuth";
-// const { utilisateur, estConnecte, estAdmin, chargement, login, register, logout } = useAuth();
-// {estConnecte ? <p>Bonjour {utilisateur.prenom}</p> : <Link to="/auth">Se connecter</Link>}
-
-// ---------------
-
-// garde en mémoire l'utilisateur connecté
+// Garde en mémoire l'utilisateur connecté.
+// Utilisation : const { utilisateur, estConnecte, estAdmin, login, logout } = useAuth();
 export default function AuthProvider({ children }) {
     const [utilisateur, setUtilisateur] = useState(null); // null = personne n'est connecté
     const [chargement, setChargement] = useState(true);   // true tant que le back n'a pas répondu
 
-    // Au chargement du site on demande au back si le cookie de session est encore valide
+    // Au chargement du site, on demande au back si le cookie de session est encore valide
     useEffect(() => {
         authApi.session()
             .then((u) => setUtilisateur(u))
@@ -41,7 +32,7 @@ export default function AuthProvider({ children }) {
         try {
             await authApi.logout();
         } finally {
-            setUtilisateur(null); // même si le back ne répond pas, on déconnecte côté front
+            setUtilisateur(null); // même si le back ne répond pas
         }
     }
 
@@ -53,7 +44,7 @@ export default function AuthProvider({ children }) {
         login,
         register,
         logout,
-        setUtilisateur,                            // pour mettre à jour après une modif du profil
+        setUtilisateur,                            // mise à jour après une modif du profil
     };
 
     return <AuthContext value={valeur}>{children}</AuthContext>;

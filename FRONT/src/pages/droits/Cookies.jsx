@@ -13,6 +13,7 @@ import PolitiqueCookie from "./droitsComps/PolitiqueCookie";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Menu commun aux pages juridiques
 const liensdroits = [
     {id : 1, titre : "Conditions Générales d'Utilisation", lien : "/cgu"},
     {id : 2, titre : "Politique de Cookies", lien : "/cookies"},
@@ -25,6 +26,7 @@ export default function Cookies() {
     const contentRef = useRef(null);
     const navigationRef = useRef(null);
 
+    // Grand écran : le menu reste épinglé pendant qu'on lit le texte
     useEffect(() => {
         const media = gsap.matchMedia();
 
@@ -49,12 +51,12 @@ export default function Cookies() {
 
     return (
         <section>
-            
             <TitreProps titre={"Politique de Cookies"}></TitreProps>
             <BannerHead />
             <Filarial titrePage={"Politique de Cookies"} />
-            
+
             <div ref={contentRef} className="mx-auto my-15 flex w-[85%] max-w-7xl flex-col gap-8 lg:flex-row lg:gap-12">
+                {/* Menu des pages juridiques */}
                 <nav ref={navigationRef} aria-label="Pages juridiques" className="self-start lg:w-64 lg:shrink-0">
                     {liensdroits.map((lien) => (
                         <Link
@@ -73,6 +75,8 @@ export default function Cookies() {
                         </Link>
                     ))}
                 </nav>
+
+                {/* Titre et texte de la page */}
                 <section aria-label="titre et texte" className="min-w-0 flex-1">
                     <h1 className="mb-8 text-3xl font-bold text-gray-800">
                     Politique de Cookies

@@ -1,5 +1,4 @@
-
-
+// Gestion des actualités (à faire)
 export default function Actualites() {
     return (
         <section className="max-w-7xl">

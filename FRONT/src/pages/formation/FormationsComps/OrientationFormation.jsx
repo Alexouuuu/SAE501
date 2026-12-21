@@ -1,4 +1,4 @@
-// Le point marque le début d'une étape sur la ligne (verticale sur mobile, horizontale sur grand écran).
+// Étape de la frise (verticale sur mobile, horizontale sur grand écran), marquée par un point
 function Etape({ titre, children }) {
     return (
         <li className="relative border-l-4 border-white pb-12 pl-7 last:border-transparent last:pb-0 lg:border-l-0 lg:border-t-4 lg:border-white lg:pb-0 lg:pl-0 lg:pr-10 lg:pt-8 lg:last:border-white lg:last:pr-0">
@@ -50,7 +50,7 @@ export default function OrientationFormation() {
                             Deux directions possibles, selon le parcours suivi, le dossier et le projet de chacun.
                         </p>
 
-                        {/* La ligne se sépare en deux branches. */}
+                        {/* La ligne se sépare en deux branches */}
                         <ul className="mt-5">
                             <li className="relative pb-6 pl-8 before:absolute before:left-0 before:top-2.5 before:w-5 before:border-t-4 before:border-white after:absolute after:bottom-0 after:left-0 after:top-0 after:border-l-4 after:border-white">
                                 <h4 className="text-xl font-bold leading-6">Travailler</h4>

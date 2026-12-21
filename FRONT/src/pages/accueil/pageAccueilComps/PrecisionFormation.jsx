@@ -35,9 +35,6 @@ export default function PrecisionFormation() {
                         Sur les 3 formations différentes du BUT MMI, l'Université Gustave Eiffel de Meaux <span className="underline decoration-[#2f2a85] font-bold">propose exclusivement la formation BUT MMI : Développement web
                         et dispositifs interactifs.</span><br></br><br></br>
                         Vous apprendrez à créer des sites web dynamiques, des applications interactives et à maîtriser les technologies utilisées dans l'industrie numérique.
-                        
-                        
-                        
                     </p>
                     <Link
                         to="/MMI/formation"

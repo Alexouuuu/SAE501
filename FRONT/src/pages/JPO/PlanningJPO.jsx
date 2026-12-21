@@ -49,7 +49,8 @@ export default function JPOPlanning() {
               onAnnuler={planning.annuler}
             />
           ))}
-          {/*rajouter une pagination ?*/}
+
+          {/* À faire : pagination si le programme devient long ? */}
         </div>
       </div>
     </section>

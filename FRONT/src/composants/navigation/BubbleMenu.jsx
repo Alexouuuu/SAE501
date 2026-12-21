@@ -1,4 +1,4 @@
-// seulement les bulles sont reprises : https://reactbits.dev/components/bubble-menu
+// Bulles reprises de React Bits : https://reactbits.dev/components/bubble-menu
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -8,6 +8,7 @@ import { useAuth } from "../../session/useAuth";
 const BLEU = "#3c3792";
 const VERT = "#00936e";
 
+// Liens du menu : inclinaison et couleur de survol de chaque bulle
 const ITEMS = [
     { label: "Accueil", href: "/", rotation: 6, hoverBg: VERT },
     { label: "La formation", href: "/MMI/formation", rotation: -6, hoverBg: BLEU },
@@ -32,6 +33,7 @@ export default function BubbleMenu({
     const { estConnecte } = useAuth();
     const liste = items ?? (estConnecte ? [...ITEMS, MON_ESPACE] : ITEMS);
 
+    // Reste monté pendant l'animation de fermeture
     const [affiche, setAffiche] = useState(open);
     if (open && !affiche) setAffiche(true);
 
@@ -39,6 +41,7 @@ export default function BubbleMenu({
     const bullesRef = useRef([]);
     const labelsRef = useRef([]);
 
+    // Ouverture : bulles puis libellés en cascade ; fermeture : tout disparaît puis démontage
     useLayoutEffect(() => {
         const overlay = overlayRef.current;
         const bulles = bullesRef.current.filter(Boolean);

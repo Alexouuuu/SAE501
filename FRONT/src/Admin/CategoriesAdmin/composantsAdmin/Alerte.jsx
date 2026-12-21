@@ -3,6 +3,7 @@ const STYLES = {
     succes: { className: "bg-green-50 text-green-800", role: "status" },
 };
 
+// Message d'erreur ou de succès (rien si vide)
 export default function Alerte({ type = "succes", children }) {
     if (!children) return null;
     const { className, role } = STYLES[type];

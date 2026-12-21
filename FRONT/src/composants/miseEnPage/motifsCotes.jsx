@@ -1,4 +1,5 @@
-// Motifs svg décoratifs sur les côtés.
+// Motifs svg décoratifs sur les côtés
+
 import patternGauche from "../../images/svg/pattern-side-left.svg";
 import patternDroite from "../../images/svg/pattern-side.svg";
 

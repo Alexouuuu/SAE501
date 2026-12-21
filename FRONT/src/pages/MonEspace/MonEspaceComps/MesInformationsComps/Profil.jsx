@@ -13,13 +13,14 @@ const GENRES = {
     NON_PRECISE: "Je préfère ne pas répondre",
 };
 
-// 2004-11-07 -> 07/11/2004
+// "2004-11-07" -> "07/11/2004"
 function formaterDate(iso) {
     if (!iso) return "";
     const [annee, mois, jour] = iso.split("-");
     return `${jour}/${mois}/${annee}`;
 }
 
+// Refuse une date de naissance dans le futur
 function regleProfil(nom, formulaire) {
     if (nom === "dateNaissance") {
         const valeur = formulaire.elements.dateNaissance.value;
@@ -30,6 +31,7 @@ function regleProfil(nom, formulaire) {
     return "";
 }
 
+// Carte « Informations personnelles »
 export default function Profil() {
     const { utilisateur, setUtilisateur } = useAuth();
     const { erreurs, surSortie, surSaisie, validerTout, reinitialiser } = useValidation(regleProfil);
@@ -38,6 +40,7 @@ export default function Profil() {
         reinitialiser();
         effacer();
     });
+
     const genreId = useId();
 
     function handleSubmit(event) {
@@ -80,6 +83,7 @@ export default function Profil() {
                             erreur={erreurs.nom}
                         />
                     </div>
+
                     <Champ
                         label="Adresse e-mail"
                         name="email"
@@ -89,6 +93,7 @@ export default function Profil() {
                         aide="Cette adresse vous sert aussi à vous connecter."
                         erreur={erreurs.email}
                     />
+
                     <div className="grid items-start gap-5 sm:grid-cols-2">
                         <Champ
                             label="Date de naissance"
@@ -119,6 +124,7 @@ export default function Profil() {
                             </select>
                         </div>
                     </div>
+
                     <Actions envoi={envoi} onAnnuler={edition.annuler} />
                     {message && <Alerte type="erreur">{message}</Alerte>}
                 </form>

@@ -1,4 +1,6 @@
-//seb
+// seb
+
+// Question à choix unique : chaque réponse est identifiée par une lettre (A, B, C…)
 export default function QuestionSondage({ index, question, choix, valeur, onChange }) {
     return (
         <fieldset>

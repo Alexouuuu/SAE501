@@ -1,21 +1,24 @@
-//seb
+// seb
+
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+
 import TitreProps from "../../composants/miseEnPage/titreProps";
 import BannerHead from "../../composants/miseEnPage/bannerHead";
 import Filarial from "../../composants/navigation/filArial";
 import MessageInfo from "../auth/AuthComp/MessageInfo";
 import Alerte from "../../Admin/CategoriesAdmin/composantsAdmin/Alerte";
+
 import QuestionSondage from "./QuestionSondage";
 import { sondageApi } from "../../services/api";
 import { RiMailSendLine } from "react-icons/ri";
 
-// TEMPORAIRE (tests en local, sans mail) : la page /sondage s'ouvre aussi sans jeton.
-// Passer à false pour n'accepter que les liens reçus par mail (le back a le même réglage).
+// TEMPORAIRE (tests en local) : /sondage s'ouvre aussi sans jeton.
+// Mettre à false pour n'accepter que les liens reçus par mail (même réglage côté back)
 const ACCES_SANS_JETON = true;
 
 export default function Sondage() {
-    // Le lien du mail ressemble à /sondage?jeton=... : le jeton prouve que la personne était inscrite à la JPO.
+    // Lien du mail : /sondage?jeton=... (le jeton prouve l'inscription à la JPO)
     const [parametres] = useSearchParams();
     const jeton = parametres.get("jeton");
 
@@ -26,10 +29,12 @@ export default function Sondage() {
     const [envoi, setEnvoi] = useState(false);
     const [erreur, setErreur] = useState("");
 
+    // Vérifie le lien puis charge les questions
     useEffect(() => {
         if (!jeton && !ACCES_SANS_JETON) return;
         let ignore = false;
-        // Sans jeton (mode temporaire), on saute la vérification du lien.
+
+        // Sans jeton (mode temporaire), pas de vérification du lien
         const verification = jeton ? sondageApi.lien(jeton) : Promise.resolve({ dejaRepondu: false });
         Promise.all([verification, sondageApi.questions()])
             .then(([lien, listeQuestions]) => {
@@ -43,6 +48,7 @@ export default function Sondage() {
         };
     }, [jeton]);
 
+    // Envoi des réponses, dans l'ordre des questions
     async function envoyer(event) {
         event.preventDefault();
         setEnvoi(true);
@@ -62,9 +68,11 @@ export default function Sondage() {
             <TitreProps titre={"Sondage JPO"} />
             <BannerHead />
             <Filarial titrePage={"Sondage JPO"} />
+
             <div className="mx-auto my-10 w-[90%] max-w-4xl rounded-md border border-gray-300 bg-white px-8 py-8 lg:w-[80%]">
                 <h2 className="mb-2 text-3xl font-bold text-gray-900">Votre avis sur la JPO</h2>
                 <p className="mb-6 text-sm italic leading-relaxed text-gray-500">Vos réponses sont anonymisées</p>
+
                 {etat === "chargement" && <p className="text-sm text-gray-500">Chargement…</p>}
                 {etat === "invalide" && (
                     <MessageInfo>Ce lien de sondage n'est pas valide. Utilisez le lien reçu par mail après la JPO.</MessageInfo>
@@ -81,6 +89,7 @@ export default function Sondage() {
                                 onChange={(r) => setReponses({ ...reponses, [i]: r })}
                             />
                         ))}
+
                         <Alerte type="erreur">{erreur}</Alerte>
                         <div className="flex justify-end">
                             <button

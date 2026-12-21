@@ -8,9 +8,9 @@ const BOUTON =
   "inline-flex min-h-11 items-center justify-center rounded-md px-5 font-semibold transition-colors " +
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
-// Boutons du bandeau bleu, côte à côte, après le choix de la JPO :
-// « S'inscrire à la JPO » (si besoin) puis « Voir mes inscriptions » (ou « Se connecter »).
-// S'inscrire à la JPO est obligatoire avant de pouvoir s'inscrire à ses activités.
+// Boutons du bandeau bleu : « S'inscrire à la JPO » (si besoin),
+// puis « Voir mes inscriptions » (ou « Se connecter »).
+// L'inscription à la JPO est requise avant celle aux activités.
 export default function ActionsInscription({ jpo, inscriptionJpo, onInscrireJpo }) {
   const { chargement, estConnecte } = useAuth();
   const [envoi, setEnvoi] = useState(false);
@@ -30,7 +30,7 @@ export default function ActionsInscription({ jpo, inscriptionJpo, onInscrireJpo 
     }
   }
 
-  // Bouton d'inscription à la JPO : seulement pour un utilisateur connecté et pas encore inscrit
+  // Bouton d'inscription à la JPO : connecté et pas encore inscrit
   const afficherInscription = jpo && estConnecte && !inscriptionJpo;
 
   return (
@@ -47,7 +47,7 @@ export default function ActionsInscription({ jpo, inscriptionJpo, onInscrireJpo 
               {envoi ? "Inscription…" : "S’inscrire à la JPO"}
             </button>
           ) : (
-            // Inscriptions fermées : on l'indique pour expliquer « Inscription JPO requise » sur les activités
+            // Inscriptions fermées : explique « Inscription JPO requise » sur les activités
             <span className={`${BOUTON} gap-2 bg-white/15 text-white`}>
               <FaLock aria-hidden="true" />
               Inscriptions fermées

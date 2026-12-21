@@ -1,9 +1,9 @@
 import Bouton from "./Bouton";
 
-// Boutons « Annuler » et « Créer / Enregistrer » en bas des formulaires JPO et activité.
+// Boutons « Annuler » et « Créer / Enregistrer » des formulaires JPO et activité
 export default function BoutonsFormulaire({ edition, envoi, onAnnuler, className = "" }) {
   return (
-    // justify-end : boutons alignés à droite, le bouton principal tout à droite
+    // Alignés à droite, bouton principal en dernier
     <div className={`flex justify-end gap-3 ${className}`.trim()}>
       <Bouton variante="neutre" onClick={onAnnuler}>
         Annuler

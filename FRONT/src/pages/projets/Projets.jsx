@@ -28,6 +28,7 @@ export default function Projets() {
     const [page, setPage] = useState(1);
     const listeRef = useRef(null);
 
+    // Tous les projets sont chargés : filtre, tri et pagination se font côté front
     useEffect(() => {
         chargerProjets()
             .then(setTousLesProjets)
@@ -36,9 +37,12 @@ export default function Projets() {
     }, []);
 
     const estVide = !chargement && tousLesProjets.length === 0;
+
     // Seules les catégories utilisées par au moins un projet sont proposées dans le filtre
     const typesPresents = new Set(tousLesProjets.flatMap((projet) => projet.typeCodes));
     const categoriesDisponibles = Object.entries(LIBELLES_TYPE).filter(([type]) => typesPresents.has(type));
+
+    // Filtre par catégorie, puis tri par date
     const projetsFiltres = tousLesProjets
         .filter((projet) => !categorie || projet.typeCodes.includes(categorie))
         .sort((a, b) => {
@@ -46,6 +50,8 @@ export default function Projets() {
             const dateB = b.datePublication ? Date.parse(b.datePublication) : 0;
             return ordreDate === "asc" ? dateA - dateB : dateB - dateA;
         });
+
+    // Pagination
     const totalPages = Math.ceil(projetsFiltres.length / PROJETS_PAR_PAGE);
     const projetsPage = projetsFiltres.slice((page - 1) * PROJETS_PAR_PAGE, page * PROJETS_PAR_PAGE);
 
@@ -70,9 +76,8 @@ export default function Projets() {
             <BannerHead/>
             <Filarial titrePage={"Les projets MMI"} />
 
-            
             <div className="relative flex flex-1 flex-col">
-                {/* motifs svg sur les côtés, hors du max-w-7xl */}
+                {/* Motifs SVG sur les côtés, hors du max-w-7xl */}
                 <MotifsCotes />
 
                 <section className="max-w-7xl w-full mx-auto mt-5 flex flex-1 flex-col">
@@ -86,6 +91,7 @@ export default function Projets() {
                     </div>
 
                     <div ref={listeRef} className="flex flex-1 flex-col px-5 pb-16 sm:px-8 lg:px-12">
+                        {/* Filtres */}
                         {!chargement && !estVide && (
                             <div className="mb-6 flex flex-wrap items-end gap-4">
                                 <SelectFiltre label="Catégorie" value={categorie} onChange={(valeur) => filtrer(setCategorie, valeur)}>
@@ -100,6 +106,8 @@ export default function Projets() {
                                 </SelectFiltre>
                             </div>
                         )}
+
+                        {/* Chargement, liste vide, aucun résultat ou grille des projets */}
                         {chargement ? (
                             <Loading />
                         ) : estVide ? (
@@ -118,6 +126,7 @@ export default function Projets() {
                             <p className="py-8 text-center text-gray-600">Aucun projet ne correspond à ces filtres.</p>
                         ) : (
                             <>
+                                {/* La lightbox ne fait défiler que les projets de la page courante */}
                                 <Masonry
                                     projets={projetsPage}
                                     columnWidth={450}
@@ -132,7 +141,6 @@ export default function Projets() {
                                 <Pagination page={page} totalPages={totalPages} onChange={changerPage} className="mt-12" />
                             </>
                         )}
-
                     </div>
                 </section>
             </div>

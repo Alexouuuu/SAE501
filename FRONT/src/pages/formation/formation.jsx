@@ -1,7 +1,6 @@
+// maxime derènes
 
-//maxime derenes
-
-// sections
+// Sections
 import AnimationMMI from "./FormationsComps/AnimationMMI";
 import HeroFormation from "./FormationsComps/HeroFormation";
 import DomainesFormation from "./FormationsComps/DomainesFormation";
@@ -11,22 +10,17 @@ import FAQ from "../accueil/pageAccueilComps/FAQ"
 import MaterielFormation from "./FormationsComps/MaterielFormation";
 import StageAlternanceFormation from "./FormationsComps/StageAlternanceFormation";
 
-import SeparatorHaut from "../../composants/miseEnPage/separatorhaut";
-import SeparatorBas from "../../composants/miseEnPage/separatorbas";
-
-
-// bonus
+// Mise en page
 import TitreProps from "../../composants/miseEnPage/titreProps";
 import Filarial from "../../composants/navigation/filArial";
-
 import Espacement from "../../composants/miseEnPage/espacement";
-// gsap
+import SeparatorHaut from "../../composants/miseEnPage/separatorhaut";
+import SeparatorBas from "../../composants/miseEnPage/separatorbas";
 
 import { useRef } from "react";
 import useFadeInOnScroll from "../../composants/animations/useFadeInOnScroll";
 
 export default function Formation() {
-
     const FormationRef = useRef(null);
 
     useFadeInOnScroll(FormationRef);
@@ -40,8 +34,9 @@ export default function Formation() {
             <AnimationMMI />
 
             <div className="fadeInOnScroll">
-                <SeparatorHaut/>
-                <OrientationFormation /> {/*a refaire*/}
+                <SeparatorHaut />
+                {/* À refaire */}
+                <OrientationFormation />
                 <SeparatorBas />
             </div>
 

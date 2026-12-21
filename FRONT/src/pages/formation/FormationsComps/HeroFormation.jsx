@@ -16,8 +16,7 @@ const CIBLE = "#decouvrir-formation";
 export default function HeroFormation() {
     const flecheRef = useRef(null);
 
-    // Quelques rebonds pour attirer l'œil, puis l'animation s'arrête.
-    // Rien du tout si le système demande moins de mouvement.
+    // Quelques rebonds de la flèche pour attirer l'œil (sauf si moins d'animations demandé)
     useEffect(() => {
         const mm = gsap.matchMedia();
         mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -30,9 +29,8 @@ export default function HeroFormation() {
         return () => mm.revert();
     }, []);
 
-    // Le site utilise ScrollSmoother : on passe par lui pour défiler jusqu'à la section.
-    // On s'arrête quand le titre « C'est quoi la formation MMI ? » est entièrement apparu
-    // (label « titreComplet » de la timeline d'AnimationMMI), sinon on arrive sur un écran blanc.
+    // Défile avec ScrollSmoother jusqu'au titre d'AnimationMMI entièrement affiché
+    // (label « titreComplet »), sinon on tomberait sur un écran blanc
     const allerALaSuite = (event) => {
         const smoother = ScrollSmoother.get();
         if (!smoother) return; // sans ScrollSmoother, l'ancre #decouvrir-formation suffit
@@ -51,6 +49,7 @@ export default function HeroFormation() {
                 alt=""
                 className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
             />
+
             {/* Voile uni sur petit écran, plus dense à gauche (côté texte) sur grand écran */}
             <div className="absolute inset-0 -z-10 bg-[#2f2a85]/80 lg:bg-transparent lg:bg-linear-to-r lg:from-[#2f2a85]/90 lg:via-[#2f2a85]/70 lg:to-[#2f2a85]/40" />
 
@@ -81,7 +80,7 @@ export default function HeroFormation() {
                 </div>
             </div>
 
-            {/* Indicateur de défilement : visible dès l'arrivée, mène à la présentation de la formation */}
+            {/* Indicateur de défilement vers la présentation de la formation */}
             <a
                 href={CIBLE}
                 onClick={allerALaSuite}

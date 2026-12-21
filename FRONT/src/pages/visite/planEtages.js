@@ -1,5 +1,7 @@
+// Plans SVG des étages (images/plans)
 const plans = import.meta.glob("../../images/plans/*.svg", { eager: true, import: "default" });
 
+// viewBox : zone du plan affichée ; salles : [nom, x, y, largeur, hauteur] dans le repère du SVG
 const etage = (nom, fichier, viewBox, salles = []) => ({
     nom,
     image: plans[`../../images/plans/${fichier}.svg`],
@@ -7,6 +9,7 @@ const etage = (nom, fichier, viewBox, salles = []) => ({
     salles: salles.map(([nom, x, y, w, h]) => ({ nom, x, y, w, h })),
 });
 
+// Du sous-sol au 4e étage (l'ordre sert aux flèches haut / bas)
 export const etages = [
     etage("Sous-sol", "sous-sol", [-20, 0, 380, 480], [
         ["Salle SS-1", 70, 72, 130, 150],

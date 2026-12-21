@@ -14,6 +14,7 @@ const valeursInitiales = (projet) => ({
     lienExterne: projet?.lienExterne ?? "",
 });
 
+// Champ avec son label
 function Champ({ label, className = "", children }) {
     return (
         <label className={`block text-sm font-medium text-slate-700 ${className}`}>
@@ -23,7 +24,7 @@ function Champ({ label, className = "", children }) {
     );
 }
 
-// Formulaire d'ajout ou de modification d'un projet.
+// Formulaire d'ajout ou de modification d'un projet
 export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFermer }) {
     const [valeurs, setValeurs] = useState(() => valeursInitiales(projet));
     const [photo, setPhoto] = useState(null);
@@ -37,6 +38,7 @@ export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFerme
         className: champClassName,
     });
 
+    // Coche / décoche une catégorie
     function basculerType(type, coche) {
         setErreurTypes(false);
         setValeurs((actuel) => ({
@@ -51,6 +53,7 @@ export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFerme
             setErreurTypes(true);
             return;
         }
+
         onEnregistrer({
             titre: valeurs.titre.trim(),
             types: valeurs.types,
@@ -106,12 +109,15 @@ export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFerme
                 <Champ label="Date de publication">
                     <input {...lier("datePublication")} type="date" />
                 </Champ>
+
                 <Champ label="Lien du projet">
                     <input {...lier("lienExterne")} type="url" maxLength={255} placeholder="https://…" />
                 </Champ>
+
                 <Champ label="Élèves et description" className="sm:col-span-2">
                     <textarea {...lier("contenu")} rows={3} />
                 </Champ>
+
                 <Champ label="Importer une photo" className="sm:col-span-2">
                     <input
                         name="photo"
@@ -127,7 +133,7 @@ export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFerme
                 </Champ>
             </div>
 
-            {/* justify-end : boutons alignés à droite, le bouton principal tout à droite */}
+            {/* Alignés à droite, bouton principal en dernier */}
             <div className="flex flex-wrap justify-end gap-3">
                 <button
                     type="button"

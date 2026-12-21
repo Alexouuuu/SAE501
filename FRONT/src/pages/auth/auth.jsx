@@ -11,6 +11,7 @@ const ONGLETS = [
     { id: "inscription", label: "Créer un compte" },
 ];
 
+// Connexion / création de compte (onglet choisi par ?mode=inscription)
 export default function Authentification() {
     const [searchParams, setSearchParams] = useSearchParams();
     const mode = searchParams.get("mode") === "inscription" ? "inscription" : "connexion";
@@ -20,11 +21,9 @@ export default function Authentification() {
         setSearchParams(nouveauMode === "inscription" ? { mode: "inscription" } : {}, { replace: true });
     }
 
-    // Affichage de la page
     return (
         <section>
             <TitreProps titre="Connexion et inscription" />
-            
             <Filarial titrePage={"Connexion et inscription"} />
 
             <section className="w-full">
@@ -40,6 +39,7 @@ export default function Authentification() {
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-[#212684]/90 via-[#212684]/60 to-[#212684]/85"
                         />
+
                         <div>
                             <p className="text-sm font-semibold uppercase tracking-[0.18em]">
                                 Journée portes ouvertes
@@ -53,6 +53,7 @@ export default function Authentification() {
                                 inscriptions aux évènements de la journée portes ouvertes.
                             </p>
                         </div>
+
                         <div className="mt-6 border-t border-white/30 pt-5 sm:mt-10 sm:pt-6">
                             <p className="text-sm text-gray-100">
                                 Juste envie de visiter ? Certaines fonctionnalités
@@ -76,6 +77,7 @@ export default function Authentification() {
                             >
                                 {ONGLETS.map((onglet) => {
                                     const actif = mode === onglet.id;
+
                                     return (
                                         <button
                                             key={onglet.id}
@@ -96,7 +98,7 @@ export default function Authentification() {
                                     );
                                 })}
                             </div>
-    
+
                             <div id="panneau-auth" role="tabpanel" aria-labelledby={`onglet-${mode}`}>
                                 {isInscription ? (
                                     <Inscription />

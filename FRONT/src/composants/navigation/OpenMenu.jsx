@@ -10,8 +10,8 @@ function suivreDefilement(callback) {
     return () => window.removeEventListener("scroll", callback);
 }
 
+// Bouton flottant qui ouvre le menu en bulles
 export default function OpenMenu() {
-
     const visible = useSyncExternalStore(suivreDefilement, () => window.scrollY > SEUIL);
     const [ouvert, setOuvert] = useState(false);
     const boutonRef = useRef(null);

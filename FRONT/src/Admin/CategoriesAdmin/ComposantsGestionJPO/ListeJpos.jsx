@@ -2,23 +2,26 @@ import { useState } from "react";
 import { FaChevronRight } from "react-icons/fa";
 import Pagination from "../../../composants/listes/pagination";
 
-// Nombre de JPO affichées par page dans la colonne de gauche.
+// Nombre de JPO affichées par page dans la colonne de gauche
 const JPOS_PAR_PAGE = 5;
 
-// Colonne de gauche : la liste des JPO, cliquer sur une JPO la sélectionne.
+// Colonne de gauche : la liste des JPO, un clic sélectionne une JPO
 export default function ListeJpos({ jpos, idJpoSelectionnee, onChoisir }) {
-  // Page choisie avec les boutons, et la JPO sélectionnée à ce moment-là.
+  // Page choisie avec les boutons, et la JPO sélectionnée à ce moment-là
   const [choix, setChoix] = useState({ page: null, idJpo: idJpoSelectionnee });
 
   const totalPages = Math.ceil(jpos.length / JPOS_PAR_PAGE);
+
   // Page qui contient la JPO sélectionnée (ex. une JPO qu'on vient de créer)
   const pageSelection = Math.floor(Math.max(jpos.findIndex((jpo) => jpo.idJpo === idJpoSelectionnee), 0) / JPOS_PAR_PAGE) + 1;
-  // Tant que la sélection n'a pas changé, on garde la page choisie ; sinon on affiche celle de la sélection.
-  // Math.min : jamais au-delà de la dernière page (après une suppression par exemple).
+
+  // Page choisie tant que la sélection n'a pas changé, sinon page de la sélection.
+  // Math.min : jamais au-delà de la dernière page (ex. après une suppression).
   const page = Math.min(
     choix.page && choix.idJpo === idJpoSelectionnee ? choix.page : pageSelection,
     Math.max(totalPages, 1),
   );
+
   // Exemple : page 2 -> JPO 6 à 10 (index 5 à 9).
   const jposPage = jpos.slice((page - 1) * JPOS_PAR_PAGE, page * JPOS_PAR_PAGE);
 
@@ -36,7 +39,7 @@ export default function ListeJpos({ jpos, idJpoSelectionnee, onChoisir }) {
             className={
               "cursor-pointer w-full rounded-xl border p-4 text-left transition " +
               (idJpoSelectionnee === jpo.idJpo
-                ? "border-[#212684] bg-white shadow-sm" // sélectionnée : fond blanc comme les autres, bordure bleue
+                ? "border-[#212684] bg-white shadow-sm" // sélectionnée : bordure bleue
                 : "border-slate-200 bg-white hover:border-slate-300")
             }
           >
@@ -62,8 +65,7 @@ export default function ListeJpos({ jpos, idJpoSelectionnee, onChoisir }) {
         ))}
       </div>
 
-      {/* Boutons de pagination (cachés automatiquement s'il n'y a qu'une page) ;
-          flex-wrap : la colonne est étroite, les boutons passent à la ligne si besoin */}
+      {/* Pagination (cachée s'il n'y a qu'une page) ; flex-wrap car la colonne est étroite */}
       <Pagination
         page={page}
         totalPages={totalPages}

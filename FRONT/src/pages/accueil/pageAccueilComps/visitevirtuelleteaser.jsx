@@ -21,8 +21,8 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 import { FaLocationArrow } from "react-icons/fa";
 
-// aide de l'ia :
-function disposerModele(model) { 
+// Libère la géométrie, les matériaux et les textures du modèle (fait avec l'aide de l'IA)
+function disposerModele(model) {
     model.traverse((object) => {
         if (!object.isMesh) return;
 
@@ -39,7 +39,7 @@ function disposerModele(model) {
     });
 }
 
-// aide de l'ia :
+// Modèle 3D de l'IUT qui tourne sur lui-même, avec three.js (fait avec l'aide de l'IA)
 function ApercuIut3D() {
     const containerRef = useRef(null);
 
@@ -47,6 +47,7 @@ function ApercuIut3D() {
         const container = containerRef.current;
         if (!container) return undefined;
 
+        // Scène, caméra et lumières
         const scene = new Scene();
         const camera = new PerspectiveCamera(25, 1, 0.1, 100);
         camera.position.set(0, 1.4, 4.5);
@@ -60,6 +61,7 @@ function ApercuIut3D() {
         const rotationPivot = new Group();
         scene.add(rotationPivot);
 
+        // Rendu dans un canvas ajouté au conteneur
         const renderer = new WebGLRenderer({ alpha: true, antialias: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.domElement.style.display = "block";
@@ -67,6 +69,7 @@ function ApercuIut3D() {
         renderer.domElement.style.width = "100%";
         container.appendChild(renderer.domElement);
 
+        // Horloge de l'animation + chargeur du modèle (compressé avec Draco)
         const timer = new Timer();
         timer.connect(document);
         const dracoLoader = new DRACOLoader();
@@ -77,6 +80,7 @@ function ApercuIut3D() {
         let model;
         let disposed = false;
 
+        // Adapte le rendu à la taille du conteneur
         const resize = () => {
             const { width, height } = container.getBoundingClientRect();
             if (!width || !height) return;
@@ -90,6 +94,7 @@ function ApercuIut3D() {
         resizeObserver.observe(container);
         resize();
 
+        // Rotation lente, image par image
         const animate = (timestamp) => {
             timer.update(timestamp);
             rotationPivot.rotation.y += timer.getDelta() * 0.18;
@@ -98,6 +103,7 @@ function ApercuIut3D() {
         };
         frameId = window.requestAnimationFrame(animate);
 
+        // Une fois chargé, le modèle est centré et mis à l'échelle
         loader.load(
             cheminModel,
             (gltf) => {
@@ -129,6 +135,7 @@ function ApercuIut3D() {
             }
         );
 
+        // Nettoyage au démontage
         return () => {
             disposed = true;
             window.cancelAnimationFrame(frameId);
@@ -145,7 +152,7 @@ function ApercuIut3D() {
         <div
             ref={containerRef}
             className="h-full w-full"
-            role="model3D"
+            role="img"
             aria-label="Modèle 3D de l'IUT de Meaux"
         />
     );

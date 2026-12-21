@@ -2,6 +2,7 @@ import { LIEU_PAR_DEFAUT } from "../evenements";
 import ActionsInscription from "./ActionsInscription";
 import EtatInscription from "./EtatInscription";
 
+// "2027-02-14" -> "14 FÉVRIER 2027" (espace insécable sans date)
 function dateEnTete(jpo) {
   if (!jpo?.date) return "\u00a0";
   return new Date(`${jpo.date}T12:00:00`)
@@ -9,16 +10,15 @@ function dateEnTete(jpo) {
     .toUpperCase();
 }
 
-// Bandeau bleu en haut de la page :
-// titre, puis lieu - date avec l'état des inscriptions à droite,
-// puis le choix de la JPO et les boutons (« S'inscrire à la JPO », « Voir mes inscriptions »).
+// Bandeau bleu en haut de la page : titre, lieu - date et état des inscriptions,
+// puis choix de la JPO et boutons d'inscription.
 export default function EnTetePlanning({ jpos, jpo, onChoisirJpo, activites, inscriptions, inscriptionJpo, onInscrireJpo }) {
   return (
     <header className="bg-[#212684] text-white">
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Programme de la JPO</h1>
 
-        {/* Lieu - date, et à droite la pastille « Vous êtes inscrit à ... » (passe dessous si la place manque) */}
+        {/* Lieu - date, puis la pastille d'état (passe dessous si la place manque) */}
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="flex flex-wrap gap-x-3 leading-7">
             <span className="text-blue-50">{jpo?.lieu || LIEU_PAR_DEFAUT}</span>

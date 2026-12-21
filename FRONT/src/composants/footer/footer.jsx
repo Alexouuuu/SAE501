@@ -1,22 +1,22 @@
-
 // maxime derènes
 
 import { Link, useLocation } from 'react-router-dom';
-import { FaYoutube } from "react-icons/fa6"; // https://www.youtube.com/@iutmlv6116
-import { AiFillInstagram } from "react-icons/ai"; // https://www.instagram.com/but_mmi_meaux?utm_source=ig_web_button_share_sheet&srtk=ZDNlZDc0MzIxNw==
+import { FaYoutube } from "react-icons/fa6";
+import { AiFillInstagram } from "react-icons/ai";
 import { FaLinkedin } from "react-icons/fa";
 import MapGoogle from "../localisation/mapGoogle";
 import logoBlanc from "../../images/mmi_logo_blanc.svg";
 
 import "./footer.css";
 
-// session
+// Session
 import { useAuth } from "../../session/useAuth";
 
 export default function Footer() {
-    const { estConnecte, estAdmin } = useAuth(); // estAdmin vaut false si personne n'est connecté
-    // Ni trait décoratif ni bordure haute sur la page d'authentification : le bandeau bleu pleine page touche le footer
+    const { estConnecte, estAdmin } = useAuth(); // estAdmin = false si déconnecté
     const { pathname } = useLocation();
+
+    // Pas de trait ni de bordure haute sur /auth : le bandeau bleu y touche le footer
     const afficheTrait = pathname !== "/auth";
 
     const liens = [
@@ -26,9 +26,6 @@ export default function Footer() {
         { id: 4, name: 'Actualités', url: '/MMI/actus' },
         { id: 5, name: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
         { id: 6, name: 'Visite guidée', url: '/visite-guidee' },
-
-
-
     ];
 
     const JPO = [
@@ -36,16 +33,12 @@ export default function Footer() {
         { id: 2, name: 'Programme de la JPO', url: '/JPO/planning-jpo' },
     ]
 
-    const liensPersos = [
-    ];
-
-
-
+    // Colonne COMPTE : Mon espace, et le dashboard pour un admin
+    const liensPersos = [];
     if (estConnecte) {
         liensPersos.push({ id: 1, name: 'Mon Espace', url: '/mon-espace' })
     }
 
-    // lien vers le dashboard seulement pour un admin connecté
     if (estAdmin) {
         liensPersos.push({ id: 2, name: 'Dashboard admin', url: '/admin/dashboard' });
     }
@@ -102,6 +95,7 @@ export default function Footer() {
                                     ))}
                                 </ul>
                             </div>
+
                             <div>
                                 <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">LA JPO</h4>
                                 <ul className="m-2 space-y-4 font-medium">
@@ -149,19 +143,14 @@ export default function Footer() {
                                     </a>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
 
                 {/* Carte Google Maps */}
-
-
-
                 <div
                     className="pl-4 relative z-10 mx-auto h-150 w-[calc(100%-2rem)] p-0 xl:absolute xl:inset-y-4 xl:left-0 xl:m-0 xl:h-auto xl:w-[46%] xl:bg-transparent xl:[clip-path:polygon(0_0,100%_0,84%_100%,0_100%)]"
                 >
-
                     <MapGoogle />
                 </div>
             </section>
@@ -177,7 +166,9 @@ export default function Footer() {
                             </Link>
                         ))}
                     </div>
+
                     <img src={logoBlanc} alt="BUT MMI Meaux" className="hidden h-10 w-auto md:block" />
+
                     <div className="flex items-center justify-center gap-3 md:justify-end">
                         {liensReseaux.map((reseau) => (
                             <a
@@ -192,7 +183,6 @@ export default function Footer() {
                             </a>
                         ))}
                     </div>
-
                 </div>
             </section>
         </footer>

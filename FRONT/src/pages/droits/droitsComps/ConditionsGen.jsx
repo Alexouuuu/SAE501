@@ -46,7 +46,6 @@ function ConditionsGen() {
                             <th className="p-3 font-semibold">Poster un commentaire</th>
                             <td className="p-3">Non</td>
                             <td className="p-3">Oui</td>
-
                         </tr>
                         <tr className="border-b border-gray-200">
                             <th className="p-3 font-semibold">Accéder à Mon espace (informations personnelles, planning, inscriptions)</th>

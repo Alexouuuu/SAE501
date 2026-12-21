@@ -1,7 +1,6 @@
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi2";
 
-// reprend le même style que la navbar a peu près
-
+// Style proche des boutons de la navbar
 const boutonClassName =
     "inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mmi-bleu";
 const inactifClassName =
@@ -9,6 +8,7 @@ const inactifClassName =
 const actifClassName =
     "border-mmi-bleu bg-mmi-bleu text-white";
 
+// Première, dernière et voisines de la page courante ; "trou-n" = points de suspension
 function pagesVisibles(page, totalPages) {
     const pages = [];
     for (let numero = 1; numero <= totalPages; numero++) {
@@ -19,10 +19,8 @@ function pagesVisibles(page, totalPages) {
     return pages;
 }
 
-// Pour le moment, la pagination permet juste de découper ce qui est charger, on charge tout
-// vu que le site est pas aussi gros cela poserait pas problème sur des choses comme les projets mais pour des trucs
-// comme les utilisateurs ça pourrait devenir lourd
-
+// Découpe une liste déjà chargée en entier : suffisant pour les projets, mais une pagination
+// côté back serait préférable si une liste (utilisateurs...) devient grande.
 // <Pagination page={page} totalPages={5} onChange={setPage} />   (page commence à 1)
 export default function Pagination({ page, totalPages, onChange, className = "" }) {
     if (totalPages <= 1) return null;

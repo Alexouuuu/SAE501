@@ -1,6 +1,5 @@
-// Section fusionnée de l'accueil : projets étudiants + actualités.
-// Les projets sont des sites web : chacun est présenté dans une fenêtre de navigateur
-// qui affiche sa vraie adresse. Les actualités forment une liste datée, à côté.
+// Accueil : projets étudiants (dans une fenêtre de navigateur avec leur vraie adresse)
+// et liste datée des actualités
 
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -22,7 +21,7 @@ const MARGE_HAUT_ACTUS = 32;
 
 const UN_JOUR = 24 * 60 * 60 * 1000;
 
-// Le back envoie un Instant
+// Le back envoie un Instant : on ne garde que le jour
 function lireDate(texte) {
     const date = new Date(texte);
     date.setHours(0, 0, 0, 0);
@@ -43,6 +42,7 @@ const adresseLisible = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "
 
 const focusClair = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
+// Carte d'un projet en forme de fenêtre de navigateur (lien si le site est en ligne)
 function FenetreProjet({ projet, grand = false }) {
     const classes = `group flex flex-col overflow-hidden rounded-lg bg-white text-mmi-texte ${projet.lienExterne ? focusClair : ""}`;
     const contenu = (
@@ -85,12 +85,13 @@ export default function ProjetsActualites() {
     const grilleRef = useRef(null);
     const colonneActusRef = useRef(null);
 
+    // Grand écran : la colonne des actualités reste épinglée pendant qu'on fait défiler les projets
     useEffect(() => {
         const mm = gsap.matchMedia();
         mm.add("(min-width: 1024px)", () => {
             const colonne = colonneActusRef.current;
-            // useFadeInOnScroll décale la section vers le bas avant son apparition :
-            // on retire ce décalage, sinon il mange la marge du haut
+
+            // On retire le décalage ajouté par useFadeInOnScroll, sinon il mange la marge du haut
             const fondu = colonne.closest(".fadeInOnScroll");
             const decalage = () => (fondu ? gsap.getProperty(fondu, "y") : 0);
             ScrollTrigger.create({
@@ -110,6 +111,7 @@ export default function ProjetsActualites() {
     const [projetsAffiches, setProjetsAffiches] = useState(null);
     const [articles, setArticles] = useState(null);
 
+    // Projets les plus récents + actualités publiées
     useEffect(() => {
         chargerProjets()
             .then((projets) => setProjetsAffiches(
@@ -124,6 +126,7 @@ export default function ProjetsActualites() {
             .catch(() => setArticles([]));
     }, []);
 
+    // Le contenu chargé change la hauteur de la page : on recalcule les positions
     useEffect(() => {
         ScrollTrigger.refresh();
     }, [projetsAffiches, articles]);
@@ -135,7 +138,8 @@ export default function ProjetsActualites() {
         const date = lireDate(article.datePublication);
         return { ...article, date, jours: Math.round((date - aujourdHui) / UN_JOUR) };
     });
-    // À venir d'abord, du plus proche au plus lointain, puis le passé du plus récent au plus ancien
+
+    // À venir d'abord (de la plus proche), puis passées (de la plus récente)
     const actus = [
         ...datees.filter((a) => a.jours >= 0).sort((a, b) => a.date - b.date),
         ...datees.filter((a) => a.jours < 0).sort((a, b) => b.date - a.date),
@@ -169,6 +173,7 @@ export default function ProjetsActualites() {
                                 <FaLocationArrow aria-hidden="true" className="mt-0.5 text-xs transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none" />
                             </Link>
                         </div>
+
                         {projetsAffiches === null ? (
                             <p className="py-10 text-white/70">Chargement des projets…</p>
                         ) : projetVedette ? (
@@ -187,7 +192,7 @@ export default function ProjetsActualites() {
                         )}
                     </div>
 
-                    {/* Actualités : en premier sur mobile (la JPO reste visible), épinglée sur grand écran */}
+                    {/* Actualités : en premier sur mobile, épinglées sur grand écran */}
                     <div ref={colonneActusRef} className="order-first flex flex-col gap-5 lg:order-0">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <h3 className="text-lg font-bold">Actualités</h3>
@@ -199,6 +204,7 @@ export default function ProjetsActualites() {
                                 <FaLocationArrow aria-hidden="true" className="mt-0.5 text-xs transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none" />
                             </Link>
                         </div>
+
                         {articles === null ? (
                             <p className="py-10 text-white/70">Chargement des actualités…</p>
                         ) : actus.length === 0 ? (

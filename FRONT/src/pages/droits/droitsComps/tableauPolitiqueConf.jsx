@@ -1,5 +1,5 @@
 function TableauPolitiqueConf() {
-    return ( 
+    return (
     <div className="overflow-x-auto pt-3">
         <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-gray-300">
@@ -56,7 +56,7 @@ function TableauPolitiqueConf() {
                 </tr>
             </tbody>
         </table>
-    </div> 
+    </div>
     );
 }
 

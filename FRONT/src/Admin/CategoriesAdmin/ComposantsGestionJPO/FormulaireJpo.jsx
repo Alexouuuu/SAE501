@@ -41,6 +41,7 @@ export default function FormulaireJpo({ jpo, envoi, onEnregistrer, onFermer }) {
           <FaTimes aria-hidden="true" className="h-4 w-4" />
         </button>
       </div>
+
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Champ label="Nom" className="sm:col-span-2 lg:col-span-2" required value={valeurs.titre} onChange={maj("titre")} />
         <Champ label="Date" type="date" required value={valeurs.date} onChange={maj("date")} />
@@ -48,6 +49,7 @@ export default function FormulaireJpo({ jpo, envoi, onEnregistrer, onFermer }) {
         <Champ label="Début" type="time" value={valeurs.heureDebut} onChange={maj("heureDebut")} />
         <Champ label="Fin" type="time" value={valeurs.heureFin} onChange={maj("heureFin")} />
       </div>
+
       <BoutonsFormulaire className="mt-4" edition={jpo} envoi={envoi} onAnnuler={onFermer} />
     </form>
   );

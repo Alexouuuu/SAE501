@@ -1,4 +1,3 @@
-
 import { HiArrowLongRight } from "react-icons/hi2";
 
 import imgVoiture from "../../images/contact/transport-voiture.webp";
@@ -10,6 +9,7 @@ const ADRESSE_IUT = "17 Rue Jablinot, 77100 Meaux";
 const itineraire = (mode) =>
     `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADRESSE_IUT)}&travelmode=${mode}`;
 
+// Une carte par mode de transport
 const MODES = [
     {
         id: "voiture",

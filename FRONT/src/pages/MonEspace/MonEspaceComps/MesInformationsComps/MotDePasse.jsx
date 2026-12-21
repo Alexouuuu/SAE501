@@ -4,6 +4,7 @@ import useValidation from "../../../auth/AuthComp/useValidation";
 import Carte, { Actions, Alerte } from "./Carte";
 import { useEdition, useEnvoi } from "./useEdition";
 
+// La confirmation doit être identique au nouveau mot de passe
 function reglePassword(nom, formulaire) {
     if (nom === "confirmation" && formulaire.elements.confirmation.value !== formulaire.elements.nouveau.value) {
         return "Les mots de passe ne correspondent pas.";
@@ -11,6 +12,7 @@ function reglePassword(nom, formulaire) {
     return "";
 }
 
+// Carte « Mot de passe »
 export default function MotDePasse() {
     const { erreurs, surSortie, surSaisie, validerTout, reinitialiser } = useValidation(reglePassword);
     const { envoi, message, lancer, effacer } = useEnvoi();
@@ -60,6 +62,7 @@ export default function MotDePasse() {
                         autoComplete="new-password"
                         erreur={erreurs.confirmation}
                     />
+
                     <Actions envoi={envoi} onAnnuler={edition.annuler} />
                     {message && <Alerte type="erreur">{message}</Alerte>}
                 </form>

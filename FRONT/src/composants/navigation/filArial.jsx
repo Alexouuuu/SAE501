@@ -17,8 +17,7 @@ function Separateur({ className = "" }) {
     return <span aria-hidden="true" className={`text-xs text-gray-400 ${className}`}>/</span>;
 }
 
-// Sur mobile, une page qui a un `parent` n'affiche que « < Parent / Page » : le reste ne tient pas en largeur.
-
+// Sur mobile, avec un `parent`, seul « < Parent / Page » est affiché (manque de place)
 export default function Filarial({ titrePage, parent }) {
     const { pathname } = useLocation();
     const rubrique = RUBRIQUES[pathname.split("/")[1]?.toLowerCase()];
@@ -31,7 +30,7 @@ export default function Filarial({ titrePage, parent }) {
                         Accueil
                     </Link>
                 </li>
-                
+
                 {rubrique && (
                     <li className={`shrink-0 items-center space-x-2 ${parent ? "hidden md:flex" : "flex"}`}>
                         <Separateur />

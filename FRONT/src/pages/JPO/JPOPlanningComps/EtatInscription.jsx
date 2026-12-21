@@ -1,8 +1,8 @@
 import { FaRegCalendarCheck } from "react-icons/fa";
 import { useAuth } from "../../../session/useAuth";
 
-// Petite pastille à droite du lieu et de la date : nombre d'activités où l'on est inscrit, ou invitation à se connecter.
-// activites = null tant que le programme n'est pas chargé, inscriptions = null tant qu'elles ne sont pas chargées.
+// Pastille à droite du lieu et de la date : nombre d'activités où l'on est inscrit,
+// ou invitation à se connecter. activites et inscriptions valent null tant que non chargées.
 export default function EtatInscription({ activites, inscriptions }) {
   const { chargement, estConnecte } = useAuth();
 

@@ -1,3 +1,4 @@
+// Carte Google My Maps de l'IUT
 const MAP_URL =
     "https://www.google.com/maps/d/u/0/embed?mid=1CL_CfHqV1qgPkJAHlLORT95OJFVJYCc&ehbc=2E312F&noprof=1";
 

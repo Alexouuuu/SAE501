@@ -1,5 +1,4 @@
-
-// import pages
+// Mise en page et pages
 import Navbar from './composants/navigation/navbar'
 import Footer from './composants/footer/footer'
 import GoUpArrow from './composants/navigation/GoUpArrow'
@@ -35,7 +34,7 @@ import SondageJPO from './pages/Sondage/sondage'
 import Contact from './pages/contact/contact';
 import PlanDuSite from './pages/PlanDuSite/PlanDuSite';
 
-// imports react
+// Librairies
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, useLayoutEffect } from 'react'
 import { gsap } from 'gsap'
@@ -44,8 +43,7 @@ import { ScrollSmoother } from 'gsap/ScrollSmoother'
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
 
-
-// pour scroll top au changement de page
+// Remonte en haut de page à chaque changement de route
 function OnPageChangeScrollToTop() {
   const { pathname } = useLocation();
 
@@ -86,6 +84,7 @@ function App() {
               <Route path="/" element={<Accueil />} />
               <Route path="/visite-guidee" element={<VisiteGuidee />} />
               <Route path="/MMI/visite-virtuelle" element={<VisiteVirtuelle />} />
+
               <Route path="/JPO/jpo-details" element={<JPO />} />
               <Route path="/JPO/planning-jpo" element={<PlanningJPO />} />
               <Route path="/JPO/planning-jpo/:slug" element={<ActiviteDetails />} />
@@ -96,7 +95,7 @@ function App() {
               <Route path="/MMI/actus" element={<Actualites />} />
               <Route path="/MMI/actus/:slug" element={<ArticleDetails />} />
 
-              {/*routeprotege empêche d'y accéder sans le token de connexion*/}
+              {/* RouteProtegee : réservé aux utilisateurs connectés */}
               <Route path="/mon-espace" element={<RouteProtegee><MonEspace /></RouteProtegee>} />
               <Route path="/auth" element={<Authentification />} />
 
@@ -111,14 +110,17 @@ function App() {
 
               <Route path="/contact" element={<Contact />} />
               <Route path="/planDuSite" element={<PlanDuSite />} />
+
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
           <Footer />
         </div>
+
         <OpenMenu/>
         <GoUpArrow />
       </div>
+
       {/* hors de #smooth-wrapper pour rester fixe à l'écran */}
       <TransitionPage />
     </BrowserRouter>

@@ -5,13 +5,13 @@ import { useAuth } from "../../../session/useAuth";
 import { commentairesApi } from "../../../services/api";
 import Pagination from "../../../composants/listes/pagination";
 
-const LONGUEUR_MAX = 200;
-// Nombre de commentaires affichés par page.
+const LONGUEUR_MAX = 200; // caractères par commentaire
 const COMMENTAIRES_PAR_PAGE = 5;
 
 const formaterDate = (date) =>
     new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
+// Formulaire d'envoi (lien de connexion si déconnecté)
 function FormulaireCommentaire({ idEvenement }) {
     const { pathname } = useLocation();
     const { chargement, estConnecte } = useAuth();
@@ -64,6 +64,7 @@ function FormulaireCommentaire({ idEvenement }) {
                 aria-describedby="commentaire-aide"
                 className="mt-2 block w-full rounded-md border border-gray-300 bg-white px-4 py-3 leading-7 text-gray-900 outline-none transition-colors hover:border-mmi-bleu focus:border-mmi-bleu focus:ring-1 focus:ring-mmi-bleu"
             />
+
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                 <p id="commentaire-aide" className="text-sm text-gray-600">{LONGUEUR_MAX} caractères maximum, publié après validation.</p>
                 <button
@@ -74,12 +75,14 @@ function FormulaireCommentaire({ idEvenement }) {
                     {envoi ? "Envoi…" : "Envoyer"}
                 </button>
             </div>
+
             {retour.message && <p className="mt-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800" role="status">{retour.message}</p>}
             {retour.erreur && <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{retour.erreur}</p>}
         </form>
     );
 }
 
+// Commentaires publiés d'une activité, paginés
 export default function ActiviteCommentaires({ idEvenement }) {
     const { utilisateur, estAdmin } = useAuth();
     const [commentaires, setCommentaires] = useState(null); // null : chargement
@@ -111,11 +114,11 @@ export default function ActiviteCommentaires({ idEvenement }) {
         }
     }
 
-    // Pagination : on découpe la liste des commentaires par paquets de 5.
+    // Pagination par paquets de 5
     const totalPages = Math.ceil((commentaires?.length ?? 0) / COMMENTAIRES_PAR_PAGE);
-    // Sécurité : jamais au-delà de la dernière page (après une suppression par exemple).
+    // Jamais au-delà de la dernière page (ex. après une suppression)
     const pageCourante = Math.min(page, Math.max(totalPages, 1));
-    // Exemple : page 2 -> commentaires 6 à 10 (index 5 à 9).
+    // Exemple : page 2 -> commentaires 6 à 10 (index 5 à 9)
     const commentairesPage = (commentaires ?? []).slice(
         (pageCourante - 1) * COMMENTAIRES_PAR_PAGE,
         pageCourante * COMMENTAIRES_PAR_PAGE
@@ -156,7 +159,7 @@ export default function ActiviteCommentaires({ idEvenement }) {
                 </ul>
             )}
 
-            {/* Boutons de pagination (cachés automatiquement s'il n'y a qu'une page) */}
+            {/* Pagination (cachée s'il n'y a qu'une page) */}
             <Pagination page={pageCourante} totalPages={totalPages} onChange={setPage} className="mt-6" />
         </div>
     );

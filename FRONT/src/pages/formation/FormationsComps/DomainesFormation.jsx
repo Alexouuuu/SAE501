@@ -32,9 +32,11 @@ const autresParcours = [
     },
 ];
 
+// Icône de lien externe (petit décalage au survol)
 const iconeLienExterne =
     "shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none";
 
+// Liste cochée (compétences, débouchés)
 function Liste({ titre, elements }) {
     return (
         <div>

@@ -1,5 +1,6 @@
-// Logique de la page « Programme de la JPO » : choix de la JPO, ses activités et les inscriptions de l'utilisateur.
-// const { jpos, jpo, choisirJpo, activites, creneaux, chargement, erreur, inscriptions, inscriptionJpo, inscrireJpo, inscrire, annuler } = usePlanningJPO();
+// Logique de la page « Programme de la JPO » : choix de la JPO, ses activités
+// et les inscriptions de l'utilisateur.
+// const { jpo, choisirJpo, creneaux, inscriptions, inscrire, annuler, ... } = usePlanningJPO();
 
 import { useEffect, useState } from "react";
 import { useAuth } from "../../session/useAuth";
@@ -9,7 +10,7 @@ import { inscriptionsEvenementApi, jposApi } from "../../services/api";
 
 /* ---------- Fonctions utilitaires ---------- */
 
-// "2027-02-14" -> Date à midi (midi évite de changer de jour à cause du fuseau horaire)
+// "2027-02-14" -> Date à midi (évite un changement de jour dû au fuseau)
 const dateJpo = (jpo) => new Date(`${jpo.date}T12:00:00`);
 
 // Garde seulement les inscriptions qui n'ont pas été annulées
@@ -28,16 +29,6 @@ export function grouperParCreneau(evenements) {
   });
 
   return [...creneaux.values()];
-}
-
-// capaciteMax à 0 ou absente : pas de limite (même règle que le back)
-export function decrirePlaces({ capaciteMax, nbrInscripts }) {
-  if (!capaciteMax) return "Places illimitées";
-  const restantes = capaciteMax - nbrInscripts;
-  if (restantes <= 0) return "Complet";
-  if (nbrInscripts === 0) return `${capaciteMax} ${capaciteMax === 1 ? "place" : "places"} au maximum`;
-  // Exemple : "29/30 places restantes"
-  return `${restantes}/${capaciteMax} ${restantes === 1 ? "place restante" : "places restantes"}`;
 }
 
 // Taille du texte de la plaque de salle : plus le nom est long, plus il est petit
@@ -60,7 +51,7 @@ function jpoParDefaut(triees) {
 
 export default function usePlanningJPO() {
   const { estConnecte } = useAuth();
-  // Inscriptions JPO : partagées avec tout le site (page JPO, Mon espace) via JpoProvider
+  // Inscriptions JPO partagées avec tout le site (JpoProvider)
   const { trouverInscription, inscrireJpo } = useJpo();
 
   const [jpos, setJpos] = useState([]);
@@ -69,8 +60,7 @@ export default function usePlanningJPO() {
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState(false);
 
-  // Inscriptions aux activités de l'utilisateur connecté (null = pas encore chargées).
-  // Chargées une seule fois ici, puis partagées par toutes les activités de la page.
+  // Inscriptions aux activités (null = pas encore chargées), partagées par toute la page
   const [inscriptions, setInscriptions] = useState(null);
 
   // 1. Liste des JPO, triées par date (ordre du menu déroulant)
@@ -135,8 +125,8 @@ export default function usePlanningJPO() {
     setJpo(jpos.find((item) => item.idJpo === idJpo) ?? null);
   }
 
-  // Inscription à une activité, puis on relit ses inscriptions.
-  // En cas d'erreur, l'exception remonte : l'activité affiche le message.
+  // Inscription à une activité, puis relecture des inscriptions.
+  // Une erreur remonte : l'activité affiche le message.
   async function inscrire(evenement) {
     await inscriptionsEvenementApi.inscrire(evenement.idEvenement);
     setInscriptions(sansAnnulees(await inscriptionsEvenementApi.mesInscriptions()));

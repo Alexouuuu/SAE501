@@ -1,5 +1,5 @@
-//Ethan
-// Dashboard admin gestion des messages de contact
+// Ethan
+// Messages de contact (à faire)
 export default function ContactGestion() {
     return (
         <section className="max-w-7xl">

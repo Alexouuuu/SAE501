@@ -1,4 +1,4 @@
-// composant pour les lignes du tableau dans admin
+// Ligne du tableau des comptes (admin) : affichage, ou modification sur place
 
 import { useState } from "react";
 import { FaCheck, FaEdit, FaTimes, FaTrash } from "react-icons/fa";
@@ -13,15 +13,14 @@ const GENRES = {
 };
 const ROLES = { VISITEUR: "Utilisateur", ADMIN: "Administrateur" };
 
-// tableau
+// Classes du tableau
 const celluleClassName = "whitespace-nowrap px-4 py-3";
-
 const celluleActionClassName = "sticky right-0 border-l border-slate-200 px-4 py-3";
 const champClassName =
     "block w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-800 outline-none transition-colors enabled:hover:border-mmi-bleu focus:border-mmi-bleu focus:ring-1 focus:ring-mmi-bleu disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500";
 
-// Bouton d'action carré, icône seule : couleurs communes aux boutons de l'admin (voir boutonsTableau.js).
-// libelle = texte lu par les lecteurs d'écran, titre = infobulle au survol
+// Bouton carré, icône seule (couleurs : voir boutonsTableau.js)
+// libelle = texte pour les lecteurs d'écran, titre = infobulle
 function BoutonAction({ Icone, couleur, libelle, titre = libelle, ...props }) {
     return (
         <button type="button" title={titre} aria-label={libelle} className={`${BOUTON_ICONE} ${COULEURS_BOUTON[couleur]}`} {...props}>
@@ -74,6 +73,7 @@ export default function LigneUtilisateur({ personne, estMoi, suppressionBloquee,
         }
     }
 
+    // Lecture
     if (!enEdition) {
         const adresse = [personne.adresse, personne.complementAdresse, personne.codePostal].filter(Boolean).join(", ");
         return (
@@ -109,6 +109,7 @@ export default function LigneUtilisateur({ personne, estMoi, suppressionBloquee,
         );
     }
 
+    // Modification : les champs sont reliés au <form> de la dernière cellule (attribut form)
     const formId = `compte-${personne.idUtilisateur}`;
     const champ = (name, libelle) => ({
         form: formId,
@@ -182,6 +183,7 @@ export default function LigneUtilisateur({ personne, estMoi, suppressionBloquee,
                     </form>
                 </td>
             </tr>
+
             {erreur && (
                 <tr className="bg-red-50">
                     <td colSpan={9} className="px-4 py-3 text-sm text-red-700">

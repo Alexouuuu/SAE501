@@ -6,6 +6,7 @@ import {
 } from "../../../services/api";
 import Spinner from "../../../composants/animations/Spinner";
 
+// Onglet « Mon planning » : activités où l'utilisateur est inscrit, regroupées par JPO
 export default function PlanningCreation() {
   const [evenements, setEvenements] = useState([]);
   const [inscriptions, setInscriptions] = useState([]);
@@ -14,6 +15,7 @@ export default function PlanningCreation() {
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
 
+  // Relit activités, inscriptions (non annulées) et JPO
   async function charger() {
     setChargement(true);
     try {
@@ -38,6 +40,7 @@ export default function PlanningCreation() {
     }
   }
 
+  // Premier chargement (protégé contre une réponse tardive)
   useEffect(() => {
     let ignore = false;
     Promise.all([
@@ -67,6 +70,7 @@ export default function PlanningCreation() {
     };
   }, []);
 
+  // Activités où l'utilisateur est inscrit, par ordre chronologique
   const inscrits = useMemo(() => {
     const ids = new Set(inscriptions.map((item) => item.idEvenement));
     return evenements
@@ -79,8 +83,8 @@ export default function PlanningCreation() {
       .sort((a, b) => a.debutDate - b.debutDate);
   }, [evenements, inscriptions]);
 
+  // Activités regroupées par JPO (triées par date) pour ne pas mélanger les jours
   const groupesJpo = useMemo(() => {
-    // Les activités sont regroupées pour éviter de mélanger les jours de JPO.
     const parJpo = new Map();
     inscrits.forEach((evenement) => {
       if (!parJpo.has(evenement.idJpo)) parJpo.set(evenement.idJpo, []);
@@ -99,6 +103,7 @@ export default function PlanningCreation() {
       );
   }, [inscrits, jpos]);
 
+  // Activité affichée à droite (la première par défaut)
   const selectionCourante =
     inscrits.find((item) => item.idEvenement === selection?.idEvenement) ??
     inscrits[0] ??
@@ -125,7 +130,7 @@ export default function PlanningCreation() {
 
   if (inscrits.length === 0) {
     return (
-      // flex-1 : la section prend toute la hauteur du panneau, l'encadré (flex-1) descend jusqu'en bas
+      // flex-1 : toute la hauteur du panneau, l'encadré descend jusqu'en bas
       <section className="flex flex-1 flex-col">
         <h2 className="text-2xl font-bold text-slate-900">Mon planning</h2>
         <p className="mt-4 flex flex-1 items-center justify-center rounded-xl border-2 border-dashed border-slate-200 p-8 text-center text-slate-600">
@@ -139,9 +144,11 @@ export default function PlanningCreation() {
   return (
     <section>
       <h2 className="text-2xl font-bold text-slate-900">Mon planning</h2>
+
       {erreur && (
         <p className="mt-4 rounded-lg bg-red-50 p-3 text-red-700">{erreur}</p>
       )}
+
       <div className="mt-6 grid gap-6 lg:grid-cols-[14rem_1fr]">
         <nav aria-label="Activités par JPO" className="space-y-5">
           {groupesJpo.map(({ jpo, evenements: evenementsJpo }) => (

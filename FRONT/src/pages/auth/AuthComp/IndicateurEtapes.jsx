@@ -1,5 +1,6 @@
 import { FaCheck } from "react-icons/fa";
 
+// Classes et texte lu selon l'état de l'étape
 const pastilleClassName = {
     terminee: "bg-[#92c56e] text-[#212684]",
     active: "bg-[#212684] text-white",

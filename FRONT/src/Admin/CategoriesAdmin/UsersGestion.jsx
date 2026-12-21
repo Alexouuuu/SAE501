@@ -1,4 +1,4 @@
-//Ethan
+// Ethan
 
 import { useEffect, useState } from "react";
 
@@ -15,6 +15,7 @@ const UTILISATEURS_PAR_PAGE = 10;
 // Minuscules et sans accents : « helene » trouve « Hélène »
 const normaliser = (texte) => texte.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
+// Recherche sur nom, prénom et mail : chaque mot saisi doit être trouvé
 function rechercher(utilisateurs, recherche) {
     const mots = normaliser(recherche).split(/\s+/).filter(Boolean);
     if (mots.length === 0) return utilisateurs;
@@ -24,8 +25,8 @@ function rechercher(utilisateurs, recherche) {
     });
 }
 
+// Tableau des comptes, avec recherche et pagination
 export default function UsersGestion() {
-    // Tableau des comptes
     const { utilisateur: administrateur, setUtilisateur: setAdministrateur } = useAuth();
     const [utilisateurs, setUtilisateurs] = useState([]);
     const [chargement, setChargement] = useState(true);
@@ -70,6 +71,7 @@ export default function UsersGestion() {
         }
     }
 
+    // Recherche puis pagination
     const utilisateursTrouves = rechercher(utilisateurs, recherche);
     const pluriel = utilisateursTrouves.length > 1 ? "s" : "";
     const totalPages = Math.ceil(utilisateursTrouves.length / UTILISATEURS_PAR_PAGE);
@@ -95,6 +97,7 @@ export default function UsersGestion() {
                     <p className="text-sm text-slate-600" role="status">
                         {utilisateursTrouves.length} compte{pluriel}{recherche.trim() && ` trouvé${pluriel}`}
                     </p>
+
                     <BarreRecherche
                         label="Rechercher un compte"
                         placeholder="Nom, prénom ou mail"
@@ -133,12 +136,12 @@ export default function UsersGestion() {
                             <tbody className="divide-y divide-slate-200">
                                 {utilisateursPage.map((personne) => (
                                     <LigneUtilisateur
-                                        key={personne.idUtilisateur} // sert à React pour reconnaître chaque ligne
-                                        personne={personne} // sert à afficher les infos du compte
-                                        estMoi={personne.idUtilisateur === administrateur?.idUtilisateur} // sert à empêcher l'admin de supprimer son compte ou changer son rôle
-                                        suppressionBloquee={suppressionEnCours !== null} // sert à désactiver « Supprimer » pendant une suppression
-                                        onSupprimer={supprimerUtilisateur} // sert à supprimer le compte au clic
-                                        onModifie={mettreAJour} // sert à mettre à jour la liste après une modification
+                                        key={personne.idUtilisateur}
+                                        personne={personne}
+                                        estMoi={personne.idUtilisateur === administrateur?.idUtilisateur} // ni suppression ni changement de rôle
+                                        suppressionBloquee={suppressionEnCours !== null} // une suppression à la fois
+                                        onSupprimer={supprimerUtilisateur}
+                                        onModifie={mettreAJour}
                                     />
                                 ))}
                             </tbody>

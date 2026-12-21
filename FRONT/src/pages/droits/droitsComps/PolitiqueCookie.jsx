@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 function PolitiqueCookie() {
-    return ( 
+    return (
     <>
         <h2 className="text-sm">Dernière Mise à Jour : <span className="font-bold">13 Décembre 2026</span></h2>
         <section className="pt-3">
@@ -113,7 +113,7 @@ function PolitiqueCookie() {
                 Pour toute question sur cette politique, utilisez la <Link to="/contact" className="underline underline-offset-3 text-blue-600 hover:text-blue-800">page Contact</Link>. Les informations sur l'éditeur du site figurent dans les <Link to="/mentions-legales" className="underline underline-offset-3 text-blue-600 hover:text-blue-800">Mentions légales</Link>.
             </p>
         </section>
-    </> 
+    </>
     );
 }
 

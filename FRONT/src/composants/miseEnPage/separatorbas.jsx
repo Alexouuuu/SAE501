@@ -1,3 +1,4 @@
+// Vague qui ferme le bas d'une section bleue
 export default function SeparatorBas() {
     return (
         <svg

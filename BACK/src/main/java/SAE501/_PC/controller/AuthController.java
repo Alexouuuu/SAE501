@@ -135,7 +135,7 @@ public class AuthController {
         return (valeur == null || valeur.isBlank()) ? null : valeur.trim();
     }
 
-    // "non-precise" (front) -> NON_PRECISE ; valeur vide ou absente -> null
+    // "NON_PRECISE" (ou "non-precise") -> NON_PRECISE ; valeur vide ou absente -> null
     private Genre convertirGenre(String genre) {
         if (genre == null || genre.isBlank()) { return null; }
         try {

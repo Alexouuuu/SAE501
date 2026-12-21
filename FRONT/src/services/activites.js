@@ -2,6 +2,7 @@
 
 import { evenementsApi, imagesApi } from "./api";
 
+// Dates en objets Date, ids des images en URLs
 function preparer(evenement) {
     const debut = new Date(evenement.debut);
     return {

@@ -3,6 +3,7 @@
 import { FaLocationArrow } from "react-icons/fa";
 
 const youtube = "https://www.youtube.com/@iutmlv6116"
+
 const videos = [
     {
         id: "OU2niH-FJI4",
@@ -33,6 +34,7 @@ export default function VideoIUT() {
                     {/* Coins décoratifs autour de l'ensemble des 2 vidéos */}
                     <span aria-hidden="true" className="pointer-events-none absolute z-10 -top-4 -right-4 h-12 w-12 rounded-tr-2xl border-t-4 border-r-4 border-white sm:h-16 sm:w-16" />
                     <span aria-hidden="true" className="pointer-events-none absolute z-10 -bottom-4 -left-4 h-12 w-12 rounded-bl-2xl border-b-4 border-l-4 border-white sm:h-16 sm:w-16" />
+
                     {videos.map((video) => (
                         <div
                             key={video.id}
@@ -50,6 +52,7 @@ export default function VideoIUT() {
                         </div>
                     ))}
                 </div>
+
                 <a
                     href={youtube}
                     target='_blank'

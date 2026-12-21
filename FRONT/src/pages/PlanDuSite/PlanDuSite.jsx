@@ -8,6 +8,8 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../session/useAuth";
 import { useJpo } from "../../session/useJpo";
 
+// Liens regroupés par section puis par catégorie
+// visible(etat) : lien affiché seulement si la condition est vraie (connecté, admin…)
 const planDuSiteData = [
     {
         id: 1,
@@ -78,6 +80,7 @@ export default function PlanDuSite() {
             <TitreProps titre={"Plan du site"} />
             <BannerHead />
             <Filarial titrePage={"Plan du site"} />
+
             <nav aria-label="Plan du site" className="w-[85%] max-w-7xl mx-auto my-10">
                 {planDuSiteData.map((section, index) => (
                     <div key={section.id}>
@@ -103,6 +106,8 @@ export default function PlanDuSite() {
                                 </div>
                             ))}
                         </div>
+
+                        {/* Séparateur entre les sections */}
                         {index < planDuSiteData.length - 1 && (<hr className="border-gray-300 mb-8" />)}
                     </div>
                 ))}

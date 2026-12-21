@@ -3,9 +3,10 @@ import Pagination from "../../../composants/listes/pagination";
 import LigneInscrit from "./LigneInscrit";
 import { CHAMP, CLE_INSCRIPTION } from "./outilsJpo";
 
-// Nombre de personnes affichées par page dans une liste de présence.
+// Nombre de personnes affichées par page dans une liste de présence
 const INSCRITS_PAR_PAGE = 10;
 
+// Bouton d'onglet
 function Onglet({ actif, onClick, children }) {
   return (
     <button
@@ -22,7 +23,7 @@ function Onglet({ actif, onClick, children }) {
 }
 
 // Listes de présence en deux onglets : inscrits à la JPO, et inscrits à une activité.
-// type = "jpo" ou "activite" : il est renvoyé aux actions pour savoir quelle liste modifier.
+// type ("jpo" ou "activite") est renvoyé aux actions pour savoir quelle liste modifier.
 export default function ListesPresence({
   onglet,
   onChangerOnglet,
@@ -35,12 +36,10 @@ export default function ListesPresence({
   onPresence,
   onSupprimer,
 }) {
-  // Page affichée pour chaque onglet (commence à 1) : chaque onglet garde sa propre page.
-  // Pour l'onglet activité, on retient aussi l'activité à laquelle cette page correspond.
+  // Page de chaque onglet (commence à 1), et activité concernée par la page « activité »
   const [pages, setPages] = useState({ jpo: 1, activite: 1, idActivite });
 
-  // Change la page d'un seul onglet, sans toucher à l'autre
-  // (sauf la page activité, remise à 1 si elle concernait une autre activité).
+  // Change la page d'un onglet ; la page activité repart à 1 si l'activité a changé
   function changerPage(type, page) {
     setPages((anciennes) => ({
       jpo: anciennes.jpo,
@@ -50,22 +49,20 @@ export default function ListesPresence({
     }));
   }
 
-  // Page enregistrée pour une liste. Si une autre activité a été choisie depuis
-  // (menu déroulant ou bouton « Inscriptions » d'une activité), on repart de la page 1.
+  // Page enregistrée pour une liste (page 1 si une autre activité a été choisie depuis)
   function pageEnregistree(type) {
     if (type === "activite" && pages.idActivite !== idActivite) return 1;
     return pages[type];
   }
 
-  // Nombre de pages d'une liste, et page courante bornée à la dernière page qui existe
-  // (utile quand on supprime le dernier inscrit de la dernière page).
+  // Nombre de pages et page courante, bornée à la dernière (ex. après une suppression)
   function pagination(type) {
     const totalPages = Math.ceil(inscriptions[type].length / INSCRITS_PAR_PAGE);
     const page = Math.min(pageEnregistree(type), Math.max(totalPages, 1));
     return { page, totalPages };
   }
 
-  // Lignes de la page courante. Exemple : page 2 -> inscrits 11 à 20 (index 10 à 19).
+  // Lignes de la page courante. Exemple : page 2 -> inscrits 11 à 20 (index 10 à 19)
   const lignes = (type, className) => {
     const { page } = pagination(type);
     return inscriptions[type]
@@ -83,7 +80,7 @@ export default function ListesPresence({
     ));
   };
 
-  // Boutons de pagination d'une liste (cachés automatiquement s'il n'y a qu'une page)
+  // Pagination d'une liste (cachée s'il n'y a qu'une page)
   const boutonsPages = (type, className) => (
     <Pagination
       {...pagination(type)}

@@ -3,7 +3,7 @@ import Filarial from "../../composants/navigation/filArial";
 import BannerHead from "../../composants/miseEnPage/bannerHead";
 import img1 from "../../images/actualités/portes_ouvertes.webp";
 
-// les variables elles vont etre importées plus tard la c pour remplir
+// Contenu provisoire, à remplacer par les données de l'API
 const contenu = (
     <>
     <p>
@@ -19,20 +19,19 @@ const contenu = (
     </p>
     </>
 )
+
 const auteur = "Témi Kergastel"
 const titre = "Journée portes ouvertes"
 const imgUrl = img1
 
-// ajouter en props : titre, Auteur, imgUrl, contenu
+// À faire : recevoir titre, auteur, imgUrl et contenu en props
 export default function ArticleDetails({idArticle, datePublication }){
-
     return(
         <section>
             <TitreProps titre={titre} />
             <BannerHead />
             <Filarial titrePage={titre} parent={{ nom: "Actualités", url: "/MMI/actus" }} />
             <div>
-
                 <p>Article (placeholder)</p>
                 <h1>{titre}</h1>
                 <span>par {auteur}, le {datePublication}</span>

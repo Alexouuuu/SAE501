@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-// ouverture/fermeture d'une carte + message de succes
-// (le focus rendu au bouton « Modifier » à la fermeture est géré dans Carte.jsx)
+// Ouverture / fermeture d'une carte, et message de succès
+// (le focus rendu à « Modifier » est géré dans Carte.jsx)
 export function useEdition(surOuverture) {
     const [enEdition, setEnEdition] = useState(false);
     const [retour, setRetour] = useState("");
@@ -22,7 +22,7 @@ export function useEdition(surOuverture) {
     };
 }
 
-// envoi d'un formulaire
+// Envoi d'un formulaire : état d'envoi et message d'erreur
 export function useEnvoi() {
     const [envoi, setEnvoi] = useState(false);
     const [message, setMessage] = useState("");

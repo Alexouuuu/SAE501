@@ -25,10 +25,10 @@ function Miniature({ src, libelle, onRetirer }) {
 }
 
 // Images d'une activité dans le formulaire :
-// idsImages = images déjà enregistrées (ids), photos = nouveaux fichiers choisis, pas encore envoyés
-// ({ fichier, url } : url = aperçu local du fichier)
+// - idsImages : images déjà enregistrées
+// - photos : nouveaux fichiers pas encore envoyés, { fichier, url } (url = aperçu local)
 export default function ImagesActivite({ idsImages, photos, onChangerIds, onChangerPhotos, className = "" }) {
-  // Ajoute les fichiers choisis à la liste (on peut en choisir plusieurs, en plusieurs fois)
+  // Ajoute les fichiers choisis (plusieurs possibles, en plusieurs fois)
   function ajouter(event) {
     const nouvelles = [...event.target.files].map((fichier) => ({
       fichier,
@@ -51,7 +51,7 @@ export default function ImagesActivite({ idsImages, photos, onChangerIds, onChan
 
       {total > 0 && (
         <ul className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-          {/* Images déjà enregistrées : retirées (et supprimées du serveur si plus utilisées) à l'enregistrement */}
+          {/* Déjà enregistrées : retirées (voire supprimées du serveur) à l'enregistrement */}
           {idsImages.map((idImage, position) => (
             <Miniature
               key={idImage}
@@ -60,6 +60,7 @@ export default function ImagesActivite({ idsImages, photos, onChangerIds, onChan
               onRetirer={() => onChangerIds(idsImages.filter((id) => id !== idImage))}
             />
           ))}
+
           {/* Nouvelles photos : envoyées au serveur à l'enregistrement */}
           {photos.map((photo) => (
             <Miniature
@@ -82,6 +83,7 @@ export default function ImagesActivite({ idsImages, photos, onChangerIds, onChan
           className={`${CHAMP} cursor-pointer file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2`}
         />
       </label>
+
       <span className="mt-1 block text-xs font-normal text-slate-500">
         JPEG, PNG, GIF ou WebP, jusqu'à 10 Mo par image. La première image est affichée en grand sur la page de l'activité.
       </span>

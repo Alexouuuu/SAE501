@@ -17,6 +17,7 @@ export default function EnTeteJpo({ jpo, envoi, onBasculerInscription, onModifie
           {jpo.lieu ? ` - ${jpo.lieu}` : ""}
         </p>
       </div>
+
       <div className="flex flex-wrap gap-2">
         {/* Ouvrir (vert) ou fermer (rouge) les inscriptions à la JPO */}
         <Bouton

@@ -3,6 +3,7 @@ import { inscriptionsJpoApi, jposApi } from "../../../services/api";
 import { useJpo } from "../../../session/useJpo";
 import Spinner from "../../../composants/animations/Spinner";
 
+// Onglet « Mes inscriptions JPO » : s'inscrire ou se désinscrire de chaque JPO
 export default function JPOInscriptionsList() {
   // Inscriptions JPO partagées avec le reste du site (page JPO, programme)
   const { rechargerInscriptions } = useJpo();
@@ -12,6 +13,7 @@ export default function JPOInscriptionsList() {
   const [erreur, setErreur] = useState("");
   const [message, setMessage] = useState("");
 
+  // Relit les JPO (par date) et les inscriptions non annulées
   async function charger() {
     setChargement(true);
     try {
@@ -37,12 +39,13 @@ export default function JPOInscriptionsList() {
     }
   }
 
+  // Premier chargement (protégé contre une réponse tardive)
   useEffect(() => {
     let ignore = false;
     Promise.all([jposApi.lister(), inscriptionsJpoApi.mesInscriptions()])
       .then(([listeJpos, listeInscriptions]) => {
         if (!ignore) {
-          // L'espace utilisateur montre aussi les JPO dans l'ordre chronologique.
+          // JPO dans l'ordre chronologique
           setJpos(
             [...listeJpos].sort(
               (a, b) =>
@@ -101,6 +104,7 @@ export default function JPOInscriptionsList() {
     }
   }
 
+  // L'utilisateur est-il inscrit à cette JPO ?
   function inscrit(idJpo) {
     return inscriptions.some((item) => item.idJpo === idJpo);
   }
@@ -117,6 +121,7 @@ export default function JPOInscriptionsList() {
       {erreur && (
         <p className="mt-4 rounded-lg bg-red-50 p-3 text-red-700">{erreur}</p>
       )}
+
       {message && (
         <p className="mt-4 rounded-lg bg-green-50 p-3 text-green-700">
           {message}
@@ -131,6 +136,7 @@ export default function JPOInscriptionsList() {
         <div className="mt-6 grid gap-4">
           {jpos.map((jpo) => {
             const dejaInscrit = inscrit(jpo.idJpo);
+
             return (
               <article
                 key={jpo.idJpo}
@@ -160,6 +166,7 @@ export default function JPOInscriptionsList() {
                     </p>
                   )}
                 </div>
+
                 {dejaInscrit ? (
                   <button
                     type="button"

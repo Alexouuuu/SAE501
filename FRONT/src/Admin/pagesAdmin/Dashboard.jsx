@@ -1,4 +1,5 @@
-// Dashboard admin
+// Dashboard admin : une section à la fois, choisie dans le menu de gauche
+
 import TitreProps from "../../composants/miseEnPage/titreProps";
 import Filarial from "../../composants/navigation/filArial";
 import BannerHead from "../../composants/miseEnPage/bannerHead";
@@ -34,8 +35,6 @@ export default function DashBoardAdmin() {
             <Filarial titrePage={"Gestion du site"} />
             <div className="px-4 py-8 sm:px-8 lg:py-12">
                 <div className="mx-auto">
-
-
                     <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
                         <nav
                             className="w-full shrink-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky lg:top-6 lg:w-64"
@@ -70,7 +69,7 @@ export default function DashBoardAdmin() {
 
                         <div
                             id={`${section}-panel`}
-                            // flex flex-col : permet à la section affichée de prendre toute la hauteur du panneau (flex-1)
+                            // flex-col : la section affichée peut prendre toute la hauteur (flex-1)
                             className="flex min-h-72 min-w-0 flex-1 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
                             role="tabpanel"
                             aria-labelledby={`${section}-tab`}

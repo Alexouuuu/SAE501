@@ -2,6 +2,7 @@
 
 import pattern from "../../images/pattern2.webp"
 
+// Bandeau décoratif en haut des pages
 export default function BannerHead({ banner = pattern } = {}) {
     return(
         <section className="w-full">

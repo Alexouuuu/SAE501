@@ -1,4 +1,4 @@
-//Ethan
+// Ethan
 
 import { useEffect, useState } from "react";
 import { FaPlus } from "react-icons/fa";
@@ -14,19 +14,20 @@ import TableauProjets from "./composantsAdmin/TableauProjets";
 const RETOUR_VIDE = { erreur: "", message: "" };
 const PROJETS_PAR_PAGE = 10;
 
-// Ajoute à un projet renvoyé par le back le chemin de son image.
+// Ajoute à un projet du back le chemin de son image
 const avecImage = async (projet) => ({ ...projet, ...(await chargerImageProjet(projet)) });
 
 export default function ProjetsAdmin() {
     const [projets, setProjets] = useState([]);
     const [filtreType, setFiltreType] = useState("");
-    
+
     const [edition, setEdition] = useState(null);
     const [chargement, setChargement] = useState(true);
     const [occupe, setOccupe] = useState(false);
     const [retour, setRetour] = useState(RETOUR_VIDE);
     const [page, setPage] = useState(1);
 
+    // Tous les projets, avec le chemin de leur image
     useEffect(() => {
         let ignore = false;
         projetsApi.listerTous()
@@ -76,25 +77,26 @@ export default function ProjetsAdmin() {
     async function enregistrer({ photo, ...donnees }) {
         const projet = edition.projet;
         const reussi = await executer(async () => {
-            // Nouvelle photo : envoyée d'abord pour récupérer son id (elle remplace l'ancienne,
-            // que le back supprime s'il ne s'en sert plus ailleurs)
+            // Nouvelle photo envoyée d'abord pour avoir son id ; elle remplace l'ancienne
+            // (supprimée par le back si elle ne sert plus ailleurs)
             const idNouvelle = photo ? (await imagesApi.importer(photo)).idIMG : null;
             const idsIMG = idNouvelle ? [idNouvelle] : projet?.idsIMG ?? [];
+
             let enregistre;
             try {
                 enregistre = await avecImage(projet
                     ? await projetsApi.modifier(projet.idProjet, { ...donnees, idsIMG })
                     : await projetsApi.creer({ ...donnees, idsIMG }));
             } catch (e) {
-                // Échec de l'enregistrement : on supprime la photo déjà envoyée
-                // pour ne pas laisser d'image inutilisée sur le serveur, puis on affiche l'erreur.
+                // Échec : on supprime la photo déjà envoyée pour ne pas laisser d'image inutilisée
                 if (idNouvelle) await imagesApi.supprimer(idNouvelle).catch(() => {});
                 throw e;
             }
+
             if (projet) {
                 mettreAJour(enregistre);
             } else {
-                // Le nouveau projet est ajouté à la fin : on va sur la dernière page pour le voir
+                // Nouveau projet ajouté à la fin : on affiche la dernière page
                 setProjets((liste) => [...liste, enregistre]);
                 setPage(Math.ceil((projets.length + 1) / PROJETS_PAR_PAGE));
             }
@@ -120,6 +122,7 @@ export default function ProjetsAdmin() {
         }, "Le projet a été supprimé.");
     }
 
+    // Filtre par catégorie et pagination
     const projetsFiltres = filtreType
         ? projets.filter((projet) => typesDuProjet(projet).includes(filtreType))
         : projets;
@@ -136,6 +139,7 @@ export default function ProjetsAdmin() {
                     <h2 className="text-2xl font-bold text-gray-900">Gestion des projets</h2>
                     <p className="mt-1 text-gray-600">Ajoutez, modifiez, publiez ou supprimez les projets étudiants.</p>
                 </div>
+
                 <button
                     type="button"
                     onClick={() => ouvrirFormulaire()}

@@ -2,11 +2,9 @@ import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./useAuth";
 import Loading from "../composants/animations/loading";
 
-// vérifie si on est bien connecté
-
-// <Route path="/admin/dashboard" element={<RouteProtegee admin><DashBoardAdmin /></RouteProtegee>} />
-
-// le cookie de session fait tout le boulot mais ici on évite juste d'afficher la page.
+// N'affiche la page qu'aux utilisateurs connectés (et admins avec `admin`).
+// La vraie protection reste le cookie de session, vérifié par le back.
+// <RouteProtegee admin><DashBoardAdmin /></RouteProtegee>
 export default function RouteProtegee({ admin = false, children }) {
     const { chargement, estConnecte, estAdmin } = useAuth();
     const { pathname, search } = useLocation();

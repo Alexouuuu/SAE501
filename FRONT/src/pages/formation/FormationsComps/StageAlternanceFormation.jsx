@@ -1,5 +1,6 @@
 import { FaBriefcase } from "react-icons/fa";
 
+// Durée des stages par année (min et max en semaines)
 const stages = [
     {
         annee: "BUT 1",
@@ -21,7 +22,7 @@ const stages = [
         min: 12,
         max: 16,
         texte: "Un stage long pour préparer l'entrée dans la vie active ou la poursuite d'études.",
-        alternance: true, 
+        alternance: true,
     },
 ];
 
@@ -61,7 +62,7 @@ export default function StageAlternanceFormation() {
                     </div>
                 </div>
 
-               
+                {/* Durées des stages sur une échelle commune */}
                 <div>
                     <ol className="space-y-8">
                         {stages.map((stage) => (

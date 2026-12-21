@@ -1,11 +1,11 @@
-// gestion etat jpo : la JPO en cours + les inscriptions JPO de l'utilisateur connecté
+// JPO en cours et inscriptions JPO de l'utilisateur connecté
 
 import { useCallback, useEffect, useState } from "react";
 import { inscriptionsJpoApi, jposApi } from "../services/api";
 import { useAuth } from "./useAuth";
 import { JpoContext } from "./useJpo";
 
-
+// "2027-02-14" -> Date locale
 function lireDate(texte) {
     const [annee, mois, jour] = texte.split("-").map(Number);
     return new Date(annee, mois - 1, jour);
@@ -30,8 +30,9 @@ export default function JpoProvider({ children }) {
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState(false);
     const [inscriptions, setInscriptions] = useState([]); // inscriptions JPO (non annulées) de l'utilisateur
+    const [inscriptionsChargees, setInscriptionsChargees] = useState(false); // vrai une fois la 1re lecture finie
 
-    // Relit la JPO en cours (appelé au démarrage, et par l'admin quand il ouvre/ferme les inscriptions)
+    // Relit la JPO en cours (au démarrage, et quand l'admin ouvre / ferme les inscriptions)
     const rechargerJpo = useCallback(() =>
         jposApi.lister()
             .then((jpos) => {
@@ -45,11 +46,12 @@ export default function JpoProvider({ children }) {
             .finally(() => setChargement(false)),
     []);
 
-    // Relit les inscriptions JPO de l'utilisateur (appelé à la connexion, et après une (dés)inscription dans Mon espace)
+    // Relit les inscriptions JPO (à la connexion, et après une (dés)inscription)
     const rechargerInscriptions = useCallback(() =>
         inscriptionsJpoApi.mesInscriptions()
             .then((liste) => setInscriptions(liste.filter((item) => item.statutInscription !== "ANNULEE")))
-            .catch(() => setInscriptions([])),
+            .catch(() => setInscriptions([]))
+            .finally(() => setInscriptionsChargees(true)),
     []);
 
     useEffect(() => {
@@ -63,7 +65,7 @@ export default function JpoProvider({ children }) {
     // Déconnecté : aucune inscription (on ne garde pas celles du compte précédent)
     const mesInscriptions = estConnecte ? inscriptions : [];
 
-    // Inscription de l'utilisateur connecté à une JPO. En cas d'erreur (inscriptions fermées...), l'exception remonte.
+    // Inscrit l'utilisateur à une JPO ; une erreur (inscriptions fermées...) remonte à l'appelant
     async function inscrireJpo(idJpo) {
         const nouvelle = await inscriptionsJpoApi.inscrire(idJpo);
         setInscriptions((liste) => [...liste, nouvelle]);
@@ -77,9 +79,10 @@ export default function JpoProvider({ children }) {
     const valeur = {
         jpo, // { idJpo, titre, date, dateJpo, inscriptionPossible } ou null s'il n'y a aucune JPO
         chargement,
-        erreur, // true si le back n'a pas répondu (à ne pas confondre avec "aucune JPO")
+        erreur, // true si le back n'a pas répondu (différent de "aucune JPO")
         inscriptionsOuvertes: jpo?.inscriptionPossible === true,
         inscriptionJpo: jpo ? trouverInscription(jpo.idJpo) : null, // inscription à la JPO en cours, ou null
+        chargementInscriptions: estConnecte && !inscriptionsChargees, // inscriptions de l'utilisateur pas encore lues
         trouverInscription,
         inscrireJpo,
         rechargerJpo,

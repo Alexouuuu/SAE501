@@ -9,6 +9,7 @@ import MesInformations from "./MonEspaceComps/MesInformations";
 import { useSearchParams } from "react-router-dom";
 import { FaCalendarAlt, FaClipboardList, FaUserCog } from "react-icons/fa";
 
+// Espace personnel en onglets : informations, planning et inscriptions JPO
 export default function MonEspace() {
     const sections = [
         { id: "informations", label: "Mes informations", Icon: FaUserCog },
@@ -16,7 +17,7 @@ export default function MonEspace() {
         { id: "jpo", label: "Mes inscriptions JPO", Icon: FaClipboardList },
     ];
 
-    // L'onglet est dans l'URL (/mon-espace?onglet=jpo) pour pouvoir y arriver directement par un lien
+    // Onglet dans l'URL (/mon-espace?onglet=jpo) pour y accéder par un lien
     const [searchParams, setSearchParams] = useSearchParams();
     const onglet = searchParams.get("onglet");
     const section = sections.some(({ id }) => id === onglet) ? onglet : "informations";
@@ -28,8 +29,6 @@ export default function MonEspace() {
             <Filarial titrePage={"Mon espace"} />
             <div className="px-4 py-8 sm:px-8 lg:py-12">
                 <div className="mx-auto">
-
-
                     <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
                         <nav
                             className="w-full shrink-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky lg:top-6 lg:w-64"
@@ -63,7 +62,7 @@ export default function MonEspace() {
 
                         <div
                             id={`${section}-panel`}
-                            // flex flex-col : permet à la section affichée de prendre toute la hauteur du panneau (flex-1)
+                            // flex-col : la section affichée peut prendre toute la hauteur (flex-1)
                             className="flex min-h-72 min-w-0 flex-1 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
                             role="tabpanel"
                             aria-labelledby={`${section}-tab`}

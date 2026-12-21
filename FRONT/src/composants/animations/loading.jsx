@@ -1,3 +1,4 @@
+// Trois points qui rebondissent pendant un chargement
 export default function Loading() {
     return (
         <div className="flex justify-center items-center py-20">

@@ -6,6 +6,7 @@ import useValidation from "../../../auth/AuthComp/useValidation";
 import Carte, { Actions, Alerte, Info } from "./Carte";
 import { useEdition, useEnvoi } from "./useEdition";
 
+// Carte « Adresse » : lecture ou formulaire
 export default function Adresse() {
     const { erreurs, surSortie, surSaisie, validerTout, reinitialiser } = useValidation();
     const { envoi, message, lancer, effacer } = useEnvoi();
@@ -13,8 +14,9 @@ export default function Adresse() {
         reinitialiser();
         effacer();
     });
+
     const [adresse, setAdresse] = useState(null);
-    const [etat, setEtat] = useState("chargement"); // chargement/ok/erreur
+    const [etat, setEtat] = useState("chargement"); // "chargement", "ok" ou "erreur"
 
     useEffect(() => {
         utilisateursApi.monAdresse()
@@ -43,6 +45,7 @@ export default function Adresse() {
         });
     }
 
+    // Contenu de la carte selon l'état
     let contenu;
     if (etat === "chargement") {
         contenu = <Spinner label="Chargement de votre adresse…" className="py-4" />;
@@ -66,6 +69,7 @@ export default function Adresse() {
                     required={false}
                     defaultValue={adresse?.complementAdresse ?? ""}
                 />
+
                 <div className="grid gap-5 sm:grid-cols-2">
                     <Champ
                         label="Code postal"
@@ -85,6 +89,7 @@ export default function Adresse() {
                         erreur={erreurs.ville}
                     />
                 </div>
+
                 <Actions envoi={envoi} onAnnuler={edition.annuler} />
                 {message && <Alerte type="erreur">{message}</Alerte>}
             </form>

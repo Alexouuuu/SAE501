@@ -4,11 +4,13 @@ import { useJpo } from "../../../session/useJpo";
 
 import video from "../../../images/videos/VideoLandingJPO.mp4";
 
+// Bandeau vidéo en haut de la page JPO
 export default function JPOHero() {
   const { jpo } = useJpo();
   const videoRef = useRef(null);
   const [enLecture, setEnLecture] = useState(false);
 
+  // Bouton lecture / pause
   const basculerLecture = () => {
     const lectureVid = videoRef.current;
     if (!lectureVid) return;
@@ -19,7 +21,7 @@ export default function JPOHero() {
     }
   };
 
-  // certains navigateurs bloquent l'autoplay.   On met donc le muet et on relance la lecture au montage.
+  // Certains navigateurs bloquent l'autoplay : on force le muet et on relance la lecture
   useEffect(() => {
     const lectureVid = videoRef.current;
     if (!lectureVid) return;
@@ -27,7 +29,7 @@ export default function JPOHero() {
     lectureVid.muted = true;
     lectureVid.setAttribute("muted", "");
     lectureVid.play().catch(() => {
-      // lecture refusée en  mode économie d'énergie
+      // lecture refusée (ex. mode économie d'énergie)
     });
   }, []);
 
@@ -50,7 +52,7 @@ export default function JPOHero() {
         className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
       />
 
-      {/* Voile uni sur petit écran (le texte couvre toute la largeur), dégradé depuis la gauche sur grand écran */}
+      {/* Voile uni sur petit écran, dégradé depuis la gauche sur grand écran */}
       <div className="absolute inset-0 -z-10 bg-[#2f2a85]/60 lg:bg-transparent lg:bg-linear-to-r lg:from-[#2f2a85]/60 lg:via-[#2f2a85]/40 lg:to-[#2f2a85]/20" />
 
       <div className="mx-auto w-full max-w-[100rem] px-6 text-left text-white sm:px-10 md:px-16">

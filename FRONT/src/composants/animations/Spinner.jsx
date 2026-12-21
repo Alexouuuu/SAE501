@@ -1,6 +1,6 @@
-// Spinner de chargement centré (cercle qui tourne avec animate-spin)
-// <Spinner label="Chargement des utilisateurs…" />
-// className remplace l'espace autour du spinner (py-12 par défaut), ex. className="py-4" dans une petite carte
+// Spinner de chargement centré
+// <Spinner label="Chargement des utilisateurs…" className="py-4" />
+// className : espace autour du spinner (py-12 par défaut)
 export default function Spinner({ label = "Chargement…", className = "py-12" }) {
     return (
         <div role="status" className={`flex justify-center ${className}`}>

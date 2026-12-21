@@ -19,8 +19,8 @@ function messageNatif(champ) {
     return "La valeur saisie n'est pas valide.";
 }
 
-// Gère les erreurs affichées sous chaque champ.
-// `regleSupp(nom, formulaire)` permet d'ajouter des règles (ex. confirmation du mot de passe).
+// Erreurs affichées sous chaque champ.
+// regleSupp(nom, formulaire) : règles en plus (ex. confirmation du mot de passe).
 export default function useValidation(regleSupp) {
     const [erreurs, setErreurs] = useState({});
 
@@ -35,14 +35,14 @@ export default function useValidation(regleSupp) {
         );
     }
 
-    // À la sortie d'un champ : on ne signale pas un champ vide que l'utilisateur n'a fait que traverser
+    // À la sortie d'un champ (un champ vide juste traversé n'est pas signalé)
     function surSortie(event) {
         const champ = event.target;
         if (!champ.name || !champ.willValidate || champ.type === "checkbox") return;
         if (champ.value === "" && !erreurs[champ.name]) return;
 
-        // Calculé tout de suite : React remet `event.currentTarget` à null après l'événement,
-        // il ne doit donc pas être lu dans la fonction passée à setErreurs (exécutée plus tard)
+        // Calculé ici : React remet event.currentTarget à null après l'événement,
+        // avant que la fonction passée à setErreurs ne s'exécute
         const message = erreurDe(champ, event.currentTarget);
         setErreurs((actuelles) => ({ ...actuelles, [champ.name]: message }));
     }
@@ -62,8 +62,8 @@ export default function useValidation(regleSupp) {
         });
     }
 
-    // À l'envoi : valide les champs de `portee` (tout le formulaire par défaut, ou une seule étape)
-    // et place le focus sur le premier champ en erreur. Les erreurs hors de `portee` sont conservées.
+    // À l'envoi : valide les champs de `portee` (formulaire entier ou une étape)
+    // et met le focus sur le premier en erreur. Les erreurs hors de `portee` sont gardées.
     function validerTout(formulaire, portee = formulaire) {
         const nouvelles = {};
         let premier = null;
@@ -78,8 +78,8 @@ export default function useValidation(regleSupp) {
         if (premier) premier.focus();
         return !premier;
     }
-    
-    // Efface toutes les erreurs affichées, par ex quand on rouvre un formulaire après "Annuler" (utilisé dans mes informations)
+
+    // Efface toutes les erreurs (ex. à la réouverture d'un formulaire de Mon espace)
     const reinitialiser = () => setErreurs({});
 
     return { erreurs, surSortie, surSaisie, validerTout, reinitialiser };

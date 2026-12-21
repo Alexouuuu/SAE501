@@ -1,11 +1,13 @@
-//seb
+// seb
+// Résultats du sondage, filtrables par JPO
+
 import { useEffect, useState } from "react";
 import { jposApi, sondageApi } from "../../../services/api";
 import Pagination from "../../../composants/listes/pagination";
 import Spinner from "../../../composants/animations/Spinner";
 import Alerte from "./Alerte";
 
-// Nombre de questions affichées sur une page.
+// Nombre de questions affichées sur une page
 const QUESTIONS_PAR_PAGE = 4;
 
 export default function ResultatsSondage() {
@@ -17,7 +19,7 @@ export default function ResultatsSondage() {
     const [page, setPage] = useState(1); // page affichée (commence à 1)
     const [chargement, setChargement] = useState(true); // true tant que les questions ne sont pas arrivées
 
-    // Questions et liste des JPO (pour le filtre) : une seule fois.
+    // Questions et liste des JPO (pour le filtre), une seule fois
     useEffect(() => {
         Promise.all([sondageApi.questions(), jposApi.lister()])
             .then(([q, listeJpos]) => {
@@ -28,7 +30,7 @@ export default function ResultatsSondage() {
             .finally(() => setChargement(false));
     }, []);
 
-    // Résultats : rechargés à chaque changement de filtre.
+    // Résultats, rechargés à chaque changement de filtre
     useEffect(() => {
         let ignore = false;
         sondageApi
@@ -40,15 +42,15 @@ export default function ResultatsSondage() {
         };
     }, [idJpo]);
 
-    // Changement de JPO dans la liste : on revient à la première page.
+    // Changement de JPO : retour à la première page
     function choisirJpo(id) {
         setIdJpo(id);
         setPage(1);
     }
 
-    // Pagination : on découpe la liste des questions par paquets de 4.
+    // Pagination des questions, par paquets de 4
     const totalPages = Math.ceil(questions.length / QUESTIONS_PAR_PAGE);
-    // Sécurité : la page ne dépasse jamais la dernière page qui existe.
+    // Jamais au-delà de la dernière page
     const pageCourante = Math.min(page, Math.max(totalPages, 1));
     // Exemple : page 2 -> questions 5 à 8 (index 4 à 7).
     const questionsPage = questions.slice(
@@ -79,12 +81,13 @@ export default function ResultatsSondage() {
             {/* Spinner pendant le premier chargement */}
             {chargement && <Spinner label="Chargement du sondage…" />}
 
-            {/* Les 4 questions de la page : 1 colonne sur mobile, 2 colonnes (2 x 2) à partir de md */}
+            {/* 4 questions par page : 1 colonne sur mobile, 2 x 2 à partir de md */}
             <div className="mt-4 grid w-full gap-4 md:grid-cols-2">
                 {questionsPage.map(({ question, choix }) => {
-                    // Nombre de réponses pour chaque choix (le back renvoie les choix sous forme de lettre : A, B, C...)
+                    // Réponses par choix (le back renvoie la lettre du choix : A, B, C...)
                     const nbs = choix.map((_, i) => resultats.find((r) => r.question === question && r.reponse === String.fromCharCode(65 + i))?.total ?? 0);
                     const total = nbs.reduce((a, b) => a + b, 0);
+
                     return (
                         <article key={question} className="rounded-xl border border-slate-200 p-4">
                             <h3 className="font-semibold text-gray-900">{question}</h3>
@@ -110,7 +113,7 @@ export default function ResultatsSondage() {
                 })}
             </div>
 
-            {/* Boutons de pagination (cachés automatiquement s'il n'y a qu'une page) */}
+            {/* Pagination (cachée s'il n'y a qu'une page) */}
             <Pagination page={pageCourante} totalPages={totalPages} onChange={setPage} className="mt-6" />
         </div>
     );

@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import gsap from "gsap";
 import illustrationQuestion from "../../../images/svg/question.svg";
 
+// Questions affichées par défaut (remplaçables via la prop items)
 const faqItems = [
     {
         question: "Peut on visiter l'université sans inscription préalable ?",
@@ -35,7 +36,7 @@ export default function FAQ({ items = faqItems }) {
     const panelsRef = useRef([]);
 
     const toggleItem = (id) => {
-        // Réduit le panneau et le masque une fois l'animation terminée.
+        // Replie le panneau puis le masque à la fin de l'animation
         const closePanel = (panel) => {
             if (!panel) return;
 
@@ -52,19 +53,19 @@ export default function FAQ({ items = faqItems }) {
             });
         };
 
-        // Referme le panneau actif si la question sélectionnée est déjà ouverte.
+        // Question déjà ouverte : on la referme
         if (openId === id) {
             closePanel(panelsRef.current[id]);
             setOpenId(null);
             return;
         }
 
-        // Un seul panneau reste ouvert à la fois.
+        // Un seul panneau ouvert à la fois
         if (openId !== null) {
             closePanel(panelsRef.current[openId]);
         }
 
-        // Déplie le nouveau panneau après l'avoir rendu visible.
+        // Rend le nouveau panneau visible puis le déplie
         const panel = panelsRef.current[id];
         if (panel) {
             gsap.killTweensOf(panel);
@@ -136,6 +137,8 @@ export default function FAQ({ items = faqItems }) {
                                     </span>
                                 </button>
                             </h3>
+
+                            {/* Réponse, dépliée avec GSAP */}
                             <div
                                 id={answerId}
                                 role="region"

@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef } from "react";
 
+// Styles des boutons des cartes
 export const boutonPrincipal = "cursor-pointer rounded-md bg-[#212684] px-5 py-2.5 font-semibold text-white transition hover:bg-[#3c3792] focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
 export const boutonSecondaire = "cursor-pointer rounded-md border border-[#212684] bg-white px-5 py-2.5 font-semibold text-[#212684] transition hover:bg-[#212684]/5 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
 
-// message de succès/erreur
+// Message de succès ou d'erreur
 export function Alerte({ type, children }) {
     const erreur = type === "erreur";
     return (
@@ -19,7 +20,7 @@ export function Alerte({ type, children }) {
     );
 }
 
-// label/valeur en lecture
+// Libellé / valeur en lecture
 export function Info({ label, valeur }) {
     return (
         <div>
@@ -31,7 +32,7 @@ export function Info({ label, valeur }) {
     );
 }
 
-// annuler/enregistrer en bas d'un formulaire (bouton principal tout à droite)
+// Annuler / Enregistrer en bas d'un formulaire (bouton principal à droite)
 export function Actions({ envoi, onAnnuler }) {
     return (
         <div className="flex flex-wrap justify-end gap-3">
@@ -45,14 +46,13 @@ export function Actions({ envoi, onAnnuler }) {
     );
 }
 
-// carte d'une section (edition vient de useEdition())
+// Carte d'une partie de « Mes informations » (edition : voir useEdition)
 export default function Carte({ titre, edition, libelleBouton = "Modifier", desactive = false, children }) {
     const titreId = useId();
     const boutonRef = useRef(null); // bouton « Modifier »
     const etaitEnEdition = useRef(false);
 
-    // Accessibilité : quand le formulaire se ferme (Annuler ou Enregistrer),
-    // le focus revient sur le bouton « Modifier » au lieu de se perdre dans la page.
+    // Accessibilité : à la fermeture du formulaire, le focus revient sur « Modifier »
     useEffect(() => {
         if (edition.enEdition) {
             etaitEnEdition.current = true;
@@ -81,11 +81,13 @@ export default function Carte({ titre, edition, libelleBouton = "Modifier", desa
                     </button>
                 )}
             </div>
+
             {edition.retour && (
                 <div className="mt-4">
                     <Alerte type="succes">{edition.retour}</Alerte>
                 </div>
             )}
+
             <div className="mt-5">{children}</div>
         </section>
     );

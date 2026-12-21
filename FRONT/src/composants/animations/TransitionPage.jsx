@@ -1,5 +1,8 @@
-// ressource : https://gsap.com/community/forums/topic/24520-gsap-vertical-transition/
+// Rideau bleu avec le logo, joué à chaque changement de page.
+// Ressources :
+// https://gsap.com/community/forums/topic/24520-gsap-vertical-transition/
 // https://gsap.com/community/forums/topic/19492-page-transition/
+
 import { useLayoutEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { gsap } from "gsap";
@@ -7,8 +10,9 @@ import logoBlanc from "../../images/mmi_logo_blanc.svg";
 
 export default function TransitionPage() {
     const { pathname, state } = useLocation();
-    // <Link to="..." state={{ sansTransition: true }}>
+    // Pas de transition avec <Link to="..." state={{ sansTransition: true }}>
     const sansTransition = state?.sansTransition === true;
+
     const rideauRef = useRef(null);
     const fondRef = useRef(null);
     const logoRef = useRef(null);
@@ -32,6 +36,7 @@ export default function TransitionPage() {
             .to(rideau, { yPercent: -100, duration: 0.6, ease: "power3.inOut" }, "-=0.1")
             .to(fond, { yPercent: -100, duration: 0.6, ease: "power3.inOut" }, "-=0.5")
             .set([rideau, fond], { autoAlpha: 0 });
+
         // < 1 ralentit toute la transition, > 1 l'accélère
         tl.timeScale(1.1);
 

@@ -5,6 +5,7 @@ import Adresse from "./MesInformationsComps/Adresse";
 import MotDePasse from "./MesInformationsComps/MotDePasse";
 import Interesse from "./MesInformationsComps/Interesse";
 
+// Onglet « Mes informations » : une carte par partie du compte
 export default function MesInformations() {
     const { utilisateur } = useAuth();
 
@@ -17,6 +18,7 @@ export default function MesInformations() {
                 <h2 className="text-2xl font-bold text-gray-900">Mes informations</h2>
                 <p className="mt-1 text-gray-600">Consultez et modifiez les informations de votre compte.</p>
             </div>
+
             <div className="mt-8 space-y-6">
                 <Profil />
                 <Adresse />

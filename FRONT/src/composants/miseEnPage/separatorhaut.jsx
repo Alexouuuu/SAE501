@@ -1,3 +1,4 @@
+// Vague qui ouvre le haut d'une section bleue
 export default function SeparatorHaut() {
     return (
         <svg

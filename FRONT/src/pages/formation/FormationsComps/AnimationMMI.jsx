@@ -12,6 +12,7 @@ import img1 from "../../../images/paccueil/devweb.webp"
 import img2 from "../../../images/paccueil/creationgraphique.webp"
 import img3 from "../../../images/paccueil/audiovisuel.webp"
 
+// Titre d'intro découpé en mots (affichés un par un) et ses « ? » décoratifs
 const introWords = "C’est quoi la formation MMI ?".split(" ");
 const introDecorations = [
     { symbol: "?", position: "left-0 top-0 text-3xl text-mmi-vert sm:-left-12 sm:-top-8 sm:text-7xl" },
@@ -21,6 +22,7 @@ const introDecorations = [
     { symbol: "?", position: "bottom-0 right-0 -rotate-12 text-3xl text-mmi-vert sm:-right-12 sm:-bottom-8 sm:text-7xl" },
 ];
 
+// Une diapo par grand domaine enseigné
 const enseign = [
     {
         id: 1,
@@ -68,7 +70,7 @@ export default function Enseignements() {
 
         const mm = gsap.matchMedia();
 
-        // Animation seulement si l'utilisateur n'a pas réduit les animations dans son système.
+        // Seulement si le système ne demande pas moins d'animations
         mm.add("(prefers-reduced-motion: no-preference)", () => {
 
             const intro = introRef.current;
@@ -80,6 +82,7 @@ export default function Enseignements() {
             // Éléments de texte de chaque diapo
             const textes = slides.map((slide) => slide.querySelectorAll("[data-anim]"));
 
+            // États de départ
             gsap.set(mots, { autoAlpha: 0, y: 24 });
             gsap.set(decorations, { autoAlpha: 0, y: 16, scale: 0.6 });
             gsap.set(slides, { clipPath: (index) => (index === 0 ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 0% 100%)") });
@@ -88,6 +91,7 @@ export default function Enseignements() {
             gsap.set(progressionRef.current, { autoAlpha: 0 });
             gsap.set(barres, { scaleX: 0, transformOrigin: "left center" });
 
+            // Section épinglée : le défilement fait avancer la timeline
             const tl = gsap.timeline({
                 scrollTrigger: {
                     id: "animation-mmi",
@@ -101,6 +105,7 @@ export default function Enseignements() {
                 },
             });
 
+            // Les mots du titre apparaissent un par un, avec leur décoration
             mots.forEach((mot, index) => {
                 tl.to([mot, decorations[index]].filter(Boolean), {
                     autoAlpha: 1,
@@ -114,6 +119,7 @@ export default function Enseignements() {
             // Moment où le dernier mot apparait
             tl.addLabel("titreComplet", mots.length * 0.3);
 
+            // L'intro s'efface et la première diapo apparaît
             tl.to(intro, { autoAlpha: 0, duration: 0.8, ease: "none" }, ">+=0.4");
             tl.to(images[0], { scale: 1, duration: 1.2, ease: "power2.out" }, "<");
             tl.to(textes[0], { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.5, ease: "power2.out" }, "<+=0.3");
@@ -128,6 +134,7 @@ export default function Enseignements() {
 
                 const label = `diapo-${index + 1}`;
                 tl.addLabel(label);
+
                 // La diapo suivante s'ouvre de droite à gauche…
                 tl.to(suivante, { clipPath: "inset(0% 0% 0% 0%)", duration: TRANSITION, ease: "power2.inOut" }, label);
                 // …pendant que l'image précédente glisse un peu vers la gauche (parallaxe)
@@ -146,6 +153,7 @@ export default function Enseignements() {
             ref={sectionRef}
             className="relative w-full bg-mmi-bleu-profond text-white motion-safe:h-svh motion-safe:overflow-hidden"
         >
+            {/* Intro : titre animé mot par mot */}
             <div
                 ref={introRef}
                 className="z-20 flex items-center justify-center bg-white px-6 py-20 text-center text-slate-950 sm:px-10 motion-safe:absolute motion-safe:inset-0 motion-safe:py-0"
@@ -161,6 +169,7 @@ export default function Enseignements() {
                             {decoration.symbol}
                         </span>
                     ))}
+
                     <h2
                         aria-label="C’est quoi la formation MMI ?"
                         className="relative text-3xl font-extrabold leading-tight tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
@@ -179,6 +188,7 @@ export default function Enseignements() {
                 </div>
             </div>
 
+            {/* Diapos des enseignements */}
             {enseign.map((enseignement, index) => (
                 <article
                     key={enseignement.id}
@@ -194,6 +204,7 @@ export default function Enseignements() {
                             className="h-full w-full object-cover"
                         />
                     </div>
+                    {/* Dégradé sombre pour la lisibilité du texte */}
                     <div aria-hidden="true" className="absolute inset-0 z-0 bg-linear-to-b from-black/65 via-black/15 to-black/80" />
 
                     <div className="relative z-10 flex min-w-0 max-w-full flex-col items-start">
@@ -228,6 +239,7 @@ export default function Enseignements() {
                 </article>
             ))}
 
+            {/* Barres de progression des diapos */}
             <div
                 ref={progressionRef}
                 aria-hidden="true"

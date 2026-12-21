@@ -1,10 +1,10 @@
 // maxime derènes
 
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-
-// icons
-import { FaTimes, FaUser, FaCheck, FaLock, FaSignOutAlt } from "react-icons/fa";
 import { useEffect, useRef, useState } from 'react';
+
+// Icônes et logos
+import { FaTimes, FaUser, FaCheck, FaLock, FaSignOutAlt } from "react-icons/fa";
 import { IoIosSchool } from "react-icons/io";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { MdOutlineAdminPanelSettings } from "react-icons/md";
@@ -13,7 +13,7 @@ import { IoHome } from "react-icons/io5";
 import logo from "../../images/mmi_logo_bleu.svg";
 import logoEiffel from "../../images/logo_univ_eiffel_bleu.webp";
 
-// auth
+// Session
 import { useAuth } from "../../session/useAuth";
 import { useJpo } from "../../session/useJpo";
 
@@ -27,6 +27,7 @@ const itemActifClassName = "bg-mmi-bleu-fonce shadow-[inset_0_-4px_0_var(--color
 const sousItemClassName = "block whitespace-normal border-l-3 border-transparent px-4 py-2.5 text-center text-base text-black transition-colors duration-100 hover:border-mmi-bleu hover:bg-gray-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-mmi-bleu lg:whitespace-nowrap lg:text-left";
 const sousItemActifClassName = "border-mmi-bleu bg-gray-100 font-semibold";
 
+// Menus déroulants
 const MENUS = [
     {
         id: 'butmmi',
@@ -37,7 +38,6 @@ const MENUS = [
             { id: 3, nom: 'Actualités', url: '/MMI/actus' },
             { id: 4, nom: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
             { id: 5, nom: 'Visite guidée', url: '/visite-guidee' },
-
         ],
     },
     {
@@ -50,6 +50,7 @@ const MENUS = [
     },
 ];
 
+// Liens simples
 const Accueil = { nom: 'Accueil', url: '/' }
 const Contact = { nom: 'Contact', url: '/contact' }
 const Admin = { nom: 'Admin', url: '/admin/dashboard' }
@@ -57,22 +58,21 @@ const Compte = { nom: 'Mon espace', url: '/mon-espace' }
 const Connexion = { nom: 'Authentification', url: '/auth' }
 const JPOinscription = { nom: "S'inscrire à la JPO", url: '/auth?mode=inscription' }
 
-
 export default function Navbar() {
-    // etats menus
+    // États des menus
     const [openMenu, setOpenMenu] = useState(null);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const menusRef = useRef(null);
     const { pathname } = useLocation();
 
-    // session
+    // Session
     const { estConnecte, estAdmin, logout } = useAuth();
     const { chargement: chargementJpo, inscriptionsOuvertes } = useJpo();
     const navigate = useNavigate();
 
-    const RoleAdmin = estAdmin; // false : cache admin
-    const IsInscrit = false; // true = cache page d'inscription ( S'inscrire a la jpo )
-    const IsConnected = estConnecte; // false = cache mon espace
+    const RoleAdmin = estAdmin; // false = lien Admin caché
+    const IsInscrit = false; // true = « S'inscrire à la JPO » caché (pas encore branché)
+    const IsConnected = estConnecte; // false = « Mon espace » caché
 
     // Ferme les menus à chaque changement de page (y compris bouton retour du navigateur)
     const [cheminPrecedent, setCheminPrecedent] = useState(pathname);
@@ -139,6 +139,7 @@ export default function Navbar() {
                             <img src={logoEiffel} alt="Université Gustave Eiffel (s'ouvre dans un nouvel onglet)" className="h-6 w-auto sm:h-8" />
                         </a>
                     </div>
+
                     <button
                         type="button"
                         className="cursor-pointer p-2.5 text-2xl text-black focus-visible:outline-2 focus-visible:outline-mmi-bleu lg:hidden"
@@ -247,17 +248,18 @@ export default function Navbar() {
                         );
                     })()}
 
-                    {/* Pas connecté : accès à la connexion (le seul accès à /auth quand la JPO est fermée) */}
+                    {/* Pas connecté : lien de connexion (seul accès à /auth quand la JPO est fermée) */}
                     {IsConnected === false && (
                         <li className="flex">
                             <NavLink to={Connexion.url} className={classeLien} onClick={fermerMenus}>
                                 <FaUser aria-hidden="true" />
-                                {/* icône seule entre lg et xl (manque de place), le texte reste lu par les lecteurs d'écran */}
+                                {/* icône seule entre lg et xl, texte gardé pour les lecteurs d'écran */}
                                 <span className="lg:sr-only xl:not-sr-only">{Connexion.nom}</span>
                             </NavLink>
                         </li>
                     )}
 
+                    {/* JPO fermée, bouton d'inscription, ou indicateur « Inscrit » */}
                     {IsConnected === false && !chargementJpo && !inscriptionsOuvertes ? (
                         <li className="flex">
                             <span className="inline-flex h-full w-full min-w-0 cursor-default items-center justify-center gap-2 whitespace-nowrap bg-red-700 px-4 py-3.5 text-center text-base text-white lg:w-auto lg:px-3 lg:text-base xl:px-4 xl:text-lg">

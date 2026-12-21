@@ -8,6 +8,7 @@ import useValidation from "./useValidation";
 const lienClassName =
     "cursor-pointer font-semibold text-[#212684] underline underline-offset-4 hover:decoration-[#92c56e] hover:decoration-2";
 
+// Formulaire de connexion ; onCreateAccount ouvre l'inscription (absent si elle est fermée)
 export default function Connexion({ onCreateAccount }) {
     const [message, setMessage] = useState("");
     const { erreurs, surSortie, surSaisie, validerTout } = useValidation();
@@ -19,7 +20,7 @@ export default function Connexion({ onCreateAccount }) {
     async function handleSubmit(event) {
         event.preventDefault();
         setMessage("");
-        const formulaire = event.currentTarget; // à lire avant le await, puis remet en null
+        const formulaire = event.currentTarget; // à lire avant le await (React le remet à null)
         if (!validerTout(formulaire)) return;
 
         const { email, password } = formulaire.elements;
@@ -28,7 +29,7 @@ export default function Connexion({ onCreateAccount }) {
             const accueil = utilisateur.role === "ADMIN" ? "/admin/dashboard" : "/";
             navigate(depuis ?? accueil, { replace: true });
         } catch (erreur) {
-            setMessage(erreur.message); // pour gestion d'error
+            setMessage(erreur.message);
         }
     }
 
@@ -53,6 +54,7 @@ export default function Connexion({ onCreateAccount }) {
                     autoComplete="email"
                     erreur={erreurs.email}
                 />
+
                 <div>
                     <Champ
                         label="Mot de passe"
@@ -73,6 +75,7 @@ export default function Connexion({ onCreateAccount }) {
                         </button>
                     </div>
                 </div>
+
                 <button
                     type="submit"
                     className="w-full cursor-pointer rounded-md bg-[#212684] px-5 py-3 font-semibold text-white transition hover:bg-[#3c3792] focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2"

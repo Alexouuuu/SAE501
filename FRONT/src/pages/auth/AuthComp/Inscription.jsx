@@ -14,6 +14,7 @@ const boutonPrincipalClassName =
 const boutonSecondaireClassName =
     "flex-1 cursor-pointer rounded-md border border-[#212684] bg-white px-5 py-3 font-semibold text-[#212684] transition hover:bg-[#212684]/5 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2";
 
+// Les deux mots de passe doivent être identiques
 function verifierConfirmation(nom, formulaire) {
     if (
         nom === "passwordConfirmation" &&
@@ -24,8 +25,7 @@ function verifierConfirmation(nom, formulaire) {
     return "";
 }
 
-// Une étape = un fieldset
-// pour que les valeurs saisies soient conservées quand on navigue entre elles.
+// Une étape = un fieldset masqué ou affiché : les valeurs saisies restent entre les étapes
 function Etape({ numero, etapeActive, titre, children }) {
     return (
         <fieldset data-etape={numero} hidden={numero !== etapeActive} className="space-y-5">
@@ -40,6 +40,7 @@ function Etape({ numero, etapeActive, titre, children }) {
     );
 }
 
+// Création de compte en 3 étapes
 export default function Inscription() {
     const [message, setMessage] = useState("");
     const [etape, setEtape] = useState(0);
@@ -79,7 +80,7 @@ export default function Inscription() {
             return;
         }
 
-        // Dernière étape
+        // Dernière étape : création du compte
         const champs = Object.fromEntries(new FormData(formulaire));
         try {
             await register({
@@ -87,8 +88,8 @@ export default function Inscription() {
                 prenom: champs.prenom,
                 email: champs.email,
                 password: champs.password,
-                genre: champs.genre,                  
-                dateNaissance: champs.dateNaissance,  // "2005-03-14"
+                genre: champs.genre,
+                dateNaissance: champs.dateNaissance, // "2005-03-14"
                 adresse: champs.adresse,
                 complementAdresse: champs.complementAdresse,
                 codePostal: champs.codePostal,
@@ -125,6 +126,7 @@ export default function Inscription() {
                         <Champ label="Prénom" name="prenom" autoComplete="given-name" erreur={erreurs.prenom} />
                         <Champ label="Nom" name="nom" autoComplete="family-name" erreur={erreurs.nom} />
                     </div>
+
                     <Champ
                         label="Adresse e-mail"
                         name="email"
@@ -169,13 +171,14 @@ export default function Inscription() {
                                 <option value="" disabled>
                                     Choisir une option
                                 </option>
-                                <option value="femme">Femme</option>
-                                <option value="homme">Homme</option>
-                                <option value="autre">Autre</option>
-                                <option value="non-precise">Je préfère ne pas répondre</option>
+                                <option value="FEMME">Femme</option>
+                                <option value="HOMME">Homme</option>
+                                <option value="AUTRE">Autre</option>
+                                <option value="NON_PRECISE">Je préfère ne pas répondre</option>
                             </select>
                         </div>
                     </div>
+
                     <Champ
                         label="Adresse (numéro et voie)"
                         name="adresse"
@@ -188,6 +191,7 @@ export default function Inscription() {
                         autoComplete="address-line2"
                         required={false}
                     />
+
                     <div className="grid gap-5 sm:grid-cols-2">
                         <Champ
                             label="Code postal"
@@ -229,6 +233,7 @@ export default function Inscription() {
                             Précédent
                         </button>
                     )}
+
                     <button type="submit" className={boutonPrincipalClassName}>
                         {derniereEtape ? "Créer mon compte" : "Suivant"}
                     </button>

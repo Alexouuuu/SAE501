@@ -7,7 +7,7 @@ import JpoProvider from './session/JpoProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    {/* AuthProvider autour de tout le site, permet de savoir si l'utilisateur est connecté */}
+    {/* AuthProvider : utilisateur connecté, accessible dans tout le site */}
     <AuthProvider>
       {/* JpoProvider : la JPO en cours et si ses inscriptions sont ouvertes */}
       <JpoProvider>

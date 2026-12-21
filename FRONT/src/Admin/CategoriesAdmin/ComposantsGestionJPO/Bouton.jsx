@@ -1,6 +1,6 @@
 import { BOUTON_TABLEAU, COULEURS_BOUTON } from "../composantsAdmin/boutonsTableau";
 
-// Bouton de la gestion des JPO : même forme et mêmes couleurs que les boutons des tableaux admin
+// Variantes de couleur, reprises des boutons des tableaux admin
 const VARIANTES = {
   // Action principale (créer, enregistrer) : bleu foncé plein
   principal:
@@ -11,6 +11,7 @@ const VARIANTES = {
   neutre: COULEURS_BOUTON.gris,
 };
 
+// Bouton de la gestion des JPO
 export default function Bouton({ variante = "secondaire", Icone, type = "button", className = "", children, ...props }) {
   return (
     <button

@@ -8,6 +8,7 @@ import { Motif } from "../../../composants/miseEnPage/motifsCotes";
 // Nombre d'activités mises en avant sur la page JPO
 const NB_APERCU = 3;
 
+// Aperçu du programme sur la page JPO
 export default function JPOActivites() {
     const { activites, chargement, erreur } = useActivites();
     const apercu = activites.slice(0, NB_APERCU);
@@ -38,13 +39,15 @@ export default function JPOActivites() {
                     <p className="mt-5 max-w-md text-base leading-7 text-slate-600 sm:text-lg">
                         {texte}
                     </p>
+
                     {afficherNombre && (
                         <p className="mt-3 max-w-md text-base leading-7 text-slate-600 sm:text-lg">
                             <strong className="font-bold text-[#2f2a85]">{activites.length}</strong>{" "}
                             {activites.length === 1 ? "activité est prévue" : "activités sont prévues"} pendant la journée.
                         </p>
                     )}
-                    {/* si programme vide = envoie vers visite virtuelle, sinon le planniing */}
+
+                    {/* Programme vide : lien vers la visite virtuelle, sinon vers le programme */}
                     <Link
                         to={estVide ? "/MMI/visite-virtuelle" : "/JPO/planning-jpo"}
                         className="group mt-7 flex w-fit items-center gap-3 bg-[#2f2a85] px-5 py-3 font-semibold text-white transition hover:bg-[#24206b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f2a85]"

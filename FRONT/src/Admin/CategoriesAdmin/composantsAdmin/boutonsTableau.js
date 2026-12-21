@@ -1,4 +1,4 @@
-// Style commun des boutons de l'admin (tableaux des projets et des utilisateurs, gestion des JPO)
+// Styles communs des boutons de l'admin (tableaux, gestion des JPO)
 
 // Forme : icône + texte, bordure, petit arrondi
 export const BOUTON_TABLEAU =

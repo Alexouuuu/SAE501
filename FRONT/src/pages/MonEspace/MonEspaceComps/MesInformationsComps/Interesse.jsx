@@ -3,7 +3,7 @@ import { useAuth } from "../../../../session/useAuth";
 import { utilisateursApi } from "../../../../services/api";
 import { Alerte } from "./Carte";
 
-// case intéressé par la formation (s'enregistre automatiquement)
+// Case « intéressé par la formation », enregistrée dès qu'on la coche
 export default function Interesse() {
     const { utilisateur, setUtilisateur } = useAuth();
     const id = useId();
@@ -39,6 +39,7 @@ export default function Interesse() {
                     <span className="block text-gray-600">Enregistré automatiquement.</span>
                 </label>
             </div>
+
             {erreur && (
                 <div className="mt-4">
                     <Alerte type="erreur">{erreur}</Alerte>

@@ -1,6 +1,7 @@
 import { FaBuilding, FaUsers, FaLaptopCode, FaComments } from "react-icons/fa";
 import illustration from "../../../images/svg/jpo.svg";
 
+// Raisons de venir à la JPO
 const raisons = [
     {
         icon: FaBuilding,

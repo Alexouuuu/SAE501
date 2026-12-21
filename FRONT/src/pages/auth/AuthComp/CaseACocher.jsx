@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { MessageErreur } from "./Champ";
 
+// Case à cocher avec son label et son message d'erreur
 export default function CaseACocher({ name, required = false, erreur, children }) {
     const id = useId();
     const erreurId = erreur ? `${id}-erreur` : undefined;

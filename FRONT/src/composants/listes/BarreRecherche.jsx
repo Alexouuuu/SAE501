@@ -1,5 +1,6 @@
 import { HiMagnifyingGlass } from "react-icons/hi2";
 
+// Champ de recherche avec loupe ; onChange reçoit le texte saisi
 export default function BarreRecherche({ label, value, onChange, placeholder, largeur = "sm:w-80" }) {
     return (
         <label className="block w-full text-sm font-semibold text-slate-700 sm:w-auto">

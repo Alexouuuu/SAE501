@@ -1,9 +1,10 @@
 import { formaterHeure } from "../evenements";
 import ActivitePlanning from "./ActivitePlanning";
 
-// Un créneau horaire du programme (ex. « 9 h - 10 h ») et ses activités.
+// Un créneau horaire du programme (ex. « 9 h - 10 h ») et ses activités
 export default function CreneauPlanning({ creneau, inscriptions, inscriptionJpo, onInscrire, onAnnuler }) {
   const nombre = creneau.evenements.length;
+
   return (
     <section
       aria-labelledby={`creneau-${creneau.cle}`}
@@ -21,6 +22,7 @@ export default function CreneauPlanning({ creneau, inscriptions, inscriptionJpo,
           {nombre} {nombre === 1 ? "activité" : "activités"}
         </p>
       </div>
+
       <ul className="grid gap-4">
         {creneau.evenements.map((evenement) => (
           <ActivitePlanning

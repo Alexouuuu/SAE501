@@ -14,19 +14,19 @@ async function requete(chemin, { method = "GET", body } = {}) {
         : undefined,
   });
 
-  // On lit le texte
+  // Lu en texte : le corps peut être vide
   const texte = await reponse.text();
 
   if (!reponse.ok) {
-    // Spring renvoie { status, error, message, ... } : on garde le message écrit dans le BACK
+    // Erreur Spring { status, error, message } : on garde le message du back
     let message = `Erreur HTTP ${reponse.status}`;
     try {
-      message = JSON.parse(texte).message || message; // transform json -> obj
+      message = JSON.parse(texte).message || message;
     } catch {
       // corps vide ou pas du JSON : on garde le message par défaut
     }
     const erreur = new Error(message);
-    erreur.status = reponse.status; // pratique pour tester 401 (pas connecté) ou 403 (pas admin)
+    erreur.status = reponse.status; // ex. 401 (pas connecté), 403 (pas admin)
     throw erreur;
   }
 
@@ -41,27 +41,32 @@ const del = (chemin) => requete(chemin, { method: "DELETE" });
 
 // -----------------------------------------------------------------------------
 
-// api d'authentification (/api/auth)
-// donnees inscription : { nom, prenom, email, password, genre, dateNaissance, adresse, complementAdresse, codePostal, ville, interesseFormation }
+// Authentification (/api/auth)
+// register : { nom, prenom, email, password, genre, dateNaissance,
+//              adresse, complementAdresse, codePostal, ville, interesseFormation }
 
 export const authApi = {
   register: (donnees) => post("/api/auth/register", donnees),
   login: (email, password) => post("/api/auth/login", { email, password }),
-  session: () => get("/api/auth/session"), // erreur 401 si personne n'est connecté (géré dans AuthProvider)
+  session: () => get("/api/auth/session"), // 401 si personne n'est connecté
   logout: () => post("/api/auth/logout"),
 };
 
-// api des utilisateurs (/api/utilisateurs)
-// donnees profil : { prenom, nom, genre, dateNaissance, email }  (genre : "FEMME", "HOMME", "AUTRE" ou "NON_PRECISE")
+// Utilisateurs (/api/utilisateurs)
+// profil : { prenom, nom, genre, dateNaissance, email }
+// genre : "FEMME", "HOMME", "AUTRE" ou "NON_PRECISE"
 
 export const utilisateursApi = {
   // utilisateur connecté
   monProfil: () => get("/api/utilisateurs/moi"),
   modifierProfil: (donnees) => put("/api/utilisateurs/moi", donnees),
+
   modifierPassword: (ancien, nouveau) =>
     patch("/api/utilisateurs/moi/password", { ancien, nouveau }),
+
   modifierIsInteresse: (isInteresse) =>
     patch("/api/utilisateurs/moi/interesse", { isInteresse }),
+
   monAdresse: () => get("/api/utilisateurs/moi/adresse"),
   modifierAdresse: (donnees) => put("/api/utilisateurs/moi/adresse", donnees),
 
@@ -69,16 +74,18 @@ export const utilisateursApi = {
   listerTousAdmin: () => get("/api/utilisateurs/admin/tous"),
   listerParRole: (role) =>
     get(`/api/utilisateurs/admin?role=${encodeURIComponent(role)}`),
+
   trouver: (idUtilisateur) => get(`/api/utilisateurs/admin/${idUtilisateur}`),
-  // donnees : { prenom, nom, dateNaissance, email, genre, adresse, complementAdresse, codePostal, ville, role }
+  // donnees : profil + adresse + role
   modifierParAdmin: (idUtilisateur, donnees) =>
     put(`/api/utilisateurs/admin/${idUtilisateur}`, donnees),
+  
   supprimer: (idUtilisateur) => del(`/api/utilisateurs/admin/${idUtilisateur}`),
   changerRole: (idUtilisateur, role) =>
     patch(`/api/utilisateurs/${idUtilisateur}/role`, { role }),
 };
 
-//  api des actualités (/api/actualites)
+// Actualités (/api/actualites)
 // donnees : { titre, contenu, idsIMG }
 
 export const actualitesApi = {
@@ -96,7 +103,7 @@ export const actualitesApi = {
   archiver: (idActualite) => patch(`/api/actualites/${idActualite}/archiver`),
 };
 
-//  api des projets (/api/projets)
+// Projets (/api/projets)
 // donnees : { titre, contenu, type, lienExterne, idsIMG }
 
 export const projetsApi = {
@@ -114,7 +121,7 @@ export const projetsApi = {
   supprimer: (idProjet) => del(`/api/projets/${idProjet}`),
 };
 
-//  api des JPO (/api/jpos)
+// JPO (/api/jpos)
 // donnees : { titre, date }  (date au format "2027-02-14")
 
 export const jposApi = {
@@ -130,9 +137,9 @@ export const jposApi = {
   fermerInscription: (idJpo) => patch(`/api/jpos/${idJpo}/fermer`),
 };
 
-//  api des événements (/api/evenements)
+// Événements = activités des JPO (/api/evenements)
 // donnees : { titre, type, debut, fin, description, salle, capaciteMax, idJpo, idsIMG }
-// debut et fin au format "2027-02-14"
+// debut et fin : dates ISO (ex. "2027-02-14T08:00:00Z")
 
 export const evenementsApi = {
   // public
@@ -147,7 +154,7 @@ export const evenementsApi = {
   supprimer: (idEvenement) => del(`/api/evenements/${idEvenement}`),
 };
 
-//  api des inscriptions aux JPO (/api/inscriptions-jpo)
+// Inscriptions aux JPO (/api/inscriptions-jpo)
 
 export const inscriptionsJpoApi = {
   // utilisateur connecté
@@ -164,7 +171,7 @@ export const inscriptionsJpoApi = {
     patch(`/api/inscriptions-jpo/${idInscription}/presence`, { present }),
 };
 
-//  api des inscriptions aux événements (/api/inscriptions-evenement)
+// Inscriptions aux événements (/api/inscriptions-evenement)
 
 export const inscriptionsEvenementApi = {
   // utilisateur connecté
@@ -183,7 +190,7 @@ export const inscriptionsEvenementApi = {
     patch(`/api/inscriptions-evenement/${idInscription}/presence`, { present }),
 };
 
-//  api des commentaires (/api/commentaires)
+// Commentaires (/api/commentaires)
 
 export const commentairesApi = {
   // public
@@ -205,7 +212,7 @@ export const commentairesApi = {
     patch(`/api/commentaires/${idCommentaire}/masquer`),
 };
 
-//  api des images (/api/images)
+// Images (/api/images)
 
 export const imagesApi = {
   // public
@@ -219,15 +226,19 @@ export const imagesApi = {
     donnees.append("file", fichier);
     return post("/api/images/upload", donnees);
   },
-  // Refusé (409) si l'image est encore utilisée par un projet, une actualité ou une activité
+  // 409 si l'image est encore utilisée (projet, actualité ou activité)
   supprimer: (idImage) => del(`/api/images/${idImage}`),
 };
 
+// Sondage de satisfaction (/api/sondage)
+
 export const sondageApi = {
   questions: () => get("/api/sondage/questions"),
+
   // jeton = code du lien reçu par mail
   lien: (jeton) => get(`/api/sondage/lien/${encodeURIComponent(jeton)}`),
   repondre: (jeton, reponses) => post("/api/sondage", { jeton, reponses }),
+
   // admin : sans idJpo = toutes les JPO
   resultats: (idJpo) =>
     get(idJpo ? `/api/sondage/admin?idJpo=${idJpo}` : "/api/sondage/admin"),

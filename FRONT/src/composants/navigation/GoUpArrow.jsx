@@ -16,6 +16,7 @@ function suivreDefilement(callback) {
 export default function GoUpArrow() {
     const visible = useSyncExternalStore(suivreDefilement, () => window.scrollY > SEUIL);
 
+    // ScrollSmoother s'il est actif, sinon défilement animé avec GSAP
     const scrollToTop = () => {
         const smoother = ScrollSmoother.get();
 

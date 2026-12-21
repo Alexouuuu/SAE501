@@ -4,6 +4,7 @@ import Champ from "./Champ";
 import ImagesActivite from "./ImagesActivite";
 import { EVENEMENT_VIDE, heureNormalisee, remplir } from "./outilsJpo";
 
+// Valeurs de départ du formulaire
 function valeursInitiales(activite, jpo) {
   if (activite) {
     return {
@@ -12,6 +13,7 @@ function valeursInitiales(activite, jpo) {
       fin: heureNormalisee(activite.fin),
     };
   }
+
   // Nouvelle activité : préremplie avec les horaires de la JPO.
   return {
     ...EVENEMENT_VIDE,
@@ -43,6 +45,7 @@ export default function FormulaireActivite({ activite, jpo, envoi, onEnregistrer
       <h5 className="text-base font-bold sm:col-span-2">
         {activite ? "Modifier l’activité" : "Nouvelle activité"}
       </h5>
+
       <Champ
         label="Date de la JPO"
         className="sm:col-span-2"
@@ -66,6 +69,7 @@ export default function FormulaireActivite({ activite, jpo, envoi, onEnregistrer
         value={valeurs.description}
         onChange={maj("description")}
       />
+
       <ImagesActivite
         className="sm:col-span-2"
         idsImages={idsImages}
@@ -73,6 +77,7 @@ export default function FormulaireActivite({ activite, jpo, envoi, onEnregistrer
         onChangerIds={setIdsImages}
         onChangerPhotos={setPhotos}
       />
+
       <BoutonsFormulaire className="sm:col-span-2" edition={activite} envoi={envoi} onAnnuler={onFermer} />
     </form>
   );

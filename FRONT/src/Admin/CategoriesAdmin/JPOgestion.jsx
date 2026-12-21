@@ -1,4 +1,4 @@
-//Ethan
+// Ethan
 
 import { useState } from "react";
 import { FaPlus } from "react-icons/fa";
@@ -19,14 +19,14 @@ export default function JPOGestion() {
   const { jpos, jpoSelectionnee, evenements, formJpo, formActivite, envoi } = gestion;
   const [ongletPresence, setOngletPresence] = useState("jpo");
 
-  // Bouton « Inscriptions » d'une activité : ouvre l'onglet présence de cette activité.
+  // Bouton « Inscriptions » d'une activité : ouvre l'onglet présence de cette activité
   function voirInscriptions(activite) {
     gestion.choisirActivite(activite.idEvenement);
     setOngletPresence("activite");
   }
 
   return (
-    // flex-1 : la section prend toute la hauteur du panneau (pour que l'encadré « Aucune JPO » descende jusqu'en bas)
+    // flex-1 : toute la hauteur du panneau (l'encadré « Aucune JPO » descend jusqu'en bas)
     <section className="flex max-w-full flex-1 flex-col">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -37,6 +37,7 @@ export default function JPOGestion() {
             Sélectionnez une JPO pour gérer ses activités.
           </p>
         </div>
+
         <Bouton variante="principal" Icone={FaPlus} onClick={() => gestion.ouvrirFormJpo()}>
           Nouvelle JPO
         </Bouton>
@@ -47,7 +48,7 @@ export default function JPOGestion() {
 
       {formJpo && (
         <FormulaireJpo
-          key={formJpo.jpo?.idJpo ?? "nouvelle"} // repart de zéro quand on change de JPO à modifier
+          key={formJpo.jpo?.idJpo ?? "nouvelle"} // formulaire remis à zéro pour chaque JPO
           jpo={formJpo.jpo}
           envoi={envoi}
           onEnregistrer={gestion.enregistrerJpo}
@@ -70,8 +71,7 @@ export default function JPOGestion() {
           />
 
           {jpoSelectionnee && (
-            // Partie de droite (JPO sélectionnée) : fond gris pour la détacher de la liste,
-            // ses blocs (en-tête, activités, présences) restent blancs par-dessus.
+            // Partie droite (JPO sélectionnée) : fond gris, blocs blancs par-dessus
             <div className="min-w-0 rounded-2xl border border-slate-200 bg-slate-100 p-4 sm:p-5">
               <EnTeteJpo
                 jpo={jpoSelectionnee}
@@ -102,7 +102,7 @@ export default function JPOGestion() {
               )}
 
               <ListeActivites
-                key={`activites-${jpoSelectionnee.idJpo}`} // repart de la page 1 quand on change de JPO (préfixe : clé unique entre voisins)
+                key={`activites-${jpoSelectionnee.idJpo}`} // autre JPO = retour à la page 1
                 activites={evenements}
                 onInscriptions={voirInscriptions}
                 onModifier={gestion.ouvrirFormActivite}
@@ -110,7 +110,7 @@ export default function JPOGestion() {
               />
 
               <ListesPresence
-                key={`presences-${jpoSelectionnee.idJpo}`} // repart de la page 1 quand on change de JPO (préfixe : clé unique entre voisins)
+                key={`presences-${jpoSelectionnee.idJpo}`} // autre JPO = retour à la page 1
                 onglet={ongletPresence}
                 onChangerOnglet={setOngletPresence}
                 inscriptions={gestion.inscriptions}

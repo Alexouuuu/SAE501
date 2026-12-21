@@ -1,5 +1,5 @@
-//Ethan
-// Dashboard admin gestion Coms
+// Ethan
+// Gestion des commentaires (à faire)
 export default function CommentsGestion() {
     return (
         <section>

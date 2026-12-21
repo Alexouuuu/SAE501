@@ -12,29 +12,23 @@ import Espacement from "../../composants/miseEnPage/espacement"
 import SeparatorHaut from "../../composants/miseEnPage/separatorhaut";
 import SeparatorBas from "../../composants/miseEnPage/separatorbas";
 
-// gsap
-// idJPO
-// titre
-// date
-// inscription possible
-
 import { useRef } from "react";
 import useFadeInOnScroll from "../../composants/animations/useFadeInOnScroll";
 
+// Page de présentation de la JPO
 export default function JPO() {
-
     const JPORef = useRef(null);
 
     useFadeInOnScroll(JPORef);
 
-    // Présentation de la page événements
     return (
         <section ref={JPORef}>
             <TitreProps titre={"JPO"} />
             <JPOHero />
-            <Filarial titrePage={"Journée Portes     Ouvertes"} />
+            <Filarial titrePage={"Journée Portes Ouvertes"} />
 
-            <JPOInfos /> {/*pas besoin de l'anim car on le voit direct*/}
+            {/* Pas de fondu : visible dès l'arrivée */}
+            <JPOInfos />
 
             <SeparatorHaut />
             <JPOexplications />
@@ -52,8 +46,6 @@ export default function JPO() {
                 <SeparatorBas />
                 <Espacement />
             </section>
-
-
 
             <section className="fadeInOnScroll">
                 <FAQ />

@@ -10,6 +10,7 @@ import { useJpo } from "../../../session/useJpo";
 const BOUTON_INSCRIPTION =
     "group inline-flex w-auto cursor-pointer items-center justify-center gap-3 bg-[#00936e] px-8 py-4 text-center text-lg font-bold text-white transition hover:bg-[#92c56e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60";
 
+// Informations pratiques de la JPO en cours, avec le bouton d'inscription
 export default function JPOInfos() {
     const { jpo, chargement, inscriptionsOuvertes, inscriptionJpo, inscrireJpo } = useJpo();
     const { estConnecte } = useAuth();
@@ -44,8 +45,8 @@ export default function JPOInfos() {
                     <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#2f2a85] sm:text-4xl">
                         {titre}
                     </h2>
-                    {/* Grand écran : les 3 infos se partagent toute la largeur restante,
-                        le bloc d'inscription prend juste la place qu'il lui faut à droite */}
+
+                    {/* Grand écran : les 3 infos à gauche, l'inscription à droite */}
                     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
                         {/* Infos pratiques, séparées par des barres verticales sur grand écran */}
                         <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3 lg:gap-x-0">
@@ -73,8 +74,7 @@ export default function JPOInfos() {
                             </div>
                         </dl>
 
-                        {/* Inscription en dernier, à droite, séparée de l'adresse par une barre verticale
-                            (barre horizontale au-dessus sur mobile, quand le bloc passe en dessous) */}
+                        {/* Inscription après une barre verticale (horizontale au-dessus sur mobile) */}
                         <div className="border-t border-[#2f2a85]/20 pt-6 lg:flex lg:items-center lg:self-stretch lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
                             {chargement ? (
                                 <p className="font-semibold">…</p>
@@ -122,20 +122,3 @@ export default function JPOInfos() {
         </section>
     );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

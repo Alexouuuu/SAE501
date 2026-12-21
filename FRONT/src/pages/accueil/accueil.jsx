@@ -1,6 +1,6 @@
-// sections
 // maxime derènes
 
+// Sections
 import LandingAccueil from "./pageAccueilComps/landingAccueil"
 import FAQ from "./pageAccueilComps/FAQ";
 import PrecisionFormation from "./pageAccueilComps/PrecisionFormation";
@@ -8,13 +8,12 @@ import ProjetsActualites from "./pageAccueilComps/ProjetsActualites";
 import VisiteVirtuelleTeaser from "./pageAccueilComps/visitevirtuelleteaser";
 import VideoIUT from "./pageAccueilComps/videoIUT";
 
-// autres
+// Mise en page
 import TitreProps from "../../composants/miseEnPage/titreProps";
 import Espacement from "../../composants/miseEnPage/espacement"
 
 import SeparatorHaut from "../../composants/miseEnPage/separatorhaut";
 import SeparatorBas from "../../composants/miseEnPage/separatorbas";
-// gsap
 
 import { useRef } from "react";
 import useFadeInOnScroll from "../../composants/animations/useFadeInOnScroll";
@@ -27,12 +26,14 @@ export default function Accueil() {
     return (
         <section ref={accueilRef}>
             <TitreProps titre={"Accueil"} />
-            <LandingAccueil /> {/* banner avec img de l'iut ou de quoi attirer des gens + info dates / btn redirection*/}
+            {/* Bannière : photo de l'IUT, date de la JPO et boutons */}
+            <LandingAccueil />
 
             <Espacement />
 
             <div className="fadeInOnScroll">
-                <PrecisionFormation /> {/* préciser que le site de meaux enseigne : Développement web et dispositifs interactifs - site de Meaux */}
+                {/* Le parcours enseigné à Meaux */}
+                <PrecisionFormation />
             </div>
 
             <Espacement />
@@ -46,22 +47,25 @@ export default function Accueil() {
             <Espacement />
 
             <div className="fadeInOnScroll">
-                <VisiteVirtuelleTeaser /> {/* NOUVEAU : Teaser pour inciter à tester la visite virtuelle */}
+                {/* Teaser de la visite virtuelle */}
+                <VisiteVirtuelleTeaser />
             </div>
 
             <Espacement />
 
             <div className="fadeInOnScroll">
                 <SeparatorHaut />
-                <ProjetsActualites /> {/* projets étudiants + actualités du BUT MMI */}
+                {/* Projets étudiants + actualités */}
+                <ProjetsActualites />
                 <SeparatorBas />
             </div>
 
             <Espacement />
 
             <div className="fadeInOnScroll">
-                <FAQ /> {/*questions fréquentes*/}
+                {/* Questions fréquentes */}
+                <FAQ />
             </div>
-        </section >
+        </section>
     )
 }

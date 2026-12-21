@@ -1,3 +1,5 @@
+// Page d'une activité : infos pratiques, inscription, photos, description et commentaires
+
 import TitreProps from "../../composants/miseEnPage/titreProps";
 import Filarial from "../../composants/navigation/filArial";
 import BannerHead from "../../composants/miseEnPage/bannerHead";
@@ -8,21 +10,12 @@ import ActiviteGalerie from "./JPOcomps/ActiviteGalerie";
 import ActiviteInscription from "./JPOcomps/ActiviteInscription";
 import ActiviteCommentaires from "./JPOcomps/ActiviteCommentaires";
 import { chargerActivite } from "../../services/activites";
-import { formaterDate, formaterHeure } from "./evenements";
+import { decrirePlaces, formaterDate, formaterHeure } from "./evenements";
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-// capaciteMax à 0 ou absente : pas de limite (même règle que le back)
-function decrirePlaces({ capaciteMax, nbrInscripts }) {
-    if (!capaciteMax) return "Illimitées";
-    const restantes = capaciteMax - nbrInscripts;
-    if (restantes <= 0) return "Complet";
-    if (nbrInscripts === 0) return `${capaciteMax} au maximum`;
-    // Exemple : "29/30 restantes"
-    return `${restantes}/${capaciteMax} ${restantes === 1 ? "restante" : "restantes"}`;
-}
-
+// Ligne libellé / valeur des infos pratiques
 function Info({ label, children }) {
     return (
         <div className="flex justify-between gap-6">
@@ -67,6 +60,7 @@ export default function ActiviteDetails() {
     const chargement = resultat?.slug !== slug;
     const activite = chargement ? null : resultat.activite;
 
+    // Titre de l'onglet et du fil d'Ariane
     let TitreDansArial = activite?.titre;
     if (!activite) TitreDansArial = chargement ? "Activité" : "Activité introuvable";
 
@@ -79,7 +73,7 @@ export default function ActiviteDetails() {
                 parent={{ nom: "Programme de la JPO", url: "/JPO/planning-jpo" }}
             />
 
-            {/* relative : les motifs décoratifs se placent sur les côtés de cette zone */}
+            {/* relative : motifs décoratifs sur les côtés de cette zone */}
             <div className="relative flex-1">
                 <MotifsCotes />
 
@@ -99,20 +93,21 @@ export default function ActiviteDetails() {
                             <div className="mt-8 grid items-start gap-8 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_20rem] lg:gap-12">
                                 {/* Infos pratiques : sous le titre sur mobile, à droite sur ordinateur */}
                                 <aside aria-label="Informations pratiques" className="rounded-md border border-gray-300 p-6 md:order-last">
-                                    {/* Type en en-tête du bloc : libellé au-dessus, valeur sur toute la largeur
-                                        (les types longs s'affichaient mal dans une ligne libellé / valeur) */}
+                                    {/* Type sur toute la largeur (les types longs tenaient mal sur une ligne) */}
                                     {activite.type && (
                                         <div className="mb-4 border-b border-gray-200 pb-4">
                                             <p className="text-sm text-gray-600">Type</p>
                                             <p className="mt-1 wrap-break-word text-lg font-bold text-[#212684]">{activite.type}</p>
                                         </div>
                                     )}
+
                                     <dl className="space-y-3">
                                         <Info label="Date">{formaterDate(activite.debut)}</Info>
                                         <Info label="Horaires">{formaterHeure(activite.debut)} - {formaterHeure(activite.fin)}</Info>
                                         <Info label="Salle">{activite.salle}</Info>
-                                        <Info label="Places">{decrirePlaces(activite)}</Info>
+                                        <Info label="Places">{decrirePlaces(activite, true)}</Info>
                                     </dl>
+
                                     <ActiviteInscription
                                         key={activite.idEvenement}
                                         activite={activite}
@@ -124,6 +119,7 @@ export default function ActiviteDetails() {
                                     {activite.images.length > 0 && (
                                         <ActiviteGalerie key={activite.idEvenement} images={activite.images} titre={activite.titre} />
                                     )}
+
                                     <p className="whitespace-pre-line wrap-break-word leading-7 text-gray-700">
                                         {activite.description?.trim() || "La description de cette activité sera bientôt disponible."}
                                     </p>
