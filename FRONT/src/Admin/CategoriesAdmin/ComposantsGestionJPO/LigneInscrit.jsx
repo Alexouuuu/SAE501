@@ -38,10 +38,10 @@ export default function LigneInscrit({
         {/* L'admin valide chaque inscription faite sur le site */}
         {enAttente ? (
           <Bouton variante="succes" Icone={FaCheck} onClick={onConfirmer}>
-            Confirmer
+            Accepter
           </Bouton>
         ) : (
-          <span className="text-sm font-semibold text-green-700">Confirmée</span>
+          <span className="text-sm font-semibold text-green-700">Inscription confirmée</span>
         )}
         <Bouton variante="danger" Icone={FaTrash} onClick={onSupprimer}>
           Supprimer
