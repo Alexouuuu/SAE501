@@ -111,6 +111,29 @@ export default function PlanningCreation() {
     inscrits[0] ??
     null;
 
+  // Retourne le statut lisible de l'inscription à une activité.
+  function statutActivite(evenement) {
+    const inscription = inscriptions.find(
+      (item) => item.idEvenement === evenement.idEvenement,
+    );
+    if (inscription?.statutInscription === "CONFIRMEE") {
+      return {
+        texte: "Inscrit",
+        classe: "text-green-700",
+      };
+    }
+    if (inscription?.statutInscription === "EN_ATTENTE") {
+      return {
+        texte: "En attente de validation",
+        classe: "text-amber-700",
+      };
+    }
+    return null;
+  }
+
+  const statutSelection =
+    selectionCourante ? statutActivite(selectionCourante) : null;
+
   async function desinscrire(evenement) {
     const inscription = inscriptions.find(
       (item) => item.idEvenement === evenement.idEvenement,
@@ -132,6 +155,7 @@ export default function PlanningCreation() {
     } catch (e) {
       setErreur(e.message);
     }
+
   }
 
   if (chargement)
@@ -177,30 +201,40 @@ export default function PlanningCreation() {
                 })}
               </p>
               <ul className="mt-3 space-y-2">
-                {evenementsJpo.map((evenement) => (
-                  <li key={evenement.idEvenement}>
-                    <button
-                      type="button"
-                      onClick={() => setSelection(evenement)}
-                      className={`w-full cursor-pointer rounded-lg border px-3 py-2.5 text-left ${selectionCourante?.idEvenement === evenement.idEvenement ? "border-[#212684] bg-[#212684]/10" : "border-slate-200 hover:bg-slate-50"}`}
-                    >
-                      <span className="block text-xs font-bold text-[#212684]">
-                        {evenement.debutDate.toLocaleTimeString("fr-FR", {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}{" "}
-                        -{" "}
-                        {evenement.finDate.toLocaleTimeString("fr-FR", {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </span>
-                      <span className="mt-1 block font-semibold text-slate-900">
-                        {evenement.titre}
-                      </span>
-                    </button>
-                  </li>
-                ))}
+                {evenementsJpo.map((evenement) => {
+                  const statut = statutActivite(evenement);
+                  return (
+                    <li key={evenement.idEvenement}>
+                      <button
+                        type="button"
+                        onClick={() => setSelection(evenement)}
+                        className={`w-full cursor-pointer rounded-lg border px-3 py-2.5 text-left ${selectionCourante?.idEvenement === evenement.idEvenement ? "border-[#212684] bg-[#212684]/10" : "border-slate-200 hover:bg-slate-50"}`}
+                      >
+                        <span className="block text-xs font-bold text-[#212684]">
+                          {evenement.debutDate.toLocaleTimeString("fr-FR", {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}{" "}
+                          -{" "}
+                          {evenement.finDate.toLocaleTimeString("fr-FR", {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </span>
+                        <span className="mt-1 block font-semibold text-slate-900">
+                          {evenement.titre}
+                        </span>
+                        {statut && (
+                          <span
+                            className={`mt-2 block text-xs font-semibold ${statut.classe}`}
+                          >
+                            {statut.texte}
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ))}
@@ -232,6 +266,13 @@ export default function PlanningCreation() {
             <h3 className="mt-2 text-2xl font-bold text-slate-900">
               {selectionCourante.titre}
             </h3>
+            {statutSelection && (
+              <p
+                className={`mt-2 text-sm font-bold ${statutSelection.classe}`}
+              >
+                {statutSelection.texte}
+              </p>
+            )}
             <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
               <div>
                 <dt className="font-semibold text-slate-500">Date</dt>

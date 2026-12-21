@@ -107,9 +107,9 @@ export default function JPOInscriptionsList() {
     }
   }
 
-  // L'utilisateur est-il inscrit à cette JPO ?
-  function inscrit(idJpo) {
-    return inscriptions.some((item) => item.idJpo === idJpo);
+  // Trouve l'inscription complète pour afficher son état.
+  function inscriptionJpo(idJpo) {
+    return inscriptions.find((item) => item.idJpo === idJpo);
   }
 
   return (
@@ -138,7 +138,10 @@ export default function JPOInscriptionsList() {
       ) : (
         <div className="mt-6 grid gap-4">
           {jpos.map((jpo) => {
-            const dejaInscrit = inscrit(jpo.idJpo);
+            const inscription = inscriptionJpo(jpo.idJpo);
+            const dejaInscrit = Boolean(inscription);
+            const enAttente =
+              inscription?.statutInscription === "EN_ATTENTE";
 
             return (
               <article
@@ -163,9 +166,14 @@ export default function JPOInscriptionsList() {
                     {jpo.heureFin ? ` à ${jpo.heureFin.slice(0, 5)}` : ""}
                     {jpo.lieu ? ` - ${jpo.lieu}` : ""}
                   </p>
-                  {dejaInscrit && (
+                  {enAttente && (
+                    <p className="mt-2 text-sm font-semibold text-amber-700">
+                      En attente de validation
+                    </p>
+                  )}
+                  {inscription?.statutInscription === "CONFIRMEE" && (
                     <p className="mt-2 text-sm font-semibold text-green-700">
-                      Inscription active
+                      Inscrit
                     </p>
                   )}
                 </div>
