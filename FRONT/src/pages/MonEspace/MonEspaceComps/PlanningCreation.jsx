@@ -4,6 +4,7 @@ import {
   inscriptionsEvenementApi,
   jposApi,
 } from "../../../services/api";
+import Spinner from "../../../composants/animations/Spinner";
 
 export default function PlanningCreation() {
   const [evenements, setEvenements] = useState([]);
@@ -120,7 +121,7 @@ export default function PlanningCreation() {
   }
 
   if (chargement)
-    return <p className="text-slate-600">Chargement de votre planning…</p>;
+    return <Spinner label="Chargement de votre planning…" />;
 
   if (inscrits.length === 0) {
     return (

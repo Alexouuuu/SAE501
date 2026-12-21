@@ -1,4 +1,5 @@
 import { useAuth } from "../../../session/useAuth";
+import Spinner from "../../../composants/animations/Spinner";
 import Profil from "./MesInformationsComps/Profil";
 import Adresse from "./MesInformationsComps/Adresse";
 import MotDePasse from "./MesInformationsComps/MotDePasse";
@@ -7,7 +8,8 @@ import Interesse from "./MesInformationsComps/Interesse";
 export default function MesInformations() {
     const { utilisateur } = useAuth();
 
-    if (!utilisateur) return null;
+    // Compte pas encore récupéré : spinner au lieu d'une page vide
+    if (!utilisateur) return <Spinner label="Chargement de vos informations…" />;
 
     return (
         <section>

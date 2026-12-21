@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { utilisateursApi } from "../../../../services/api";
+import Spinner from "../../../../composants/animations/Spinner";
 import Champ from "../../../auth/AuthComp/Champ";
 import useValidation from "../../../auth/AuthComp/useValidation";
 import Carte, { Actions, Alerte, Info } from "./Carte";
@@ -44,7 +45,7 @@ export default function Adresse() {
 
     let contenu;
     if (etat === "chargement") {
-        contenu = <p className="text-gray-600">Chargement…</p>;
+        contenu = <Spinner label="Chargement de votre adresse…" className="py-4" />;
     } else if (etat === "erreur") {
         contenu = <Alerte type="erreur">Votre adresse n'est pas disponible pour le moment.</Alerte>;
     } else if (edition.enEdition) {

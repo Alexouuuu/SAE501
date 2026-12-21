@@ -6,6 +6,7 @@ import { imagesApi, projetsApi } from "../../services/api";
 import { chargerImageProjet, LIBELLES_TYPE, typesDuProjet } from "../../services/projets";
 import SelectFiltre from "../../composants/listes/SelectFiltre";
 import Pagination from "../../composants/listes/pagination";
+import Spinner from "../../composants/animations/Spinner";
 import Alerte from "./composantsAdmin/Alerte";
 import FormulaireProjet from "./composantsAdmin/FormulaireProjet";
 import TableauProjets from "./composantsAdmin/TableauProjets";
@@ -168,7 +169,7 @@ export default function ProjetsAdmin() {
             </div>
 
             {chargement ? (
-                <p className="mt-5 text-slate-600" role="status">Chargement des projets…</p>
+                <Spinner label="Chargement des projets…" />
             ) : retour.erreur && projets.length === 0 ? null : projetsFiltres.length === 0 ? (
                 <p className="mt-5 text-slate-600">Aucun projet dans cette catégorie.</p>
             ) : (

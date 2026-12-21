@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { inscriptionsJpoApi, jposApi } from "../../../services/api";
+import Spinner from "../../../composants/animations/Spinner";
 
 export default function JPOInscriptionsList() {
   const [jpos, setJpos] = useState([]);
@@ -118,7 +119,7 @@ export default function JPOInscriptionsList() {
       )}
 
       {chargement ? (
-        <p className="mt-6 text-slate-600">Chargement…</p>
+        <Spinner label="Chargement des JPO…" />
       ) : jpos.length === 0 ? (
         <p className="mt-6 text-slate-600">Aucune JPO n’est disponible.</p>
       ) : (
@@ -144,9 +145,9 @@ export default function JPOInscriptionsList() {
                         year: "numeric",
                       },
                     )}
-                    {jpo.heureDebut ? ` — ${jpo.heureDebut.slice(0, 5)}` : ""}
+                    {jpo.heureDebut ? ` / ${jpo.heureDebut.slice(0, 5)}` : ""}
                     {jpo.heureFin ? ` à ${jpo.heureFin.slice(0, 5)}` : ""}
-                    {jpo.lieu ? ` — ${jpo.lieu}` : ""}
+                    {jpo.lieu ? ` / ${jpo.lieu}` : ""}
                   </p>
                   {dejaInscrit && (
                     <p className="mt-2 text-sm font-semibold text-green-700">

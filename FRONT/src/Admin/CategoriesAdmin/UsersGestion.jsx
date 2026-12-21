@@ -7,6 +7,7 @@ import { useAuth } from "../../session/useAuth";
 
 import BarreRecherche from "../../composants/listes/BarreRecherche";
 import Pagination from "../../composants/listes/pagination";
+import Spinner from "../../composants/animations/Spinner";
 import LigneUtilisateur from "./composantsAdmin/LigneUtilisateur";
 
 const UTILISATEURS_PAR_PAGE = 10;
@@ -107,7 +108,7 @@ export default function UsersGestion() {
             )}
 
             {chargement ? (
-                <p className="mt-6 text-gray-600" role="status">Chargement des utilisateurs…</p>
+                <Spinner label="Chargement des utilisateurs…" />
             ) : (
                 utilisateurs.length === 0 ? (
                     !erreur && <p className="mt-6 text-gray-600">Aucun utilisateur à afficher.</p>

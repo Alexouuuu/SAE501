@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 
 export const boutonPrincipal = "cursor-pointer rounded-md bg-[#212684] px-5 py-2.5 font-semibold text-white transition hover:bg-[#3c3792] focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
 export const boutonSecondaire = "cursor-pointer rounded-md border border-[#212684] bg-white px-5 py-2.5 font-semibold text-[#212684] transition hover:bg-[#212684]/5 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
@@ -48,6 +48,20 @@ export function Actions({ envoi, onAnnuler }) {
 // carte d'une section (edition vient de useEdition())
 export default function Carte({ titre, edition, libelleBouton = "Modifier", desactive = false, children }) {
     const titreId = useId();
+    const boutonRef = useRef(null); // bouton « Modifier »
+    const etaitEnEdition = useRef(false);
+
+    // Accessibilité : quand le formulaire se ferme (Annuler ou Enregistrer),
+    // le focus revient sur le bouton « Modifier » au lieu de se perdre dans la page.
+    useEffect(() => {
+        if (edition.enEdition) {
+            etaitEnEdition.current = true;
+        } else if (etaitEnEdition.current) {
+            etaitEnEdition.current = false;
+            boutonRef.current?.focus();
+        }
+    }, [edition.enEdition]);
+
     return (
         <section aria-labelledby={titreId} className="rounded-xl border border-slate-200 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -56,7 +70,7 @@ export default function Carte({ titre, edition, libelleBouton = "Modifier", desa
                 </h3>
                 {!edition.enEdition && (
                     <button
-                        ref={edition.boutonRef}
+                        ref={boutonRef}
                         type="button"
                         onClick={edition.ouvrir}
                         disabled={desactive}

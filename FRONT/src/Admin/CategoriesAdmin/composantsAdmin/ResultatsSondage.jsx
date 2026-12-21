@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { jposApi, sondageApi } from "../../../services/api";
 import Pagination from "../../../composants/listes/pagination";
+import Spinner from "../../../composants/animations/Spinner";
 import Alerte from "./Alerte";
 
 // Nombre de questions affichées sur une page.
@@ -14,6 +15,7 @@ export default function ResultatsSondage() {
     const [resultats, setResultats] = useState([]);
     const [erreur, setErreur] = useState("");
     const [page, setPage] = useState(1); // page affichée (commence à 1)
+    const [chargement, setChargement] = useState(true); // true tant que les questions ne sont pas arrivées
 
     // Questions et liste des JPO (pour le filtre) : une seule fois.
     useEffect(() => {
@@ -22,7 +24,8 @@ export default function ResultatsSondage() {
                 setQuestions(q);
                 setJpos([...listeJpos].sort((a, b) => new Date(b.date) - new Date(a.date)));
             })
-            .catch((e) => setErreur(e.message));
+            .catch((e) => setErreur(e.message))
+            .finally(() => setChargement(false));
     }, []);
 
     // Résultats : rechargés à chaque changement de filtre.
@@ -72,6 +75,9 @@ export default function ResultatsSondage() {
                     ))}
                 </select>
             </label>
+
+            {/* Spinner pendant le premier chargement */}
+            {chargement && <Spinner label="Chargement du sondage…" />}
 
             {/* Les 4 questions de la page : 1 colonne sur mobile, 2 colonnes (2 x 2) à partir de md */}
             <div className="mt-4 grid w-full gap-4 md:grid-cols-2">
