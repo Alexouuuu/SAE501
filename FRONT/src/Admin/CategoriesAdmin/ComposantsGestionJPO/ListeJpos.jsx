@@ -1,14 +1,34 @@
+import { useState } from "react";
 import { FaChevronRight } from "react-icons/fa";
+import Pagination from "../../../composants/listes/pagination";
+
+// Nombre de JPO affichées par page dans la colonne de gauche.
+const JPOS_PAR_PAGE = 5;
 
 // Colonne de gauche : la liste des JPO, cliquer sur une JPO la sélectionne.
 export default function ListeJpos({ jpos, idJpoSelectionnee, onChoisir }) {
+  // Page choisie avec les boutons, et la JPO sélectionnée à ce moment-là.
+  const [choix, setChoix] = useState({ page: null, idJpo: idJpoSelectionnee });
+
+  const totalPages = Math.ceil(jpos.length / JPOS_PAR_PAGE);
+  // Page qui contient la JPO sélectionnée (ex. une JPO qu'on vient de créer)
+  const pageSelection = Math.floor(Math.max(jpos.findIndex((jpo) => jpo.idJpo === idJpoSelectionnee), 0) / JPOS_PAR_PAGE) + 1;
+  // Tant que la sélection n'a pas changé, on garde la page choisie ; sinon on affiche celle de la sélection.
+  // Math.min : jamais au-delà de la dernière page (après une suppression par exemple).
+  const page = Math.min(
+    choix.page && choix.idJpo === idJpoSelectionnee ? choix.page : pageSelection,
+    Math.max(totalPages, 1),
+  );
+  // Exemple : page 2 -> JPO 6 à 10 (index 5 à 9).
+  const jposPage = jpos.slice((page - 1) * JPOS_PAR_PAGE, page * JPOS_PAR_PAGE);
+
   return (
     <aside className="lg:border-r lg:border-slate-200 lg:pr-5">
       <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
         JPO ({jpos.length})
       </p>
       <div className="space-y-2">
-        {jpos.map((jpo) => (
+        {jposPage.map((jpo) => (
           <button
             key={jpo.idJpo}
             type="button"
@@ -41,6 +61,15 @@ export default function ListeJpos({ jpos, idJpoSelectionnee, onChoisir }) {
           </button>
         ))}
       </div>
+
+      {/* Boutons de pagination (cachés automatiquement s'il n'y a qu'une page) ;
+          flex-wrap : la colonne est étroite, les boutons passent à la ligne si besoin */}
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        onChange={(nouvellePage) => setChoix({ page: nouvellePage, idJpo: idJpoSelectionnee })}
+        className="mt-4 flex-wrap"
+      />
     </aside>
   );
 }

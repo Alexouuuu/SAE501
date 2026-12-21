@@ -102,6 +102,7 @@ export default function JPOGestion() {
               )}
 
               <ListeActivites
+                key={jpoSelectionnee.idJpo} // repart de la page 1 quand on change de JPO
                 activites={evenements}
                 onInscriptions={voirInscriptions}
                 onModifier={gestion.ouvrirFormActivite}
