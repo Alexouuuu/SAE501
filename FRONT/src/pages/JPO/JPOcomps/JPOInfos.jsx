@@ -87,10 +87,22 @@ export default function JPOInfos() {
                             ) : (
                                 <div className="flex flex-col items-start gap-3">
                                     {inscriptionJpo ? (
-                                        // Déjà inscrit à cette JPO
-                                        <span className="inline-flex items-center gap-2 text-lg font-bold text-[#00936e]">
-                                            <FaCheck aria-hidden="true" />
-                                            Vous êtes inscrit à cette JPO
+                                        // Le statut indique si l'inscription attend encore la validation.
+                                        <span
+                                            className={
+                                                inscriptionJpo.statutInscription === "CONFIRMEE"
+                                                    ? "inline-flex items-center gap-2 text-lg font-bold text-[#00936e]"
+                                                    : "inline-flex items-center gap-2 rounded-full bg-amber-100 px-4 py-2 text-base font-bold text-amber-800"
+                                            }
+                                        >
+                                            {inscriptionJpo.statutInscription === "CONFIRMEE" ? (
+                                                <>
+                                                    <FaCheck aria-hidden="true" />
+                                                    Vous êtes inscrit à cette JPO
+                                                </>
+                                            ) : (
+                                                "En attente de validation"
+                                            )}
                                         </span>
                                     ) : estConnecte ? (
                                         // Connecté mais pas inscrit : inscription directe
