@@ -1,6 +1,7 @@
 import { useState } from "react";
 import BoutonsFormulaire from "./BoutonsFormulaire";
 import Champ from "./Champ";
+import ImagesActivite from "./ImagesActivite";
 import { EVENEMENT_VIDE, heureNormalisee, remplir } from "./outilsJpo";
 
 function valeursInitiales(activite, jpo) {
@@ -22,13 +23,16 @@ function valeursInitiales(activite, jpo) {
 // Formulaire de création (activite = null) ou de modification d'une activité de la JPO.
 export default function FormulaireActivite({ activite, jpo, envoi, onEnregistrer, onFermer }) {
   const [valeurs, setValeurs] = useState(() => valeursInitiales(activite, jpo));
+  // Images déjà enregistrées (ids) et nouvelles photos choisies (pas encore envoyées)
+  const [idsImages, setIdsImages] = useState(() => activite?.idsIMG ?? []);
+  const [photos, setPhotos] = useState([]);
 
   // Met à jour un champ : onChange={maj("titre")}
   const maj = (cle) => (e) => setValeurs((v) => ({ ...v, [cle]: e.target.value }));
 
   function soumettre(e) {
     e.preventDefault();
-    onEnregistrer(valeurs);
+    onEnregistrer(valeurs, { idsImages, photos: photos.map((photo) => photo.fichier) });
   }
 
   return (
@@ -61,6 +65,13 @@ export default function FormulaireActivite({ activite, jpo, envoi, onEnregistrer
         rows="3"
         value={valeurs.description}
         onChange={maj("description")}
+      />
+      <ImagesActivite
+        className="sm:col-span-2"
+        idsImages={idsImages}
+        photos={photos}
+        onChangerIds={setIdsImages}
+        onChangerPhotos={setPhotos}
       />
       <BoutonsFormulaire className="sm:col-span-2" edition={activite} envoi={envoi} onAnnuler={onFermer} />
     </form>

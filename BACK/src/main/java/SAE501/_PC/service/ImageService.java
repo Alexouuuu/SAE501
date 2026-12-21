@@ -14,7 +14,10 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import SAE501._PC.entity.Image;
+import SAE501._PC.repository.ActualiteRepo;
+import SAE501._PC.repository.EvenementRepo;
 import SAE501._PC.repository.ImageRepo;
+import SAE501._PC.repository.ProjetRepo;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service 
@@ -25,13 +28,23 @@ public class ImageService {
     private static final int TAILLE_MAX_IMAGE = 10 * 1024 * 1024;
     private static final String PREFIXE_UPLOAD = "upload:";
     private final ImageRepo imageRepo;
+    // Pour savoir si une image sert encore (projet, actualité ou activité) avant de la supprimer
+    private final ProjetRepo projetRepo;
+    private final ActualiteRepo actualiteRepo;
+    private final EvenementRepo evenementRepo;
     private final Path repertoireUpload;
     
     public ImageService(
         ImageRepo imageRepo,
+        ProjetRepo projetRepo,
+        ActualiteRepo actualiteRepo,
+        EvenementRepo evenementRepo,
         @Value("${app.upload-dir:uploads/projets}") String repertoireUpload
     ) {
         this.imageRepo = imageRepo;
+        this.projetRepo = projetRepo;
+        this.actualiteRepo = actualiteRepo;
+        this.evenementRepo = evenementRepo;
         this.repertoireUpload = Path.of(repertoireUpload).toAbsolutePath().normalize();
     }
     
@@ -43,6 +56,32 @@ public class ImageService {
     public Image creer(String path) {
         verifier(path);
         return imageRepo.save(new Image(path.trim()));
+    }
+
+    // Une image est utilisée si au moins un projet, une actualité ou une activité la référence.
+    @Transactional(readOnly = true)
+    public boolean estUtilisee(Long idImage) {
+        return projetRepo.compterUtilisationsImage(idImage) > 0
+            || actualiteRepo.compterUtilisationsImage(idImage) > 0
+            || evenementRepo.compterUtilisationsImage(idImage) > 0;
+    }
+
+    // Route DELETE /api/images/{id} : refuse de supprimer une image encore affichée quelque part.
+    public void supprimerInutilisee(Long idImage) {
+        trouver(idImage);
+        if (estUtilisee(idImage)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Cette image est encore utilisée.");
+        }
+        supprimer(idImage);
+    }
+
+    // Nettoyage : supprime les images de la liste qui ne servent plus nulle part (les autres sont gardées).
+    public void supprimerSiInutilisees(List<Long> idsIMG) {
+        for (Long idImage : idsIMG.stream().distinct().toList()) {
+            if (imageRepo.existsById(idImage) && !estUtilisee(idImage)) {
+                supprimer(idImage);
+            }
+        }
     }
 
     public void supprimer(Long idImage) {

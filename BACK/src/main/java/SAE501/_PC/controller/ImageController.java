@@ -42,6 +42,14 @@ public class ImageController {
         return imageService.importer(fichier);
     }
 
+    // Supprime une image (base + fichier). Refusé (409) si elle est encore utilisée.
+    @DeleteMapping("/{idImage}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Long idImage, HttpServletRequest request) {
+        sessionAuth.exigerAdmin(request.getSession(false));
+        imageService.supprimerInutilisee(idImage);
+    }
+
     @GetMapping("/{idImage}/fichier")
     public ResponseEntity<byte[]> telecharger(@PathVariable Long idImage) {
         ImageService.ImageFichier fichier = imageService.telecharger(idImage);

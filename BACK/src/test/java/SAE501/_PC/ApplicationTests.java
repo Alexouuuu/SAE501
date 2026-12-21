@@ -9,6 +9,7 @@ import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.Image;
 import SAE501._PC.service.CommentaireService;
 import SAE501._PC.service.ImageService;
+import SAE501._PC.repository.ActualiteRepo;
 import SAE501._PC.repository.EvenementRepo;
 import SAE501._PC.entity.Evenement;
 import SAE501._PC.service.ProjetService;
@@ -57,6 +58,9 @@ class ApplicationTests {
 
 	@Autowired
 	private EvenementRepo evenementRepo;
+
+	@Autowired
+	private ActualiteRepo actualiteRepo;
 
 	@Test
 	void contextLoads() {
@@ -134,7 +138,7 @@ class ApplicationTests {
 		byte[] signaturePng = {
 			(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x01
 		};
-		ImageService service = new ImageService(imageRepo, repertoireTemporaire.toString());
+		ImageService service = new ImageService(imageRepo, projetRepo, actualiteRepo, evenementRepo, repertoireTemporaire.toString());
 		MockMultipartFile image = new MockMultipartFile(
 			"file",
 			"photo.png",
@@ -151,6 +155,24 @@ class ApplicationTests {
 			org.springframework.web.server.ResponseStatusException.class,
 			() -> service.importer(new MockMultipartFile("file", "photo.svg", "image/svg+xml", "<svg/>".getBytes()))
 		);
+	}
+
+	@Test
+	@Transactional
+	void imageInutiliseePeutEtreSupprimeeAvecSonFichier(@TempDir Path repertoireTemporaire) {
+		byte[] signaturePng = {
+			(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x01
+		};
+		ImageService service = new ImageService(imageRepo, projetRepo, actualiteRepo, evenementRepo, repertoireTemporaire.toString());
+		var image = service.importer(new MockMultipartFile("file", "photo.png", "image/png", signaturePng));
+		Path fichier = repertoireTemporaire.resolve(image.getPath().substring("upload:".length()));
+		Assertions.assertTrue(java.nio.file.Files.exists(fichier));
+
+		service.supprimerInutilisee(image.getIdIMG());
+
+		imageRepo.flush();
+		Assertions.assertFalse(imageRepo.existsById(image.getIdIMG()));
+		Assertions.assertFalse(java.nio.file.Files.exists(fichier));
 	}
 
 	@Test

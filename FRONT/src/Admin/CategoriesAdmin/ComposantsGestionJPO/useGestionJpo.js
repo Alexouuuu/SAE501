@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import {
   evenementsApi,
+  imagesApi,
   inscriptionsEvenementApi,
   inscriptionsJpoApi,
   jposApi,
@@ -224,7 +225,8 @@ export default function useGestionJpo() {
     effacerMessages();
   }
 
-  function enregistrerActivite(valeurs) {
+  // images = { idsImages : images gardées, photos : nouveaux fichiers à envoyer }
+  function enregistrerActivite(valeurs, images = { idsImages: [], photos: [] }) {
     // Les heures sont au format "HH:mm" : la comparaison de textes suffit.
     if (valeurs.fin <= valeurs.debut) {
       setErreur("L’heure de fin doit être après l’heure de début.");
@@ -232,22 +234,36 @@ export default function useGestionJpo() {
     }
     const edition = formActivite.activite;
     executer(async () => {
-      const donnees = {
-        titre: valeurs.titre,
-        type: valeurs.type,
-        // L'admin ne choisit que l'heure : le jour est toujours celui de la JPO.
-        debut: versIso(jpoSelectionnee.date, valeurs.debut),
-        fin: versIso(jpoSelectionnee.date, valeurs.fin),
-        description: valeurs.description,
-        salle: valeurs.salle,
-        capaciteMax: valeurs.capaciteMax === "" ? null : Number(valeurs.capaciteMax),
-        idJpo: jpoSelectionnee.idJpo,
-        idsIMG: edition?.idsIMG ?? [],
-      };
-      // Un seul appel : infos et horaires sont enregistrés ensemble, ou pas du tout.
-      const enregistree = edition
-        ? await evenementsApi.modifier(edition.idEvenement, donnees)
-        : await evenementsApi.creer(donnees);
+      // On envoie d'abord les nouvelles photos, une par une, pour récupérer leurs ids
+      const idsNouvelles = [];
+      let enregistree;
+      try {
+        for (const photo of images.photos) {
+          idsNouvelles.push((await imagesApi.importer(photo)).idIMG);
+        }
+        const donnees = {
+          titre: valeurs.titre,
+          type: valeurs.type,
+          // L'admin ne choisit que l'heure : le jour est toujours celui de la JPO.
+          debut: versIso(jpoSelectionnee.date, valeurs.debut),
+          fin: versIso(jpoSelectionnee.date, valeurs.fin),
+          description: valeurs.description,
+          salle: valeurs.salle,
+          capaciteMax: valeurs.capaciteMax === "" ? null : Number(valeurs.capaciteMax),
+          idJpo: jpoSelectionnee.idJpo,
+          idsIMG: [...images.idsImages, ...idsNouvelles], // images gardées puis nouvelles
+        };
+        // Un seul appel : infos et horaires sont enregistrés ensemble, ou pas du tout.
+        // (Les images retirées de l'activité sont supprimées par le back.)
+        enregistree = edition
+          ? await evenementsApi.modifier(edition.idEvenement, donnees)
+          : await evenementsApi.creer(donnees);
+      } catch (e) {
+        // Échec (horaire refusé, photo invalide...) : on supprime les photos déjà envoyées
+        // pour ne pas laisser d'images inutilisées sur le serveur, puis on affiche l'erreur.
+        await Promise.allSettled(idsNouvelles.map((idImage) => imagesApi.supprimer(idImage)));
+        throw e;
+      }
 
       setEvenements((liste) =>
         trierActivites(

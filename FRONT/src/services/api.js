@@ -219,6 +219,8 @@ export const imagesApi = {
     donnees.append("file", fichier);
     return post("/api/images/upload", donnees);
   },
+  // Refusé (409) si l'image est encore utilisée par un projet, une actualité ou une activité
+  supprimer: (idImage) => del(`/api/images/${idImage}`),
 };
 
 export const sondageApi = {

@@ -108,16 +108,24 @@ public class EvenementService {
             );
         }
         imageService.verifierExistence(idsIMG);
+        List<Long> anciennesImages = List.copyOf(evenement.getIdsIMG());
         evenement.modifierEvenement(titre.trim(), type, description, salle, capaciteMax, idsIMG);
         evenement.reprogrammer(debut, fin);
-        return evenementRepo.save(evenement);
+        Evenement enregistre = evenementRepo.saveAndFlush(evenement); // flush : la table evenement_image est à jour
+        // Images retirées de l'activité : supprimées si elles ne servent plus ailleurs
+        imageService.supprimerSiInutilisees(anciennesImages);
+        return enregistre;
     }
 
     public void supprimer(Long idEvenement) {
-        trouver(idEvenement);
+        Evenement evenement = trouver(idEvenement);
+        List<Long> images = List.copyOf(evenement.getIdsIMG());
         // Les inscriptions ne doivent pas rester après la suppression d'une activité.
         inscriptionEvenementRepo.deleteByIdEvenement(idEvenement);
-        evenementRepo.deleteById(idEvenement);
+        evenementRepo.delete(evenement);
+        evenementRepo.flush();
+        // Ses images sont supprimées aussi, sauf si elles servent encore ailleurs
+        imageService.supprimerSiInutilisees(images);
     }
 
     private JPO jpoDe(Long idJpo) {
