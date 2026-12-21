@@ -31,15 +31,15 @@ export function Info({ label, valeur }) {
     );
 }
 
-// enregistrer/annuler en bas d'un formulaire
+// annuler/enregistrer en bas d'un formulaire (bouton principal tout à droite)
 export function Actions({ envoi, onAnnuler }) {
     return (
         <div className="flex flex-wrap justify-end gap-3">
-            <button type="submit" disabled={envoi} className={boutonPrincipal}>
-                {envoi ? "Enregistrement…" : "Enregistrer"}
-            </button>
             <button type="button" onClick={onAnnuler} disabled={envoi} className={boutonSecondaire}>
                 Annuler
+            </button>
+            <button type="submit" disabled={envoi} className={boutonPrincipal}>
+                {envoi ? "Enregistrement…" : "Enregistrer"}
             </button>
         </div>
     );

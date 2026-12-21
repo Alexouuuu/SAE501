@@ -125,20 +125,21 @@ export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFerme
                 </Champ>
             </div>
 
-            <div className="flex flex-wrap gap-3">
-                <button
-                    type="submit"
-                    disabled={envoi}
-                    className="cursor-pointer rounded-lg bg-[#212684] px-4 py-2.5 font-semibold text-white hover:bg-[#191d65] disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                    {envoi ? "Enregistrement…" : projet ? "Enregistrer les modifications" : "Créer le projet"}
-                </button>
+            {/* justify-end : boutons alignés à droite, le bouton principal tout à droite */}
+            <div className="flex flex-wrap justify-end gap-3">
                 <button
                     type="button"
                     onClick={onFermer}
                     className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2.5 font-medium text-slate-700 hover:bg-white"
                 >
                     Annuler
+                </button>
+                <button
+                    type="submit"
+                    disabled={envoi}
+                    className="cursor-pointer rounded-lg bg-[#212684] px-4 py-2.5 font-semibold text-white hover:bg-[#191d65] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    {envoi ? "Enregistrement…" : projet ? "Enregistrer les modifications" : "Créer le projet"}
                 </button>
             </div>
         </form>
