@@ -25,7 +25,8 @@ export default function JPOGestion() {
   }
 
   return (
-    <section className="max-w-full">
+    // flex-1 : la section prend toute la hauteur du panneau (pour que l'encadré « Aucune JPO » descende jusqu'en bas)
+    <section className="flex max-w-full flex-1 flex-col">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-gray-900">
@@ -60,7 +61,7 @@ export default function JPOGestion() {
       {gestion.chargement ? (
         <p className="mt-6 text-slate-600">Chargement…</p>
       ) : jpos.length === 0 ? (
-        <p className="mt-6 rounded-xl border-2 border-dashed border-slate-200 p-8 text-center text-slate-600">
+        <p className="mt-6 flex flex-1 items-center justify-center rounded-xl border-2 border-dashed border-slate-200 p-8 text-center text-slate-600">
           Aucune JPO. Cliquez sur « Nouvelle JPO » pour commencer.
         </p>
       ) : (

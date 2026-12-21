@@ -63,7 +63,8 @@ export default function MonEspace() {
 
                         <div
                             id={`${section}-panel`}
-                            className="min-h-72 min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+                            // flex flex-col : permet à la section affichée de prendre toute la hauteur du panneau (flex-1)
+                            className="flex min-h-72 min-w-0 flex-1 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
                             role="tabpanel"
                             aria-labelledby={`${section}-tab`}
                             tabIndex={0}

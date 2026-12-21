@@ -124,9 +124,10 @@ export default function PlanningCreation() {
 
   if (inscrits.length === 0) {
     return (
-      <section>
+      // flex-1 : la section prend toute la hauteur du panneau, l'encadré (flex-1) descend jusqu'en bas
+      <section className="flex flex-1 flex-col">
         <h2 className="text-2xl font-bold text-slate-900">Mon planning</h2>
-        <p className="mt-4 rounded-xl border-2 border-dashed border-slate-200 p-8 text-center text-slate-600">
+        <p className="mt-4 flex flex-1 items-center justify-center rounded-xl border-2 border-dashed border-slate-200 p-8 text-center text-slate-600">
           Vous n’êtes inscrit à aucune activité. Consultez le programme JPO pour
           choisir vos créneaux.
         </p>
