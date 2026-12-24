@@ -3,7 +3,10 @@ import { useConfirmation } from "../../../composants/modal/useConfirmation";
 import { Link, useLocation } from "react-router-dom";
 import { FaTrash } from "react-icons/fa";
 import { useAuth } from "../../../session/useAuth";
-import { commentairesApi } from "../../../services/api";
+import {
+    commentairesApi,
+    inscriptionsEvenementApi,
+} from "../../../services/api";
 import Pagination from "../../../composants/listes/pagination";
 
 const LONGUEUR_MAX = 200; // caractères par commentaire
@@ -13,7 +16,7 @@ const formaterDate = (date) =>
     new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
 // Formulaire d'envoi (lien de connexion si déconnecté)
-function FormulaireCommentaire({ idEvenement }) {
+function FormulaireCommentaire({ idEvenement, inscription }) {
     const { pathname } = useLocation();
     const { chargement, estConnecte } = useAuth();
     const [contenu, setContenu] = useState("");
@@ -48,6 +51,23 @@ function FormulaireCommentaire({ idEvenement }) {
                     Connectez-vous
                 </Link>{" "}
                 pour laisser un commentaire.
+            </p>
+        );
+    }
+
+    if (!inscription) {
+        return (
+            <p className="mb-8 leading-7 text-gray-700">
+                Inscrivez-vous à cette activité pour laisser un commentaire.
+            </p>
+        );
+    }
+
+    if (inscription.statutInscription !== "CONFIRMEE") {
+        return (
+            <p className="mb-8 leading-7 text-amber-800">
+                Votre inscription est en attente de validation. Vous pourrez
+                commenter une fois l’inscription acceptée.
             </p>
         );
     }
@@ -90,6 +110,35 @@ export default function ActiviteCommentaires({ idEvenement }) {
     const [commentaires, setCommentaires] = useState(null); // null : chargement
     const [erreur, setErreur] = useState("");
     const [page, setPage] = useState(1); // page affichée (commence à 1)
+    const [inscription, setInscription] = useState(null);
+    const [inscriptionChargee, setInscriptionChargee] = useState(false);
+
+    useEffect(() => {
+        let ignore = false;
+        if (!utilisateur) {
+            return () => {
+                ignore = true;
+            };
+        }
+
+        inscriptionsEvenementApi.mesInscriptions()
+            .then((liste) => {
+                if (!ignore) {
+                    const trouvee = liste.find((element) =>
+                        element.idEvenement === idEvenement &&
+                        element.statutInscription !== "ANNULEE"
+                    ) ?? null;
+                    setInscription(trouvee);
+                    setInscriptionChargee(true);
+                }
+            })
+            .catch(() => {
+                if (!ignore) setInscriptionChargee(true);
+            });
+        return () => {
+            ignore = true;
+        };
+    }, [idEvenement, utilisateur]);
 
     useEffect(() => {
         let ignore = false;
@@ -134,7 +183,12 @@ export default function ActiviteCommentaires({ idEvenement }) {
     return (
         <div className="mt-4">
             {/* Champ pour écrire son commentaire, au-dessus de la liste */}
-            <FormulaireCommentaire idEvenement={idEvenement} />
+            {(!utilisateur || inscriptionChargee) && (
+                <FormulaireCommentaire
+                    idEvenement={idEvenement}
+                    inscription={inscription}
+                />
+            )}
 
             {erreur && <p className="mb-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{erreur}</p>}
             {commentaires === null && !erreur && <p className="text-gray-600" role="status">Chargement des commentaires…</p>}
