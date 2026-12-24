@@ -1,8 +1,5 @@
 import { useEffect, useId, useRef } from "react";
-
-// Styles des boutons des cartes
-export const boutonPrincipal = "cursor-pointer rounded-md bg-[#212684] px-5 py-2.5 font-semibold text-white transition hover:bg-[#3c3792] focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
-export const boutonSecondaire = "cursor-pointer rounded-md border border-[#212684] bg-white px-5 py-2.5 font-semibold text-[#212684] transition hover:bg-[#212684]/5 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
+import Bouton from "../../../../composants/boutons/Bouton";
 
 // Message de succès ou d'erreur
 export function Alerte({ type, children }) {
@@ -36,12 +33,12 @@ export function Info({ label, valeur }) {
 export function Actions({ envoi, onAnnuler }) {
     return (
         <div className="flex flex-wrap justify-end gap-3">
-            <button type="button" onClick={onAnnuler} disabled={envoi} className={boutonSecondaire}>
+            <Bouton variante="neutre" onClick={onAnnuler} disabled={envoi}>
                 Annuler
-            </button>
-            <button type="submit" disabled={envoi} className={boutonPrincipal}>
+            </Bouton>
+            <Bouton variante="principal" type="submit" disabled={envoi}>
                 {envoi ? "Enregistrement…" : "Enregistrer"}
-            </button>
+            </Bouton>
         </div>
     );
 }
@@ -69,16 +66,14 @@ export default function Carte({ titre, edition, libelleBouton = "Modifier", desa
                     {titre}
                 </h3>
                 {!edition.enEdition && (
-                    <button
+                    <Bouton
                         ref={boutonRef}
-                        type="button"
                         onClick={edition.ouvrir}
                         disabled={desactive}
-                        className={boutonSecondaire}
                     >
                         {libelleBouton}
                         <span className="sr-only"> : {titre}</span>
-                    </button>
+                    </Bouton>
                 )}
             </div>
 

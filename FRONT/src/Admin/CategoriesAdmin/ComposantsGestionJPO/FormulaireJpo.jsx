@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaTimes } from "react-icons/fa";
-import { BOUTON_ICONE, COULEURS_BOUTON } from "../composantsAdmin/boutonsTableau";
+import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/boutonsTableau";
 import BoutonsFormulaire from "./BoutonsFormulaire";
 import Champ from "./Champ";
 import { JPO_VIDE, remplir } from "./outilsJpo";

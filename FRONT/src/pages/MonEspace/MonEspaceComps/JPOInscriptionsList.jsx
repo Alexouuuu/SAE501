@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useConfirmation } from "../../../composants/modal/useConfirmation";
 import { inscriptionsJpoApi, jposApi } from "../../../services/api";
 import { useJpo } from "../../../session/useJpo";
+import Bouton from "../../../composants/boutons/Bouton";
 import Spinner from "../../../composants/animations/Spinner";
 
 // Onglet « Mes inscriptions JPO » : s'inscrire ou se désinscrire de chaque JPO
@@ -179,21 +180,13 @@ export default function JPOInscriptionsList() {
                 </div>
 
                 {dejaInscrit ? (
-                  <button
-                    type="button"
-                    onClick={() => annuler(jpo.idJpo)}
-                    className="cursor-pointer rounded-lg border border-red-200 bg-red-50 px-4 py-2 font-semibold text-red-700 transition-colors hover:border-red-700 hover:bg-red-700 hover:text-white"
-                  >
+                  <Bouton variante="danger" onClick={() => annuler(jpo.idJpo)}>
                     Se désinscrire
-                  </button>
+                  </Bouton>
                 ) : jpo.inscriptionPossible ? (
-                  <button
-                    type="button"
-                    onClick={() => inscrire(jpo.idJpo)}
-                    className="cursor-pointer rounded-lg bg-mmi-vert px-4 py-2 font-semibold text-white transition-colors hover:bg-mmi-vert-clair"
-                  >
+                  <Bouton variante="principalVert" onClick={() => inscrire(jpo.idJpo)}>
                     S’inscrire
-                  </button>
+                  </Bouton>
                 ) : (
                   <span className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-600">
                     Inscriptions fermées

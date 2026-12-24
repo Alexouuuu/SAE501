@@ -5,6 +5,7 @@ import { useConfirmation } from "../../composants/modal/useConfirmation";
 import { FaPlus } from "react-icons/fa";
 import { imagesApi, projetsApi } from "../../services/api";
 import { chargerImageProjet, LIBELLES_TYPE, typesDuProjet } from "../../services/projets";
+import Bouton from "../../composants/boutons/Bouton";
 import SelectFiltre from "../../composants/listes/SelectFiltre";
 import Pagination from "../../composants/listes/pagination";
 import Spinner from "../../composants/animations/Spinner";
@@ -147,14 +148,9 @@ export default function ProjetsAdmin() {
                     <p className="mt-1 text-gray-600">Ajoutez, modifiez, publiez ou supprimez les projets étudiants.</p>
                 </div>
 
-                <button
-                    type="button"
-                    onClick={() => ouvrirFormulaire()}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#212684] px-4 py-2.5 font-semibold text-white transition hover:bg-[#191d65]"
-                >
-                    <FaPlus aria-hidden="true" />
+                <Bouton variante="principal" Icone={FaPlus} onClick={() => ouvrirFormulaire()}>
                     Ajouter un projet
-                </button>
+                </Bouton>
             </div>
 
             <Alerte type="erreur">{retour.erreur}</Alerte>

@@ -1,6 +1,6 @@
 import { FaArchive, FaEdit, FaTrash } from "react-icons/fa";
 import { LIBELLES_TYPE, typesDuProjet } from "../../../services/projets";
-import { BOUTON_TABLEAU, COULEURS_BOUTON } from "./boutonsTableau";
+import Bouton from "../../../composants/boutons/Bouton";
 
 const LIBELLES_STATUT = {
     BROUILLON: "Brouillon",
@@ -48,33 +48,29 @@ export default function TableauProjets({ projets, occupe, onModifier, onChangerS
                             <td className="min-w-56 max-w-sm px-4 py-3">{projet.contenu || "—"}</td>
                             <td className="min-w-56 px-4 py-3">
                                 <div className="flex flex-wrap justify-end gap-2">
-                                    <button
-                                        type="button"
+                                    <Bouton
+                                        Icone={FaEdit}
                                         onClick={() => onModifier(projet)}
-                                        className={`${BOUTON_TABLEAU} ${COULEURS_BOUTON.bleu}`}
                                     >
-                                        <FaEdit aria-hidden="true" />
                                         Modifier
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => onChangerStatut(projet)}
-                                        disabled={occupe}
+                                    </Bouton>
+                                    <Bouton
                                         // Archiver en gris, Publier en vert
-                                        className={`${BOUTON_TABLEAU} ${projet.statutProjet === "PUBLIE" ? COULEURS_BOUTON.gris : COULEURS_BOUTON.vert}`}
-                                    >
-                                        <FaArchive aria-hidden="true" />
-                                        {projet.statutProjet === "PUBLIE" ? "Archiver" : "Publier"}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => onSupprimer(projet)}
+                                        variante={projet.statutProjet === "PUBLIE" ? "neutre" : "succes"}
+                                        Icone={FaArchive}
                                         disabled={occupe}
-                                        className={`${BOUTON_TABLEAU} ${COULEURS_BOUTON.rouge}`}
+                                        onClick={() => onChangerStatut(projet)}
                                     >
-                                        <FaTrash aria-hidden="true" />
+                                        {projet.statutProjet === "PUBLIE" ? "Archiver" : "Publier"}
+                                    </Bouton>
+                                    <Bouton
+                                        variante="danger"
+                                        Icone={FaTrash}
+                                        disabled={occupe}
+                                        onClick={() => onSupprimer(projet)}
+                                    >
                                         Supprimer
-                                    </button>
+                                    </Bouton>
                                 </div>
                             </td>
                         </tr>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { FaCheck, FaEdit, FaTimes, FaTrash } from "react-icons/fa";
 import { utilisateursApi } from "../../../services/api";
-import { BOUTON_ICONE, COULEURS_BOUTON } from "./boutonsTableau";
+import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/boutonsTableau";
 
 const GENRES = {
     FEMME: "Femme",

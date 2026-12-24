@@ -5,7 +5,7 @@ import { FaPlus } from "react-icons/fa";
 
 import Alerte from "./composantsAdmin/Alerte";
 import useGestionJpo from "./ComposantsGestionJPO/useGestionJpo";
-import Bouton from "./ComposantsGestionJPO/Bouton";
+import Bouton from "../../composants/boutons/Bouton";
 import EnTeteJpo from "./ComposantsGestionJPO/EnTeteJpo";
 import FormulaireActivite from "./ComposantsGestionJPO/FormulaireActivite";
 import FormulaireJpo from "./ComposantsGestionJPO/FormulaireJpo";

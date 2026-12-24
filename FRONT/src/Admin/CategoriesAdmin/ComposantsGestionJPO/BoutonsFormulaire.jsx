@@ -1,4 +1,4 @@
-import Bouton from "./Bouton";
+import Bouton from "../../../composants/boutons/Bouton";
 
 // Boutons « Annuler » et « Créer / Enregistrer » des formulaires JPO et activité
 export default function BoutonsFormulaire({ edition, envoi, onAnnuler, className = "" }) {

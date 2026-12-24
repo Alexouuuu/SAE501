@@ -4,6 +4,7 @@ import {
   inscriptionsEvenementApi,
   jposApi,
 } from "../../../services/api";
+import Bouton from "../../../composants/boutons/Bouton";
 import Spinner from "../../../composants/animations/Spinner";
 import { useConfirmation } from "../../../composants/modal/useConfirmation";
 
@@ -319,13 +320,9 @@ export default function PlanningCreation() {
                 {selectionCourante.description}
               </p>
             )}
-            <button
-              type="button"
-              onClick={() => desinscrire(selectionCourante)}
-              className="mt-6 cursor-pointer rounded-lg border border-red-200 bg-red-50 px-4 py-2 font-semibold text-red-700 transition-colors hover:border-red-700 hover:bg-red-700 hover:text-white"
-            >
+            <Bouton variante="danger" className="mt-6" onClick={() => desinscrire(selectionCourante)}>
               Se désinscrire de cette activité
-            </button>
+            </Bouton>
           </article>
         )}
       </div>

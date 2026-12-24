@@ -1,5 +1,5 @@
 import { FaCheck, FaTrash } from "react-icons/fa";
-import Bouton from "./Bouton";
+import Bouton from "../../../composants/boutons/Bouton";
 
 // Une ligne de la liste de présence (JPO ou activité)
 export default function LigneInscrit({

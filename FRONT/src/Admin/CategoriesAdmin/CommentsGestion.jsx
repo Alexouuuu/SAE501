@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { FaEye, FaEyeSlash, FaTrash } from "react-icons/fa";
 import {
     commentairesApi,
     evenementsApi,
@@ -7,7 +8,9 @@ import {
 } from "../../services/api";
 import { useConfirmation } from "../../composants/modal/useConfirmation";
 import Pagination from "../../composants/listes/pagination";
+import SelectFiltre from "../../composants/listes/SelectFiltre";
 import Spinner from "../../composants/animations/Spinner";
+import Bouton from "../../composants/boutons/Bouton";
 
 const COMMENTAIRES_PAR_PAGE = 10;
 
@@ -216,45 +219,39 @@ export default function CommentsGestion() {
             )}
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <label className="text-sm font-semibold text-slate-700">
-                    Statut
-                    <select
-                        value={filtreStatut}
-                        onChange={(e) => {
-                            setFiltreStatut(e.target.value);
-                            setPage(1);
-                        }}
-                        className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2"
-                    >
-                        <option value="TOUS">Tous les statuts</option>
-                        <option value="EN_ATTENTE">En attente</option>
-                        <option value="PUBLIE">Publiés</option>
-                        <option value="MASQUE">Masqués</option>
-                        <option value="SUPPRIME">Supprimés</option>
-                    </select>
-                </label>
+                <SelectFiltre
+                    label="Statut"
+                    value={filtreStatut}
+                    onChange={(valeur) => {
+                        setFiltreStatut(valeur);
+                        setPage(1);
+                    }}
+                >
+                    <option value="TOUS">Tous les statuts</option>
+                    <option value="EN_ATTENTE">En attente</option>
+                    <option value="PUBLIE">Publiés</option>
+                    <option value="MASQUE">Masqués</option>
+                    <option value="SUPPRIME">Supprimés</option>
+                </SelectFiltre>
 
-                <label className="text-sm font-semibold text-slate-700">
-                    Activité
-                    <select
-                        value={filtreActivite}
-                        onChange={(e) => {
-                            setFiltreActivite(e.target.value);
-                            setPage(1);
-                        }}
-                        className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2"
-                    >
-                        <option value="TOUTES">Toutes les activités</option>
-                        {activites.map((activite) => (
-                            <option
-                                key={activite.idEvenement}
-                                value={activite.idEvenement}
-                            >
-                                {activite.titre}
-                            </option>
-                        ))}
-                    </select>
-                </label>
+                <SelectFiltre
+                    label="Activité"
+                    value={filtreActivite}
+                    onChange={(valeur) => {
+                        setFiltreActivite(valeur);
+                        setPage(1);
+                    }}
+                >
+                    <option value="TOUTES">Toutes les activités</option>
+                    {activites.map((activite) => (
+                        <option
+                            key={activite.idEvenement}
+                            value={activite.idEvenement}
+                        >
+                            {activite.titre}
+                        </option>
+                    ))}
+                </SelectFiltre>
             </div>
 
             {commentaireFiltres.length === 0 ? (
@@ -308,33 +305,33 @@ export default function CommentsGestion() {
                                     {commentaire.statutCommentaire !== "SUPPRIME" && (
                                         <div className="flex flex-wrap gap-2">
                                             {commentaire.statutCommentaire !== "PUBLIE" && (
-                                                <button
-                                                    type="button"
+                                                <Bouton
+                                                    variante="succes"
+                                                    Icone={FaEye}
                                                     disabled={envoi}
                                                     onClick={() => publier(commentaire)}
-                                                    className="rounded-lg border border-green-300 px-3 py-2 text-sm font-semibold text-green-700 hover:bg-green-50 disabled:opacity-50"
                                                 >
                                                     Afficher
-                                                </button>
+                                                </Bouton>
                                             )}
                                             {commentaire.statutCommentaire !== "MASQUE" && (
-                                                <button
-                                                    type="button"
+                                                <Bouton
+                                                    variante="neutre"
+                                                    Icone={FaEyeSlash}
                                                     disabled={envoi}
                                                     onClick={() => masquer(commentaire)}
-                                                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
                                                 >
                                                     Désafficher
-                                                </button>
+                                                </Bouton>
                                             )}
-                                            <button
-                                                type="button"
+                                            <Bouton
+                                                variante="danger"
+                                                Icone={FaTrash}
                                                 disabled={envoi}
                                                 onClick={() => supprimer(commentaire)}
-                                                className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
                                             >
                                                 Supprimer
-                                            </button>
+                                            </Bouton>
                                         </div>
                                     )}
                                 </div>

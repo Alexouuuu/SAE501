@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaTimes } from "react-icons/fa";
-import { BOUTON_ICONE, COULEURS_BOUTON } from "./boutonsTableau";
+import Bouton from "../../../composants/boutons/Bouton";
+import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/boutonsTableau";
 import { LIBELLES_TYPE, typesDuProjet } from "../../../services/projets";
 
 const TYPES_PROJET = Object.keys(LIBELLES_TYPE);
@@ -135,20 +136,12 @@ export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFerme
 
             {/* Alignés à droite, bouton principal en dernier */}
             <div className="flex flex-wrap justify-end gap-3">
-                <button
-                    type="button"
-                    onClick={onFermer}
-                    className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2.5 font-medium text-slate-700 hover:bg-white"
-                >
+                <Bouton variante="neutre" onClick={onFermer}>
                     Annuler
-                </button>
-                <button
-                    type="submit"
-                    disabled={envoi}
-                    className="cursor-pointer rounded-lg bg-[#212684] px-4 py-2.5 font-semibold text-white hover:bg-[#191d65] disabled:cursor-not-allowed disabled:opacity-60"
-                >
+                </Bouton>
+                <Bouton variante="principal" type="submit" disabled={envoi}>
                     {envoi ? "Enregistrement…" : projet ? "Enregistrer les modifications" : "Créer le projet"}
-                </button>
+                </Bouton>
             </div>
         </form>
     );

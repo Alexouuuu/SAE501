@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FaEdit, FaTrash, FaUsers } from "react-icons/fa";
 import Pagination from "../../../composants/listes/pagination";
-import Bouton from "./Bouton";
+import Bouton from "../../../composants/boutons/Bouton";
 
 // Nombre d'activités affichées par page
 const ACTIVITES_PAR_PAGE = 5;

@@ -1,6 +1,6 @@
 import { FaTimes } from "react-icons/fa";
 import { imagesApi } from "../../../services/api";
-import { BOUTON_ICONE, COULEURS_BOUTON } from "../composantsAdmin/boutonsTableau";
+import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/boutonsTableau";
 import { CHAMP } from "./outilsJpo";
 
 // Formats acceptés par le back (10 Mo maximum par image)

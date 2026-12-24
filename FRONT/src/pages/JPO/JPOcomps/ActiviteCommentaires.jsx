@@ -30,7 +30,7 @@ function FormulaireCommentaire({ idEvenement, inscription }) {
         try {
             await commentairesApi.creer(contenu.trim(), idEvenement);
             setContenu("");
-            setRetour({ erreur: "", message: "Merci ! Votre commentaire sera publié après validation par l’équipe." });
+            setRetour({ erreur: "", message: "Merci ! Votre commentaire sera publié après validation par l'équipe." });
         } catch (e) {
             setRetour({ erreur: e.message, message: "" });
         } finally {
@@ -67,7 +67,7 @@ function FormulaireCommentaire({ idEvenement, inscription }) {
         return (
             <p className="mb-8 leading-7 text-amber-800">
                 Votre inscription est en attente de validation. Vous pourrez
-                commenter une fois l’inscription acceptée.
+                commenter une fois l'inscription acceptée.
             </p>
         );
     }
@@ -147,7 +147,7 @@ export default function ActiviteCommentaires({ idEvenement }) {
                 if (!ignore) setCommentaires(liste);
             })
             .catch(() => {
-                if (!ignore) setErreur("Les commentaires n’ont pas pu être chargés.");
+                if (!ignore) setErreur("Les commentaires n'ont pas pu être chargés.");
             });
         return () => {
             ignore = true;

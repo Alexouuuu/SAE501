@@ -1,5 +1,5 @@
 import { FaCalendarAlt, FaEdit, FaTrash } from "react-icons/fa";
-import Bouton from "./Bouton";
+import Bouton from "../../../composants/boutons/Bouton";
 
 // Encadré de la JPO sélectionnée : titre, date, lieu et ses boutons d'action.
 export default function EnTeteJpo({ jpo, envoi, onBasculerInscription, onModifier, onSupprimer }) {
