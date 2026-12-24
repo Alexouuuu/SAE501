@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { FaEye, FaEyeSlash, FaTrash } from "react-icons/fa";
+import { FaTrash } from "react-icons/fa";
 import {
     commentairesApi,
     evenementsApi,
@@ -11,6 +11,7 @@ import Pagination from "../../composants/listes/pagination";
 import SelectFiltre from "../../composants/listes/SelectFiltre";
 import Spinner from "../../composants/animations/Spinner";
 import Bouton from "../../composants/boutons/Bouton";
+import MenuActions from "../../composants/navigation/MenuActions";
 
 const COMMENTAIRES_PAR_PAGE = 10;
 
@@ -71,6 +72,23 @@ export default function CommentsGestion() {
         };
     }, []);
 
+    // Rafraîchit la liste sans obligation de recharger toute la page.
+    useEffect(() => {
+        let ignore = false;
+        const intervalle = window.setInterval(() => {
+            commentairesApi.listerTous()
+                .then((liste) => {
+                    if (!ignore) setCommentaires(liste);
+                })
+                .catch(() => {});
+        }, 10000);
+
+        return () => {
+            ignore = true;
+            window.clearInterval(intervalle);
+        };
+    }, []);
+
     const commentaireFiltres = useMemo(() => {
         return [...commentaires]
             .filter((commentaire) =>
@@ -116,6 +134,15 @@ export default function CommentsGestion() {
     }
 
     async function publier(commentaire) {
+        const ok = await confirmer({
+            titre: "Afficher le commentaire",
+            message: "Ce commentaire sera visible sur la page de l'activité.",
+            libelleConfirmer: "Afficher",
+            libelleAnnuler: "Annuler",
+            danger: false,
+        });
+        if (!ok) return;
+
         setEnvoi(true);
         setErreur("");
         setMessage("");
@@ -139,6 +166,14 @@ export default function CommentsGestion() {
     }
 
     async function masquer(commentaire) {
+        const ok = await confirmer({
+            titre: "Masquer le commentaire",
+            message: "Ce commentaire ne sera plus visible sur la page de l'activité.",
+            libelleConfirmer: "Masquer",
+            libelleAnnuler: "Annuler",
+        });
+        if (!ok) return;
+
         setEnvoi(true);
         setErreur("");
         setMessage("");
@@ -342,36 +377,34 @@ export default function CommentsGestion() {
                                             Supprimer définitivement
                                         </Bouton>
                                     ) : (
-                                        <div className="flex flex-wrap gap-2">
-                                            {commentaire.statutCommentaire !== "PUBLIE" && (
-                                                <Bouton
-                                                    variante="succes"
-                                                    Icone={FaEye}
-                                                    disabled={envoi}
-                                                    onClick={() => publier(commentaire)}
-                                                >
-                                                    Afficher
-                                                </Bouton>
-                                            )}
-                                            {commentaire.statutCommentaire !== "MASQUE" && (
-                                                <Bouton
-                                                    variante="neutre"
-                                                    Icone={FaEyeSlash}
-                                                    disabled={envoi}
-                                                    onClick={() => masquer(commentaire)}
-                                                >
-                                                    Désafficher
-                                                </Bouton>
-                                            )}
-                                            <Bouton
-                                                variante="danger"
-                                                Icone={FaTrash}
-                                                disabled={envoi}
-                                                onClick={() => supprimer(commentaire)}
-                                            >
-                                                Supprimer
-                                            </Bouton>
-                                        </div>
+                                        <MenuActions
+                                            label="Actions sur le commentaire"
+                                            actions={
+                                                commentaire.statutCommentaire === "PUBLIE"
+                                                    ? [
+                                                        {
+                                                            label: "Masquer",
+                                                            onClick: () => masquer(commentaire),
+                                                        },
+                                                        {
+                                                            label: "Supprimer",
+                                                            danger: true,
+                                                            onClick: () => supprimer(commentaire),
+                                                        },
+                                                    ]
+                                                    : [
+                                                        {
+                                                            label: "Afficher",
+                                                            onClick: () => publier(commentaire),
+                                                        },
+                                                        {
+                                                            label: "Supprimer",
+                                                            danger: true,
+                                                            onClick: () => supprimer(commentaire),
+                                                        },
+                                                    ]
+                                            }
+                                        />
                                     )}
                                 </div>
 

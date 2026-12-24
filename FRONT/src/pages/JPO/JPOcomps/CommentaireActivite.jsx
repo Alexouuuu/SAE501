@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Bouton from "../../../composants/boutons/Bouton";
-import MenuActionsCommentaire from "./MenuActionsCommentaire";
+import MenuActions from "../../../composants/navigation/MenuActions";
 
 const LONGUEUR_MAX = 200;
 
@@ -151,7 +151,7 @@ export default function CommentaireActivite({
             </div>
 
             {actions.length > 0 && !edition && (
-                <MenuActionsCommentaire
+                <MenuActions
                     actions={actions}
                     label="Actions sur le commentaire"
                 />

@@ -18,6 +18,7 @@ import SAE501._PC.repository.CommentaireRepo;
 import SAE501._PC.repository.EvenementRepo;
 import SAE501._PC.repository.InscriptionEvenementRepo;
 import SAE501._PC.repository.UtilisateurRepo;
+import SAE501._PC.enums.Role;
 
 @Service 
 @Transactional 
@@ -56,7 +57,8 @@ public class CommentaireService {
     @Transactional(readOnly = true)
     public List<CommentaireResponse> listerParEvenement(
         Long idEvenement,
-        Long idAuteurConnecte
+        Long idAuteurConnecte,
+        boolean estAdmin
     ) {
         if(idEvenement == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'identifiant ne peut etre nul.");
@@ -70,7 +72,14 @@ public class CommentaireService {
                 StatutCommentaire.PUBLIE
             )
         );
-        if (idAuteurConnecte != null) {
+        if (estAdmin) {
+            commentaires.addAll(
+                commentaireRepo.findByIdEvenementAndStatutCommentaireOrderByDateCreationDesc(
+                    idEvenement,
+                    StatutCommentaire.EN_ATTENTE
+                )
+            );
+        } else if (idAuteurConnecte != null) {
             commentaires.addAll(
                 commentaireRepo.findByIdEvenementAndIdAuteurAndStatutCommentaireOrderByDateCreationDesc(
                     idEvenement,

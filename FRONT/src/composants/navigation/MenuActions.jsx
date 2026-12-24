@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { FaEllipsisVertical } from "react-icons/fa6";
 
-// Petit menu à trois points partagé par l'utilisateur et l'administrateur.
-export default function MenuActionsCommentaire({
+// Menu compact à trois points pour les actions sur une ligne ou une carte.
+export default function MenuActions({
     actions,
-    label = "Actions sur le commentaire",
+    label = "Actions",
 }) {
     const [ouvert, setOuvert] = useState(false);
     const menuRef = useRef(null);
@@ -30,6 +30,8 @@ export default function MenuActionsCommentaire({
             document.removeEventListener("keydown", fermerAvecEchap);
         };
     }, [ouvert]);
+
+    if (actions.length === 0) return null;
 
     return (
         <div ref={menuRef} className="relative shrink-0">

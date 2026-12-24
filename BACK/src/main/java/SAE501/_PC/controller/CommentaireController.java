@@ -28,14 +28,16 @@ public class CommentaireController {
         HttpServletRequest request
     ) {
         Long idAuteur = null;
+        boolean estAdmin = false;
         if (request.getSession(false) != null) {
             try {
                 idAuteur = sessionAuth.utilisateurId(request.getSession(false));
+                estAdmin = "ADMIN".equals(sessionAuth.role(request.getSession(false)));
             } catch (org.springframework.web.server.ResponseStatusException ignore) {
                 idAuteur = null;
             }
         }
-        return commentaireService.listerParEvenement(idEvenement, idAuteur);
+        return commentaireService.listerParEvenement(idEvenement, idAuteur, estAdmin);
     }
 
     @GetMapping("/admin")

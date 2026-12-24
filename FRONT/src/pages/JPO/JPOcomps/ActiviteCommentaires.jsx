@@ -31,6 +31,23 @@ export default function ActiviteCommentaires({ idEvenement, suiviInscription }) 
         };
     }, [idEvenement]);
 
+    // Rafraîchit les statuts après une action de l'administrateur dans une autre vue.
+    useEffect(() => {
+        let ignore = false;
+        const intervalle = window.setInterval(() => {
+            commentairesApi.listerParEvenement(idEvenement)
+                .then((liste) => {
+                    if (!ignore) setCommentaires(liste);
+                })
+                .catch(() => {});
+        }, 10000);
+
+        return () => {
+            ignore = true;
+            window.clearInterval(intervalle);
+        };
+    }, [idEvenement]);
+
     async function supprimer(idCommentaire) {
         const ok = await confirmer({
             titre: "Supprimer le commentaire",
@@ -69,6 +86,15 @@ export default function ActiviteCommentaires({ idEvenement, suiviInscription }) 
     }
 
     async function publier(idCommentaire) {
+        const ok = await confirmer({
+            titre: "Afficher le commentaire",
+            message: "Ce commentaire sera visible par tous les visiteurs.",
+            libelleConfirmer: "Afficher",
+            libelleAnnuler: "Annuler",
+            danger: false,
+        });
+        if (!ok) return;
+
         setErreur("");
         try {
             const miseAJour = await commentairesApi.publier(idCommentaire);
@@ -79,12 +105,23 @@ export default function ActiviteCommentaires({ idEvenement, suiviInscription }) 
                         : commentaire
                 )
             );
+            // L'administrateur doit voir tout de suite le nouveau statut.
+            const rechargement = await commentairesApi.listerParEvenement(idEvenement);
+            setCommentaires(rechargement);
         } catch (e) {
             setErreur(e.message);
         }
     }
 
     async function masquer(idCommentaire) {
+        const ok = await confirmer({
+            titre: "Masquer le commentaire",
+            message: "Ce commentaire ne sera plus visible sur la page de l'activité.",
+            libelleConfirmer: "Masquer",
+            libelleAnnuler: "Annuler",
+        });
+        if (!ok) return;
+
         setErreur("");
         try {
             const miseAJour = await commentairesApi.masquer(idCommentaire);
@@ -95,6 +132,9 @@ export default function ActiviteCommentaires({ idEvenement, suiviInscription }) 
                         : commentaire
                 )
             );
+            // Masqué = retrait de la vue publique, mais reste disponible dans l'admin.
+            const rechargement = await commentairesApi.listerParEvenement(idEvenement);
+            setCommentaires(rechargement);
         } catch (e) {
             setErreur(e.message);
         }

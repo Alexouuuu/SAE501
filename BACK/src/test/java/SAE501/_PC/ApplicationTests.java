@@ -239,10 +239,10 @@ class ApplicationTests {
 		inscriptionEvenementRepo.save(inscription);
 
 		Long idCommentaire = commentaireService.creer("Super atelier", idAuteur, idEvenement).getIdCommentaire();
-		Assertions.assertTrue(commentaireService.listerParEvenement(idEvenement, null).isEmpty());
+		Assertions.assertTrue(commentaireService.listerParEvenement(idEvenement, null, false).isEmpty());
 
 		commentaireService.publier(idCommentaire);
-		var publies = commentaireService.listerParEvenement(idEvenement, null);
+		var publies = commentaireService.listerParEvenement(idEvenement, null, false);
 		assertEquals(1, publies.size());
 		assertEquals("Paul M.", publies.get(0).auteur());
 		assertEquals("Super atelier", publies.get(0).contenu());
