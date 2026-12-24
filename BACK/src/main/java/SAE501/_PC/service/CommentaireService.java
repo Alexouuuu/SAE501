@@ -1,6 +1,5 @@
 package SAE501._PC.service;
 
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -24,7 +23,8 @@ import SAE501._PC.repository.UtilisateurRepo;
 @Transactional 
 public class CommentaireService {
     
-    private static final int Octets_max = 255;
+    // Même limite que le formulaire (FormulaireCommentaire.jsx)
+    private static final int LONGUEUR_MAX = 200;
     
     private final CommentaireRepo commentaireRepo;
     private final UtilisateurRepo utilisateurRepo;
@@ -157,11 +157,21 @@ public class CommentaireService {
         return commentaireRepo.save(commentaire);
     }
     
+    // Efface la ligne en base, sans retour possible. Réservé aux commentaires déjà au statut SUPPRIME
+    // (vérification ADMIN dans le controller)
+    public void supprimerDefinitivement(Long idCommentaire) {
+        Commentaire commentaire = trouver(idCommentaire);
+        if (commentaire.getStatutCommentaire() != StatutCommentaire.SUPPRIME) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Le commentaire doit d'abord être supprimé.");
+        }
+        commentaireRepo.delete(commentaire);
+    }
+    
     private void verifier(String contenu) {
         if (contenu == null || contenu.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le contenu ne peut etre vide.");
         }
-        if (contenu.getBytes(StandardCharsets.UTF_8).length > Octets_max) {
+        if (contenu.length() > LONGUEUR_MAX) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le commentaire est trop long.");
         }
     }

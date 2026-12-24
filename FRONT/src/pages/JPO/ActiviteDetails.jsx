@@ -9,6 +9,7 @@ import MotifsCotes from "../../composants/miseEnPage/motifsCotes";
 import ActiviteGalerie from "./JPOcomps/ActiviteGalerie";
 import ActiviteInscription from "./JPOcomps/ActiviteInscription";
 import ActiviteCommentaires from "./JPOcomps/ActiviteCommentaires";
+import useInscriptionActivite from "./JPOcomps/useInscriptionActivite";
 import { chargerActivite } from "../../services/activites";
 import { decrirePlaces, formaterDate, formaterHeure } from "./evenements";
 
@@ -40,13 +41,15 @@ function Indisponible({ titre, texte }) {
 
 export default function ActiviteDetails() {
     const { slug } = useParams();
+    // L'id est au début du slug : "2-demonstration-des-projets" -> 2
+    const idEvenement = Number.parseInt(slug);
+    const suiviInscription = useInscriptionActivite(idEvenement);
     const [resultat, setResultat] = useState(null); // { slug, activite, erreur }
     const [version, setVersion] = useState(0); // augmente pour recharger l'activité (places restantes)
 
     useEffect(() => {
         let ignore = false;
-        // L'id est au début du slug : "2-demonstration-des-projets" -> 2
-        chargerActivite(Number.parseInt(slug))
+        chargerActivite(idEvenement)
             .then((activite) => ({ slug, activite, erreur: false }))
             .catch(() => ({ slug, activite: null, erreur: true }))
             .then((nouveau) => {
@@ -55,7 +58,7 @@ export default function ActiviteDetails() {
         return () => {
             ignore = true;
         };
-    }, [slug, version]);
+    }, [slug, idEvenement, version]);
 
     const chargement = resultat?.slug !== slug;
     const activite = chargement ? null : resultat.activite;
@@ -111,6 +114,7 @@ export default function ActiviteDetails() {
                                     <ActiviteInscription
                                         key={activite.idEvenement}
                                         activite={activite}
+                                        suiviInscription={suiviInscription}
                                         onChange={() => setVersion((actuelle) => actuelle + 1)}
                                     />
                                 </aside>
@@ -126,7 +130,11 @@ export default function ActiviteDetails() {
 
                                     <section aria-labelledby="titre-commentaires" className="mt-12">
                                         <h2 id="titre-commentaires" className="text-2xl font-bold text-[#212684]">Commentaires</h2>
-                                        <ActiviteCommentaires key={activite.idEvenement} idEvenement={activite.idEvenement} />
+                                        <ActiviteCommentaires
+                                            key={activite.idEvenement}
+                                            idEvenement={activite.idEvenement}
+                                            suiviInscription={suiviInscription}
+                                        />
                                     </section>
                                 </div>
                             </div>

@@ -11,7 +11,7 @@ public class Commentaire {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idCommentaire;
     @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, length = 1000)
     private String contenu;
     @Column(nullable = false)
     private Instant dateCreation;

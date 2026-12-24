@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useConfirmation } from "../../../composants/modal/useConfirmation";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../../session/useAuth";
@@ -12,34 +12,19 @@ const boutonPleinClassName = `${boutonClassName} border-[#212684] bg-[#212684] t
 const boutonRougeClassName = `${boutonClassName} border-red-200 bg-red-50 text-red-700 enabled:hover:border-red-700 enabled:hover:bg-red-700 enabled:hover:text-white focus-visible:outline-red-700`;
 
 // Inscription à l'activité.
+// suiviInscription : voir useInscriptionActivite.
 // onChange : appelé après une (dés)inscription, pour recompter les places.
-export default function ActiviteInscription({ activite, onChange }) {
+export default function ActiviteInscription({ activite, suiviInscription, onChange }) {
     const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
     const { chargement, estConnecte } = useAuth();
     const { pathname } = useLocation();
-    const [inscription, setInscription] = useState(undefined);
+    // Si la vérification a échoué, on propose quand même l'inscription : le back refusera un doublon
+    const { inscription, verification, setInscription } = suiviInscription;
     const [envoi, setEnvoi] = useState(false);
     const [erreur, setErreur] = useState("");
 
     const { idEvenement, commencee, capaciteMax, nbrInscripts } = activite;
     const complet = capaciteMax > 0 && nbrInscripts >= capaciteMax;
-
-    // Inscription de l'utilisateur à cette activité (null si aucune)
-    useEffect(() => {
-        if (!estConnecte) return;
-        let ignore = false;
-        inscriptionsEvenementApi.mesInscriptions()
-            .then((liste) => liste.find((element) =>
-                element.idEvenement === idEvenement && element.statutInscription !== "ANNULEE"
-            ) ?? null)
-            .catch(() => null) // au pire, le back refusera une double inscription
-            .then((trouvee) => {
-                if (!ignore) setInscription(trouvee);
-            });
-        return () => {
-            ignore = true;
-        };
-    }, [estConnecte, idEvenement]);
 
     async function lancer(action) {
         setEnvoi(true);
@@ -58,7 +43,7 @@ export default function ActiviteInscription({ activite, onChange }) {
 
     async function annuler() {
         const ok = await confirmer({
-            titre: "Annuler l’inscription",
+            titre: "Annuler l'inscription",
             message: "Annuler votre inscription à cette activité ?",
             libelleConfirmer: "Me désinscrire",
             libelleAnnuler: "Garder mon inscription",
@@ -73,7 +58,7 @@ export default function ActiviteInscription({ activite, onChange }) {
     // Message et bouton selon l'état de l'inscription
     let message = "";
     let bouton = null;
-    if (chargement || (estConnecte && inscription === undefined)) {
+    if (chargement || verification) {
         message = "Vérification de votre inscription…";
     } else if (estConnecte && inscription) {
         message = inscription.statutInscription === "CONFIRMEE"
@@ -89,13 +74,13 @@ export default function ActiviteInscription({ activite, onChange }) {
     } else if (commencee) {
         message = "Les inscriptions sont terminées.";
     } else if (complet) {
-        message = "Une place se libère si quelqu’un annule son inscription.";
+        message = "Une place se libère si quelqu'un annule son inscription.";
     } else if (!estConnecte) {
-        bouton = <Link to="/auth" state={{ depuis: pathname }} className={boutonPleinClassName}>Se connecter pour s’inscrire</Link>;
+        bouton = <Link to="/auth" state={{ depuis: pathname }} className={boutonPleinClassName}>Se connecter pour s'inscrire</Link>;
     } else {
         bouton = (
             <button type="button" onClick={inscrire} disabled={envoi} className={boutonPleinClassName}>
-                {envoi ? "Inscription…" : "S’inscrire"}
+                {envoi ? "Inscription…" : "S'inscrire"}
             </button>
         );
     }

@@ -164,7 +164,7 @@ export default function CommentsGestion() {
     async function supprimer(commentaire) {
         const ok = await confirmer({
             titre: "Supprimer le commentaire",
-            message: "Ce commentaire sera supprimé définitivement de la modération.",
+            message: "Ce commentaire ne sera plus visible sur le site. Il restera dans les commentaires supprimés, où vous pourrez l'effacer définitivement.",
             libelleConfirmer: "Supprimer",
             libelleAnnuler: "Annuler",
         });
@@ -185,6 +185,36 @@ export default function CommentsGestion() {
                 )
             );
             setMessage("Le commentaire a été supprimé.");
+        } catch (e) {
+            setErreur(e.message);
+        } finally {
+            setEnvoi(false);
+        }
+    }
+
+    async function supprimerDefinitivement(commentaire) {
+        const ok = await confirmer({
+            titre: "Supprimer définitivement",
+            message: "Ce commentaire sera effacé de la base de données. Cette action est irréversible.",
+            libelleConfirmer: "Supprimer définitivement",
+            libelleAnnuler: "Annuler",
+        });
+        if (!ok) return;
+
+        setEnvoi(true);
+        setErreur("");
+        setMessage("");
+        try {
+            await commentairesApi.supprimerDefinitivement(
+                commentaire.idCommentaire
+            );
+            setCommentaires((liste) =>
+                liste.filter(
+                    (element) =>
+                        element.idCommentaire !== commentaire.idCommentaire
+                )
+            );
+            setMessage("Le commentaire a été supprimé définitivement.");
         } catch (e) {
             setErreur(e.message);
         } finally {
@@ -302,7 +332,16 @@ export default function CommentsGestion() {
                                         </time>
                                     </div>
 
-                                    {commentaire.statutCommentaire !== "SUPPRIME" && (
+                                    {commentaire.statutCommentaire === "SUPPRIME" ? (
+                                        <Bouton
+                                            variante="danger"
+                                            Icone={FaTrash}
+                                            disabled={envoi}
+                                            onClick={() => supprimerDefinitivement(commentaire)}
+                                        >
+                                            Supprimer définitivement
+                                        </Bouton>
+                                    ) : (
                                         <div className="flex flex-wrap gap-2">
                                             {commentaire.statutCommentaire !== "PUBLIE" && (
                                                 <Bouton
@@ -336,7 +375,7 @@ export default function CommentsGestion() {
                                     )}
                                 </div>
 
-                                <p className="mt-4 whitespace-pre-line break-words leading-7 text-slate-700">
+                                <p className="mt-4 whitespace-pre-line wrap-break-word leading-7 text-slate-700">
                                     {commentaire.contenu}
                                 </p>
                             </article>

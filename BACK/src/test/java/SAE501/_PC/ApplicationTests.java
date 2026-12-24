@@ -247,10 +247,20 @@ class ApplicationTests {
 		assertEquals("Paul M.", publies.get(0).auteur());
 		assertEquals("Super atelier", publies.get(0).contenu());
 
+		assertEquals("é".repeat(200), commentaireService.creer("é".repeat(200), idAuteur, idEvenement).getContenu());
 		Assertions.assertThrows(
 			org.springframework.web.server.ResponseStatusException.class,
-			() -> commentaireService.creer("é".repeat(128), idAuteur, idEvenement)
+			() -> commentaireService.creer("a".repeat(201), idAuteur, idEvenement)
 		);
+
+		Assertions.assertThrows(
+			org.springframework.web.server.ResponseStatusException.class,
+			() -> commentaireService.supprimerDefinitivement(idCommentaire)
+		);
+		commentaireService.supprimer(idCommentaire, idAuteur, false);
+		commentaireService.supprimerDefinitivement(idCommentaire);
+		Assertions.assertFalse(commentaireService.listerTous().stream()
+			.anyMatch(commentaire -> commentaire.getIdCommentaire().equals(idCommentaire)));
 	}
 
 	private UtilisateurAdminRequest compte(String email, String adresse, String codePostal, String ville, Role role) {

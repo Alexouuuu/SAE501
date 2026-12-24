@@ -67,4 +67,12 @@ public class CommentaireController {
         boolean estAdmin = "ADMIN".equals(sessionAuth.role(request.getSession(false)));
         return commentaireService.supprimer(idCommentaire, idUtilisateur, estAdmin);
     }
+
+    // Suppression définitive (la ligne est effacée en base), admin seulement
+    @DeleteMapping("/{idCommentaire}/definitif")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimerDefinitivement(@PathVariable Long idCommentaire, HttpServletRequest request) {
+        sessionAuth.exigerAdmin(request.getSession(false));
+        commentaireService.supprimerDefinitivement(idCommentaire);
+    }
 }

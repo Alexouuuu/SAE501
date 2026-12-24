@@ -210,6 +210,8 @@ export const commentairesApi = {
     patch(`/api/commentaires/${idCommentaire}/publier`),
   masquer: (idCommentaire) =>
     patch(`/api/commentaires/${idCommentaire}/masquer`),
+  supprimerDefinitivement: (idCommentaire) =>
+    del(`/api/commentaires/${idCommentaire}/definitif`), // seulement s'il est déjà au statut SUPPRIME
 };
 
 // Images (/api/images)
