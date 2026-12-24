@@ -14,8 +14,10 @@ import SAE501._PC.dto.CommentaireResponse;
 import SAE501._PC.entity.Commentaire;
 import SAE501._PC.entity.Utilisateur;
 import SAE501._PC.enums.StatutCommentaire;
+import SAE501._PC.enums.StatutInscription;
 import SAE501._PC.repository.CommentaireRepo;
 import SAE501._PC.repository.EvenementRepo;
+import SAE501._PC.repository.InscriptionEvenementRepo;
 import SAE501._PC.repository.UtilisateurRepo;
 
 @Service 
@@ -27,11 +29,18 @@ public class CommentaireService {
     private final CommentaireRepo commentaireRepo;
     private final UtilisateurRepo utilisateurRepo;
     private final EvenementRepo evenementRepo;
+    private final InscriptionEvenementRepo inscriptionEvenementRepo;
     
-    public CommentaireService(CommentaireRepo commentaireRepo, UtilisateurRepo utilisateurRepo, EvenementRepo evenementRepo) {
+    public CommentaireService(
+        CommentaireRepo commentaireRepo,
+        UtilisateurRepo utilisateurRepo,
+        EvenementRepo evenementRepo,
+        InscriptionEvenementRepo inscriptionEvenementRepo
+    ) {
         this.commentaireRepo = commentaireRepo;
         this.utilisateurRepo = utilisateurRepo;
         this.evenementRepo = evenementRepo;
+        this.inscriptionEvenementRepo = inscriptionEvenementRepo;
     }
     
     @Transactional(readOnly = true)
@@ -89,6 +98,16 @@ public class CommentaireService {
         }
         if(!evenementRepo.existsById(idEvenement)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'evenement n'existe pas.");
+        }
+        if (!inscriptionEvenementRepo.existsByIdUtilisateurAndIdEvenementAndStatutInscription(
+            idAuteur,
+            idEvenement,
+            StatutInscription.CONFIRMEE
+        )) {
+            throw new ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "Vous devez être inscrit et accepté à cette activité pour commenter."
+            );
         }
         return commentaireRepo.save(new Commentaire(contenu, idAuteur, idEvenement));
     }

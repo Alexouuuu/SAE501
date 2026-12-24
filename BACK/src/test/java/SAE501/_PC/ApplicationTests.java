@@ -12,6 +12,8 @@ import SAE501._PC.service.ImageService;
 import SAE501._PC.repository.ActualiteRepo;
 import SAE501._PC.repository.EvenementRepo;
 import SAE501._PC.entity.Evenement;
+import SAE501._PC.entity.InscriptionEvenement;
+import SAE501._PC.repository.InscriptionEvenementRepo;
 import SAE501._PC.service.ProjetService;
 import SAE501._PC.service.UtilisateurService;
 import SAE501._PC.repository.ImageRepo;
@@ -61,6 +63,9 @@ class ApplicationTests {
 
 	@Autowired
 	private ActualiteRepo actualiteRepo;
+
+	@Autowired
+	private InscriptionEvenementRepo inscriptionEvenementRepo;
 
 	@Test
 	void contextLoads() {
@@ -226,6 +231,12 @@ class ApplicationTests {
 		Long idEvenement = evenementRepo.save(new Evenement(
 			"Atelier", "Atelier", debut, debut.plusSeconds(3600), null, "312", 30, 1L, null
 		)).getIdEvenement();
+
+		InscriptionEvenement inscription = inscriptionEvenementRepo.save(
+			new InscriptionEvenement(idAuteur, idEvenement)
+		);
+		inscription.confirmer();
+		inscriptionEvenementRepo.save(inscription);
 
 		Long idCommentaire = commentaireService.creer("Super atelier", idAuteur, idEvenement).getIdCommentaire();
 		Assertions.assertTrue(commentaireService.listerParEvenement(idEvenement).isEmpty());
