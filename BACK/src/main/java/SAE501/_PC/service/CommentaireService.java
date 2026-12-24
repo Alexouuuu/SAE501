@@ -54,14 +54,32 @@ public class CommentaireService {
     }
     
     @Transactional(readOnly = true)
-    public List<CommentaireResponse> listerParEvenement(Long idEvenement) {
+    public List<CommentaireResponse> listerParEvenement(
+        Long idEvenement,
+        Long idAuteurConnecte
+    ) {
         if(idEvenement == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'identifiant ne peut etre nul.");
         }
         if(!evenementRepo.existsById(idEvenement)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'evenement avec cet identifiant n'existe pas.");
         }
-        List<Commentaire> commentaires = commentaireRepo.findByIdEvenementAndStatutCommentaireOrderByDateCreationDesc(idEvenement, StatutCommentaire.PUBLIE);
+        List<Commentaire> commentaires = new java.util.ArrayList<>(
+            commentaireRepo.findByIdEvenementAndStatutCommentaireOrderByDateCreationDesc(
+                idEvenement,
+                StatutCommentaire.PUBLIE
+            )
+        );
+        if (idAuteurConnecte != null) {
+            commentaires.addAll(
+                commentaireRepo.findByIdEvenementAndIdAuteurAndStatutCommentaireOrderByDateCreationDesc(
+                    idEvenement,
+                    idAuteurConnecte,
+                    StatutCommentaire.EN_ATTENTE
+                )
+            );
+            commentaires.sort((a, b) -> b.getDateCreation().compareTo(a.getDateCreation()));
+        }
         // Tous les auteurs en une seule requête
         List<Long> idsAuteur = commentaires.stream().map(Commentaire::getIdAuteur).distinct().toList();
         Map<Long, Utilisateur> auteurs = utilisateurRepo.findAllById(idsAuteur).stream()
@@ -73,7 +91,8 @@ public class CommentaireService {
                 commentaire.getContenu(),
                 commentaire.getDateCreation(),
                 commentaire.getIdAuteur(),
-                nomPublic(auteurs.get(commentaire.getIdAuteur()))
+                nomPublic(auteurs.get(commentaire.getIdAuteur())),
+                commentaire.getStatutCommentaire()
             ))
             .toList();
     }
@@ -121,7 +140,7 @@ public class CommentaireService {
         if (commentaire.getStatutCommentaire() == StatutCommentaire.SUPPRIME) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Le commentaire a été supprimé.");
         }
-        commentaire.modifierContenu(contenu);
+        commentaire.repasserEnAttente(contenu);
         return commentaireRepo.save(commentaire);
     }
     

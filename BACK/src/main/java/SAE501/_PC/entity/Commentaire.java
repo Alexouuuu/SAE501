@@ -43,6 +43,11 @@ public class Commentaire {
     public Long getIdEvenement() { return this.idEvenement; }
 
     public void modifierContenu(String contenu) { this.contenu = contenu; }
+    // Toute modification remet le commentaire en validation avant réaffichage.
+    public void repasserEnAttente(String contenu) {
+        modifierContenu(contenu);
+        this.statutCommentaire = StatutCommentaire.EN_ATTENTE;
+    }
 
     public void publierCommentaire() { this.statutCommentaire = StatutCommentaire.PUBLIE; }
     public void masquerCommentaire() { this.statutCommentaire = StatutCommentaire.MASQUE; }

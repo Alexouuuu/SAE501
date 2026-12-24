@@ -23,8 +23,19 @@ public class CommentaireController {
     }
 
     @GetMapping("/evenement/{idEvenement}")
-    public List<CommentaireResponse> listerParEvenement(@PathVariable Long idEvenement) {
-        return commentaireService.listerParEvenement(idEvenement);
+    public List<CommentaireResponse> listerParEvenement(
+        @PathVariable Long idEvenement,
+        HttpServletRequest request
+    ) {
+        Long idAuteur = null;
+        if (request.getSession(false) != null) {
+            try {
+                idAuteur = sessionAuth.utilisateurId(request.getSession(false));
+            } catch (org.springframework.web.server.ResponseStatusException ignore) {
+                idAuteur = null;
+            }
+        }
+        return commentaireService.listerParEvenement(idEvenement, idAuteur);
     }
 
     @GetMapping("/admin")
