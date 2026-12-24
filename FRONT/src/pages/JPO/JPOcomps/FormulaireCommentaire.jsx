@@ -8,7 +8,11 @@ const LONGUEUR_MAX = 200; // caractères par commentaire (même limite dans Comm
 
 // Formulaire d'envoi d'un commentaire, réservé aux inscrits confirmés (sinon, un message explique pourquoi)
 // suiviInscription : voir useInscriptionActivite
-export default function FormulaireCommentaire({ idEvenement, suiviInscription }) {
+export default function FormulaireCommentaire({
+    idEvenement,
+    suiviInscription,
+    onCommentaireAjoute,
+}) {
     const { pathname } = useLocation();
     const { chargement, estConnecte } = useAuth();
     const { inscription, verification, erreur: erreurInscription } = suiviInscription;
@@ -21,9 +25,16 @@ export default function FormulaireCommentaire({ idEvenement, suiviInscription })
         setEnvoi(true);
         setRetour({ erreur: "", message: "" });
         try {
-            await commentairesApi.creer(contenu.trim(), idEvenement);
+            const cree = await commentairesApi.creer(
+                contenu.trim(),
+                idEvenement
+            );
             setContenu("");
-            setRetour({ erreur: "", message: "Merci ! Votre commentaire sera publié après validation par l'équipe." });
+            setRetour({
+                erreur: "",
+                message: "Votre commentaire est en attente de validation.",
+            });
+            onCommentaireAjoute?.(cree);
         } catch (e) {
             setRetour({ erreur: e.message, message: "" });
         } finally {
