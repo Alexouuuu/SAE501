@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../../session/useAuth";
 import { commentairesApi } from "../../../services/api";
+
 import Bouton from "../../../composants/boutons/Bouton";
 
 const LONGUEUR_MAX = 200; // caractères par commentaire (même limite dans CommentaireService, côté back)
@@ -79,7 +80,7 @@ export default function FormulaireCommentaire({
 
     if (inscription.statutInscription !== "CONFIRMEE") {
         return (
-            <p className="mb-8 leading-7 text-amber-800">
+            <p className="mb-8 leading-7 text-red-700">
                 Votre inscription est en attente de validation. Vous pourrez
                 commenter une fois l'inscription acceptée.
             </p>

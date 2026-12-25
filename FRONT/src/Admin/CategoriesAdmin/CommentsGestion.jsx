@@ -1,19 +1,25 @@
 import { useEffect, useMemo, useState } from "react";
 import { FaTrash } from "react-icons/fa";
+
 import {
     commentairesApi,
     evenementsApi,
     jposApi,
     utilisateursApi,
 } from "../../services/api";
+
 import { useConfirmation } from "../../composants/modal/useConfirmation";
+import BarreRecherche from "../../composants/listes/BarreRecherche";
 import Pagination from "../../composants/listes/pagination";
 import SelectFiltre from "../../composants/listes/SelectFiltre";
 import Spinner from "../../composants/animations/Spinner";
 import Bouton from "../../composants/boutons/Bouton";
 import MenuActions from "../../composants/navigation/MenuActions";
 
-const COMMENTAIRES_PAR_PAGE = 10;
+const COMMENTAIRES_PAR_PAGE = 5;
+
+const normaliser = (texte) =>
+    texte.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 const LIBELLES_STATUT = {
     EN_ATTENTE: "En attente",
@@ -23,7 +29,7 @@ const LIBELLES_STATUT = {
 };
 
 const STYLES_STATUT = {
-    EN_ATTENTE: "bg-amber-100 text-amber-800",
+    EN_ATTENTE: "bg-yellow-100 text-yellow-800",
     PUBLIE: "bg-green-100 text-green-800",
     MASQUE: "bg-slate-200 text-slate-700",
     SUPPRIME: "bg-red-100 text-red-700",
@@ -41,6 +47,7 @@ export default function CommentsGestion() {
     const [message, setMessage] = useState("");
     const [filtreStatut, setFiltreStatut] = useState("TOUS");
     const [filtreActivite, setFiltreActivite] = useState("TOUTES");
+    const [rechercheUtilisateur, setRechercheUtilisateur] = useState("");
     const [page, setPage] = useState(1);
 
     useEffect(() => {
@@ -101,12 +108,24 @@ export default function CommentsGestion() {
                     ? true
                     : commentaire.idEvenement === Number(filtreActivite)
             )
+            .filter((commentaire) => {
+                const mots = normaliser(rechercheUtilisateur).split(/\s+/).filter(Boolean);
+                if (mots.length === 0) return true;
+
+                const auteur = utilisateurs.find(
+                    (utilisateur) => utilisateur.idUtilisateur === commentaire.idAuteur
+                );
+                const texteAuteur = normaliser(
+                    [auteur?.prenom, auteur?.nom, auteur?.email].filter(Boolean).join(" ")
+                );
+                return mots.every((mot) => texteAuteur.includes(mot));
+            })
             .sort(
                 (a, b) =>
                     new Date(b.dateCreation).getTime()
                     - new Date(a.dateCreation).getTime()
             );
-    }, [commentaires, filtreStatut, filtreActivite]);
+    }, [commentaires, filtreStatut, filtreActivite, rechercheUtilisateur, utilisateurs]);
 
     const totalPages = Math.ceil(
         commentaireFiltres.length / COMMENTAIRES_PAR_PAGE
@@ -230,7 +249,7 @@ export default function CommentsGestion() {
     async function supprimerDefinitivement(commentaire) {
         const ok = await confirmer({
             titre: "Supprimer définitivement",
-            message: "Ce commentaire sera effacé de la base de données. Cette action est irréversible.",
+            message: "Cette action est irréversible.",
             libelleConfirmer: "Supprimer définitivement",
             libelleAnnuler: "Annuler",
         });
@@ -283,7 +302,7 @@ export default function CommentsGestion() {
                 </p>
             )}
 
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 <SelectFiltre
                     label="Statut"
                     value={filtreStatut}
@@ -317,6 +336,17 @@ export default function CommentsGestion() {
                         </option>
                     ))}
                 </SelectFiltre>
+
+                <BarreRecherche
+                    label="Utilisateur"
+                    placeholder="Nom, prénom ou mail"
+                    largeur="sm:w-full"
+                    value={rechercheUtilisateur}
+                    onChange={(texte) => {
+                        setRechercheUtilisateur(texte);
+                        setPage(1);
+                    }}
+                />
             </div>
 
             {commentaireFiltres.length === 0 ? (

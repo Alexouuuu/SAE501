@@ -87,7 +87,6 @@ public class CommentaireService {
                     StatutCommentaire.EN_ATTENTE
                 )
             );
-            commentaires.sort((a, b) -> b.getDateCreation().compareTo(a.getDateCreation()));
         }
         // Tous les auteurs en une seule requête
         List<Long> idsAuteur = commentaires.stream().map(Commentaire::getIdAuteur).distinct().toList();

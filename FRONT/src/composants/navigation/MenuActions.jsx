@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { FaEllipsisVertical } from "react-icons/fa6";
 
+import { FaTrash } from "react-icons/fa";
+import { TbEyeSpark } from "react-icons/tb";
+import { LiaEyeSlash } from "react-icons/lia";
+
 // Menu compact à trois points pour les actions sur une ligne ou une carte.
 export default function MenuActions({
     actions,
@@ -40,13 +44,13 @@ export default function MenuActions({
                 aria-label={label}
                 aria-expanded={ouvert}
                 onClick={() => setOuvert((valeur) => !valeur)}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition-colors hover:border-mmi-bleu hover:bg-mmi-bleu/5 hover:text-mmi-bleu focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mmi-bleu"
+                className="inline-flex h-9 w-9 items-center justify-center cursor-pointer text-mmi-bleu transition-colors hover:text-mmi-bleu-fonce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mmi-bleu"
             >
                 <FaEllipsisVertical aria-hidden="true" className="h-4 w-4" />
             </button>
 
             {ouvert && (
-                <div className="absolute right-0 z-20 mt-2 min-w-40 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+                <div className="absolute right-0 z-20 mt-2 min-w-40 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
                     {actions.map(({ label: actionLabel, onClick, danger = false }) => (
                         <button
                             key={actionLabel}
@@ -56,12 +60,15 @@ export default function MenuActions({
                                 onClick();
                             }}
                             className={
-                                "w-full cursor-pointer px-4 py-2 text-left text-sm font-semibold " +
+                                "flex w-full cursor-pointer items-center gap-2 px-4 py-2 text-left text-sm font-semibold " +
                                 (danger
                                     ? "text-red-700 hover:bg-red-50"
-                                    : "text-slate-700 hover:bg-mmi-bleu/5")
+                                    : "text-mmi-bleu hover:bg-mmi-bleu/5")
                             }
                         >
+                            {actionLabel === "Afficher" && <TbEyeSpark aria-hidden="true" className="h-4 w-4 shrink-0" />}
+                            {actionLabel === "Masquer" && <LiaEyeSlash aria-hidden="true" className="h-4 w-4 shrink-0" />}
+                            {actionLabel === "Supprimer" && <FaTrash aria-hidden="true" className="h-4 w-4 shrink-0" />}
                             {actionLabel}
                         </button>
                     ))}

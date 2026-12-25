@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import Bouton from "../../../composants/boutons/Bouton";
 import MenuActions from "../../../composants/navigation/MenuActions";
 
@@ -86,7 +87,7 @@ export default function CommentaireActivite({
             className={
                 "flex items-start justify-between gap-4 py-4 " +
                 (enAttente
-                    ? "rounded-lg border-l-4 border-amber-400 bg-slate-100 px-4"
+                    ? "border-l-2 border-amber-400 pl-4"
                     : "")
             }
         >
@@ -104,7 +105,7 @@ export default function CommentaireActivite({
                 </p>
 
                 {enAttente && (
-                    <p className="mt-2 text-sm font-semibold text-amber-800">
+                    <p className="mt-2 text-sm font-semibold text-red-700">
                         En attente de validation
                     </p>
                 )}

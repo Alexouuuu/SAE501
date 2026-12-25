@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { useConfirmation } from "../../../composants/modal/useConfirmation";
 import { useAuth } from "../../../session/useAuth";
 import { commentairesApi } from "../../../services/api";
+
 import Pagination from "../../../composants/listes/pagination";
+import Spinner from "../../../composants/animations/Spinner";
 import FormulaireCommentaire from "./FormulaireCommentaire";
 import CommentaireActivite from "./CommentaireActivite";
 
@@ -151,7 +153,20 @@ export default function ActiviteCommentaires({ idEvenement, suiviInscription }) 
             contenu: commentaire.contenu,
             statutCommentaire: commentaire.statutCommentaire,
         };
-        setCommentaires((liste) => [nouveau, ...(liste ?? [])]);
+        setCommentaires((liste) => {
+            const existants = liste ?? [];
+            const premierEnAttente = existants.findIndex(
+                (element) => element.statutCommentaire !== "PUBLIE"
+            );
+            const position = premierEnAttente === -1
+                ? existants.length
+                : premierEnAttente;
+            return [
+                ...existants.slice(0, position),
+                nouveau,
+                ...existants.slice(position),
+            ];
+        });
         setPage(1);
     }
 
@@ -175,10 +190,10 @@ export default function ActiviteCommentaires({ idEvenement, suiviInscription }) 
             />
 
             {erreur && <p className="mb-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{erreur}</p>}
-            {commentaires === null && !erreur && <p className="text-gray-600" role="status">Chargement des commentaires…</p>}
+            {commentaires === null && !erreur && <Spinner label="Chargement des commentaires…" className="py-4" />}
             {commentaires?.length === 0 && <p className="leading-7 text-gray-600">Aucun commentaire pour le moment.</p>}
             {commentaires?.length > 0 && (
-                <ul className="divide-y divide-gray-200">
+                <ul className="space-y-4">
                     {commentairesPage.map((commentaire) => (
                         <CommentaireActivite
                             key={commentaire.idCommentaire}

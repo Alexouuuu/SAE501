@@ -4,6 +4,7 @@ import SAE501._PC.dto.UtilisateurAdminRequest;
 import SAE501._PC.entity.Utilisateur;
 import SAE501._PC.enums.Genre;
 import SAE501._PC.enums.Role;
+import SAE501._PC.enums.StatutCommentaire;
 import SAE501._PC.enums.TypeProjet;
 import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.Image;
@@ -261,6 +262,37 @@ class ApplicationTests {
 		commentaireService.supprimerDefinitivement(idCommentaire);
 		Assertions.assertFalse(commentaireService.listerTous().stream()
 			.anyMatch(commentaire -> commentaire.getIdCommentaire().equals(idCommentaire)));
+	}
+
+	// permet d'empêcher un problème où pour l'admin un commentaire en attente apparaissait au dessus des commentaires déjà acceptés
+	@Test
+	@Transactional
+	void commentairesEnAttenteSontApresLesCommentairesPublies() {
+		Long idAuteur = utilisateurRepo.save(new Utilisateur(
+			"Paul", "Martin", null, null, "paul-ordre@test.fr", "motdepasse", Role.VISITEUR, null
+		)).getIdUtilisateur();
+		Instant debut = Instant.parse("2027-01-30T13:00:00Z");
+		Long idEvenement = evenementRepo.save(new Evenement(
+			"Atelier ordre", "Atelier", debut, debut.plusSeconds(3600), null, "312", 30, 1L, null
+		)).getIdEvenement();
+
+		InscriptionEvenement inscription = inscriptionEvenementRepo.save(
+			new InscriptionEvenement(idAuteur, idEvenement)
+		);
+		inscription.confirmer();
+		inscriptionEvenementRepo.save(inscription);
+
+		var publie = commentaireService.creer("Déjà validé", idAuteur, idEvenement);
+		commentaireService.publier(publie.getIdCommentaire());
+		commentaireService.creer("En attente", idAuteur, idEvenement);
+
+		var commentairesAuteur = commentaireService.listerParEvenement(idEvenement, idAuteur, false);
+		var commentairesAdmin = commentaireService.listerParEvenement(idEvenement, null, true);
+
+		assertEquals(List.of(StatutCommentaire.PUBLIE, StatutCommentaire.EN_ATTENTE),
+			commentairesAuteur.stream().map(commentaire -> commentaire.statutCommentaire()).toList());
+		assertEquals(List.of(StatutCommentaire.PUBLIE, StatutCommentaire.EN_ATTENTE),
+			commentairesAdmin.stream().map(commentaire -> commentaire.statutCommentaire()).toList());
 	}
 
 	private UtilisateurAdminRequest compte(String email, String adresse, String codePostal, String ville, Role role) {
