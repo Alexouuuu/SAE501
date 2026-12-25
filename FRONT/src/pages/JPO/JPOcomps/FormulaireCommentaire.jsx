@@ -82,7 +82,7 @@ export default function FormulaireCommentaire({
         return (
             <p className="mb-8 leading-7 text-red-700">
                 Votre inscription est en attente de validation. Vous pourrez
-                commenter une fois l'inscription acceptée.
+                laisser un commentaire <br></br> une fois l'inscription acceptée.
             </p>
         );
     }

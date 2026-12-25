@@ -11,6 +11,7 @@ const lienClassName =
 // Formulaire de connexion ; onCreateAccount ouvre l'inscription (absent si elle est fermée)
 export default function Connexion({ onCreateAccount }) {
     const [message, setMessage] = useState("");
+    const [erreurConnexion, setErreurConnexion] = useState("");
     const { erreurs, surSortie, surSaisie, validerTout } = useValidation();
     const { login } = useAuth();
     const navigate = useNavigate();
@@ -20,6 +21,7 @@ export default function Connexion({ onCreateAccount }) {
     async function handleSubmit(event) {
         event.preventDefault();
         setMessage("");
+        setErreurConnexion("");
         const formulaire = event.currentTarget; // à lire avant le await (React le remet à null)
         if (!validerTout(formulaire)) return;
 
@@ -29,7 +31,7 @@ export default function Connexion({ onCreateAccount }) {
             const accueil = utilisateur.role === "ADMIN" ? "/admin/dashboard" : "/";
             navigate(depuis ?? accueil, { replace: true });
         } catch (erreur) {
-            setMessage(erreur.message);
+            setErreurConnexion(erreur.message);
         }
     }
 
@@ -67,9 +69,10 @@ export default function Connexion({ onCreateAccount }) {
                         <button
                             type="button"
                             className={`${lienClassName} text-sm`}
-                            onClick={() =>
+                            onClick={() => {
+                                setErreurConnexion("");
                                 setMessage("La réinitialisation du mot de passe n'est pas encore disponible.")
-                            }
+                            }}
                         >
                             Mot de passe oublié ?
                         </button>
@@ -84,6 +87,11 @@ export default function Connexion({ onCreateAccount }) {
                 </button>
             </form>
 
+            {erreurConnexion && (
+                <p className="mt-5 rounded-md border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700" role="alert">
+                    {erreurConnexion}
+                </p>
+            )}
             {message && <MessageInfo>{message}</MessageInfo>}
 
             {/* Pas de lien vers l'inscription quand elle n'est pas disponible (JPO fermée) */}
