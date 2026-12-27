@@ -7,6 +7,7 @@ import SAE501._PC.dto.ProfilRequest;
 import SAE501._PC.dto.RoleRequest;
 import SAE501._PC.dto.UtilisateurAdminRequest;
 import SAE501._PC.dto.UtilisateurAdminResponse;
+import SAE501._PC.dto.SuppressionCompteRequest;
 import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.Utilisateur;
 import SAE501._PC.enums.Role;
@@ -74,6 +75,15 @@ public class UtilisateurController {
     public Utilisateur modifierIsInteresse(@RequestBody InteresseRequest donnees, HttpServletRequest request) {
         Long idUtilisateur = sessionAuth.utilisateurId(request.getSession(false));
         return utilisateurService.modifierIsInteresse(idUtilisateur, Boolean.TRUE.equals(donnees.isInteresse()));
+    }
+
+    // Témi
+    @DeleteMapping("/moi")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimerMonCompte(@RequestBody SuppressionCompteRequest donnees, HttpServletRequest request) {
+        Long idUtilisateur = sessionAuth.utilisateurId(request.getSession(false));
+        utilisateurService.supprimerMonCompte(idUtilisateur, donnees.password());
+        sessionAuth.fermer(request.getSession(false));
     }
 
     // @RequestParam lit un paramètre après le "?" de l'URL -> GET /api/utilisateurs/admin?role=ADMIN

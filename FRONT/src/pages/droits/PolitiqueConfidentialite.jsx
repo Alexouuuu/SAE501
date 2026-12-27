@@ -171,8 +171,8 @@ export default function PolitiqueConfidentialite() {
                                 <li><strong>Droit de retractation du consentement</strong> : retirer votre consentement à tout moment</li>
                             </ul>
                             <p className="text-sm">
-                                Vous pouvez modifier vos informations directement despuis <Link to="/mon-espace" className="underline underline-offset-3 text-blue-600 hover:text-blue-800">Mon Espace</Link> .<br/>
-                                Pour exercer vos autre droits, notamment la suppression du compte, adressez vous à <a href="mailto:" className="text-blue-600 hover:text-blue-800 underline underline-offset-3">placeholder@example.fr</a> . Nous vous répondrons dans les plus brefs délais.
+                                Vous pouvez modifier vos informations ou supprimer votre compte directement depuis <Link to="/mon-espace" className="underline underline-offset-3 text-blue-600 hover:text-blue-800">Mon Espace</Link>.<br/>
+                                Pour exercer vos autres droits, adressez-vous à <a href="mailto:placeholder@example.fr" className="text-blue-600 hover:text-blue-800 underline underline-offset-3">placeholder@example.fr</a>. Nous vous répondrons dans les plus brefs délais.
                             </p>
                         </section>
                         <section className="pt-3">

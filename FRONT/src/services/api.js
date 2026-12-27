@@ -37,7 +37,7 @@ const get = (chemin) => requete(chemin);
 const post = (chemin, body) => requete(chemin, { method: "POST", body });
 const put = (chemin, body) => requete(chemin, { method: "PUT", body });
 const patch = (chemin, body) => requete(chemin, { method: "PATCH", body });
-const del = (chemin) => requete(chemin, { method: "DELETE" });
+const del = (chemin, body) => requete(chemin, { method: "DELETE", body });
 
 // -----------------------------------------------------------------------------
 
@@ -69,6 +69,9 @@ export const utilisateursApi = {
 
   monAdresse: () => get("/api/utilisateurs/moi/adresse"),
   modifierAdresse: (donnees) => put("/api/utilisateurs/moi/adresse", donnees),
+
+  supprimerMonCompte: (password) =>
+  del("/api/utilisateurs/moi", { password }),
 
   // admin (role : "VISITEUR" ou "ADMIN")
   listerTousAdmin: () => get("/api/utilisateurs/admin/tous"),

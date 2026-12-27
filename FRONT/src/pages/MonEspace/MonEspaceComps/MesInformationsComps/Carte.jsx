@@ -44,7 +44,7 @@ export function Actions({ envoi, onAnnuler }) {
 }
 
 // Carte d'une partie de « Mes informations » (edition : voir useEdition)
-export default function Carte({ titre, edition, libelleBouton = "Modifier", desactive = false, children }) {
+export default function Carte({ titre, edition, libelleBouton = "Modifier", varianteBouton = "secondaire", desactive = false, children }) {
     const titreId = useId();
     const boutonRef = useRef(null); // bouton « Modifier »
     const etaitEnEdition = useRef(false);
@@ -68,6 +68,7 @@ export default function Carte({ titre, edition, libelleBouton = "Modifier", desa
                 {!edition.enEdition && (
                     <Bouton
                         ref={boutonRef}
+                        variante={varianteBouton}
                         onClick={edition.ouvrir}
                         disabled={desactive}
                     >

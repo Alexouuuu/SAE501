@@ -4,10 +4,11 @@ import Profil from "./MesInformationsComps/Profil";
 import Adresse from "./MesInformationsComps/Adresse";
 import MotDePasse from "./MesInformationsComps/MotDePasse";
 import Interesse from "./MesInformationsComps/Interesse";
+import SupprimerCompte from "./MesInformationsComps/SupprimerCompte";
 
 // Onglet « Mes informations » : une carte par partie du compte
 export default function MesInformations() {
-    const { utilisateur } = useAuth();
+    const { utilisateur, estAdmin } = useAuth();
 
     // Compte pas encore récupéré : spinner au lieu d'une page vide
     if (!utilisateur) return <Spinner label="Chargement de vos informations…" />;
@@ -24,6 +25,7 @@ export default function MesInformations() {
                 <Adresse />
                 <MotDePasse />
                 <Interesse />
+                {!estAdmin && <SupprimerCompte />}
             </div>
         </section>
     );

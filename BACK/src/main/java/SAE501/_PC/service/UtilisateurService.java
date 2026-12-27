@@ -181,6 +181,19 @@ public class UtilisateurService {
             adresseRepo.deleteById(idAdresse);
         }
     }
+
+    // Témi
+    // L'utilisateur supprime son compte et donne son mot de passe
+    public void supprimerMonCompte(Long idUtilisateur, String password) {
+        Utilisateur utilisateur = trouver(idUtilisateur);
+        if (utilisateur.getRole() == Role.ADMIN) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Un admin ne peut pas supprimer son propre compte.");
+        }
+        if (!utilisateur.verifierPassword(password)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mot de passe incorrect.");
+        }
+        supprimer(idUtilisateur);
+    }
     
     public Utilisateur modifierProfil(Long idUtilisateur, String prenom, String nom, Genre genre, LocalDate dateNaissance, String email) {
         verifier(prenom,nom,email);

@@ -67,7 +67,10 @@ export default function MotDePasse() {
                     {message && <Alerte type="erreur">{message}</Alerte>}
                 </form>
             ) : (
-                <p className="text-gray-600">Votre mot de passe n’est jamais affiché.</p>
+                <p>
+                    <span aria-hidden="true" className="text-xl font-bold tracking-widest text-gray-900">••••••••</span>
+                    <span className="sr-only">Mot de passe masqué</span>
+                </p>
             )}
         </Carte>
     );
