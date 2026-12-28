@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { FaTimes } from "react-icons/fa";
-import Bouton from "../../../composants/boutons/Bouton";
-import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/boutonsTableau";
+import Bouton, { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/Bouton";
 import { LIBELLES_TYPE, typesDuProjet } from "../../../services/projets";
 
 const TYPES_PROJET = Object.keys(LIBELLES_TYPE);

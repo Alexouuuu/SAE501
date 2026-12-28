@@ -35,7 +35,7 @@ const MENUS = [
         pages: [
             { id: 1, nom: 'La formation', url: '/MMI/formation' },
             { id: 2, nom: 'Projets des MMI', url: '/MMI/projets' },
-            { id: 3, nom: 'Actualités', url: '/MMI/actus' },
+            { id: 3, nom: 'Actualités MMI', url: '/MMI/actus' },
             { id: 4, nom: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
             { id: 5, nom: 'Visite guidée', url: '/visite-guidee' },
         ],

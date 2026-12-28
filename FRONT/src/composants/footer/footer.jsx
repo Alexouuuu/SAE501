@@ -23,7 +23,7 @@ export default function Footer() {
         { id: 1, name: 'Accueil', url: '/' },
         { id: 2, name: 'La formation', url: '/MMI/formation' },
         { id: 3, name: 'Projets MMI', url: '/MMI/projets' },
-        { id: 4, name: 'Actualités', url: '/MMI/actus' },
+        { id: 4, name: 'Actualités MMI', url: '/MMI/actus' },
         { id: 5, name: 'Visite Virtuelle', url: '/MMI/visite-virtuelle' },
         { id: 6, name: 'Visite guidée', url: '/visite-guidee' },
     ];

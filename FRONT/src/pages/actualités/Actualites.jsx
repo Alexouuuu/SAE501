@@ -7,11 +7,11 @@ import ArticleDetails from "./ArticleDetails";
 export default function Actualites() {
     return (
         <section>
-            <TitreProps titre={"Actualités"}></TitreProps>
+            <TitreProps titre={"Actualités MMI"}></TitreProps>
             <BannerHead />
-            <Filarial titrePage={"Actualités"} />
+            <Filarial titrePage={"Actualités MMI"} />
             <div>
-                <p>Actualités</p>
+                <p>Actualités MMI</p>
             </div>
         </section>
     )

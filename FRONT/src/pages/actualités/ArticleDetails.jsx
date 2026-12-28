@@ -30,7 +30,7 @@ export default function ArticleDetails({idArticle, datePublication }){
         <section>
             <TitreProps titre={titre} />
             <BannerHead />
-            <Filarial titrePage={titre} parent={{ nom: "Actualités", url: "/MMI/actus" }} />
+            <Filarial titrePage={titre} parent={{ nom: "Actualités MMI", url: "/MMI/actus" }} />
             <div>
                 <p>Article (placeholder)</p>
                 <h1>{titre}</h1>

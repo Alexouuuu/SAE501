@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { FaCheck, FaEdit, FaTimes, FaTrash } from "react-icons/fa";
 import { utilisateursApi } from "../../../services/api";
-import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/boutonsTableau";
+import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/Bouton";
 
 const GENRES = {
     FEMME: "Femme",
@@ -19,7 +19,7 @@ const celluleActionClassName = "sticky right-0 border-l border-slate-200 px-4 py
 const champClassName =
     "block w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-800 outline-none transition-colors enabled:hover:border-mmi-bleu focus:border-mmi-bleu focus:ring-1 focus:ring-mmi-bleu disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500";
 
-// Bouton carré, icône seule (couleurs : voir boutonsTableau.js)
+// Bouton carré, icône seule (couleurs : voir Bouton.jsx)
 // libelle = texte pour les lecteurs d'écran, titre = infobulle
 function BoutonAction({ Icone, couleur, libelle, titre = libelle, ...props }) {
     return (

@@ -21,7 +21,7 @@ const planDuSiteData = [
 
                 { nom: "La Formation", route: "/MMI/formation" },
                 { nom: "Projets MMI", route: "/MMI/projets" },
-                { nom: "Actualités", route: "/MMI/actus" },
+                { nom: "Actualités MMI", route: "/MMI/actus" },
 
                 { nom: "Visite guidée", route: "/visite-guidee" },
                 { nom: "Visite Virtuelle", route: "/MMI/visite-virtuelle" },
