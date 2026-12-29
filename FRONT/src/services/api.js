@@ -219,6 +219,9 @@ export const commentairesApi = {
 
 // Configuration et envoi du formulaire de contact (/api/contact)
 export const contactApi = {
+  // public
+  envoyer: (donnees) => post("/api/contact", donnees),
+
   // admin
   lireConfig: () => get("/api/contact/config"),
   modifierConfig: (emailReception) =>

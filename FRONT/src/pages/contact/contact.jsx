@@ -14,10 +14,13 @@ import { MdAlternateEmail } from "react-icons/md";
 import { BsFillTelephoneFill } from "react-icons/bs";
 import { FaMapPin } from "react-icons/fa";
 import { RiMailSendLine } from "react-icons/ri";
+import { contactApi } from "../../services/api";
 
 export default function Contact() {
     const [accepteDonnees, setAccepteDonnees] = useState(false);
     const [champsValides, setChampsValides] = useState(false);
+    const [envoi, setEnvoi] = useState(false);
+    const [retour, setRetour] = useState({ erreur: "", message: "" });
 
     // Le bouton Envoyer ne s'active que si tous les champs obligatoires sont valides
     function verifierChamps(event) {
@@ -29,6 +32,35 @@ export default function Contact() {
                 (champ) => champ.value.trim() !== "" && champ.validity.valid
             )
         );
+    }
+
+    async function envoyer(event) {
+        event.preventDefault();
+        const formulaire = event.currentTarget;
+        setEnvoi(true);
+        setRetour({ erreur: "", message: "" });
+
+        const donnees = new FormData(formulaire);
+        try {
+            await contactApi.envoyer({
+                nom: donnees.get("nom"),
+                prenom: donnees.get("prenom"),
+                email: donnees.get("email"),
+                sujet: donnees.get("sujet"),
+                message: donnees.get("message"),
+            });
+            formulaire.reset();
+            setAccepteDonnees(false);
+            setChampsValides(false);
+            setRetour({
+                erreur: "",
+                message: "Votre message a été envoyé.",
+            });
+        } catch (e) {
+            setRetour({ erreur: e.message, message: "" });
+        } finally {
+            setEnvoi(false);
+        }
     }
 
     return (
@@ -74,7 +106,11 @@ export default function Contact() {
                     <h2 className="text-3xl font-bold text-gray-900 mb-2">Nous Contacter</h2>
                     <p className="text-sm text-gray-500 mb-6 leading-relaxed italic">Les champs obligatoires sont indiqués d'une étoile (*).</p>
 
-                    <form className="flex flex-col gap-4" onChange={verifierChamps}>
+                    <form
+                        className="flex flex-col gap-4"
+                        onChange={verifierChamps}
+                        onSubmit={envoyer}
+                    >
                         <div className="flex flex-col gap-2 mb-2">
                             <label htmlFor="nom" className="text-xs font-semibold text-gray-700">Nom*</label>
                             <input id="nom" name="nom" type="text" required placeholder="Exemple : Dupont" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition" />
@@ -126,11 +162,21 @@ export default function Contact() {
                             </div>
                         </div>
                         <div className="flex justify-end">
-                            <button type="submit" disabled={!accepteDonnees || !champsValides} className="flex flex-row p-3 items-center gap-2 mt-2 bg-[#31379A] hover:bg-[#4146aa] text-white font-medium rounded-md transition duration-200 cursor-pointer text-sm disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#31379A]">
-                                <p>Envoyer</p>
+                            <button type="submit" disabled={!accepteDonnees || !champsValides || envoi} className="flex flex-row p-3 items-center gap-2 mt-2 bg-[#31379A] hover:bg-[#4146aa] text-white font-medium rounded-md transition duration-200 cursor-pointer text-sm disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#31379A]">
+                                <p>{envoi ? "Envoi..." : "Envoyer"}</p>
                                 <RiMailSendLine/>
                             </button>
                         </div>
+                        {retour.message && (
+                            <p className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800" role="status">
+                                {retour.message}
+                            </p>
+                        )}
+                        {retour.erreur && (
+                            <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                                {retour.erreur}
+                            </p>
+                        )}
                     </form>
                 </div>
             </div>
