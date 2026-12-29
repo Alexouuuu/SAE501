@@ -27,7 +27,7 @@ public class MessageContactService {
         MessageContactRepo messageContactRepo,
         ConfigurationContactService configurationContactService,
         JavaMailSender mail,
-        @Value("${spring.mail.username}") String expediteur
+        @Value("${app.mail.from}") String expediteur
     ) {
         this.messageContactRepo = messageContactRepo;
         this.configurationContactService = configurationContactService;
@@ -51,6 +51,8 @@ public class MessageContactService {
         return messageContactRepo.save(messageContact);
     }
 
+    // Le message est sauvegardé avant l'envoi : une erreur SMTP ne doit pas supprimer la ligne.
+    @Transactional(noRollbackFor = ResponseStatusException.class)
     public MessageContact creer(
         String nom,
         String prenom,
@@ -67,21 +69,28 @@ public class MessageContactService {
             message.trim()
         ));
 
-        SimpleMailMessage mailContact = new SimpleMailMessage();
-        mailContact.setFrom(expediteur);
-        mailContact.setTo(configurationContactService.emailReception());
-        mailContact.setReplyTo(email.trim());
-        mailContact.setSubject("Contact site - " + sujet.trim());
-        mailContact.setText(
-            "Nom : " + nom.trim() + "\n"
-            + "Prénom : " + prenom.trim() + "\n"
-            + "Email : " + email.trim() + "\n\n"
-            + message.trim()
-        );
-
         try {
+            // En production, MAIL_FROM doit être une adresse autorisée par le serveur SMTP.
+            if (expediteur == null || expediteur.isBlank()) {
+                throw new ResponseStatusException(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "SMTP non configuré. Renseignez MAIL_USER ou MAIL_FROM."
+                );
+            }
+
+            SimpleMailMessage mailContact = new SimpleMailMessage();
+            mailContact.setFrom(expediteur.trim());
+            mailContact.setTo(configurationContactService.emailReception());
+            mailContact.setReplyTo(email.trim());
+            mailContact.setSubject("Contact site - " + sujet.trim());
+            mailContact.setText(
+                "Nom : " + nom.trim() + "\n"
+                + "Prénom : " + prenom.trim() + "\n"
+                + "Email : " + email.trim() + "\n\n"
+                + message.trim()
+            );
             mail.send(mailContact);
-        } catch (MailException e) {
+        } catch (MailException | IllegalArgumentException e) {
             throw new ResponseStatusException(
                 HttpStatus.BAD_GATEWAY,
                 "Message enregistré, mais l'email n'a pas pu être envoyé."
