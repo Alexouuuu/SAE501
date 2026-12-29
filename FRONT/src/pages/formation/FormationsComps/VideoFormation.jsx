@@ -1,6 +1,13 @@
-import { FaLocationArrow } from "react-icons/fa";
+import { FaLocationArrow, } from "react-icons/fa";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import programmeNational from "../../../images/pdf/PN-LP-BUT-MMI2027.pdf?url";
+
 
 const youtube = "https://www.youtube.com/@iutmlv6116"
+
+const iconeLienExterne =
+    "shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none";
+
 
 export default function VideoFormation() {
     return (
@@ -17,14 +24,26 @@ export default function VideoFormation() {
                     <p className="mt-6 text-lg text-white">
                         Cette vidéo vous présente la formation MMI, ses objectifs, les compétences que vous allez acquérir et la poursuite d'étude possible.
                     </p>
-                    <a
-                        href={youtube}
-                        target='_blank'
-                        className="group mt-7 cursor-pointer inline-flex items-center gap-3 border-white border px-5 py-3 font-semibold text-[#24206b] transition bg-white hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f2a85]"
-                    >
-                        Chaîne youtube
-                        <FaLocationArrow color="#24206b" className="mt-1 transform transition-transform duration-300 group-hover:rotate-45" />
-                    </a>
+                    <div className="mt-7 flex flex-wrap gap-3">
+                        <a
+                            href={youtube}
+                            target='_blank'
+                            className="group cursor-pointer inline-flex items-center gap-3 border-white border px-5 py-3 font-semibold text-[#24206b] transition bg-white hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f2a85]"
+                        >
+                            Chaîne youtube
+                            <FaLocationArrow color="#24206b" className="mt-1 transform transition-transform duration-300 group-hover:rotate-45" />
+                        </a>
+                        <a
+                            href={programmeNational}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex min-h-12 items-center gap-3 bg-mmi-vert px-5 py-3 font-semibold text-white transition-colors hover:bg-mmi-vert/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        >
+                            Programme national 2027
+                            <span className="sr-only"> (PDF, nouvel onglet)</span>
+                            <FaArrowUpRightFromSquare aria-hidden="true" className={`text-sm ${iconeLienExterne}`} />
+                        </a>
+                    </div>
                 </div>
 
                 {/* Vidéo encadrée de coins décoratifs */}

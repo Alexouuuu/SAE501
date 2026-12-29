@@ -1,5 +1,6 @@
 import { FaArrowUpRightFromSquare, FaCheck, FaLocationDot } from "react-icons/fa6";
 import { Motif } from "../../../composants/miseEnPage/motifsCotes";
+import programmeNational from "../../../images/pdf/PN-LP-BUT-MMI2027.pdf?url";
 
 // Seul le parcours proposé à Meaux est décrit
 const parcoursMeaux = {
@@ -81,15 +82,25 @@ export default function DomainesFormation() {
                         <p className="max-w-xl text-lg leading-8 text-white/85">
                             {parcoursMeaux.objectif}
                         </p>
-                        <div className="mt-auto pt-2">
+                        <div className="mt-auto flex flex-wrap gap-3 pt-2">
                             <a
                                 href={parcoursMeaux.lien}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group inline-flex min-h-12 items-center gap-3 rounded-md bg-white px-5 font-semibold text-mmi-bleu-profond transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                                className="group inline-flex min-h-12 items-center gap-3 bg-white px-5 font-semibold text-mmi-bleu-profond transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                             >
                                 En savoir plus sur l'Onisep
                                 <span className="sr-only"> (Nouvel Onglet)</span>
+                                <FaArrowUpRightFromSquare aria-hidden="true" className={`text-sm ${iconeLienExterne}`} />
+                            </a>
+                            <a
+                                href={programmeNational}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group inline-flex min-h-12 items-center gap-3 rounded-md bg-mmi-vert px-5 font-semibold text-white transition-colors hover:bg-mmi-vert/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                            >
+                                Programme national 2027
+                                <span className="sr-only"> (PDF, nouvel onglet)</span>
                                 <FaArrowUpRightFromSquare aria-hidden="true" className={`text-sm ${iconeLienExterne}`} />
                             </a>
                         </div>
