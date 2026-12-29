@@ -1,16 +1,16 @@
 // Carrousel d'images : une image à la fois, boutons précédent / suivant, points pour aller à une image,
 // et mode zoom (clic sur la photo ou sur la loupe) qui l'affiche en plein écran.
-// Style inspiré de masonry.jsx (boutons ronds, fond sombre du zoom, même courbe d'animation), sans titre sur les images.
-// <Carrousel images={["/a.webp", "/b.webp"]} alt="Vibecoding" imageDeSecours={placeholder} />
+
+// <Carrousel images={["/a.webp", "/b.webp"]} alt="titre" imageDeSecours={placeholder} />
 // zoom={false} pour désactiver le mode zoom.
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { HiChevronLeft, HiChevronRight, HiMagnifyingGlassPlus, HiXMark } from 'react-icons/hi2';
 
-// Même courbe que les animations de masonry.jsx
+
 const EASE = 'cubic-bezier(0.2, 0.9, 0.2, 1)';
-// Distance minimale (en px) pour qu'un glissement du doigt change d'image
+
 const SEUIL_GLISSEMENT = 50;
 
 // Boutons ronds sur la photo (fond sombre translucide pour rester lisibles sur n'importe quelle image)
@@ -62,7 +62,7 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
 
   function ouvrirZoom() {
     if (aGlisse.current) {
-      aGlisse.current = false; // c'était un glissement, pas un clic
+      aGlisse.current = false;
       return;
     }
     focusAvantZoom.current = document.activeElement;
@@ -73,8 +73,6 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
     setZoomOuvert(false);
   }
 
-  // Clavier dans le zoom : Échap ferme, flèches pour naviguer.
-  // stopPropagation : sinon les flèches remonteraient aussi jusqu'au carrousel (le portail reste dans son arbre React).
   function clavierZoom(event) {
     event.stopPropagation();
     if (event.key === 'Escape') fermerZoom();
@@ -82,8 +80,6 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
     else if (event.key === 'ArrowRight') aller(index + 1);
   }
 
-  // Ouverture du zoom : bloque le défilement de la page, met le focus sur « Fermer », petite animation d'entrée.
-  // Fermeture : rend le défilement et remet le focus là où il était.
   useEffect(() => {
     if (!zoomOuvert) return undefined;
     const boite = boiteRef.current;
@@ -185,7 +181,6 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
             <HiChevronRight size={20} aria-hidden="true" />
           </button>
 
-          {/* Points en bas : un par image, le point allongé = image affichée */}
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/40 px-3 py-2 backdrop-blur-sm">
             {images.map((image, position) => (
               <button
@@ -203,7 +198,6 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
         </>
       )}
 
-      {/* Zoom : la photo en plein écran, par-dessus toute la page (portail dans <body>) */}
       {zoomOuvert &&
         createPortal(
           <div
@@ -214,10 +208,10 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
             aria-label={alt ? `${alt}, photo ${index + 1} sur ${total}` : `Photo ${index + 1} sur ${total}`}
             onKeyDown={clavierZoom}
           >
-            {/* Fond sombre : un clic dessus ferme le zoom */}
+            {/* Fond sombre */}
             <div data-fond="" className="absolute inset-0 cursor-zoom-out bg-[rgba(9,9,11,0.9)]" onClick={fermerZoom} />
 
-            {/* Photo entière (object-contain), centrée ; un clic dessus ferme aussi le zoom */}
+            {/* Photo entière */}
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 py-20 sm:px-18">
               <img
                 key={index} // relance le chargement proprement en changeant de photo
@@ -254,7 +248,6 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
                   <HiChevronRight size={20} aria-hidden="true" />
                 </button>
 
-                {/* Compteur en bas : « 3 / 10 » */}
                 <p className="pointer-events-none absolute bottom-6 left-0 right-0 text-center text-sm text-white/80">
                   {index + 1} / {total}
                 </p>
