@@ -217,6 +217,14 @@ export const commentairesApi = {
     del(`/api/commentaires/${idCommentaire}/definitif`), // seulement s'il est déjà au statut SUPPRIME
 };
 
+// Configuration et envoi du formulaire de contact (/api/contact)
+export const contactApi = {
+  // admin
+  lireConfig: () => get("/api/contact/config"),
+  modifierConfig: (emailReception) =>
+    put("/api/contact/config", { emailReception }),
+};
+
 // Images (/api/images)
 
 export const imagesApi = {
