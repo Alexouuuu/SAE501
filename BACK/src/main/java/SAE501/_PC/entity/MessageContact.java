@@ -25,7 +25,17 @@ public class MessageContact {
     
     public MessageContact() {}
     
-    public MessageContact(String message, Instant dateEnvoi) {
+    public MessageContact(
+        String nom,
+        String prenom,
+        String email,
+        String sujet,
+        String message
+    ) {
+        this.nom = nom;
+        this.prenom = prenom;
+        this.email = email;
+        this.sujet = sujet;
         this.message = message;
         this.dateEnvoi = Instant.now();
     }

@@ -33,6 +33,10 @@ public class ConfigurationContactService {
         return new ConfigurationContactResponse(configuration().getEmailReception());
     }
 
+    public String emailReception() {
+        return configuration().getEmailReception();
+    }
+
     public ConfigurationContactResponse modifier(String emailReception) {
         String email = valider(emailReception);
         ConfigurationContact configuration = configuration();

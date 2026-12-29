@@ -3,6 +3,10 @@ package SAE501._PC.service;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.mail.MailException;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -15,9 +19,20 @@ import SAE501._PC.repository.MessageContactRepo;
 public class MessageContactService {
     
     private final MessageContactRepo messageContactRepo;
+    private final ConfigurationContactService configurationContactService;
+    private final JavaMailSender mail;
+    private final String expediteur;
     
-    public MessageContactService(MessageContactRepo messageContactRepo) {
+    public MessageContactService(
+        MessageContactRepo messageContactRepo,
+        ConfigurationContactService configurationContactService,
+        JavaMailSender mail,
+        @Value("${spring.mail.username}") String expediteur
+    ) {
         this.messageContactRepo = messageContactRepo;
+        this.configurationContactService = configurationContactService;
+        this.mail = mail;
+        this.expediteur = expediteur;
     }
     
     @Transactional(readOnly = true)
@@ -34,6 +49,45 @@ public class MessageContactService {
         MessageContact messageContact = trouver(idMessage);
         messageContact.lire();
         return messageContactRepo.save(messageContact);
+    }
+
+    public MessageContact creer(
+        String nom,
+        String prenom,
+        String email,
+        String sujet,
+        String message
+    ) {
+        verifier(nom, prenom, email, sujet, message);
+        MessageContact contact = messageContactRepo.save(new MessageContact(
+            nom.trim(),
+            prenom.trim(),
+            email.trim(),
+            sujet.trim(),
+            message.trim()
+        ));
+
+        SimpleMailMessage mailContact = new SimpleMailMessage();
+        mailContact.setFrom(expediteur);
+        mailContact.setTo(configurationContactService.emailReception());
+        mailContact.setReplyTo(email.trim());
+        mailContact.setSubject("Contact site - " + sujet.trim());
+        mailContact.setText(
+            "Nom : " + nom.trim() + "\n"
+            + "Prénom : " + prenom.trim() + "\n"
+            + "Email : " + email.trim() + "\n\n"
+            + message.trim()
+        );
+
+        try {
+            mail.send(mailContact);
+        } catch (MailException e) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_GATEWAY,
+                "Message enregistré, mais l'email n'a pas pu être envoyé."
+            );
+        }
+        return contact;
     }
     
     private void verifier(String nom, String prenom, String email,String sujet, String message) {
