@@ -228,6 +228,11 @@ export const contactApi = {
     put("/api/contact/config", { emailReception }),
 };
 
+// Statistiques agrégées pour la page admin (/api/stats)
+export const statsApi = {
+  admin: () => get("/api/stats/admin"),
+};
+
 // Images (/api/images)
 
 export const imagesApi = {

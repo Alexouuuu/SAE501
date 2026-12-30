@@ -1,24 +1,127 @@
-// Ethan
-// Statistiques : comptes, graphiques (Chart.js, à faire) et résultats du sondage
-
+import { useEffect, useState } from "react";
+import { statsApi, sondageApi } from "../../services/api";
+import Spinner from "../../composants/animations/Spinner";
+import Alerte from "./composantsAdmin/Alerte";
+import {
+    GraphiqueAnneau,
+    GraphiqueBarres,
+} from "./composantsAdmin/GraphiquesStats";
 import ResultatsSondage from "./composantsAdmin/ResultatsSondage";
 
 export default function Stats() {
+    const [stats, setStats] = useState(null);
+    const [questions, setQuestions] = useState([]);
+    const [erreur, setErreur] = useState("");
+    const [chargement, setChargement] = useState(true);
+
+    useEffect(() => {
+        let ignore = false;
+        Promise.all([statsApi.admin(), sondageApi.questions()])
+            .then(([donnees, listeQuestions]) => {
+                if (!ignore) {
+                    setStats(donnees);
+                    setQuestions(listeQuestions);
+                }
+            })
+            .catch((e) => {
+                if (!ignore) setErreur(e.message);
+            })
+            .finally(() => {
+                if (!ignore) setChargement(false);
+            });
+
+        return () => {
+            ignore = true;
+        };
+    }, []);
+
+    if (chargement) {
+        return <Spinner label="Chargement des statistiques…" />;
+    }
+
+    const genre = stats?.profil?.genre ?? [];
+    const age = stats?.profil?.age ?? [];
+    const ville = stats?.profil?.ville ?? [];
+    const resultatsSondage = stats?.sondage ?? [];
+
     return (
         <section className="flex w-full flex-col gap-10">
+            <Alerte type="erreur">{erreur}</Alerte>
+
             <div>
-                <h2 className="text-2xl font-bold text-gray-900">Statistiques des comptes</h2>
-                <p className="mt-1 text-gray-600">Les statistiques</p>
+                <h2 className="text-2xl font-bold text-gray-900">
+                    Profil des personnes inscrites
+                </h2>
+                <p className="mt-1 text-gray-600">
+                    Données calculées à partir des inscriptions aux JPO.
+                </p>
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-2">
+                <GraphiqueAnneau
+                    titre="Genre"
+                    description="Répartition des personnes inscrites."
+                    labels={genre.map((element) => element.label)}
+                    valeurs={genre.map((element) => element.total)}
+                />
+                <GraphiqueBarres
+                    titre="Âge"
+                    description="Tranches d’âge à la date de la JPO."
+                    labels={age.map((element) => element.label)}
+                    valeurs={age.map((element) => element.total)}
+                    couleur="#00936e"
+                />
+                <div className="lg:col-span-2">
+                    <GraphiqueBarres
+                        titre="Ville"
+                        description="Villes déclarées dans les adresses des inscrits."
+                        labels={ville.map((element) => element.label)}
+                        valeurs={ville.map((element) => element.total)}
+                        couleur="#92c56e"
+                    />
+                </div>
             </div>
 
             <div>
-                <h2 className="text-2xl font-bold text-gray-900">ChartJS</h2>
-                <p className="mt-1 text-gray-600">Mettre les stats de chartjs</p>
+                <h2 className="text-2xl font-bold text-gray-900">
+                    Résultats du sondage
+                </h2>
+                <p className="mt-1 text-gray-600">
+                    Répartition des réponses pour toutes les JPO.
+                </p>
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-2">
+                {questions.map((question) => {
+                    const labels = question.choix;
+                    const valeurs = labels.map((_, index) => {
+                        const reponse = String.fromCharCode(65 + index);
+                        return resultatsSondage.find(
+                            (resultat) =>
+                                resultat.question === question.question
+                                && resultat.reponse === reponse
+                        )?.total ?? 0;
+                    });
+
+                    return (
+                        <GraphiqueBarres
+                            key={question.question}
+                            titre={question.question}
+                            description="Nombre de réponses par choix."
+                            labels={labels}
+                            valeurs={valeurs}
+                        />
+                    );
+                })}
             </div>
 
             <div>
-                <h2 className="text-2xl font-bold text-gray-900">Sondage</h2>
-                <p className="mt-1 text-gray-600">Résultats du sondage envoyé à la fin de chaque JPO.</p>
+                <h2 className="text-2xl font-bold text-gray-900">
+                    Détail du sondage
+                </h2>
+                <p className="mt-1 text-gray-600">
+                    Pourcentages et filtre par JPO.
+                </p>
                 <ResultatsSondage />
             </div>
         </section>
