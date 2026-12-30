@@ -1,0 +1,205 @@
+import { useEffect, useRef } from "react";
+import Chart from "chart.js/auto";
+
+const COULEURS = [
+    "#212684",
+    "#00936e",
+    "#92c56e",
+    "#3c3792",
+    "#f59e0b",
+    "#64748b",
+];
+
+const OPTIONS_COMMUNES = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            labels: {
+                color: "#334155",
+                boxWidth: 12,
+                boxHeight: 12,
+            },
+        },
+        tooltip: {
+            titleColor: "#ffffff",
+            bodyColor: "#ffffff",
+            backgroundColor: "#1e293b",
+        },
+    },
+};
+
+// Carte commune : garde le même rythme visuel que les autres blocs admin.
+function CarteGraphique({ titre, description, children }) {
+    return (
+        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="text-lg font-bold text-slate-900">{titre}</h3>
+            {description && (
+                <p className="mt-1 text-sm text-slate-600">{description}</p>
+            )}
+            <div className="mt-5 h-72">{children}</div>
+        </article>
+    );
+}
+
+// Crée un graphique Chart.js et le détruit quand les données changent.
+function CanvasGraphique({ type, labels, valeurs, couleurs, options, label }) {
+    const canvasRef = useRef(null);
+    const chartRef = useRef(null);
+
+    useEffect(() => {
+        if (!canvasRef.current) return;
+
+        chartRef.current?.destroy();
+        chartRef.current = new Chart(canvasRef.current, {
+            type,
+            data: {
+                labels,
+                datasets: [{
+                    label,
+                    data: valeurs,
+                    backgroundColor: couleurs,
+                    borderColor: type === "line"
+                        ? COULEURS[0]
+                        : couleurs,
+                    borderWidth: type === "line" ? 2 : 1,
+                    tension: type === "line" ? 0.25 : 0,
+                    fill: type === "line" ? false : undefined,
+                }],
+            },
+            options: {
+                ...OPTIONS_COMMUNES,
+                ...options,
+            },
+        });
+
+        return () => {
+            chartRef.current?.destroy();
+            chartRef.current = null;
+        };
+    }, [type, labels, valeurs, couleurs, options, label]);
+
+    return (
+        <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={label}
+        />
+    );
+}
+
+// Histogramme : genre, âge, villes ou résultats de sondage.
+export function GraphiqueBarres({
+    titre,
+    description,
+    labels,
+    valeurs,
+    couleur = COULEURS[0],
+}) {
+    const couleurs = labels.map(() => couleur);
+    const options = {
+        scales: {
+            x: {
+                ticks: { color: "#475569" },
+                grid: { display: false },
+            },
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0,
+                    color: "#475569",
+                },
+                grid: { color: "#e2e8f0" },
+            },
+        },
+    };
+
+    return (
+        <CarteGraphique titre={titre} description={description}>
+            <CanvasGraphique
+                type="bar"
+                labels={labels}
+                valeurs={valeurs}
+                couleurs={couleurs}
+                options={options}
+                label={titre}
+            />
+        </CarteGraphique>
+    );
+}
+
+// Courbe : inscriptions JPO par année.
+export function GraphiqueLignes({
+    titre,
+    description,
+    labels,
+    valeurs,
+}) {
+    const options = {
+        scales: {
+            x: {
+                ticks: { color: "#475569" },
+                grid: { display: false },
+            },
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0,
+                    color: "#475569",
+                },
+                grid: { color: "#e2e8f0" },
+            },
+        },
+    };
+
+    return (
+        <CarteGraphique titre={titre} description={description}>
+            <CanvasGraphique
+                type="line"
+                labels={labels}
+                valeurs={valeurs}
+                couleurs={[COULEURS[0]]}
+                options={options}
+                label={titre}
+            />
+        </CarteGraphique>
+    );
+}
+
+// Anneau : répartition d'une catégorie, avec une couleur par valeur.
+export function GraphiqueAnneau({
+    titre,
+    description,
+    labels,
+    valeurs,
+}) {
+    const couleurs = labels.map((_, index) =>
+        COULEURS[index % COULEURS.length]
+    );
+    const options = {
+        cutout: "58%",
+        plugins: {
+            legend: {
+                position: "bottom",
+                labels: {
+                    color: "#334155",
+                    boxWidth: 12,
+                    boxHeight: 12,
+                },
+            },
+        },
+    };
+
+    return (
+        <CarteGraphique titre={titre} description={description}>
+            <CanvasGraphique
+                type="doughnut"
+                labels={labels}
+                valeurs={valeurs}
+                couleurs={couleurs}
+                options={options}
+                label={titre}
+            />
+        </CarteGraphique>
+    );
+}
