@@ -6,13 +6,19 @@ import SAE501._PC.enums.Genre;
 import SAE501._PC.enums.Role;
 import SAE501._PC.enums.StatutCommentaire;
 import SAE501._PC.enums.TypeProjet;
-import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.Image;
 import SAE501._PC.service.CommentaireService;
 import SAE501._PC.service.ImageService;
 import SAE501._PC.repository.ActualiteRepo;
 import SAE501._PC.repository.EvenementRepo;
 import SAE501._PC.entity.Evenement;
+import SAE501._PC.entity.Adresse;
+import SAE501._PC.entity.InscriptionJPO;
+import SAE501._PC.entity.JPO;
+import SAE501._PC.repository.AdresseRepo;
+import SAE501._PC.repository.InscriptionJpoRepo;
+import SAE501._PC.repository.JpoRepo;
+import SAE501._PC.service.StatsService;
 import SAE501._PC.entity.InscriptionEvenement;
 import SAE501._PC.repository.InscriptionEvenementRepo;
 import SAE501._PC.service.ProjetService;
@@ -68,8 +74,63 @@ class ApplicationTests {
 	@Autowired
 	private InscriptionEvenementRepo inscriptionEvenementRepo;
 
+	@Autowired
+	private StatsService statsService;
+
+	@Autowired
+	private AdresseRepo adresseRepo;
+
+	@Autowired
+	private JpoRepo jpoRepo;
+
+	@Autowired
+	private InscriptionJpoRepo inscriptionJpoRepo;
+
 	@Test
 	void contextLoads() {
+	}
+
+	@Test
+	@Transactional
+	void statistiquesProfilDepuisLesInscriptionsJpo() {
+		Adresse adresse = adresseRepo.save(new Adresse(
+			"1 rue Test", null, "77100", "Meaux"
+		));
+		Utilisateur utilisateur = utilisateurRepo.save(new Utilisateur(
+			"Paul",
+			"Martin",
+			Genre.HOMME,
+			LocalDate.of(2005, 1, 1),
+			"stats@test.fr",
+			"motdepasse",
+			Role.VISITEUR,
+			adresse.getIdAdresse()
+		));
+		JPO jpo = jpoRepo.save(new JPO(
+			"JPO test",
+			LocalDate.of(2027, 1, 30),
+			null,
+			null,
+			"Meaux"
+		));
+		inscriptionJpoRepo.save(new InscriptionJPO(
+			utilisateur.getIdUtilisateur(),
+			jpo.getIdJpo()
+		));
+
+		var stats = statsService.statistiques();
+		assertEquals(1L, stats.profil().genre().stream()
+			.filter(element -> element.label().equals("Homme"))
+			.findFirst().orElseThrow().total());
+		assertEquals(1L, stats.profil().age().stream()
+			.filter(element -> element.label().equals("18-24 ans"))
+			.findFirst().orElseThrow().total());
+		assertEquals(1L, stats.profil().ville().stream()
+			.filter(element -> element.label().equals("Meaux"))
+			.findFirst().orElseThrow().total());
+		assertEquals(1L, stats.inscriptionsJpo().stream()
+			.filter(element -> element.label().equals("2027"))
+			.findFirst().orElseThrow().total());
 	}
 
 	@Test
