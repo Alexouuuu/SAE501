@@ -5,9 +5,11 @@ import TexteMarkdown from "../../../composants/miseEnPage/texteMarkdown";
 import Champ from "../ComposantsGestionJPO/Champ";
 import AideMarkdown from "./AideMarkdown";
 import ImagesActualite from "./ImagesActualite";
+import useRetourPosition from "./useRetourPosition";
 
 // Formulaire d'ajout ou de modification d'une actualité
 export default function FormulaireActualite({ actu, occupe, onEnregistrer, onFermer }) {
+    useRetourPosition();
     const [titre, setTitre] = useState(actu?.titre ?? "");
     const [contenu, setContenu] = useState(actu?.contenu ?? "");
     const [images, setImages] = useState(

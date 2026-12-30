@@ -30,7 +30,7 @@ export default function TableauActualites({ actualites, occupe, formulaireOuvert
                             <tr key={actu.idActualite} className="text-slate-700">
                                 <td className="min-w-52 px-4 py-3 font-semibold text-slate-900">
                                     {publiee
-                                        ? <Link to={`/MMI/actus/${actu.idActualite}`} className="text-mmi-bleu hover:underline">{actu.titre}</Link>
+                                        ? <Link to={`/MMI/actus/${actu.idActualite}`} className="text-mmi-bleu underline">{actu.titre}</Link>
                                         : actu.titre}
                                 </td>
                                 <td className="whitespace-nowrap px-4 py-3">

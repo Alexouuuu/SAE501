@@ -4,9 +4,11 @@ import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/Bouto
 import BoutonsFormulaire from "./BoutonsFormulaire";
 import Champ from "./Champ";
 import { JPO_VIDE, remplir } from "./outilsJpo";
+import useRetourPosition from "./useRetourPosition";
 
 // Formulaire de création (jpo = null) ou de modification d'une JPO.
 export default function FormulaireJpo({ jpo, envoi, onEnregistrer, onFermer }) {
+  useRetourPosition();
   const [valeurs, setValeurs] = useState(() => (jpo ? remplir(JPO_VIDE, jpo) : JPO_VIDE));
 
   // Met à jour un champ : onChange={maj("titre")}

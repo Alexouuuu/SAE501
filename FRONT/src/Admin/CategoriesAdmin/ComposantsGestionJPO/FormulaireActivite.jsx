@@ -3,6 +3,7 @@ import BoutonsFormulaire from "./BoutonsFormulaire";
 import Champ from "./Champ";
 import ImagesActivite from "./ImagesActivite";
 import { EVENEMENT_VIDE, heureNormalisee, remplir } from "./outilsJpo";
+import useRetourPosition from "./useRetourPosition";
 
 // Valeurs de départ du formulaire
 function valeursInitiales(activite, jpo) {
@@ -24,6 +25,7 @@ function valeursInitiales(activite, jpo) {
 
 // Formulaire de création (activite = null) ou de modification d'une activité de la JPO.
 export default function FormulaireActivite({ activite, jpo, envoi, onEnregistrer, onFermer }) {
+  useRetourPosition();
   const [valeurs, setValeurs] = useState(() => valeursInitiales(activite, jpo));
   // Images déjà enregistrées (ids) et nouvelles photos choisies (pas encore envoyées)
   const [idsImages, setIdsImages] = useState(() => activite?.idsIMG ?? []);
