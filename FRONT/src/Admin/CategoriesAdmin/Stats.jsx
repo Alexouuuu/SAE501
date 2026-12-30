@@ -5,6 +5,7 @@ import Alerte from "./composantsAdmin/Alerte";
 import {
     GraphiqueAnneau,
     GraphiqueBarres,
+    GraphiqueLignes,
 } from "./composantsAdmin/GraphiquesStats";
 import ResultatsSondage from "./composantsAdmin/ResultatsSondage";
 
@@ -43,6 +44,9 @@ export default function Stats() {
     const age = stats?.profil?.age ?? [];
     const ville = stats?.profil?.ville ?? [];
     const resultatsSondage = stats?.sondage ?? [];
+    // Les années sont triées pour que la courbe avance dans le temps.
+    const inscriptionsJpo = [...(stats?.inscriptionsJpo ?? [])]
+        .sort((a, b) => Number(a.label) - Number(b.label));
 
     return (
         <section className="flex w-full flex-col gap-10">
@@ -81,6 +85,22 @@ export default function Stats() {
                     />
                 </div>
             </div>
+
+            <div>
+                <h2 className="text-2xl font-bold text-gray-900">
+                    Inscriptions aux JPO par année
+                </h2>
+                <p className="mt-1 text-gray-600">
+                    Nombre d’inscriptions non annulées pour chaque édition.
+                </p>
+            </div>
+
+            <GraphiqueLignes
+                titre="Évolution des inscriptions JPO"
+                description="Une valeur par année de JPO."
+                labels={inscriptionsJpo.map((element) => element.label)}
+                valeurs={inscriptionsJpo.map((element) => element.total)}
+            />
 
             <div>
                 <h2 className="text-2xl font-bold text-gray-900">
