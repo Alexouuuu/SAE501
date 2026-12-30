@@ -8,7 +8,7 @@ import JPOGestion from "../CategoriesAdmin/JPOgestion";
 import UsersGestion from "../CategoriesAdmin/UsersGestion";
 import CommentsGestion from "../CategoriesAdmin/CommentsGestion";
 import Stats from "../CategoriesAdmin/Stats";
-import Actualites from "../CategoriesAdmin/Actualites";
+import ActualitesGestion from "../CategoriesAdmin/ActualitesGestion";
 import Projets from "../CategoriesAdmin/ProjetsAdmin";
 import ContactGestion from "../CategoriesAdmin/ContactGestion";
 
@@ -79,7 +79,7 @@ export default function DashBoardAdmin() {
                             {section === "utilisateurs" && <UsersGestion />}
                             {section === "commentaires" && <CommentsGestion />}
                             {section === "stats" && <Stats />}
-                            {section === "actualites" && <Actualites />}
+                            {section === "actualites" && <ActualitesGestion />}
                             {section === "projets" && <Projets />}
                             {section === "contact" && <ContactGestion />}
                         </div>

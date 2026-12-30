@@ -1,5 +1,6 @@
 // Témi
 // Suppression du compte : mot de passe puis confirmation
+
 import { utilisateursApi } from "../../../../services/api";
 import Bouton from "../../../../composants/boutons/Bouton";
 import { useConfirmation } from "../../../../composants/modal/useConfirmation";
@@ -32,7 +33,6 @@ export default function SupprimerCompte() {
 
         lancer(async () => {
             await utilisateursApi.supprimerMonCompte(password);
-            // Rechargement complet : vide les données du compte et évite la redirection vers /auth
             window.location.replace("/");
         });
     }

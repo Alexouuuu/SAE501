@@ -1,12 +1,15 @@
 // maxime derènes
 
 import pattern from "../../images/pattern2.webp"
+import motif from "../../images/svg/topography.svg";
 
 // Bandeau décoratif en haut des pages
 export default function BannerHead({ banner = pattern } = {}) {
     return(
-        <section className="w-full">
-            <img src={banner} alt="" className="w-full h-50 object-cover"/>
-        </section>
+        <div
+            aria-hidden="true"
+            className="h-50 w-full bg-mmi-bleu-pale"
+            style={{ backgroundImage: `url(${motif})` }}
+        />
     )
 }

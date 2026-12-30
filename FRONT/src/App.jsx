@@ -16,7 +16,7 @@ import ActiviteDetails from './pages/JPO/ActiviteDetails';
 import Formation from './pages/formation/formation';
 import Projets from './pages/projets/Projets';
 import Actualites from './pages/actualités/Actualites';
-import ArticleDetails from './pages/actualités/ArticleDetails';
+import ActualiteDetails from './pages/actualités/ActualiteDetails';
 
 import MonEspace from './pages/MonEspace/MonEspace';
 import Authentification from './pages/auth/auth';
@@ -93,7 +93,7 @@ function App() {
               <Route path="/MMI/projets" element={<Projets />} />
 
               <Route path="/MMI/actus" element={<Actualites />} />
-              <Route path="/MMI/actus/:slug" element={<ArticleDetails />} />
+              <Route path="/MMI/actus/:slug" element={<ActualiteDetails />} />
 
               {/* RouteProtegee : réservé aux utilisateurs connectés */}
               <Route path="/mon-espace" element={<RouteProtegee><MonEspace /></RouteProtegee>} />
