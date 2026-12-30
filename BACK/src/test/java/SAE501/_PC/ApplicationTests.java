@@ -92,7 +92,7 @@ class ApplicationTests {
 
 	@Test
 	@Transactional
-	void statistiquesProfilDepuisLesInscriptionsJpo() {
+	void statistiquesProfilDepuisTousLesComptes() {
 		Adresse adresse = adresseRepo.save(new Adresse(
 			"1 rue Test", null, "77100", "Meaux"
 		));
@@ -117,15 +117,28 @@ class ApplicationTests {
 			utilisateur.getIdUtilisateur(),
 			jpo.getIdJpo()
 		));
+		utilisateurRepo.save(new Utilisateur(
+			"Julie",
+		"Durand",
+			Genre.FEMME,
+			LocalDate.of(2006, 1, 1),
+			"stats2@test.fr",
+			"motdepasse",
+			Role.VISITEUR,
+			adresse.getIdAdresse()
+		));
 
 		var stats = statsService.statistiques();
 		assertEquals(1L, stats.profil().genre().stream()
 			.filter(element -> element.label().equals("Homme"))
 			.findFirst().orElseThrow().total());
-		assertEquals(1L, stats.profil().age().stream()
+		assertEquals(1L, stats.profil().genre().stream()
+			.filter(element -> element.label().equals("Femme"))
+			.findFirst().orElseThrow().total());
+		assertEquals(2L, stats.profil().age().stream()
 			.filter(element -> element.label().equals("18-24 ans"))
 			.findFirst().orElseThrow().total());
-		assertEquals(1L, stats.profil().ville().stream()
+		assertEquals(2L, stats.profil().ville().stream()
 			.filter(element -> element.label().equals("Meaux"))
 			.findFirst().orElseThrow().total());
 		assertEquals(1L, stats.inscriptionsJpo().stream()

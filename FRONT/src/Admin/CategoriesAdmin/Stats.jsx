@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { statsApi, sondageApi } from "../../services/api";
 import Spinner from "../../composants/animations/Spinner";
 import Alerte from "./composantsAdmin/Alerte";
@@ -14,6 +14,22 @@ export default function Stats() {
     const [questions, setQuestions] = useState([]);
     const [erreur, setErreur] = useState("");
     const [chargement, setChargement] = useState(true);
+
+    const chargerStats = useCallback(async () => {
+        setErreur("");
+        try {
+            const [donnees, listeQuestions] = await Promise.all([
+                statsApi.admin(),
+                sondageApi.questions(),
+            ]);
+            setStats(donnees);
+            setQuestions(listeQuestions);
+        } catch (e) {
+            setErreur(e.message);
+        } finally {
+            setChargement(false);
+        }
+    }, []);
 
     useEffect(() => {
         let ignore = false;
@@ -31,10 +47,19 @@ export default function Stats() {
                 if (!ignore) setChargement(false);
             });
 
+        const intervalle = window.setInterval(chargerStats, 10000);
+        const actualiserAuRetour = () => {
+            if (document.visibilityState === "visible") chargerStats();
+        };
+        window.addEventListener("focus", actualiserAuRetour);
+        document.addEventListener("visibilitychange", actualiserAuRetour);
         return () => {
             ignore = true;
+            window.clearInterval(intervalle);
+            window.removeEventListener("focus", actualiserAuRetour);
+            document.removeEventListener("visibilitychange", actualiserAuRetour);
         };
-    }, []);
+    }, [chargerStats]);
 
     if (chargement) {
         return <Spinner label="Chargement des statistiques…" />;
@@ -57,7 +82,7 @@ export default function Stats() {
                     Profil des personnes inscrites
                 </h2>
                 <p className="mt-1 text-gray-600">
-                    Données calculées à partir des inscriptions aux JPO.
+                    Données calculées à partir des informations renseignées à l'inscription.
                 </p>
             </div>
 
@@ -73,7 +98,7 @@ export default function Stats() {
                     description="Tranches d’âge à la date de la JPO."
                     labels={age.map((element) => element.label)}
                     valeurs={age.map((element) => element.total)}
-                    couleur="#00936e"
+                    couleur="#3C3792"
                 />
                 <div className="lg:col-span-2">
                     <GraphiqueBarres
@@ -81,7 +106,8 @@ export default function Stats() {
                         description="Villes déclarées dans les adresses des inscrits."
                         labels={ville.map((element) => element.label)}
                         valeurs={ville.map((element) => element.total)}
-                        couleur="#92c56e"
+                        couleur="#3C3792"
+                        horizontal
                     />
                 </div>
             </div>
@@ -91,7 +117,7 @@ export default function Stats() {
                     Inscriptions aux JPO par année
                 </h2>
                 <p className="mt-1 text-gray-600">
-                    Nombre d’inscriptions non annulées pour chaque édition.
+                    Nombre d'Sinscriptions non annulées pour chaque édition.
                 </p>
             </div>
 

@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import SAE501._PC.config.Fuseau;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +20,7 @@ import SAE501._PC.entity.Adresse;
 import SAE501._PC.entity.InscriptionJPO;
 import SAE501._PC.entity.JPO;
 import SAE501._PC.entity.Utilisateur;
+import SAE501._PC.enums.Role;
 import SAE501._PC.enums.StatutInscription;
 import SAE501._PC.repository.AdresseRepo;
 import SAE501._PC.repository.InscriptionJpoRepo;
@@ -60,9 +62,10 @@ public class StatsService {
         Map<Long, JPO> jpos = jpoRepo.findAll()
             .stream()
             .collect(Collectors.toMap(JPO::getIdJpo, Function.identity()));
-        Map<Long, Utilisateur> utilisateurs = utilisateurRepo.findAll()
+        List<Utilisateur> comptes = utilisateurRepo.findAll()
             .stream()
-            .collect(Collectors.toMap(Utilisateur::getIdUtilisateur, Function.identity()));
+            .filter(utilisateur -> utilisateur.getRole() != Role.ADMIN)
+            .toList();
         Map<Long, Adresse> adresses = adresseRepo.findAll()
             .stream()
             .collect(Collectors.toMap(Adresse::getIdAdresse, Function.identity()));
@@ -72,14 +75,18 @@ public class StatsService {
         Map<String, Long> villes = new HashMap<>();
         Map<String, Long> inscriptionsParAnnee = new HashMap<>();
 
+        // Profil : tous les comptes, même ceux qui ne sont pas encore inscrits à une JPO.
+        for (Utilisateur utilisateur : comptes) {
+            ajouter(genres, labelGenre(utilisateur));
+            ajouter(ages, labelAge(utilisateur.getDateNaissance()));
+            ajouter(villes, labelVille(utilisateur, adresses));
+        }
+
+        // JPO : seules les inscriptions non annulées comptent.
         for (InscriptionJPO inscription : inscriptions) {
             JPO jpo = jpos.get(inscription.getIdJpo());
-            Utilisateur utilisateur = utilisateurs.get(inscription.getIdUtilisateur());
-            if (jpo == null || utilisateur == null) continue;
+            if (jpo == null) continue;
 
-            ajouter(genres, labelGenre(utilisateur));
-            ajouter(ages, labelAge(utilisateur.getDateNaissance(), jpo.getDate()));
-            ajouter(villes, labelVille(utilisateur, adresses));
             ajouter(inscriptionsParAnnee, String.valueOf(jpo.getDate().getYear()));
         }
 
@@ -104,9 +111,9 @@ public class StatsService {
         };
     }
 
-    private String labelAge(LocalDate naissance, LocalDate dateJpo) {
+    private String labelAge(LocalDate naissance) {
         if (naissance == null) return "Inconnu";
-        int age = Period.between(naissance, dateJpo).getYears();
+        int age = Period.between(naissance, LocalDate.now(Fuseau.PARIS)).getYears();
         if (age < 15) return "Moins de 15 ans";
         if (age <= 17) return "15-17 ans";
         if (age <= 24) return "18-24 ans";

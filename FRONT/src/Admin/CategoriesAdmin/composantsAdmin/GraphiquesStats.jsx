@@ -2,12 +2,10 @@ import { useEffect, useRef } from "react";
 import Chart from "chart.js/auto";
 
 const COULEURS = [
-    "#212684",
-    "#00936e",
-    "#92c56e",
     "#3c3792",
-    "#f59e0b",
-    "#64748b",
+    "#00936e",
+    "#99d4c5",
+    "#d6eee8",
 ];
 
 const OPTIONS_COMMUNES = {
@@ -37,7 +35,7 @@ function CarteGraphique({ titre, description, children }) {
             {description && (
                 <p className="mt-1 text-sm text-slate-600">{description}</p>
             )}
-            <div className="mt-5 h-72">{children}</div>
+            <div className="mt-5 h-72 sm:h-80 lg:h-96">{children}</div>
         </article>
     );
 }
@@ -59,9 +57,9 @@ function CanvasGraphique({ type, labels, valeurs, couleurs, options, label }) {
                     label,
                     data: valeurs,
                     backgroundColor: couleurs,
-                    borderColor: type === "line"
-                        ? COULEURS[0]
-                        : couleurs,
+                    borderColor: type === "line" ? "#3c3792" : couleurs,
+                    pointBackgroundColor: type === "line" ? "#00936e" : undefined,
+                    pointBorderColor: type === "line" ? "#00936e" : undefined,
                     borderWidth: type === "line" ? 2 : 1,
                     tension: type === "line" ? 0.25 : 0,
                     fill: type === "line" ? false : undefined,
@@ -95,15 +93,37 @@ export function GraphiqueBarres({
     labels,
     valeurs,
     couleur = COULEURS[0],
+    horizontal = false,
 }) {
     const couleurs = labels.map(() => couleur);
     const options = {
+        indexAxis: horizontal ? "y" : "x",
         scales: {
-            x: {
-                ticks: { color: "#475569" },
+            x: horizontal ? {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0,
+                    color: "#475569",
+                },
+                grid: { color: "#e2e8f0" },
+            } : {
+                ticks: {
+                    color: "#475569",
+                    maxRotation: 45,
+                    minRotation: 0,
+                    autoSkip: true,
+                    maxTicksLimit: 8,
+                },
                 grid: { display: false },
             },
-            y: {
+            y: horizontal ? {
+                ticks: {
+                    color: "#475569",
+                    autoSkip: true,
+                    maxTicksLimit: 12,
+                },
+                grid: { display: false },
+            } : {
                 beginAtZero: true,
                 ticks: {
                     precision: 0,
