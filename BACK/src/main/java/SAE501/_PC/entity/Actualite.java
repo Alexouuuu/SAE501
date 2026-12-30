@@ -4,7 +4,6 @@ import SAE501._PC.enums.StatutActualite;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.annotations.Formula;
 
 import jakarta.persistence.*;
 
@@ -33,10 +32,6 @@ public class Actualite {
     @Column(nullable = false)
     private Long idAuteur;
 
-    // Prénom et nom de l'auteur, lus dans la table utilisateur
-    @Formula("(select concat(u.prenom, ' ', u.nom) from utilisateur u where u.id_utilisateur = id_auteur)")
-    private String auteur;
-
     public Actualite() {}
 
     public Actualite(String titre, String contenu, Long idAuteur, List<Long> idsIMG) {
@@ -52,7 +47,6 @@ public class Actualite {
     public Instant getDatePublication() { return this.datePublication; }
     public StatutActualite getStatutActualite() { return this.statutActualite; }
     public Long getIdAuteur() { return this.idAuteur; }
-    public String getAuteur() { return this.auteur; }
     public List<Long> getIdsIMG() { return this.idsIMG;}
 
     public void modifierActualite(String titre, String contenu, List<Long> idsIMG) {
