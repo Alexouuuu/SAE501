@@ -1,10 +1,9 @@
-// maxime derènes
+// maxime derènes & témi kergastel
 
-import pattern from "../../images/pattern2.webp"
 import motif from "../../images/svg/topography.svg";
 
 // Bandeau décoratif en haut des pages
-export default function BannerHead({ banner = pattern } = {}) {
+export default function BannerHead() {
     return(
         <div
             aria-hidden="true"
