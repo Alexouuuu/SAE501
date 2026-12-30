@@ -1,6 +1,6 @@
 // témi kergastel
 import { Link } from "react-router-dom";
-import { FaArchive, FaCheck, FaEdit } from "react-icons/fa";
+import { FaArchive, FaCheck, FaEdit, FaTrash } from "react-icons/fa";
 import Bouton from "../../../composants/boutons/Bouton";
 
 const STATUTS = {
@@ -9,7 +9,7 @@ const STATUTS = {
     ARCHIVE: { libelle: "Archivée", className: "bg-slate-100 text-slate-700" },
 };
 
-export default function TableauActualites({ actualites, occupe, formulaireOuvert, onModifier, onChangerStatut }) {
+export default function TableauActualites({ actualites, occupe, formulaireOuvert, onModifier, onChangerStatut, onSupprimer }) {
     return (
         <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
             <table className="w-full border-collapse text-left text-sm">
@@ -54,6 +54,14 @@ export default function TableauActualites({ actualites, occupe, formulaireOuvert
                                         onClick={() => onChangerStatut(actu)}
                                     >
                                         {publiee ? "Archiver" : "Publier"}
+                                    </Bouton>
+                                    <Bouton
+                                        variante="danger"
+                                        Icone={FaTrash}
+                                        disabled={occupe || formulaireOuvert}
+                                        onClick={() => onSupprimer(actu)}
+                                    >
+                                        Supprimer
                                     </Bouton>
                                 </td>
                             </tr>

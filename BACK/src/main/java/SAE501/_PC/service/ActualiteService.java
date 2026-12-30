@@ -91,6 +91,15 @@ public class ActualiteService {
         return actualiteRepo.save(actualite);
     }
 
+    //Suppression définitive de l'actualité et ses images si elles ne servent plus
+    public void supprimer(Long idActualite) {
+        Actualite actualite = trouver(idActualite);
+        List<Long> images = List.copyOf(actualite.getIdsIMG());
+        actualiteRepo.delete(actualite);
+        actualiteRepo.flush();
+        imageService.supprimerSiInutilisees(images);
+    }
+
     // ---------- Outils ----------
 
     private void verifier(String titre) {

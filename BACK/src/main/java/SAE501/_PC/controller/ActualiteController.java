@@ -9,7 +9,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-
 @RestController
 @RequestMapping("/api/actualites")
 public class ActualiteController {
@@ -72,5 +71,12 @@ public class ActualiteController {
     public Actualite archiver(@PathVariable Long idActualite, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
         return actualiteService.archiver(idActualite);
+    }
+
+    @DeleteMapping("/{idActualite}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Long idActualite, HttpServletRequest request) {
+        sessionAuth.exigerAdmin(request.getSession(false));
+        actualiteService.supprimer(idActualite);
     }
 }

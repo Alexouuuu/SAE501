@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { FaPlus } from "react-icons/fa";
 import { actualitesApi, imagesApi } from "../../services/api";
+import { useConfirmation } from "../../composants/modal/useConfirmation";
 import Bouton from "../../composants/boutons/Bouton";
 import SelectFiltre from "../../composants/listes/SelectFiltre";
 import Spinner from "../../composants/animations/Spinner";
@@ -10,6 +11,7 @@ import FormulaireActualite from "./composantsAdmin/FormulaireActualite";
 import TableauActualites from "./composantsAdmin/TableauActualites";
 
 export default function ActualitesGestion() {
+    const confirmer = useConfirmation();
     const [actualites, setActualites] = useState([]);
     const [filtreStatut, setFiltreStatut] = useState("");
     const [edition, setEdition] = useState(null);
@@ -42,6 +44,15 @@ export default function ActualitesGestion() {
         } else {
             executer(() => actualitesApi.publier(idActualite), "L'actualité est publiée.");
         }
+    }
+
+    async function supprimer({ idActualite, titre }) {
+        const ok = await confirmer({
+            titre: "Supprimer l'actualité",
+            message: `Supprimer définitivement « ${titre} » et ses images ? Cette action est irréversible.`,
+            libelleConfirmer: "Supprimer",
+        });
+        if (ok) executer(() => actualitesApi.supprimer(idActualite), "L'actualité est supprimée.");
     }
 
     function enregistrer({ titre, contenu, images }) {
@@ -108,6 +119,7 @@ export default function ActualitesGestion() {
                     formulaireOuvert={edition !== null}
                     onModifier={(actu) => setEdition({ actu })}
                     onChangerStatut={changerStatut}
+                    onSupprimer={supprimer}
                 />
             )}
         </section>

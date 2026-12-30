@@ -104,6 +104,7 @@ export const actualitesApi = {
     put(`/api/actualites/${idActualite}`, donnees),
   publier: (idActualite) => patch(`/api/actualites/${idActualite}/publier`),
   archiver: (idActualite) => patch(`/api/actualites/${idActualite}/archiver`),
+  supprimer: (idActualite) => del(`/api/actualites/${idActualite}`),
 };
 
 // Projets (/api/projets)
