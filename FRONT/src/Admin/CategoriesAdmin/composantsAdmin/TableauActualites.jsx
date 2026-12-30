@@ -9,7 +9,7 @@ const STATUTS = {
     ARCHIVE: { libelle: "Archivée", className: "bg-slate-100 text-slate-700" },
 };
 
-export default function TableauActualites({ actualites, occupe, onModifier, onChangerStatut }) {
+export default function TableauActualites({ actualites, occupe, formulaireOuvert, onModifier, onChangerStatut }) {
     return (
         <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
             <table className="w-full border-collapse text-left text-sm">
@@ -42,7 +42,7 @@ export default function TableauActualites({ actualites, occupe, onModifier, onCh
                                 <td className="space-x-2 whitespace-nowrap px-4 py-3 text-right">
                                     <Bouton
                                         Icone={FaEdit} 
-                                        disabled={occupe} 
+                                        disabled={occupe || formulaireOuvert} 
                                         onClick={() => onModifier(actu)}
                                     >
                                         Modifier

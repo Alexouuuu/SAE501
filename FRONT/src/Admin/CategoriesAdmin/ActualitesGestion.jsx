@@ -73,7 +73,7 @@ export default function ActualitesGestion() {
                     <h2 className="text-2xl font-bold text-gray-900">Gestion des actualités</h2>
                     <p className="mt-1 text-gray-600">Ajoutez, modifiez, publiez ou archivez les actualités. Une actualité archivée n'est plus visible sur le site.</p>
                 </div>
-                <Bouton variante="principal" Icone={FaPlus} onClick={() => setEdition({ actu: null })}>
+                <Bouton variante="principal" Icone={FaPlus} disabled={edition !== null} onClick={() => setEdition({ actu: null })}> 
                     Ajouter une actualité
                 </Bouton>
             </div>
@@ -105,6 +105,7 @@ export default function ActualitesGestion() {
                 <TableauActualites
                     actualites={resultats}
                     occupe={occupe}
+                    formulaireOuvert={edition !== null}
                     onModifier={(actu) => setEdition({ actu })}
                     onChangerStatut={changerStatut}
                 />
