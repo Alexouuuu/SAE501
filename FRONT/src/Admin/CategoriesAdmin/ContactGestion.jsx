@@ -1,8 +1,9 @@
 // Ethan
 // Configuration du mail du formulaire de contact
 import { useEffect, useState } from "react";
-import { FaEnvelope, FaSave } from "react-icons/fa";
+import { FaSave } from "react-icons/fa";
 import { contactApi } from "../../services/api";
+import Spinner from "../../composants/animations/Spinner";
 import Bouton from "../../composants/boutons/Bouton";
 import Alerte from "./composantsAdmin/Alerte";
 
@@ -50,7 +51,7 @@ export default function ContactGestion() {
     }
 
     return (
-        <section className="max-w-3xl">
+        <section className="w-full max-w-full md:w-1/2">
             <div>
                 <h2 className="text-2xl font-bold text-gray-900">
                     Configuration du formulaire Contact
@@ -64,18 +65,13 @@ export default function ContactGestion() {
             <Alerte type="succes">{message}</Alerte>
 
             {chargement ? (
-                <p className="mt-6 text-slate-600" role="status">
-                    Chargement de la configuration…
-                </p>
+                <Spinner label="Chargement de la configuration…" className="mt-6 w-full py-4" />
             ) : (
                 <form
                     onSubmit={enregistrer}
-                    className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6"
+                    className="mt-6 w-full rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6"
                 >
                     <div className="flex items-start gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mmi-vert/10 text-mmi-vert">
-                            <FaEnvelope aria-hidden="true" />
-                        </span>
                         <div>
                             <h3 className="text-lg font-bold text-slate-900">
                                 Mail de réception
