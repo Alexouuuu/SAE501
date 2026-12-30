@@ -74,7 +74,7 @@ public class MessageContactService {
             if (expediteur == null || expediteur.isBlank()) {
                 throw new ResponseStatusException(
                     HttpStatus.SERVICE_UNAVAILABLE,
-                    "SMTP non configuré. Renseignez MAIL_USER ou MAIL_FROM."
+                    "SMTP non configuré"
                 );
             }
 
@@ -93,7 +93,7 @@ public class MessageContactService {
         } catch (MailException | IllegalArgumentException e) {
             throw new ResponseStatusException(
                 HttpStatus.BAD_GATEWAY,
-                "Message enregistré, mais l'email n'a pas pu être envoyé."
+                "L'email n'a pas pu être envoyé."
             );
         }
         return contact;
