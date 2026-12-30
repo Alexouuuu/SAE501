@@ -1,3 +1,4 @@
+// témi kergastel
 import { useLayoutEffect } from "react";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 
@@ -9,7 +10,6 @@ export default function useRetourPosition() {
 
         return () => {
             requestAnimationFrame(() => {
-                // Si on a changé de page entre-temps, on ne fait rien
                 if (window.location.pathname === page) ScrollSmoother.get()?.scrollTo(position, false);
             });
         };

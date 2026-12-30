@@ -1,9 +1,10 @@
+// témi kergastel
 import { useState } from "react";
 import BoutonsFormulaire from "./BoutonsFormulaire";
 import Champ from "./Champ";
 import ImagesActivite from "./ImagesActivite";
 import { EVENEMENT_VIDE, heureNormalisee, remplir } from "./outilsJpo";
-import useRetourPosition from "./useRetourPosition";
+import useRetourPosition from "../composantsAdmin/useRetourPosition";
 
 // Valeurs de départ du formulaire
 function valeursInitiales(activite, jpo) {
