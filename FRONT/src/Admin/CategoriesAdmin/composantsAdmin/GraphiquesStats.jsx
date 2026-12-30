@@ -60,8 +60,8 @@ function CanvasGraphique({ type, labels, valeurs, couleurs, options, label }) {
                     data: valeurs,
                     backgroundColor: couleurs,
                     borderColor: type === "line" ? "#3c3792" : couleurs,
-                    pointBackgroundColor: type === "line" ? "#948fcf" : undefined,
-                    pointBorderColor: type === "line" ? "#948fcf" : undefined,
+                    pointBackgroundColor: type === "line" ? couleurs : undefined,
+                    pointBorderColor: type === "line" ? couleurs : undefined,
                     borderWidth: type === "line" ? 2 : 1,
                     tension: type === "line" ? 0.25 : 0,
                     fill: type === "line" ? false : undefined,
@@ -88,6 +88,23 @@ function CanvasGraphique({ type, labels, valeurs, couleurs, options, label }) {
     );
 }
 
+// Classement des valeurs : la plus grande reçoit la couleur la plus foncée.
+// Deux valeurs égales sont différenciées selon leur ordre d'apparition.
+function couleursSelonValeurs(valeurs) {
+    const ordre = valeurs
+        .map((valeur, index) => ({ valeur, index }))
+        .sort((a, b) =>
+            b.valeur - a.valeur || a.index - b.index
+        );
+    const couleurs = Array(valeurs.length);
+
+    ordre.forEach(({ index }, rang) => {
+        couleurs[index] = COULEURS[rang % COULEURS.length];
+    });
+
+    return couleurs;
+}
+
 // Histogramme : genre, âge, villes ou résultats de sondage.
 export function GraphiqueBarres({
     titre,
@@ -97,7 +114,9 @@ export function GraphiqueBarres({
     couleur = COULEURS[0],
     horizontal = false,
 }) {
-    const couleurs = labels.map(() => couleur);
+    const couleurs = couleur === COULEURS[0]
+        ? couleursSelonValeurs(valeurs)
+        : labels.map(() => couleur);
     const options = {
         indexAxis: horizontal ? "y" : "x",
         scales: {
@@ -180,7 +199,7 @@ export function GraphiqueLignes({
                 type="line"
                 labels={labels}
                 valeurs={valeurs}
-                couleurs={[COULEURS[0]]}
+                couleurs={couleursSelonValeurs(valeurs)}
                 options={options}
                 label={titre}
             />
@@ -195,9 +214,7 @@ export function GraphiqueAnneau({
     labels,
     valeurs,
 }) {
-    const couleurs = labels.map((_, index) =>
-        COULEURS[index % COULEURS.length]
-    );
+    const couleurs = couleursSelonValeurs(valeurs);
     const options = {
         cutout: "58%",
         plugins: {
