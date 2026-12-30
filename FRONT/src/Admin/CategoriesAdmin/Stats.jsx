@@ -98,7 +98,7 @@ export default function Stats() {
                     description="Tranches d’âge à la date de la JPO."
                     labels={age.map((element) => element.label)}
                     valeurs={age.map((element) => element.total)}
-                    couleur="#3C3792"
+                    couleur="#6f68c8"
                 />
                 <div className="lg:col-span-2">
                     <GraphiqueBarres
@@ -106,7 +106,7 @@ export default function Stats() {
                         description="Villes déclarées dans les adresses des inscrits."
                         labels={ville.map((element) => element.label)}
                         valeurs={ville.map((element) => element.total)}
-                        couleur="#3C3792"
+                        couleur="#948fcf"
                         horizontal
                     />
                 </div>

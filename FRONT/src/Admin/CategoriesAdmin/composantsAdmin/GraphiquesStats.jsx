@@ -3,9 +3,11 @@ import Chart from "chart.js/auto";
 
 const COULEURS = [
     "#3c3792",
-    "#00936e",
-    "#99d4c5",
-    "#d6eee8",
+    "#6f68c8",
+    "#948fcf",
+    "#24205e",
+    "#18143f",
+    "#b5b1df",
 ];
 
 const OPTIONS_COMMUNES = {
@@ -58,8 +60,8 @@ function CanvasGraphique({ type, labels, valeurs, couleurs, options, label }) {
                     data: valeurs,
                     backgroundColor: couleurs,
                     borderColor: type === "line" ? "#3c3792" : couleurs,
-                    pointBackgroundColor: type === "line" ? "#00936e" : undefined,
-                    pointBorderColor: type === "line" ? "#00936e" : undefined,
+                    pointBackgroundColor: type === "line" ? "#948fcf" : undefined,
+                    pointBorderColor: type === "line" ? "#948fcf" : undefined,
                     borderWidth: type === "line" ? 2 : 1,
                     tension: type === "line" ? 0.25 : 0,
                     fill: type === "line" ? false : undefined,
