@@ -25,7 +25,7 @@ export default function Filarial({ titrePage, parent }) {
     return (
         <nav aria-label="Fil d'Ariane" className="flex w-full min-h-10 items-center border border-black/20 px-2 md:pl-20">
             <ol className="flex w-full min-w-0 flex-row items-center justify-center space-x-2 md:justify-start">
-                <li className={`shrink-0 ${parent ? "hidden md:block" : ""}`}>
+                <li className={`shrink-0 items-center ${parent ? "hidden md:flex" : "flex"}`}>
                     <Link to="/" className={`${texteClassName} hover:underline transition-colors cursor-pointer`}>
                         Accueil
                     </Link>
