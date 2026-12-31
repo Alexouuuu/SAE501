@@ -1,3 +1,4 @@
+// témi kergastel
 import { useAuth } from "../../../session/useAuth";
 import Spinner from "../../../composants/animations/Spinner";
 import Profil from "./MesInformationsComps/Profil";
@@ -6,11 +7,10 @@ import MotDePasse from "./MesInformationsComps/MotDePasse";
 import Interesse from "./MesInformationsComps/Interesse";
 import SupprimerCompte from "./MesInformationsComps/SupprimerCompte";
 
-// Onglet « Mes informations » : une carte par partie du compte
+// Onglet Mes informations
 export default function MesInformations() {
     const { utilisateur, estAdmin } = useAuth();
 
-    // Compte pas encore récupéré : spinner au lieu d'une page vide
     if (!utilisateur) return <Spinner label="Chargement de vos informations…" />;
 
     return (

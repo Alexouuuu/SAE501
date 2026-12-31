@@ -1,14 +1,11 @@
+// ethan bouquet
 import { useEffect, useMemo, useState } from "react";
-import {
-  evenementsApi,
-  inscriptionsEvenementApi,
-  jposApi,
-} from "../../../services/api";
+import { evenementsApi, inscriptionsEvenementApi, jposApi } from "../../../services/api";
 import Bouton from "../../../composants/boutons/Bouton";
 import Spinner from "../../../composants/animations/Spinner";
 import { useConfirmation } from "../../../composants/modal/useConfirmation";
 
-// Onglet « Mon planning » : activités où l'utilisateur est inscrit, regroupées par JPO
+// Onglet Mon planning : activités où l'utilisateur est inscrit, regroupées par JPO
 export default function PlanningCreation() {
   const confirmer = useConfirmation();
   const [evenements, setEvenements] = useState([]);
@@ -43,7 +40,6 @@ export default function PlanningCreation() {
     }
   }
 
-  // Premier chargement (protégé contre une réponse tardive)
   useEffect(() => {
     let ignore = false;
     Promise.all([
@@ -112,7 +108,7 @@ export default function PlanningCreation() {
     inscrits[0] ??
     null;
 
-  // Retourne le statut lisible de l'inscription à une activité.
+  // Retourne le statut lisible de l'inscription à une activité
   function statutActivite(evenement) {
     const inscription = inscriptions.find(
       (item) => item.idEvenement === evenement.idEvenement,
@@ -164,7 +160,6 @@ export default function PlanningCreation() {
 
   if (inscrits.length === 0) {
     return (
-      // flex-1 : toute la hauteur du panneau, l'encadré descend jusqu'en bas
       <section className="flex flex-1 flex-col">
         <h2 className="text-2xl font-bold text-slate-900">Mon planning</h2>
         <p className="mt-4 flex flex-1 items-center justify-center rounded-xl border-2 border-dashed border-slate-200 p-8 text-center text-slate-600">
@@ -226,9 +221,7 @@ export default function PlanningCreation() {
                           {evenement.titre}
                         </span>
                         {statut && (
-                          <span
-                            className={`mt-2 block text-xs font-semibold ${statut.classe}`}
-                          >
+                          <span className={`mt-2 block text-xs font-semibold ${statut.classe}`}>
                             {statut.texte}
                           </span>
                         )}

@@ -1,3 +1,4 @@
+// témi kergastel
 import { useEffect, useState } from "react";
 import { utilisateursApi } from "../../../../services/api";
 import Spinner from "../../../../composants/animations/Spinner";
@@ -6,7 +7,6 @@ import useValidation from "../../../auth/AuthComp/useValidation";
 import Carte, { Actions, Alerte, Info } from "./Carte";
 import { useEdition, useEnvoi } from "./useEdition";
 
-// Carte « Adresse » : lecture ou formulaire
 export default function Adresse() {
     const { erreurs, surSortie, surSaisie, validerTout, reinitialiser } = useValidation();
     const { envoi, message, lancer, effacer } = useEnvoi();
@@ -16,12 +16,12 @@ export default function Adresse() {
     });
 
     const [adresse, setAdresse] = useState(null);
-    const [etat, setEtat] = useState("chargement"); // "chargement", "ok" ou "erreur"
+    const [etat, setEtat] = useState("chargement");
 
     useEffect(() => {
         utilisateursApi.monAdresse()
             .then((a) => {
-                setAdresse(a); // null si l'utilisateur n'a pas encore d'adresse (204)
+                setAdresse(a);
                 setEtat("ok");
             })
             .catch(() => setEtat("erreur"));
@@ -45,7 +45,6 @@ export default function Adresse() {
         });
     }
 
-    // Contenu de la carte selon l'état
     let contenu;
     if (etat === "chargement") {
         contenu = <Spinner label="Chargement de votre adresse…" className="py-4" />;
@@ -54,40 +53,12 @@ export default function Adresse() {
     } else if (edition.enEdition) {
         contenu = (
             <form className="space-y-5" noValidate onSubmit={handleSubmit} onBlur={surSortie} onChange={surSaisie}>
-                <Champ
-                    label="Adresse (numéro et voie)"
-                    name="adresse"
-                    autoComplete="address-line1"
-                    defaultValue={adresse?.adresse ?? ""}
-                    erreur={erreurs.adresse}
-                    autoFocus
-                />
-                <Champ
-                    label="Complément d'adresse"
-                    name="complementAdresse"
-                    autoComplete="address-line2"
-                    required={false}
-                    defaultValue={adresse?.complementAdresse ?? ""}
-                />
+                <Champ label="Adresse (numéro et voie)" name="adresse" autoComplete="address-line1" defaultValue={adresse?.adresse ?? ""} erreur={erreurs.adresse} autoFocus/>
+                <Champ label="Complément d'adresse" name="complementAdresse" autoComplete="address-line2" required={false} defaultValue={adresse?.complementAdresse ?? ""}/>
 
                 <div className="grid gap-5 sm:grid-cols-2">
-                    <Champ
-                        label="Code postal"
-                        name="codePostal"
-                        autoComplete="postal-code"
-                        inputMode="numeric"
-                        pattern="[0-9]{5}"
-                        data-message-format="Saisissez un code postal à 5 chiffres."
-                        defaultValue={adresse?.codePostal ?? ""}
-                        erreur={erreurs.codePostal}
-                    />
-                    <Champ
-                        label="Ville"
-                        name="ville"
-                        autoComplete="address-level2"
-                        defaultValue={adresse?.ville ?? ""}
-                        erreur={erreurs.ville}
-                    />
+                    <Champ label="Code postal" name="codePostal" autoComplete="postal-code" inputMode="numeric" pattern="[0-9]{5}" data-message-format="Saisissez un code postal à 5 chiffres." defaultValue={adresse?.codePostal ?? ""} erreur={erreurs.codePostal}/>
+                    <Champ label="Ville" name="ville" autoComplete="address-level2" defaultValue={adresse?.ville ?? ""} erreur={erreurs.ville}/>
                 </div>
 
                 <Actions envoi={envoi} onAnnuler={edition.annuler} />
@@ -108,12 +79,7 @@ export default function Adresse() {
     }
 
     return (
-        <Carte
-            titre="Adresse"
-            edition={edition}
-            libelleBouton={adresse ? "Modifier" : "Ajouter"}
-            desactive={etat !== "ok"}
-        >
+        <Carte titre="Adresse" edition={edition} libelleBouton={adresse ? "Modifier" : "Ajouter"} desactive={etat !== "ok"}>
             {contenu}
         </Carte>
     );

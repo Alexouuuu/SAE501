@@ -1,3 +1,4 @@
+// témi kergastel
 import { useEffect, useId, useRef } from "react";
 import Bouton from "../../../../composants/boutons/Bouton";
 
@@ -17,7 +18,7 @@ export function Alerte({ type, children }) {
     );
 }
 
-// Libellé / valeur en lecture
+// Libellé ou valeur en lecture
 export function Info({ label, valeur }) {
     return (
         <div>
@@ -29,7 +30,7 @@ export function Info({ label, valeur }) {
     );
 }
 
-// Annuler / Enregistrer en bas d'un formulaire (bouton principal à droite)
+// Annuler ou Enregistrer en bas d'un formulaire (bouton principal à droite)
 export function Actions({ envoi, onAnnuler }) {
     return (
         <div className="flex flex-wrap justify-end gap-3">
@@ -43,13 +44,12 @@ export function Actions({ envoi, onAnnuler }) {
     );
 }
 
-// Carte d'une partie de « Mes informations » (edition : voir useEdition)
+// Carte d'une partie de Mes informations
 export default function Carte({ titre, edition, libelleBouton = "Modifier", varianteBouton = "secondaire", desactive = false, children }) {
     const titreId = useId();
     const boutonRef = useRef(null); // bouton « Modifier »
     const etaitEnEdition = useRef(false);
 
-    // Accessibilité : à la fermeture du formulaire, le focus revient sur « Modifier »
     useEffect(() => {
         if (edition.enEdition) {
             etaitEnEdition.current = true;
@@ -66,24 +66,17 @@ export default function Carte({ titre, edition, libelleBouton = "Modifier", vari
                     {titre}
                 </h3>
                 {!edition.enEdition && (
-                    <Bouton
-                        ref={boutonRef}
-                        variante={varianteBouton}
-                        onClick={edition.ouvrir}
-                        disabled={desactive}
-                    >
+                    <Bouton ref={boutonRef} variante={varianteBouton} onClick={edition.ouvrir} disabled={desactive}>
                         {libelleBouton}
                         <span className="sr-only"> : {titre}</span>
                     </Bouton>
                 )}
             </div>
-
             {edition.retour && (
                 <div className="mt-4">
                     <Alerte type="succes">{edition.retour}</Alerte>
                 </div>
             )}
-
             <div className="mt-5">{children}</div>
         </section>
     );

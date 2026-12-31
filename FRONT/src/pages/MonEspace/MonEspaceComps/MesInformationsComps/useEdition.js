@@ -1,7 +1,7 @@
+// témi kergastel
 import { useState } from "react";
 
-// Ouverture / fermeture d'une carte, et message de succès
-// (le focus rendu à « Modifier » est géré dans Carte.jsx)
+// Ouverture/fermeture d'une carte, et message de succès
 export function useEdition(surOuverture) {
     const [enEdition, setEnEdition] = useState(false);
     const [retour, setRetour] = useState("");
@@ -22,7 +22,7 @@ export function useEdition(surOuverture) {
     };
 }
 
-// Envoi d'un formulaire : état d'envoi et message d'erreur
+// Envoi d'un formulaire
 export function useEnvoi() {
     const [envoi, setEnvoi] = useState(false);
     const [message, setMessage] = useState("");

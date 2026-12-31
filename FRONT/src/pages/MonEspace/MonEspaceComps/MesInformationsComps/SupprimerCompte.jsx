@@ -1,6 +1,4 @@
-// Témi
-// Suppression du compte : mot de passe puis confirmation
-
+// témi kergastel
 import { utilisateursApi } from "../../../../services/api";
 import Bouton from "../../../../composants/boutons/Bouton";
 import { useConfirmation } from "../../../../composants/modal/useConfirmation";
@@ -9,6 +7,7 @@ import useValidation from "../../../auth/AuthComp/useValidation";
 import Carte, { Alerte } from "./Carte";
 import { useEdition, useEnvoi } from "./useEdition";
 
+// Suppression du compte : mot de passe puis confirmation
 export default function SupprimerCompte() {
     const confirmer = useConfirmation();
     const { erreurs, surSortie, surSaisie, validerTout, reinitialiser } = useValidation();
@@ -38,23 +37,10 @@ export default function SupprimerCompte() {
     }
 
     return (
-        <Carte
-            titre="Suppression du compte"
-            edition={edition}
-            libelleBouton="Supprimer mon compte"
-            varianteBouton="danger"
-        >
+        <Carte titre="Suppression du compte" edition={edition} libelleBouton="Supprimer mon compte" varianteBouton="danger">
             {edition.enEdition ? (
                 <form className="space-y-5" noValidate onSubmit={handleSubmit} onBlur={surSortie} onChange={surSaisie}>
-                    <Champ
-                        label="Mot de passe actuel"
-                        name="password"
-                        type="password"
-                        autoComplete="current-password"
-                        aide="Saisissez votre mot de passe pour confirmer votre identité."
-                        erreur={erreurs.password}
-                        autoFocus
-                    />
+                    <Champ label="Mot de passe actuel" name="password" type="password" autoComplete="current-password" aide="Saisissez votre mot de passe pour confirmer votre identité." erreur={erreurs.password} autoFocus/>
                     <div className="flex flex-wrap justify-end gap-3">
                         <Bouton variante="neutre" onClick={edition.annuler} disabled={envoi}>
                             Annuler

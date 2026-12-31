@@ -1,3 +1,4 @@
+// témi kergastel
 import { useId } from "react";
 import { useAuth } from "../../../../session/useAuth";
 import { utilisateursApi } from "../../../../services/api";
@@ -13,7 +14,7 @@ const GENRES = {
     NON_PRECISE: "Je préfère ne pas répondre",
 };
 
-// "2004-11-07" -> "07/11/2004"
+// 2004-11-07 -> 07/11/2004
 function formaterDate(iso) {
     if (!iso) return "";
     const [annee, mois, jour] = iso.split("-");
@@ -31,7 +32,7 @@ function regleProfil(nom, formulaire) {
     return "";
 }
 
-// Carte « Informations personnelles »
+// Carte Informations personnelles
 export default function Profil() {
     const { utilisateur, setUtilisateur } = useAuth();
     const { erreurs, surSortie, surSaisie, validerTout, reinitialiser } = useValidation(regleProfil);
@@ -67,54 +68,18 @@ export default function Profil() {
             {edition.enEdition ? (
                 <form className="space-y-5" noValidate onSubmit={handleSubmit} onBlur={surSortie} onChange={surSaisie}>
                     <div className="grid gap-5 sm:grid-cols-2">
-                        <Champ
-                            label="Prénom"
-                            name="prenom"
-                            autoComplete="given-name"
-                            defaultValue={utilisateur.prenom ?? ""}
-                            erreur={erreurs.prenom}
-                            autoFocus
-                        />
-                        <Champ
-                            label="Nom"
-                            name="nom"
-                            autoComplete="family-name"
-                            defaultValue={utilisateur.nom ?? ""}
-                            erreur={erreurs.nom}
-                        />
+                        <Champ label="Prénom" name="prenom" autoComplete="given-name" defaultValue={utilisateur.prenom ?? ""} erreur={erreurs.prenom} autoFocus/>
+                        <Champ label="Nom" name="nom" autoComplete="family-name" defaultValue={utilisateur.nom ?? ""} erreur={erreurs.nom}/>
                     </div>
-
-                    <Champ
-                        label="Adresse e-mail"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        defaultValue={utilisateur.email ?? ""}
-                        aide="Cette adresse vous sert aussi à vous connecter."
-                        erreur={erreurs.email}
-                    />
-
+                    <Champ label="Adresse e-mail" name="email" type="email" autoComplete="email" defaultValue={utilisateur.email ?? ""} aide="Cette adresse vous sert aussi à vous connecter." erreur={erreurs.email}/>
                     <div className="grid items-start gap-5 sm:grid-cols-2">
-                        <Champ
-                            label="Date de naissance"
-                            name="dateNaissance"
-                            type="date"
-                            autoComplete="bday"
-                            required={false}
-                            defaultValue={utilisateur.dateNaissance ?? ""}
-                            erreur={erreurs.dateNaissance}
-                        />
+                        <Champ label="Date de naissance" name="dateNaissance" type="date" autoComplete="bday" required={false} defaultValue={utilisateur.dateNaissance ?? ""} erreur={erreurs.dateNaissance}/>
                         <div>
                             <label htmlFor={genreId} className="block text-sm font-medium text-gray-800">
                                 Genre
                                 <Facultatif />
                             </label>
-                            <select
-                                id={genreId}
-                                className={fieldClassName}
-                                name="genre"
-                                defaultValue={utilisateur.genre ?? ""}
-                            >
+                            <select id={genreId} className={fieldClassName} name="genre" defaultValue={utilisateur.genre ?? ""}>
                                 <option value="">Non renseigné</option>
                                 {Object.entries(GENRES).map(([valeur, libelle]) => (
                                     <option key={valeur} value={valeur}>

@@ -1,3 +1,4 @@
+// maxime derenes
 import TitreProps from "../../composants/miseEnPage/titreProps"
 import Filarial from "../../composants/navigation/filArial";
 import BannerHead from "../../composants/miseEnPage/bannerHead";
@@ -30,12 +31,8 @@ export default function MonEspace() {
             <div className="px-4 py-8 sm:px-8 lg:py-12">
                 <div className="mx-auto">
                     <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-                        <nav
-                            className="w-full shrink-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky lg:top-6 lg:w-64"
-                            role="tablist"
-                            aria-label="Sections de mon espace"
-                            aria-orientation="vertical"
-                        >
+                        <nav role="tablist" aria-label="Sections de mon espace" aria-orientation="vertical"
+                        className="w-full shrink-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky lg:top-6 lg:w-64">
                             <p className="px-3 pb-3 pt-2 text-xs font-semibold uppercase tracking-wider text-[#212684]">Navigation</p>
                             <div className="flex flex-col gap-2">
                                 {sections.map(({ id, label, Icon }) => (
@@ -60,14 +57,8 @@ export default function MonEspace() {
                             </div>
                         </nav>
 
-                        <div
-                            id={`${section}-panel`}
-                            // flex-col : la section affichée peut prendre toute la hauteur (flex-1)
-                            className="flex min-h-72 min-w-0 flex-1 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
-                            role="tabpanel"
-                            aria-labelledby={`${section}-tab`}
-                            tabIndex={0}
-                        >
+                        <div id={`${section}-panel`} role="tabpanel" aria-labelledby={`${section}-tab`} tabIndex={0}
+                        className="flex min-h-72 min-w-0 flex-1 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
                             {section === "informations" && <MesInformations />}
                             {section === "planning" && <PlanningCreation />}
                             {section === "jpo" && <JPOInscriptionsList />}

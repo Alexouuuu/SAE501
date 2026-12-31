@@ -1,3 +1,4 @@
+// ethan bouquet
 import { useEffect, useState } from "react";
 import { useConfirmation } from "../../../composants/modal/useConfirmation";
 import { inscriptionsJpoApi, jposApi } from "../../../services/api";
@@ -5,10 +6,9 @@ import { useJpo } from "../../../session/useJpo";
 import Bouton from "../../../composants/boutons/Bouton";
 import Spinner from "../../../composants/animations/Spinner";
 
-// Onglet « Mes inscriptions JPO » : s'inscrire ou se désinscrire de chaque JPO
+// Onglet Mes inscriptions JPO : s'inscrire ou se désinscrire de chaque JPO
 export default function JPOInscriptionsList() {
-  const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
-  // Inscriptions JPO partagées avec le reste du site (page JPO, programme)
+  const confirmer = useConfirmation();
   const { rechargerInscriptions } = useJpo();
   const [jpos, setJpos] = useState([]);
   const [inscriptions, setInscriptions] = useState([]);
@@ -42,13 +42,11 @@ export default function JPOInscriptionsList() {
     }
   }
 
-  // Premier chargement (protégé contre une réponse tardive)
   useEffect(() => {
     let ignore = false;
     Promise.all([jposApi.lister(), inscriptionsJpoApi.mesInscriptions()])
       .then(([listeJpos, listeInscriptions]) => {
         if (!ignore) {
-          // JPO dans l'ordre chronologique
           setJpos(
             [...listeJpos].sort(
               (a, b) =>
