@@ -31,7 +31,7 @@ export default function JPOexplications() {
             <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
                 <div className="flex flex-col items-center text-center md:items-start md:text-left">
                     <span className="text-xs font-semibold uppercase tracking-widest text-white/90 sm:text-sm">
-                        JPO 2026
+                        JPO 2027
                     </span>
                     <h2 className="mt-1 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
                         Pourquoi participer ?
