@@ -66,11 +66,11 @@ export default function Navbar() {
 
     // Session
     const { estConnecte, estAdmin, logout } = useAuth();
-    const { chargement: chargementJpo, inscriptionsOuvertes } = useJpo();
+    const { chargement: chargementJpo, inscriptionsOuvertes, inscriptionJpo } = useJpo();
     const navigate = useNavigate();
 
     const RoleAdmin = estAdmin; // false = lien Admin caché
-    const IsInscrit = false; // true = « S'inscrire à la JPO » caché (pas encore branché)
+    const IsInscrit = inscriptionJpo?.statutInscription === "CONFIRMEE";
     const IsConnected = estConnecte; // false = « Mon espace » caché
 
     // Ferme les menus à chaque changement de page (y compris bouton retour du navigateur)
