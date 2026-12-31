@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from 'react';
 import { FaTimes, FaUser, FaCheck, FaLock, FaSignOutAlt } from "react-icons/fa";
 import { IoIosSchool } from "react-icons/io";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { MdOutlineAdminPanelSettings } from "react-icons/md";
 import { HiMiniBars3BottomRight } from "react-icons/hi2";
 import { IoHome } from "react-icons/io5";
 import logo from "../../images/mmi_logo_bleu.svg";
@@ -212,18 +211,10 @@ export default function Navbar() {
                     </li>
 
                     {/* Espace utilisateur, séparé visuellement */}
-                    {RoleAdmin === true && (
-                        <li className="flex">
-                            <NavLink to={Admin.url} className={classeLien} onClick={fermerMenus}>
-                                <MdOutlineAdminPanelSettings aria-hidden="true" />
-                                {Admin.nom}
-                            </NavLink>
-                        </li>
-                    )}
 
                     {IsConnected === true && (() => {
                         const ouvert = openMenu === 'compte';
-                        const contientPageActive = pathname.startsWith(Compte.url);
+                        const contientPageActive = pathname.startsWith(Compte.url) || pathname.startsWith(Admin.url);
 
                         return (
                             <li className="relative flex flex-col lg:flex-row">
@@ -237,6 +228,11 @@ export default function Navbar() {
                                     <li>
                                         <NavLink to={Compte.url} onClick={fermerMenus} className={({ isActive }) => `${sousItemClassName} ${isActive ? sousItemActifClassName : ''}`} >Mon Espace</NavLink>
                                     </li>
+                                    {RoleAdmin === true && (
+                                        <li>
+                                            <NavLink to={Admin.url} onClick={fermerMenus} className={({ isActive }) => `${sousItemClassName} ${isActive ? sousItemActifClassName : ''}`} >{Admin.nom}</NavLink>
+                                        </li>
+                                    )}
                                     <li>
                                         <button type="button" onClick={seDeconnecter} className={`${sousItemClassName} inline-flex w-full cursor-pointer items-center justify-center gap-2 text-red-700 hover:border-red-700 lg:justify-start`} >
                                             <FaSignOutAlt aria-hidden="true" />
