@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
 
 import cheminModel from "../../../model/iut_site_compress.glb?url"
+import { Motif } from "../../../composants/miseEnPage/motifsCotes";
 
 import {
     AmbientLight,
@@ -160,8 +161,10 @@ function ApercuIut3D() {
 
 export default function VisiteVirtuelleTeaser() {
     return (
-        <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-            <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
+        <section className="relative bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+            <Motif cote="droite" className="hidden md:block -top-48 -bottom-36 w-1/3" />
+
+            <div className="relative mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
 
                 <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl">
                     <ApercuIut3D />
