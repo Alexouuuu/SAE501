@@ -1,7 +1,7 @@
 // témi kergastel
 import { Link } from "react-router-dom";
 import { imagesApi } from "../../../services/api";
-import placeholder from "../../../images/placeholder.webp";
+import placeholder from "../../../images/IUT.webp";
 
 // Carte d'une actualité avec image de couverture comme première image
 export default function CarteActualite({ actualite }) {

@@ -2,7 +2,7 @@
 import { imagesApi } from "../../../services/api";
 import Carrousel from "../../../composants/listes/carrousel";
 import TexteMarkdown from "../../../composants/miseEnPage/texteMarkdown";
-import placeholder from "../../../images/placeholder.webp";
+import placeholder from "../../../images/IUT.webp";
 
 // Titre, date, images (la couverture en premier) et texte d'une actualité
 export default function ContenuActualite({ actualite }) {
