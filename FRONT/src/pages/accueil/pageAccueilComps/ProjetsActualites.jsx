@@ -231,7 +231,9 @@ export default function ProjetsActualites() {
                                             >
                                                 {article.titre}
                                             </Link>
-                                            <p className="line-clamp-3 leading-relaxed text-white/80">{article.contenu}</p>
+                                            <p className="line-clamp-3 leading-relaxed text-white/80">
+                                                {article.contenu?.replace(/\[(.+?)\]\(.+?\)/g, "$1").replace(/[*#]/g, "")}
+                                            </p>
                                         </li>
                                     );
                                 })}

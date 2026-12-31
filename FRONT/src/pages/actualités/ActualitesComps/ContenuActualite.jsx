@@ -16,12 +16,7 @@ export default function ContenuActualite({ actualite }) {
             <p className="mt-3 text-gray-600">
                 Publié le <time dateTime={actualite.datePublication}>{date}</time>
             </p>
-            <Carrousel
-                images={actualite.idsIMG.map(imagesApi.fichier)}
-                alt={actualite.titre}
-                imageDeSecours={placeholder}
-                className="mt-8 rounded-lg"
-            />
+            <Carrousel images={actualite.idsIMG.map(imagesApi.fichier)} alt={actualite.titre} imageDeSecours={placeholder} className="mt-8 rounded-lg"/>
             <div className="mt-8">
                 <TexteMarkdown>{actualite.contenu}</TexteMarkdown>
             </div>
