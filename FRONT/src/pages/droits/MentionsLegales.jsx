@@ -140,7 +140,7 @@ export default function MentionsLegales() {
                         <section className="pt-3">
                             <h3 className="font-semibold py-1.5">6. Crédits</h3>
                             <p className="text-sm">
-                                [...]
+                                Motif des bannières : « Topography » par Steve Schoger, <a href="https://heropatterns.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline underline-offset-3">Hero Patterns</a>, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline underline-offset-3">CC BY 4.0</a> (couleurs modifiées).
                             </p>
                         </section>
                         <section className="pt-3">
