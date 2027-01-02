@@ -217,7 +217,7 @@ export default function ContactGestion() {
             ) : messagesTries.length === 0 ? (
                 <p className="mt-4 text-slate-600">Aucun message ne correspond à ces filtres.</p>
             ) : (
-                <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+                <div className="mt-4 space-y-5">
                     {messagesPage.map((message) => {
                         const ouvert = message.idMessage === idOuvert;
                         const enReponse = message.idMessage === idReponse;

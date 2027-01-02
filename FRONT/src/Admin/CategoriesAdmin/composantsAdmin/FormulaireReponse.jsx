@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FaPaperPlane } from "react-icons/fa";
 import { contactApi } from "../../../services/api";
 import Bouton from "../../../composants/boutons/Bouton";
+import AideMarkdown from "./AideMarkdown";
 import Alerte from "./Alerte";
 
 // Formulaire de réponse à un message de contact, prérempli si une réponse existe déjà.
@@ -42,6 +43,9 @@ export default function FormulaireReponse({ message, onEnregistre, onAnnuler }) 
                     className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-normal leading-7 text-slate-800 outline-none transition-colors placeholder:text-slate-500 hover:border-mmi-bleu focus:border-mmi-bleu focus:ring-1 focus:ring-mmi-bleu"
                 />
             </label>
+            <div className="mt-3">
+                <AideMarkdown />
+            </div>
 
             <Alerte type="erreur">{erreur}</Alerte>
 

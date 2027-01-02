@@ -60,7 +60,7 @@ export default function MesMessages() {
             ) : messages.length === 0 ? (
                 !erreur && <p className="mt-6 text-slate-600">Vous n’avez envoyé aucun message.</p>
             ) : (
-                <div className="mt-6 overflow-hidden rounded-xl border border-slate-200">
+                <div className="mt-6 space-y-5">
                     {messagesPage.map((message) => (
                         <CarteMessage
                             key={message.idMessage}

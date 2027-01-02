@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import TexteMarkdown from "../miseEnPage/texteMarkdown";
 
 const formaterDate = (date) =>
     new Date(date).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
 
-// Indique si le texte de l'élément est coupé (line-clamp). Mesuré à l'affichage et à chaque
-// changement de largeur ou de texte ; en pause quand le message est ouvert, car plus rien n'est coupé.
+// Indique si l'aperçu ne montre pas tout : texte coupé (line-clamp) ou mise en forme aplatie
+// (sous-titre, liste…). Mesuré à l'affichage et à chaque changement de largeur ou de texte ;
+// en pause quand le message est ouvert, car plus rien n'est coupé.
 function useTexteCoupe(texte, ouvert) {
     const ref = useRef(null);
     const [coupe, setCoupe] = useState(false);
@@ -14,7 +16,8 @@ function useTexteCoupe(texte, ouvert) {
         if (ouvert || !element) return;
 
         const observateur = new ResizeObserver(() => {
-            setCoupe(element.scrollHeight > element.clientHeight);
+            const misEnForme = element.querySelector(":scope > :not(p)") !== null;
+            setCoupe(misEnForme || element.scrollHeight > element.clientHeight);
         });
         observateur.observe(element);
 
@@ -24,7 +27,7 @@ function useTexteCoupe(texte, ouvert) {
     return [ref, coupe];
 }
 
-// Carte d'un message de contact, commune à l'admin et à Mon espace.
+// Carte d'un message de contact, commune à l'admin et à Mon espace. Seule la réponse de l'admin est en Markdown.
 // enAttente : pastille jaune au lieu de verte.
 // ouvert = false : aperçu sur 2 lignes.
 // actions (facultatif) : fonction qui reçoit « coupe » (true si l'aperçu est coupé) et renvoie les boutons.
@@ -32,13 +35,12 @@ function useTexteCoupe(texte, ouvert) {
 export default function CarteMessage({ message, libelleStatut, enAttente, ouvert = true, expediteur, actions, children }) {
     const [messageRef, messageCoupe] = useTexteCoupe(message.message, ouvert);
     const [reponseRef, reponseCoupee] = useTexteCoupe(message.reponse, ouvert);
-    const styleTexte = `leading-7 text-slate-700 wrap-anywhere ${ouvert ? "whitespace-pre-line" : "line-clamp-2"}`;
     const styleStatut = enAttente
         ? "bg-yellow-100 text-yellow-800"
         : "bg-mmi-vert text-white";
 
     return (
-        <article className="border-b border-slate-100 p-4 last:border-b-0 sm:p-5">
+        <article className="rounded-xl border border-slate-300 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -66,7 +68,12 @@ export default function CarteMessage({ message, libelleStatut, enAttente, ouvert
 
             {/* L'espacement est sur le cadre : sur le texte, line-clamp laisserait voir la 3e ligne */}
             <div className="mt-3 rounded-lg border border-slate-200 px-4 py-3">
-                <p ref={messageRef} className={styleTexte}>{message.message}</p>
+                <p
+                    ref={messageRef}
+                    className={`leading-7 text-slate-700 wrap-anywhere ${ouvert ? "whitespace-pre-line" : "line-clamp-2"}`}
+                >
+                    {message.message}
+                </p>
             </div>
 
             {children}
@@ -79,7 +86,7 @@ export default function CarteMessage({ message, libelleStatut, enAttente, ouvert
                             {formaterDate(message.dateReponse)}
                         </time>
                     </p>
-                    <p ref={reponseRef} className={styleTexte}>{message.reponse}</p>
+                    <TexteMarkdown ref={reponseRef} apercu={!ouvert}>{message.reponse}</TexteMarkdown>
                 </div>
             )}
         </article>
