@@ -5,11 +5,11 @@ import TexteMarkdown from "../../../composants/miseEnPage/texteMarkdown";
 import Champ from "../ComposantsGestionJPO/Champ";
 import AideMarkdown from "./AideMarkdown";
 import ImagesActualite from "./ImagesActualite";
-import useRetourPosition from "./useRetourPosition";
+import useRetourEnHaut from "./useRetourEnHaut";
 
 // Formulaire d'ajout ou de modification d'une actualité
 export default function FormulaireActualite({ actu, occupe, onEnregistrer, onFermer }) {
-    useRetourPosition();
+    const formRef = useRetourEnHaut();
     const [titre, setTitre] = useState(actu?.titre ?? "");
     const [contenu, setContenu] = useState(actu?.contenu ?? "");
     const [images, setImages] = useState(
@@ -22,7 +22,7 @@ export default function FormulaireActualite({ actu, occupe, onEnregistrer, onFer
     }
 
     return (
-        <form onSubmit={soumettre} className="mt-6 space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <form ref={formRef} onSubmit={soumettre} className="mt-6 space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
             <h3 className="text-lg font-semibold text-slate-900">
                 {actu ? "Modifier une actualité" : "Ajouter une actualité"}
             </h3>

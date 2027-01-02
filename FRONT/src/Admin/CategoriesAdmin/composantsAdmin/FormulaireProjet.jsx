@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FaTimes } from "react-icons/fa";
 import Bouton, { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/Bouton";
 import { LIBELLES_TYPE, typesDuProjet } from "../../../services/projets";
-import useRetourPosition from "./useRetourPosition";
+import useRetourEnHaut from "./useRetourEnHaut";
 
 const TYPES_PROJET = Object.keys(LIBELLES_TYPE);
 const champClassName = "mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5";
@@ -27,7 +27,7 @@ function Champ({ label, className = "", children }) {
 
 // Formulaire d'ajout ou de modification d'un projet
 export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFermer }) {
-    useRetourPosition();
+    const formRef = useRetourEnHaut();
     const [valeurs, setValeurs] = useState(() => valeursInitiales(projet));
     const [photo, setPhoto] = useState(null);
     const [erreurTypes, setErreurTypes] = useState(false);
@@ -67,7 +67,7 @@ export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFerme
     }
 
     return (
-        <form onSubmit={soumettre} className="mt-6 space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <form ref={formRef} onSubmit={soumettre} className="mt-6 space-y-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
             <div className="flex items-center justify-between gap-4">
                 <h3 className="text-lg font-semibold text-slate-900">
                     {projet ? "Modifier un projet" : "Ajouter un projet"}

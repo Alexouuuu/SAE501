@@ -5,11 +5,11 @@ import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/Bouto
 import BoutonsFormulaire from "./BoutonsFormulaire";
 import Champ from "./Champ";
 import { JPO_VIDE, remplir } from "./outilsJpo";
-import useRetourPosition from "../composantsAdmin/useRetourPosition";
+import useRetourEnHaut from "../composantsAdmin/useRetourEnHaut";
 
 // Formulaire de création (jpo = null) ou de modification d'une JPO.
 export default function FormulaireJpo({ jpo, envoi, onEnregistrer, onFermer }) {
-  useRetourPosition();
+  const formRef = useRetourEnHaut();
   const [valeurs, setValeurs] = useState(() => (jpo ? remplir(JPO_VIDE, jpo) : JPO_VIDE));
 
   // Met à jour un champ : onChange={maj("titre")}
@@ -28,6 +28,7 @@ export default function FormulaireJpo({ jpo, envoi, onEnregistrer, onFermer }) {
 
   return (
     <form
+      ref={formRef}
       onSubmit={soumettre}
       className="mt-5 rounded-xl border border-[#212684]/20 bg-[#212684]/5 p-5"
     >

@@ -4,7 +4,7 @@ import BoutonsFormulaire from "./BoutonsFormulaire";
 import Champ from "./Champ";
 import ImagesActivite from "./ImagesActivite";
 import { EVENEMENT_VIDE, heureNormalisee, remplir } from "./outilsJpo";
-import useRetourPosition from "../composantsAdmin/useRetourPosition";
+import useRetourEnHaut from "../composantsAdmin/useRetourEnHaut";
 
 // Valeurs de départ du formulaire
 function valeursInitiales(activite, jpo) {
@@ -26,7 +26,7 @@ function valeursInitiales(activite, jpo) {
 
 // Formulaire de création (activite = null) ou de modification d'une activité de la JPO.
 export default function FormulaireActivite({ activite, jpo, envoi, onEnregistrer, onFermer }) {
-  useRetourPosition();
+  const formRef = useRetourEnHaut();
   const [valeurs, setValeurs] = useState(() => valeursInitiales(activite, jpo));
   // Images déjà enregistrées (ids) et nouvelles photos choisies (pas encore envoyées)
   const [idsImages, setIdsImages] = useState(() => activite?.idsIMG ?? []);
@@ -42,6 +42,7 @@ export default function FormulaireActivite({ activite, jpo, envoi, onEnregistrer
 
   return (
     <form
+      ref={formRef}
       onSubmit={soumettre}
       className="mt-4 grid gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2"
     >
