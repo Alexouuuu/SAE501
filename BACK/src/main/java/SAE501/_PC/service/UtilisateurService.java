@@ -22,6 +22,7 @@ import SAE501._PC.repository.AdresseRepo;
 import SAE501._PC.repository.CommentaireRepo;
 import SAE501._PC.repository.InscriptionEvenementRepo;
 import SAE501._PC.repository.InscriptionJpoRepo;
+import SAE501._PC.repository.MessageContactRepo;
 import SAE501._PC.repository.UtilisateurRepo;
 
 @Service 
@@ -35,19 +36,22 @@ public class UtilisateurService {
     private final InscriptionJpoRepo inscriptionJpoRepo;
     private final InscriptionEvenementRepo inscriptionEvenementRepo;
     private final CommentaireRepo commentaireRepo;
+    private final MessageContactRepo messageContactRepo;
     
     public UtilisateurService(
         UtilisateurRepo utilisateurRepo,
         AdresseRepo adresseRepo,
         InscriptionJpoRepo inscriptionJpoRepo,
         InscriptionEvenementRepo inscriptionEvenementRepo,
-        CommentaireRepo commentaireRepo
+        CommentaireRepo commentaireRepo,
+        MessageContactRepo messageContactRepo
     ) {
         this.utilisateurRepo = utilisateurRepo;
         this.adresseRepo = adresseRepo;
         this.inscriptionJpoRepo = inscriptionJpoRepo;
         this.inscriptionEvenementRepo = inscriptionEvenementRepo;
         this.commentaireRepo = commentaireRepo;
+        this.messageContactRepo = messageContactRepo;
     }
     
     @Transactional(readOnly = true)
@@ -175,6 +179,7 @@ public class UtilisateurService {
         inscriptionJpoRepo.deleteByIdUtilisateur(idUtilisateur);
         inscriptionEvenementRepo.deleteByIdUtilisateur(idUtilisateur);
         commentaireRepo.deleteByIdAuteur(idUtilisateur);
+        messageContactRepo.deleteByIdUtilisateur(idUtilisateur);
         utilisateurRepo.delete(utilisateur);
 
         if (idAdresse != null && !utilisateurRepo.existsByIdAdresse(idAdresse)) {

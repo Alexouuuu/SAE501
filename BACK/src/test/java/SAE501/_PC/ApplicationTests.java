@@ -21,6 +21,9 @@ import SAE501._PC.repository.JpoRepo;
 import SAE501._PC.service.StatsService;
 import SAE501._PC.entity.InscriptionEvenement;
 import SAE501._PC.repository.InscriptionEvenementRepo;
+import SAE501._PC.dto.MessageContactRequest;
+import SAE501._PC.repository.MessageContactRepo;
+import SAE501._PC.service.MessageContactService;
 import SAE501._PC.service.ProjetService;
 import SAE501._PC.service.UtilisateurService;
 import SAE501._PC.repository.ImageRepo;
@@ -85,6 +88,12 @@ class ApplicationTests {
 
 	@Autowired
 	private InscriptionJpoRepo inscriptionJpoRepo;
+
+	@Autowired
+	private MessageContactService messageContactService;
+
+	@Autowired
+	private MessageContactRepo messageContactRepo;
 
 	@Test
 	void contextLoads() {
@@ -367,6 +376,49 @@ class ApplicationTests {
 			commentairesAuteur.stream().map(commentaire -> commentaire.statutCommentaire()).toList());
 		assertEquals(List.of(StatutCommentaire.PUBLIE, StatutCommentaire.EN_ATTENTE),
 			commentairesAdmin.stream().map(commentaire -> commentaire.statutCommentaire()).toList());
+	}
+
+	@Test
+	@Transactional
+	void messageDeContactEstRattacheAuCompteDeSonAuteur() {
+		Long idAuteur = utilisateurRepo.save(new Utilisateur(
+			"Paul", "Martin", null, null, "paul-contact@test.fr", "motdepasse", Role.VISITEUR, null
+		)).getIdUtilisateur();
+		var donnees = new MessageContactRequest("Martin", "Paul", "paul@test.fr", "JPO", "é".repeat(5000));
+
+		Long idMessage = messageContactService.creer(donnees, idAuteur).getIdMessage();
+		Long idAnonyme = messageContactService.creer(donnees, null).getIdMessage();
+
+		var mesMessages = messageContactService.listerParUtilisateur(idAuteur);
+		assertEquals(List.of(idMessage), mesMessages.stream().map(message -> message.getIdMessage()).toList());
+		assertEquals(2, messageContactService.listerTous().size());
+
+		Assertions.assertFalse(mesMessages.get(0).isLu());
+		Assertions.assertTrue(messageContactService.marquerLu(idMessage).isLu());
+		Assertions.assertFalse(messageContactService.marquerNonLu(idMessage).isLu());
+
+		messageContactService.supprimer(idAnonyme);
+		Assertions.assertFalse(messageContactRepo.existsById(idAnonyme));
+
+		// La suppression du compte efface aussi ses messages
+		utilisateurService.supprimer(idAuteur);
+		Assertions.assertFalse(messageContactRepo.existsById(idMessage));
+	}
+
+	@Test
+	@Transactional
+	void messageDeContactInvalideEstRefuse() {
+		for (var donnees : List.of(
+			new MessageContactRequest(" ", "Paul", "paul@test.fr", "JPO", "Bonjour"),
+			new MessageContactRequest("Martin", "Paul", "pas-un-email", "JPO", "Bonjour"),
+			new MessageContactRequest("Martin", "Paul", "paul@test.fr", "a".repeat(256), "Bonjour"),
+			new MessageContactRequest("Martin", "Paul", "paul@test.fr", "JPO", "a".repeat(5001))
+		)) {
+			Assertions.assertThrows(
+				org.springframework.web.server.ResponseStatusException.class,
+				() -> messageContactService.creer(donnees, null)
+			);
+		}
 	}
 
 	private UtilisateurAdminRequest compte(String email, String adresse, String codePostal, String ville, Role role) {

@@ -113,23 +113,23 @@ export default function Contact() {
                     >
                         <div className="flex flex-col gap-2 mb-2">
                             <label htmlFor="nom" className="text-xs font-semibold text-gray-700">Nom*</label>
-                            <input id="nom" name="nom" type="text" required placeholder="Exemple : Dupont" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition" />
+                            <input id="nom" name="nom" type="text" required maxLength={255} placeholder="Exemple : Dupont" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition" />
                         </div>
                         <div className="flex flex-col gap-2 mb-2">
                             <label htmlFor="prenom" className="text-xs font-semibold text-gray-700">Prénom*</label>
-                            <input id="prenom" name="prenom" type="text" required placeholder="Exemple : Jean" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition" />
+                            <input id="prenom" name="prenom" type="text" required maxLength={255} placeholder="Exemple : Jean" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition" />
                         </div>
                         <div className="flex flex-col gap-2 mb-2">
                             <label htmlFor="email" className="text-xs font-semibold text-gray-700">Email*</label>
-                            <input id="email" name="email" type="email" required placeholder="Exemple : JeanDupont@gmail.com" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition" />
+                            <input id="email" name="email" type="email" required maxLength={255} placeholder="Exemple : JeanDupont@gmail.com" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition" />
                         </div>
                         <div className="flex flex-col gap-2 mb-2">
                             <label htmlFor="sujet" className="text-xs font-semibold text-gray-700">Sujet*</label>
-                            <input id="sujet" name="sujet" type="text" required placeholder="Exemple : Question sur la JPO" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition" />
+                            <input id="sujet" name="sujet" type="text" required maxLength={255} placeholder="Exemple : Question sur la JPO" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition" />
                         </div>
                         <div className="flex flex-col gap-2 mb-2">
                             <label htmlFor="message" className="text-xs font-semibold text-gray-700">Message*</label>
-                            <textarea id="message" name="message" rows="13" required placeholder="Ecrivez votre message ici" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition resize-none" />
+                            <textarea id="message" name="message" rows="13" required maxLength={5000} placeholder="Ecrivez votre message ici" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition resize-none" />
                         </div>
 
                         {/* Consentement au traitement des données */}

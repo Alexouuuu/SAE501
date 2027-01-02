@@ -6,16 +6,18 @@ import BannerHead from "../../composants/miseEnPage/bannerHead";
 import JPOInscriptionsList from "./MonEspaceComps/JPOInscriptionsList";
 import PlanningCreation from "./MonEspaceComps/PlanningCreation";
 import MesInformations from "./MonEspaceComps/MesInformations";
+import MesMessages from "./MonEspaceComps/MesMessages";
 
 import { useSearchParams } from "react-router-dom";
-import { FaCalendarAlt, FaClipboardList, FaUserCog } from "react-icons/fa";
+import { FaCalendarAlt, FaClipboardList, FaEnvelope, FaUserCog } from "react-icons/fa";
 
-// Espace personnel en onglets : informations, planning et inscriptions JPO
+// Espace personnel en onglets : informations, planning, inscriptions JPO et messages
 export default function MonEspace() {
     const sections = [
         { id: "informations", label: "Mes informations", Icon: FaUserCog },
         { id: "planning", label: "Mon planning", Icon: FaCalendarAlt },
         { id: "jpo", label: "Mes inscriptions JPO", Icon: FaClipboardList },
+        { id: "messages", label: "Mes messages", Icon: FaEnvelope },
     ];
 
     // Onglet dans l'URL (/mon-espace?onglet=jpo) pour y accéder par un lien
@@ -62,6 +64,7 @@ export default function MonEspace() {
                             {section === "informations" && <MesInformations />}
                             {section === "planning" && <PlanningCreation />}
                             {section === "jpo" && <JPOInscriptionsList />}
+                            {section === "messages" && <MesMessages />}
                         </div>
                     </div>
                 </div>

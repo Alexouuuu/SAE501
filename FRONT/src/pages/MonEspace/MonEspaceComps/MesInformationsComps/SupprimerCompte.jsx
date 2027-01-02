@@ -25,7 +25,7 @@ export default function SupprimerCompte() {
 
         const ok = await confirmer({
             titre: "Supprimer mon compte",
-            message: "Votre compte, vos inscriptions et vos commentaires seront définitivement supprimés. Cette action est irréversible.",
+            message: "Votre compte, vos inscriptions, vos commentaires et vos messages seront définitivement supprimés. Cette action est irréversible.",
             libelleConfirmer: "Supprimer définitivement",
         });
         if (!ok) return;
@@ -53,7 +53,7 @@ export default function SupprimerCompte() {
                 </form>
             ) : (
                 <p className="text-gray-600">
-                    La suppression efface définitivement votre compte, vos inscriptions et vos commentaires.
+                    La suppression efface définitivement votre compte, vos inscriptions, vos commentaires et vos messages.
                 </p>
             )}
         </Carte>

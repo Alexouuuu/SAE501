@@ -218,15 +218,21 @@ export const commentairesApi = {
     del(`/api/commentaires/${idCommentaire}/definitif`), // seulement s'il est déjà au statut SUPPRIME
 };
 
-// Configuration et envoi du formulaire de contact (/api/contact)
+// Messages du formulaire de contact (/api/contact)
+// donnees : { nom, prenom, email, sujet, message }
+
 export const contactApi = {
-  // public
+  // public (rattaché au compte si l'auteur est connecté)
   envoyer: (donnees) => post("/api/contact", donnees),
 
+  // utilisateur connecté
+  mesMessages: () => get("/api/contact/moi"),
+
   // admin
-  lireConfig: () => get("/api/contact/config"),
-  modifierConfig: (emailReception) =>
-    put("/api/contact/config", { emailReception }),
+  listerTous: () => get("/api/contact/admin"),
+  marquerLu: (idMessage) => patch(`/api/contact/${idMessage}/lire`),
+  marquerNonLu: (idMessage) => patch(`/api/contact/${idMessage}/non-lu`),
+  supprimer: (idMessage) => del(`/api/contact/${idMessage}`),
 };
 
 // Statistiques agrégées pour la page admin (/api/stats)

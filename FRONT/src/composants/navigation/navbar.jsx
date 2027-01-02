@@ -52,7 +52,7 @@ const MENUS = [
 // Liens simples
 const Accueil = { nom: 'Accueil', url: '/' }
 const Contact = { nom: 'Contact', url: '/contact' }
-const Admin = { nom: 'Admin', url: '/admin/dashboard' }
+const Admin = { nom: 'Panneau Admin', url: '/admin/dashboard' }
 const Compte = { nom: 'Mon espace', url: '/mon-espace' }
 const Connexion = { nom: 'Authentification', url: '/auth' }
 const JPOinscription = { nom: "S'inscrire à la JPO", url: '/auth?mode=inscription' }

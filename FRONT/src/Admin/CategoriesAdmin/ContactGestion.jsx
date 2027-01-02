@@ -1,25 +1,54 @@
-// Ethan
-// Configuration du mail du formulaire de contact
+// Messages reçus depuis la page Contact
 import { useEffect, useState } from "react";
-import { FaSave } from "react-icons/fa";
+import { FaCheck, FaEnvelope, FaEnvelopeOpenText, FaTimes, FaTrash } from "react-icons/fa";
+
 import { contactApi } from "../../services/api";
+import { useConfirmation } from "../../composants/modal/useConfirmation";
+import BarreRecherche from "../../composants/listes/BarreRecherche";
+import CarteMessage from "../../composants/listes/CarteMessage";
+import Pagination from "../../composants/listes/pagination";
+import SelectFiltre from "../../composants/listes/SelectFiltre";
 import Spinner from "../../composants/animations/Spinner";
 import Bouton from "../../composants/boutons/Bouton";
 import Alerte from "./composantsAdmin/Alerte";
 
-// Configuration du mail qui reçoit les demandes envoyées depuis la page Contact.
+const MESSAGES_PAR_PAGE = 5;
+
+// Minuscules et sans accents : « helene » trouve « Hélène »
+const normaliser = (texte) => texte.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
+// Recherche dans l'expéditeur, le sujet et le texte : chaque mot saisi doit être trouvé
+function rechercher(messages, recherche) {
+    const mots = normaliser(recherche).split(/\s+/).filter(Boolean);
+    if (mots.length === 0) return messages;
+
+    return messages.filter(({ nom, prenom, email, sujet, message }) => {
+        const texte = normaliser([nom, prenom, email, sujet, message].filter(Boolean).join(" "));
+        return mots.every((mot) => texte.includes(mot));
+    });
+}
+
+// Liste des messages : charge tout une fois, puis filtre, trie et pagine côté navigateur
 export default function ContactGestion() {
-    const [emailReception, setEmailReception] = useState("");
+    const confirmer = useConfirmation();
+    const [messages, setMessages] = useState([]);
     const [chargement, setChargement] = useState(true);
-    const [envoi, setEnvoi] = useState(false);
+    const [suppression, setSuppression] = useState(false);
     const [erreur, setErreur] = useState("");
-    const [message, setMessage] = useState("");
+    const [succes, setSucces] = useState("");
+
+    const [idOuvert, setIdOuvert] = useState(null); // un seul message déplié à la fois
+    const [statut, setStatut] = useState("TOUS");
+    const [tri, setTri] = useState("RECENTS");
+    const [recherche, setRecherche] = useState("");
+    const [page, setPage] = useState(1);
 
     useEffect(() => {
         let ignore = false;
-        contactApi.lireConfig()
-            .then((config) => {
-                if (!ignore) setEmailReception(config.emailReception);
+
+        contactApi.listerTous()
+            .then((liste) => {
+                if (!ignore) setMessages(liste);
             })
             .catch((e) => {
                 if (!ignore) setErreur(e.message);
@@ -33,82 +62,208 @@ export default function ContactGestion() {
         };
     }, []);
 
-    async function enregistrer(event) {
-        event.preventDefault();
-        setEnvoi(true);
-        setErreur("");
-        setMessage("");
+    // Change un filtre, puis revient à la première page et replie le message ouvert
+    function filtrer(setFiltre, valeur) {
+        setFiltre(valeur);
+        setPage(1);
+        setIdOuvert(null);
+    }
 
+    // Déplie ou replie un message ; il est marqué comme lu à la première ouverture
+    function basculer(message) {
+        if (message.idMessage === idOuvert) {
+            setIdOuvert(null);
+            return;
+        }
+
+        setIdOuvert(message.idMessage);
+        if (!message.lu) changerLu(message, true);
+    }
+
+    // Passe un message à « Lu » ou « Non lu » et remplace sa version dans la liste
+    async function changerLu(message, lu) {
+        setErreur("");
         try {
-            const config = await contactApi.modifierConfig(emailReception);
-            setEmailReception(config.emailReception);
-            setMessage("Le mail de réception a été mis à jour.");
+            const misAJour = lu
+                ? await contactApi.marquerLu(message.idMessage)
+                : await contactApi.marquerNonLu(message.idMessage);
+            setMessages((liste) => liste.map((element) =>
+                element.idMessage === misAJour.idMessage ? misAJour : element
+            ));
+            // Un message remis en non lu est replié : le rouvrir le repassera en lu
+            if (!lu) setIdOuvert((id) => (id === misAJour.idMessage ? null : id));
         } catch (e) {
             setErreur(e.message);
-        } finally {
-            setEnvoi(false);
         }
     }
 
+    // Supprime définitivement un message, après confirmation
+    async function supprimer(message) {
+        const ok = await confirmer({
+            titre: "Supprimer le message",
+            message: "Ce message sera définitivement supprimé, y compris dans l'espace de son auteur.",
+            libelleConfirmer: "Supprimer",
+        });
+        if (!ok) return;
+
+        setSuppression(true);
+        setErreur("");
+        setSucces("");
+        try {
+            await contactApi.supprimer(message.idMessage);
+            setMessages((liste) => liste.filter((element) => element.idMessage !== message.idMessage));
+            setSucces("Le message a été supprimé.");
+        } catch (e) {
+            setErreur(e.message);
+        } finally {
+            setSuppression(false);
+        }
+    }
+
+    // Filtre par statut : le message ouvert reste affiché même s'il vient de passer à « Lu »
+    const messagesDuStatut = messages.filter(({ lu, idMessage }) =>
+        statut === "TOUS" || idMessage === idOuvert || lu === (statut === "LUS")
+    );
+    const messagesTrouves = rechercher(messagesDuStatut, recherche);
+    // Le back renvoie déjà les plus récents en premier
+    const messagesTries = tri === "RECENTS" ? messagesTrouves : [...messagesTrouves].reverse();
+
+    const totalPages = Math.ceil(messagesTries.length / MESSAGES_PAR_PAGE);
+    const pageCourante = Math.min(page, Math.max(totalPages, 1));
+    const messagesPage = messagesTries.slice(
+        (pageCourante - 1) * MESSAGES_PAR_PAGE,
+        pageCourante * MESSAGES_PAR_PAGE
+    );
+
+    const nbNonLus = messages.filter(({ lu }) => !lu).length;
+
     return (
-        <section className="w-full max-w-full md:w-1/2">
-            <div>
-                <h2 className="text-2xl font-bold text-gray-900">
-                    Configuration du formulaire Contact
-                </h2>
-                <p className="mt-1 text-gray-600">
-                    Définissez l’adresse qui recevra les demandes envoyées depuis la page Contact.
-                </p>
-            </div>
+        <section className="max-w-full">
+            <h2 className="text-2xl font-bold text-gray-900">Messages de contact</h2>
+            <p className="mt-1 text-gray-600">
+                Consultez les messages envoyés depuis la page Contact.
+            </p>
 
             <Alerte type="erreur">{erreur}</Alerte>
-            <Alerte type="succes">{message}</Alerte>
+            <Alerte type="succes">{succes}</Alerte>
+
+            {messages.length > 0 && (
+                <>
+                    <div className="mt-5 grid gap-3 md:grid-cols-3">
+                        <SelectFiltre
+                            label="Statut"
+                            largeur="w-full"
+                            value={statut}
+                            onChange={(valeur) => filtrer(setStatut, valeur)}
+                        >
+                            <option value="TOUS">Tous les messages</option>
+                            <option value="NON_LUS">Non lus</option>
+                            <option value="LUS">Lus</option>
+                        </SelectFiltre>
+
+                        <SelectFiltre
+                            label="Trier par"
+                            largeur="w-full"
+                            value={tri}
+                            onChange={(valeur) => filtrer(setTri, valeur)}
+                        >
+                            <option value="RECENTS">Plus récents</option>
+                            <option value="ANCIENS">Plus anciens</option>
+                        </SelectFiltre>
+
+                        <BarreRecherche
+                            label="Rechercher"
+                            placeholder="Nom, mail, sujet…"
+                            largeur="sm:w-full"
+                            value={recherche}
+                            onChange={(texte) => filtrer(setRecherche, texte)}
+                        />
+                    </div>
+
+                    <p className="mt-4 text-sm text-slate-600" role="status">
+                        {messagesTries.length} message{messagesTries.length > 1 && "s"} affiché{messagesTries.length > 1 && "s"}
+                        {" - "}
+                        {nbNonLus} non lu{nbNonLus > 1 && "s"} au total
+                    </p>
+                </>
+            )}
 
             {chargement ? (
-                <Spinner label="Chargement de la configuration…" className="mt-6 w-full py-4" />
+                <Spinner label="Chargement des messages…" />
+            ) : messages.length === 0 ? (
+                !erreur && <p className="mt-6 text-slate-600">Aucun message reçu pour le moment.</p>
+            ) : messagesTries.length === 0 ? (
+                <p className="mt-4 text-slate-600">Aucun message ne correspond à ces filtres.</p>
             ) : (
-                <form
-                    onSubmit={enregistrer}
-                    className="mt-6 w-full rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6"
-                >
-                    <div className="flex items-start gap-3">
-                        <div>
-                            <h3 className="text-lg font-bold text-slate-900">
-                                Mail de réception
-                            </h3>
-                            <p className="mt-1 text-sm leading-6 text-slate-600">
-                                Cette adresse doit toujours être renseignée.
-                                Les utilisateurs répondront depuis leur propre messagerie.
-                            </p>
-                        </div>
-                    </div>
+                <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+                    {messagesPage.map((message) => {
+                        const ouvert = message.idMessage === idOuvert;
 
-                    <label className="mt-5 block text-sm font-semibold text-slate-700">
-                        Adresse email
-                        <input
-                            type="email"
-                            required
-                            value={emailReception}
-                            onChange={(event) =>
-                                setEmailReception(event.target.value)
-                            }
-                            placeholder="contact@exemple.fr"
-                            className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition-colors hover:border-mmi-bleu focus:border-mmi-bleu focus:ring-1 focus:ring-mmi-bleu"
-                        />
-                    </label>
-
-                    <div className="mt-5 flex justify-end">
-                        <Bouton
-                            variante="principal"
-                            Icone={FaSave}
-                            type="submit"
-                            disabled={envoi || !emailReception.trim()}
-                        >
-                            {envoi ? "Enregistrement…" : "Enregistrer"}
-                        </Bouton>
-                    </div>
-                </form>
+                        return (
+                            <CarteMessage
+                                key={message.idMessage}
+                                message={message}
+                                libelleStatut={message.lu ? "Lu" : "Non lu"}
+                                ouvert={ouvert}
+                                expediteur={
+                                    <p className="mt-1 text-sm text-slate-600 wrap-anywhere">
+                                        {[message.prenom, message.nom].filter(Boolean).join(" ")}
+                                        {" - "}
+                                        <a
+                                            href={`mailto:${message.email}`}
+                                            className="text-mmi-bleu underline underline-offset-2"
+                                        >
+                                            {message.email}
+                                        </a>
+                                    </p>
+                                }
+                                actions={(coupe) => (
+                                    <>
+                                        {/* Lire / Réduire seulement si l'aperçu ne montre pas tout le message */}
+                                        {coupe && (
+                                            <Bouton
+                                                Icone={ouvert ? FaTimes : FaEnvelopeOpenText}
+                                                aria-expanded={ouvert}
+                                                onClick={() => basculer(message)}
+                                            >
+                                                {ouvert ? "Réduire" : "Lire"}
+                                            </Bouton>
+                                        )}
+                                        {!coupe && !message.lu && (
+                                            <Bouton
+                                                variante="succes"
+                                                Icone={FaCheck}
+                                                onClick={() => changerLu(message, true)}
+                                            >
+                                                Marquer comme lu
+                                            </Bouton>
+                                        )}
+                                        {message.lu && (
+                                            <Bouton
+                                                variante="neutre"
+                                                Icone={FaEnvelope}
+                                                onClick={() => changerLu(message, false)}
+                                            >
+                                                Marquer comme non lu
+                                            </Bouton>
+                                        )}
+                                        <Bouton
+                                            variante="danger"
+                                            Icone={FaTrash}
+                                            disabled={suppression}
+                                            onClick={() => supprimer(message)}
+                                        >
+                                            Supprimer
+                                        </Bouton>
+                                    </>
+                                )}
+                            />
+                        );
+                    })}
+                </div>
             )}
+
+            <Pagination page={pageCourante} totalPages={totalPages} onChange={setPage} className="mt-6" />
         </section>
     );
 }
