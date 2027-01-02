@@ -18,7 +18,7 @@ import SeparatorHaut from "../../composants/miseEnPage/separatorhaut";
 import SeparatorBas from "../../composants/miseEnPage/separatorbas";
 
 import { useRef } from "react";
-import useFadeInOnScroll from "../../composants/animations/useFadeInOnScroll";
+import useFadeInOnScroll from "../../composants/logique/useFadeInOnScroll";
 
 export default function Formation() {
     const FormationRef = useRef(null);

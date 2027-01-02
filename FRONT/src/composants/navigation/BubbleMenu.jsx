@@ -3,12 +3,11 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
-import { useAuth } from "../../session/useAuth";
+import { useAuth } from "../../session/logique/useAuth";
 
 const BLEU = "#3c3792";
 const VERT = "#00936e";
 
-// Liens du menu : inclinaison et couleur de survol de chaque bulle
 const ITEMS = [
     { label: "Accueil", href: "/", rotation: 6, hoverBg: VERT },
     { label: "La formation", href: "/MMI/formation", rotation: -6, hoverBg: BLEU },

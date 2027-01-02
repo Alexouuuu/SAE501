@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { authApi } from "../services/api";
-import { AuthContext } from "./useAuth";
+import { AuthContext } from "./logique/useAuth";
 
 // Garde en mémoire l'utilisateur connecté.
 // Utilisation : const { utilisateur, estConnecte, estAdmin, login, logout } = useAuth();
 export default function AuthProvider({ children }) {
     const [utilisateur, setUtilisateur] = useState(null); // null = personne n'est connecté
-    const [chargement, setChargement] = useState(true);   // true tant que le back n'a pas répondu
+    const [chargement, setChargement] = useState(true);
 
     // Au chargement du site, on demande au back si le cookie de session est encore valide
     useEffect(() => {
@@ -44,7 +44,7 @@ export default function AuthProvider({ children }) {
         login,
         register,
         logout,
-        setUtilisateur,                            // mise à jour après une modif du profil
+        setUtilisateur,
     };
 
     return <AuthContext value={valeur}>{children}</AuthContext>;

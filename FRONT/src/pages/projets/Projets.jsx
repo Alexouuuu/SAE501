@@ -42,7 +42,6 @@ export default function Projets() {
     const typesPresents = new Set(tousLesProjets.flatMap((projet) => projet.typeCodes));
     const categoriesDisponibles = Object.entries(LIBELLES_TYPE).filter(([type]) => typesPresents.has(type));
 
-    // Filtre par catégorie, puis tri par date
     const projetsFiltres = tousLesProjets
         .filter((projet) => !categorie || projet.typeCodes.includes(categorie))
         .sort((a, b) => {
@@ -51,17 +50,14 @@ export default function Projets() {
             return ordreDate === "asc" ? dateA - dateB : dateB - dateA;
         });
 
-    // Pagination
     const totalPages = Math.ceil(projetsFiltres.length / PROJETS_PAR_PAGE);
     const projetsPage = projetsFiltres.slice((page - 1) * PROJETS_PAR_PAGE, page * PROJETS_PAR_PAGE);
 
-    // Changer de filtre ou de tri ramène à la première page
     function filtrer(setFiltre, valeur) {
         setFiltre(valeur);
         setPage(1);
     }
 
-    // Changer de page remonte en haut de la liste
     function changerPage(nouvellePage) {
         setPage(nouvellePage);
         const anime = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,7 +73,6 @@ export default function Projets() {
             <Filarial titrePage={"Les projets MMI"} />
 
             <div className="relative flex flex-1 flex-col">
-                {/* Motifs SVG sur les côtés, hors du max-w-7xl */}
                 <MotifsCotes />
 
                 <section className="max-w-7xl w-full mx-auto mt-5 flex flex-1 flex-col">
@@ -91,7 +86,6 @@ export default function Projets() {
                     </div>
 
                     <div ref={listeRef} className="flex flex-1 flex-col px-5 pb-16 sm:px-8 lg:px-12">
-                        {/* Filtres */}
                         {!chargement && !estVide && (
                             <div className="mb-6 flex flex-wrap items-end gap-4">
                                 <SelectFiltre label="Catégorie" value={categorie} onChange={(valeur) => filtrer(setCategorie, valeur)}>
@@ -107,7 +101,6 @@ export default function Projets() {
                             </div>
                         )}
 
-                        {/* Chargement, liste vide, aucun résultat ou grille des projets */}
                         {chargement ? (
                             <Loading />
                         ) : estVide ? (

@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { utilisateursApi } from "../../../../services/api";
 import Spinner from "../../../../composants/animations/Spinner";
 import Champ from "../../../auth/AuthComp/Champ";
-import useValidation from "../../../auth/AuthComp/useValidation";
+import useValidation from "../../../auth/logique/useValidation";
 import Carte, { Actions, Alerte, Info } from "./Carte";
-import { useEdition, useEnvoi } from "./useEdition";
+import { useEdition, useEnvoi } from "../../logique/useEdition";
 
 export default function Adresse() {
     const { erreurs, surSortie, surSaisie, validerTout, reinitialiser } = useValidation();

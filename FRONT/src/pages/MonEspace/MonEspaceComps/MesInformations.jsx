@@ -1,5 +1,5 @@
 // témi kergastel
-import { useAuth } from "../../../session/useAuth";
+import { useAuth } from "../../../session/logique/useAuth";
 import Spinner from "../../../composants/animations/Spinner";
 import Profil from "./MesInformationsComps/Profil";
 import Adresse from "./MesInformationsComps/Adresse";

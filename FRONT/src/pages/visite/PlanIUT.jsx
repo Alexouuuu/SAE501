@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { FaChevronUp, FaChevronDown } from "react-icons/fa";
-import { etages } from "./planEtages";
+import { etages } from "./logique/planEtages";
 
-// Bouton rond pour changer d'étage
 function Fleche({ icone: Icone, label, onClick, disabled }) {
     return (
         <button
@@ -16,9 +15,7 @@ function Fleche({ icone: Icone, label, onClick, disabled }) {
     );
 }
 
-// Plan interactif : on change d'étage et on clique sur une salle pour afficher son nom
 export default function PlanIUT() {
-    // Rez-de-chaussée par défaut
     const [indexEtage, setIndexEtage] = useState(1);
     const [salle, setSalle] = useState(null);
 
@@ -33,7 +30,6 @@ export default function PlanIUT() {
 
     return (
         <div className="flex gap-6 items-start max-w-6xl mx-auto p-4">
-            {/* Choix de l'étage */}
             <div className="flex flex-col items-center gap-2">
                 <Fleche icone={FaChevronUp} label="Étage supérieur" onClick={() => changerEtage(1)} disabled={indexEtage === etages.length - 1} />
                 <span className="font-bold text-center text-white w-24 h-12 flex items-center justify-center">{etage.nom}</span>

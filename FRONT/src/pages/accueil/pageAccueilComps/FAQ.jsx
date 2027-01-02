@@ -53,7 +53,6 @@ export default function FAQ({ items = faqItems }) {
             });
         };
 
-        // Question déjà ouverte : on la referme
         if (openId === id) {
             closePanel(panelsRef.current[id]);
             setOpenId(null);
@@ -65,7 +64,6 @@ export default function FAQ({ items = faqItems }) {
             closePanel(panelsRef.current[openId]);
         }
 
-        // Rend le nouveau panneau visible puis le déplie
         const panel = panelsRef.current[id];
         if (panel) {
             gsap.killTweensOf(panel);
@@ -138,7 +136,6 @@ export default function FAQ({ items = faqItems }) {
                                 </button>
                             </h3>
 
-                            {/* Réponse, dépliée avec GSAP */}
                             <div
                                 id={answerId}
                                 role="region"

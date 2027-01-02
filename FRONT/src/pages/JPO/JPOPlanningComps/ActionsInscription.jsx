@@ -1,16 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaLock } from "react-icons/fa";
-import { useAuth } from "../../../session/useAuth";
+import { useAuth } from "../../../session/logique/useAuth";
 
-// Même taille pour tous les boutons du bandeau
 const BOUTON =
   "inline-flex min-h-11 items-center justify-center rounded-md px-5 font-semibold transition-colors " +
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
-// Boutons du bandeau bleu : « S'inscrire à la JPO » (si besoin),
-// puis « Voir mes inscriptions » (ou « Se connecter »).
-// L'inscription à la JPO est requise avant celle aux activités.
+// « S'inscrire à la JPO » si besoin, puis « Voir mes inscriptions » ou « Se connecter »
 export default function ActionsInscription({ jpo, inscriptionJpo, onInscrireJpo }) {
   const { chargement, estConnecte } = useAuth();
   const [envoi, setEnvoi] = useState(false);
@@ -30,7 +27,6 @@ export default function ActionsInscription({ jpo, inscriptionJpo, onInscrireJpo 
     }
   }
 
-  // Bouton d'inscription à la JPO : connecté et pas encore inscrit
   const afficherInscription = jpo && estConnecte && !inscriptionJpo;
 
   return (

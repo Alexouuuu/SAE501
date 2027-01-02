@@ -14,12 +14,9 @@ export const COULEURS_BOUTON = {
   rouge: "border-red-200 bg-red-50 text-red-700 enabled:hover:border-red-700 enabled:hover:bg-red-700 enabled:hover:text-white focus-visible:outline-red-700",
 };
 
-// Variantes de couleur, reprises des boutons des tableaux admin
 const VARIANTES = {
-  // Action principale (créer, enregistrer) : bleu foncé plein
   principal:
     "border-[#212684] bg-[#212684] text-white enabled:hover:border-[#191d65] enabled:hover:bg-[#191d65] focus-visible:outline-[#212684]",
-  // Action principale d'inscription : vert plein, vert clair au survol
   principalVert:
     "border-mmi-vert bg-mmi-vert text-white enabled:hover:border-mmi-vert-clair enabled:hover:bg-mmi-vert-clair focus-visible:outline-mmi-vert",
   secondaire: COULEURS_BOUTON.bleu,

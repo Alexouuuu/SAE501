@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import ModalConfirmation from "./ModalConfirmation";
-import { ConfirmationContext } from "./useConfirmation";
+import { ConfirmationContext } from "../logique/useConfirmation";
 
 export default function ConfirmationProvider({ children }) {
     // Demande en cours, ou null si le modal est fermé

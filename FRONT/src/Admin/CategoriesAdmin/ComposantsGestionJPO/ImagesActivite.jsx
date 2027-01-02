@@ -1,12 +1,11 @@
 import { FaTimes } from "react-icons/fa";
 import { imagesApi } from "../../../services/api";
 import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/Bouton";
-import { CHAMP } from "./outilsJpo";
+import { CHAMP } from "../logique/outilsJpo";
 
 // Formats acceptés par le back (10 Mo maximum par image)
 const FORMATS = "image/jpeg,image/png,image/gif,image/webp";
 
-// Une miniature avec son bouton pour la retirer
 function Miniature({ src, libelle, onRetirer }) {
   return (
     <li className="relative">
@@ -24,11 +23,8 @@ function Miniature({ src, libelle, onRetirer }) {
   );
 }
 
-// Images d'une activité dans le formulaire :
-// - idsImages : images déjà enregistrées
-// - photos : nouveaux fichiers pas encore envoyés, { fichier, url } (url = aperçu local)
+// idsImages : images déjà enregistrées ; photos : nouveaux fichiers { fichier, url }
 export default function ImagesActivite({ idsImages, photos, onChangerIds, onChangerPhotos, className = "" }) {
-  // Ajoute les fichiers choisis (plusieurs possibles, en plusieurs fois)
   function ajouter(event) {
     const nouvelles = [...event.target.files].map((fichier) => ({
       fichier,
@@ -39,7 +35,7 @@ export default function ImagesActivite({ idsImages, photos, onChangerIds, onChan
   }
 
   function retirerPhoto(photo) {
-    URL.revokeObjectURL(photo.url); // libère l'aperçu
+    URL.revokeObjectURL(photo.url);
     onChangerPhotos(photos.filter((p) => p !== photo));
   }
 
@@ -51,7 +47,7 @@ export default function ImagesActivite({ idsImages, photos, onChangerIds, onChan
 
       {total > 0 && (
         <ul className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-          {/* Déjà enregistrées : retirées (voire supprimées du serveur) à l'enregistrement */}
+          {/* Déjà enregistrées */}
           {idsImages.map((idImage, position) => (
             <Miniature
               key={idImage}
@@ -61,7 +57,7 @@ export default function ImagesActivite({ idsImages, photos, onChangerIds, onChan
             />
           ))}
 
-          {/* Nouvelles photos : envoyées au serveur à l'enregistrement */}
+          {/* Nouvelles photos */}
           {photos.map((photo) => (
             <Miniature
               key={photo.url}

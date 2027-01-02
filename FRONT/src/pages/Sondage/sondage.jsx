@@ -29,7 +29,6 @@ export default function Sondage() {
     const [envoi, setEnvoi] = useState(false);
     const [erreur, setErreur] = useState("");
 
-    // Vérifie le lien puis charge les questions
     useEffect(() => {
         if (!jeton && !ACCES_SANS_JETON) return;
         let ignore = false;
@@ -48,7 +47,6 @@ export default function Sondage() {
         };
     }, [jeton]);
 
-    // Envoi des réponses, dans l'ordre des questions
     async function envoyer(event) {
         event.preventDefault();
         setEnvoi(true);

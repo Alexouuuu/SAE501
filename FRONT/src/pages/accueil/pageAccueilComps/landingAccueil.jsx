@@ -8,7 +8,7 @@ import { CiCircleInfo } from "react-icons/ci";
 
 import bg from "../../../images/IUT.webp"
 import InscriptionAccueil from "./InscriptionAccueil";
-import { useJpo } from "../../../session/useJpo";
+import { useJpo } from "../../../session/logique/useJpo";
 
 const boutonSecondaire = "group gap-3 whitespace-nowrap inline-flex min-h-12 items-center justify-center rounded-md border-2 border-white px-4 text-center font-semibold transition-colors hover:bg-white hover:text-[#2f2a85] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
@@ -20,7 +20,6 @@ export default function LandingAccueil({
     date,
     backgroundImage = bg,
 }) {
-    // JPO en cours = la prochaine à venir (la plus proche), sinon la plus récente
     const { jpo, chargement } = useJpo();
 
     // "BUT MMI. JPO 2027" : année de la date de la JPO ; sans JPO, pas d'année
@@ -41,7 +40,6 @@ export default function LandingAccueil({
                     className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
                 />
 
-                {/* Voile bleu : uni sur mobile, dégradé sur grand écran */}
                 <div className="absolute inset-0 -z-10 bg-[#2f2a85]/80 lg:bg-transparent lg:bg-linear-to-r lg:from-[#2f2a85]/90 lg:via-[#2f2a85]/70 lg:to-[#2f2a85]/40" />
 
                 <div className="mx-auto w-full max-w-[100rem] px-6 text-left text-white sm:px-10 md:px-16">
@@ -60,7 +58,6 @@ export default function LandingAccueil({
                         {soustitre}
                     </p>
 
-                    {/* Bouton principal et message selon la situation (connecté, inscrit...), puis les autres boutons */}
                     <InscriptionAccueil>
                         <Link to="/JPO/jpo-details" className={boutonSecondaire}>
                             Infos sur la JPO
@@ -80,7 +77,6 @@ export default function LandingAccueil({
                 </div>
             </div>
 
-            {/* Bande décorative sous la bannière */}
             <div>
                 <SeparatorHaut />
                 <div className="w-full my-5"></div>

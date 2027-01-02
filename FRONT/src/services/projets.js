@@ -1,17 +1,14 @@
-// Chargement des projets publiés, partagé entre l'accueil et la page Projets.
-// Le back ne renvoie que les ids des images : on récupère le nom du fichier,
-// puis l'image correspondante dans le dossier du front.
+// Le back ne renvoie que les ids des images : on retrouve le fichier du front par son nom
 
 import { projetsApi, imagesApi } from "./api";
 import placeholder from "../images/placeholder.webp";
 
-// Images du dossier par nom de fichier : { "lecube.webp": url, ... } (import.meta.glob de Vite)
+// { "lecube.webp": url, ... }
 const imagesProjets = Object.fromEntries(
     Object.entries(import.meta.glob("../images/paccueil/petudiants/*", { eager: true, import: "default" }))
         .map(([chemin, url]) => [chemin.split("/").pop(), url])
 );
 
-// Libellé affiché pour chaque catégorie
 export const LIBELLES_TYPE = {
     SITE_WEB: "Site web",
     AUDIOVISUEL: "Audiovisuel",

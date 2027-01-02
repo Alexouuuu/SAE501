@@ -1,5 +1,4 @@
 // Remplace window.confirm : renvoie une promesse, true si confirmé, false sinon.
-// const confirmer = useConfirmation();
 // if (!(await confirmer({ titre, message, libelleConfirmer: "Supprimer" }))) return;
 // Options : titre, message, libelleConfirmer, libelleAnnuler, danger (true par défaut)
 

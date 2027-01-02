@@ -5,8 +5,8 @@ import Filarial from "../../composants/navigation/filArial";
 import BannerHead from "../../composants/miseEnPage/bannerHead";
 
 import { Link } from "react-router-dom";
-import { useAuth } from "../../session/useAuth";
-import { useJpo } from "../../session/useJpo";
+import { useAuth } from "../../session/logique/useAuth";
+import { useJpo } from "../../session/logique/useJpo";
 
 // Liens regroupés par section puis par catégorie
 // visible(etat) : lien affiché seulement si la condition est vraie (connecté, admin…)
@@ -107,7 +107,6 @@ export default function PlanDuSite() {
                             ))}
                         </div>
 
-                        {/* Séparateur entre les sections */}
                         {index < planDuSiteData.length - 1 && (<hr className="border-gray-300 mb-8" />)}
                     </div>
                 ))}

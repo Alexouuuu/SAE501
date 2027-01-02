@@ -1,4 +1,4 @@
-import { formaterHeure } from "../evenements";
+import { formaterHeure } from "../logique/evenements";
 import ActivitePlanning from "./ActivitePlanning";
 
 // Un créneau horaire du programme (ex. « 9 h - 10 h ») et ses activités

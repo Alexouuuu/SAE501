@@ -2,24 +2,22 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaCheckCircle, FaLocationArrow, FaLock } from "react-icons/fa";
 
-import { useAuth } from "../../../session/useAuth";
-import { useJpo } from "../../../session/useJpo";
+import { useAuth } from "../../../session/logique/useAuth";
+import { useJpo } from "../../../session/logique/useJpo";
 
-// Grand bouton vert de l'accueil (lien ou bouton)
 const BOUTON_PRINCIPAL =
     "group inline-flex min-h-13 cursor-pointer items-center justify-center gap-3 rounded-md bg-[#00936e] px-7 text-xl font-bold transition-colors hover:bg-[#92c56e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60";
 
-// Flèche qui tourne au survol (même animation qu'avant)
 const Fleche = () => (
     <FaLocationArrow aria-hidden="true" className="mt-1 transform transition-transform duration-300 group-hover:rotate-45" />
 );
 
-// Boutons de l'accueil : le bouton principal et le message changent selon la situation
+// Le bouton principal et le message changent selon la situation :
 // - pas connecté : « Créer un compte pour la JPO »
 // - connecté, pas inscrit, inscriptions ouvertes : message + « S'inscrire à la JPO » (inscription directe)
 // - connecté, pas inscrit, inscriptions fermées : message + « Voir le programme »
 // - connecté et inscrit : message + « Choisir mes activités »
-// children = les autres boutons (Infos sur la JPO, Nous contacter), affichés à la suite
+// children : les autres boutons, affichés à la suite
 export default function InscriptionAccueil({ children }) {
     const { chargement: chargementAuth, estConnecte, utilisateur } = useAuth();
     const { jpo, chargement: chargementJpo, chargementInscriptions, inscriptionsOuvertes, inscriptionJpo, inscrireJpo } = useJpo();
@@ -30,7 +28,7 @@ export default function InscriptionAccueil({ children }) {
         setEnvoi(true);
         setErreur("");
         try {
-            await inscrireJpo(jpo.idJpo); // l'inscription met à jour le contexte : on passe au cas « inscrit »
+            await inscrireJpo(jpo.idJpo); // met à jour le contexte : on passe au cas « inscrit »
         } catch (e) {
             setErreur(e.message);
         } finally {
@@ -43,7 +41,7 @@ export default function InscriptionAccueil({ children }) {
     let bouton = null;
 
     if (chargementAuth || chargementJpo || chargementInscriptions) {
-        // On attend de savoir qui est connecté avant d'afficher le bouton (évite un mauvais bouton pendant un instant)
+        // Évite d'afficher un mauvais bouton pendant le chargement
     } else if (!estConnecte) {
         bouton = (
             <Link to="/auth?mode=inscription" className={BOUTON_PRINCIPAL}>
@@ -52,7 +50,6 @@ export default function InscriptionAccueil({ children }) {
             </Link>
         );
     } else if (!jpo) {
-        // Aucune JPO prévue pour l'instant
         message = { Icone: FaLock, texte: `Bonjour${prenom}, aucune JPO n’est encore programmée.` };
         bouton = (
             <Link to="/mon-espace" className={BOUTON_PRINCIPAL}>
@@ -88,7 +85,6 @@ export default function InscriptionAccueil({ children }) {
 
     return (
         <div className="mt-8">
-            {/* Message selon la situation, dans une pastille au-dessus des boutons */}
             {message && (
                 <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 font-semibold backdrop-blur-sm">
                     {message.Icone && <message.Icone aria-hidden="true" className="shrink-0" />}

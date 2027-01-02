@@ -13,9 +13,8 @@ import SeparatorHaut from "../../composants/miseEnPage/separatorhaut";
 import SeparatorBas from "../../composants/miseEnPage/separatorbas";
 
 import { useRef } from "react";
-import useFadeInOnScroll from "../../composants/animations/useFadeInOnScroll";
+import useFadeInOnScroll from "../../composants/logique/useFadeInOnScroll";
 
-// Page de présentation de la JPO
 export default function JPO() {
     const JPORef = useRef(null);
 

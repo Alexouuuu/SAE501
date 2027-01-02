@@ -13,14 +13,13 @@ const GENRES = {
 };
 const ROLES = { VISITEUR: "Utilisateur", ADMIN: "Administrateur" };
 
-// Classes du tableau
 const celluleClassName = "whitespace-nowrap px-4 py-3";
 const celluleActionClassName = "sticky right-0 border-l border-slate-200 px-4 py-3";
 const champClassName =
     "block w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-800 outline-none transition-colors enabled:hover:border-mmi-bleu focus:border-mmi-bleu focus:ring-1 focus:ring-mmi-bleu disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500";
 
-// Bouton carré, icône seule (couleurs : voir Bouton.jsx)
-// libelle = texte pour les lecteurs d'écran, titre = infobulle
+// Bouton carré, icône seule
+// libelle : texte pour les lecteurs d'écran ; titre : infobulle
 function BoutonAction({ Icone, couleur, libelle, titre = libelle, ...props }) {
     return (
         <button type="button" title={titre} aria-label={libelle} className={`${BOUTON_ICONE} ${COULEURS_BOUTON[couleur]}`} {...props}>
@@ -29,10 +28,9 @@ function BoutonAction({ Icone, couleur, libelle, titre = libelle, ...props }) {
     );
 }
 
-// Une ligne du tableau des comptes
 export default function LigneUtilisateur({ personne, estMoi, suppressionBloquee, onSupprimer, onModifie }) {
     const [enEdition, setEnEdition] = useState(false);
-    const [modifie, setModifie] = useState(false); // au moins un champ a été touché
+    const [modifie, setModifie] = useState(false);
     const [envoi, setEnvoi] = useState(false);
     const [erreur, setErreur] = useState("");
 
@@ -111,6 +109,7 @@ export default function LigneUtilisateur({ personne, estMoi, suppressionBloquee,
 
     // Modification : les champs sont reliés au <form> de la dernière cellule (attribut form)
     const formId = `compte-${personne.idUtilisateur}`;
+
     const champ = (name, libelle) => ({
         form: formId,
         name,
@@ -163,7 +162,6 @@ export default function LigneUtilisateur({ personne, estMoi, suppressionBloquee,
                 </td>
                 <td className={`${celluleActionClassName} bg-[#f5f5fa]`}>
                     <form id={formId} onSubmit={enregistrer} className="flex items-center gap-2">
-                        {/* Annuler puis Enregistrer, comme dans les formulaires du site */}
                         <BoutonAction
                             Icone={FaTimes}
                             couleur="rouge"

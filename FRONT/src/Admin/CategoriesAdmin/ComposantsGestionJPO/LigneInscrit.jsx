@@ -24,7 +24,6 @@ export default function LigneInscrit({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        {/* Case « Présent » en premier, séparée du statut par une barre verticale */}
         <label className="inline-flex cursor-pointer items-center gap-2 border-r border-slate-200 pr-3 text-sm font-semibold text-slate-700">
           <input
             type="checkbox"
@@ -35,7 +34,6 @@ export default function LigneInscrit({
           Présent
         </label>
 
-        {/* L'admin valide chaque inscription faite sur le site */}
         {enAttente ? (
           <Bouton variante="succes" Icone={FaCheck} onClick={onConfirmer}>
             Accepter

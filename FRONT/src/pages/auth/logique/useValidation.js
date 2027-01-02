@@ -19,7 +19,6 @@ function messageNatif(champ) {
     return "La valeur saisie n'est pas valide.";
 }
 
-// Erreurs affichées sous chaque champ.
 // regleSupp(nom, formulaire) : règles en plus (ex. confirmation du mot de passe).
 export default function useValidation(regleSupp) {
     const [erreurs, setErreurs] = useState({});
@@ -41,13 +40,12 @@ export default function useValidation(regleSupp) {
         if (!champ.name || !champ.willValidate || champ.type === "checkbox") return;
         if (champ.value === "" && !erreurs[champ.name]) return;
 
-        // Calculé ici : React remet event.currentTarget à null après l'événement,
-        // avant que la fonction passée à setErreurs ne s'exécute
+        // Calculé ici : React remet event.currentTarget à null après l'événement
         const message = erreurDe(champ, event.currentTarget);
         setErreurs((actuelles) => ({ ...actuelles, [champ.name]: message }));
     }
 
-    // Pendant la saisie : on met à jour uniquement les champs déjà en erreur
+    // Pendant la saisie, seuls les champs déjà en erreur sont mis à jour
     function surSaisie(event) {
         const formulaire = event.currentTarget;
         const enErreur = champsValidables(formulaire).filter((champ) => erreurs[champ.name]);
@@ -62,8 +60,7 @@ export default function useValidation(regleSupp) {
         });
     }
 
-    // À l'envoi : valide les champs de `portee` (formulaire entier ou une étape)
-    // et met le focus sur le premier en erreur. Les erreurs hors de `portee` sont gardées.
+    // Valide les champs de `portee` (formulaire entier ou une étape) et met le focus sur le premier en erreur
     function validerTout(formulaire, portee = formulaire) {
         const nouvelles = {};
         let premier = null;
@@ -79,7 +76,6 @@ export default function useValidation(regleSupp) {
         return !premier;
     }
 
-    // Efface toutes les erreurs (ex. à la réouverture d'un formulaire de Mon espace)
     const reinitialiser = () => setErreurs({});
 
     return { erreurs, surSortie, surSaisie, validerTout, reinitialiser };

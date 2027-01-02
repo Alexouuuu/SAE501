@@ -1,4 +1,4 @@
-import { LIEU_PAR_DEFAUT } from "../evenements";
+import { LIEU_PAR_DEFAUT } from "../logique/evenements";
 import ActionsInscription from "./ActionsInscription";
 import EtatInscription from "./EtatInscription";
 
@@ -10,15 +10,13 @@ function dateEnTete(jpo) {
     .toUpperCase();
 }
 
-// Bandeau bleu en haut de la page : titre, lieu - date et état des inscriptions,
-// puis choix de la JPO et boutons d'inscription.
+// Bandeau bleu : titre, lieu, date, état des inscriptions et choix de la JPO
 export default function EnTetePlanning({ jpos, jpo, onChoisirJpo, activites, inscriptions, inscriptionJpo, onInscrireJpo }) {
   return (
     <header className="bg-[#212684] text-white">
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Programme de la JPO</h1>
 
-        {/* Lieu - date, puis la pastille d'état (passe dessous si la place manque) */}
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="flex flex-wrap gap-x-3 leading-7">
             <span className="text-blue-50">{jpo?.lieu || LIEU_PAR_DEFAUT}</span>
@@ -28,9 +26,7 @@ export default function EnTetePlanning({ jpos, jpo, onChoisirJpo, activites, ins
           <EtatInscription activites={activites} inscriptions={inscriptions} />
         </div>
 
-        {/* Choix de la JPO, puis les boutons après un espace */}
         <div className="mt-6 flex flex-wrap items-start gap-x-8 gap-y-4">
-          {/* Menu déroulant seulement s'il y a plusieurs JPO */}
           {jpos.length > 1 && (
             <select
               value={jpo?.idJpo ?? ""}

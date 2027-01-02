@@ -2,12 +2,10 @@ import { FaLocationArrow, } from "react-icons/fa";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import programmeNational from "../../../images/pdf/PN-LP-BUT-MMI2027.pdf?url";
 
-
 const youtube = "https://www.youtube.com/@iutmlv6116"
 
 const iconeLienExterne =
     "shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none";
-
 
 export default function VideoFormation() {
     return (
@@ -46,7 +44,6 @@ export default function VideoFormation() {
                     </div>
                 </div>
 
-                {/* Vidéo encadrée de coins décoratifs */}
                 <div className="relative">
                     <span aria-hidden="true" className="pointer-events-none absolute z-10 -top-4 -right-4 h-12 w-12 rounded-tr-2xl border-t-4 border-r-4 border-white sm:h-16 sm:w-16" />
                     <span aria-hidden="true" className="pointer-events-none absolute z-10 -bottom-4 -left-4 h-12 w-12 rounded-bl-2xl border-b-4 border-l-4 border-white sm:h-16 sm:w-16" />

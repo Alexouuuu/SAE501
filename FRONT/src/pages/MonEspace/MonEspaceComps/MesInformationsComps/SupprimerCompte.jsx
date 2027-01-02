@@ -1,11 +1,11 @@
 // témi kergastel
 import { utilisateursApi } from "../../../../services/api";
 import Bouton from "../../../../composants/boutons/Bouton";
-import { useConfirmation } from "../../../../composants/modal/useConfirmation";
+import { useConfirmation } from "../../../../composants/logique/useConfirmation";
 import Champ from "../../../auth/AuthComp/Champ";
-import useValidation from "../../../auth/AuthComp/useValidation";
+import useValidation from "../../../auth/logique/useValidation";
 import Carte, { Alerte } from "./Carte";
-import { useEdition, useEnvoi } from "./useEdition";
+import { useEdition, useEnvoi } from "../../logique/useEdition";
 
 // Suppression du compte : mot de passe puis confirmation
 export default function SupprimerCompte() {

@@ -7,7 +7,6 @@ import Pagination from "../../../composants/listes/pagination";
 import Spinner from "../../../composants/animations/Spinner";
 import Alerte from "./Alerte";
 
-// Nombre de questions affichées sur une page
 const QUESTIONS_PAR_PAGE = 4;
 
 export default function ResultatsSondage() {
@@ -16,10 +15,9 @@ export default function ResultatsSondage() {
     const [idJpo, setIdJpo] = useState(""); // "" = toutes les JPO
     const [resultats, setResultats] = useState([]);
     const [erreur, setErreur] = useState("");
-    const [page, setPage] = useState(1); // page affichée (commence à 1)
-    const [chargement, setChargement] = useState(true); // true tant que les questions ne sont pas arrivées
+    const [page, setPage] = useState(1);
+    const [chargement, setChargement] = useState(true);
 
-    // Questions et liste des JPO (pour le filtre), une seule fois
     useEffect(() => {
         Promise.all([sondageApi.questions(), jposApi.lister()])
             .then(([q, listeJpos]) => {
@@ -30,7 +28,6 @@ export default function ResultatsSondage() {
             .finally(() => setChargement(false));
     }, []);
 
-    // Résultats, rechargés à chaque changement de filtre
     useEffect(() => {
         let ignore = false;
         sondageApi
@@ -42,17 +39,14 @@ export default function ResultatsSondage() {
         };
     }, [idJpo]);
 
-    // Changement de JPO : retour à la première page
     function choisirJpo(id) {
         setIdJpo(id);
         setPage(1);
     }
 
-    // Pagination des questions, par paquets de 4
     const totalPages = Math.ceil(questions.length / QUESTIONS_PAR_PAGE);
     // Jamais au-delà de la dernière page
     const pageCourante = Math.min(page, Math.max(totalPages, 1));
-    // Exemple : page 2 -> questions 5 à 8 (index 4 à 7).
     const questionsPage = questions.slice(
         (pageCourante - 1) * QUESTIONS_PAR_PAGE,
         pageCourante * QUESTIONS_PAR_PAGE
@@ -62,7 +56,6 @@ export default function ResultatsSondage() {
         <div className="w-full">
             <Alerte type="erreur">{erreur}</Alerte>
 
-            {/* Filtre : une JPO précise, ou toutes les JPO */}
             <label className="mt-4 block text-sm font-medium text-gray-700">
                 <select
                     value={idJpo}
@@ -78,13 +71,11 @@ export default function ResultatsSondage() {
                 </select>
             </label>
 
-            {/* Spinner pendant le premier chargement */}
             {chargement && <Spinner label="Chargement du sondage…" />}
 
-            {/* 4 questions par page : 1 colonne sur mobile, 2 x 2 à partir de md */}
             <div className="mt-4 grid w-full gap-4 md:grid-cols-2">
                 {questionsPage.map(({ question, choix }) => {
-                    // Réponses par choix (le back renvoie la lettre du choix : A, B, C...)
+                    // Le back renvoie la lettre du choix : A, B, C...
                     const nbs = choix.map((_, i) => resultats.find((r) => r.question === question && r.reponse === String.fromCharCode(65 + i))?.total ?? 0);
                     const total = nbs.reduce((a, b) => a + b, 0);
 
@@ -93,7 +84,6 @@ export default function ResultatsSondage() {
                             <h3 className="font-semibold text-gray-900">{question}</h3>
                             <p className="mb-3 text-xs text-gray-500">{total} réponse(s)</p>
                             {choix.map((texte, i) => {
-                                // Pourcentage du choix par rapport au total des réponses à la question
                                 const pct = total ? Math.round((nbs[i] * 100) / total) : 0;
                                 return (
                                     <div key={texte} className="mb-2 text-sm">
@@ -101,7 +91,6 @@ export default function ResultatsSondage() {
                                             <span>{texte}</span>
                                             <span>{pct} %</span>
                                         </div>
-                                        {/* Barre de progression : sa largeur = le pourcentage */}
                                         <div className="h-2 rounded-full bg-slate-100">
                                             <div className="h-2 rounded-full bg-[#212684]" style={{ width: `${pct}%` }} />
                                         </div>
@@ -113,7 +102,6 @@ export default function ResultatsSondage() {
                 })}
             </div>
 
-            {/* Pagination (cachée s'il n'y a qu'une page) */}
             <Pagination page={pageCourante} totalPages={totalPages} onChange={setPage} className="mt-6" />
         </div>
     );

@@ -33,11 +33,9 @@ const autresParcours = [
     },
 ];
 
-// Icône de lien externe (petit décalage au survol)
 const iconeLienExterne =
     "shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none";
 
-// Liste cochée (compétences, débouchés)
 function Liste({ titre, elements }) {
     return (
         <div>
@@ -69,7 +67,6 @@ export default function DomainesFormation() {
                     </p>
                 </header>
 
-                {/* Parcours proposé à Meaux, mis en avant */}
                 <article className="mt-10 grid overflow-hidden rounded-2xl bg-mmi-bleu-profond text-white lg:grid-cols-[1.1fr_1fr]">
                     <div className="flex flex-col items-start gap-6 p-7 sm:p-10 lg:p-12">
                         <p className="inline-flex items-center gap-2 rounded-full bg-mmi-vert px-4 py-1.5 text-sm font-bold text-white">
@@ -112,7 +109,6 @@ export default function DomainesFormation() {
                     </div>
                 </article>
 
-                {/* Les deux autres parcours : nom + lien vers l'Onisep */}
                 <div className="mt-6">
                     <ul className="mt-5 grid gap-4 md:grid-cols-2">
                         {autresParcours.map((item) => (

@@ -8,7 +8,7 @@ import {
     utilisateursApi,
 } from "../../services/api";
 
-import { useConfirmation } from "../../composants/modal/useConfirmation";
+import { useConfirmation } from "../../composants/logique/useConfirmation";
 import BarreRecherche from "../../composants/listes/BarreRecherche";
 import Pagination from "../../composants/listes/pagination";
 import SelectFiltre from "../../composants/listes/SelectFiltre";

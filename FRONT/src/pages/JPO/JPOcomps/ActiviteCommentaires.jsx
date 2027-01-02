@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useConfirmation } from "../../../composants/modal/useConfirmation";
-import { useAuth } from "../../../session/useAuth";
+import { useConfirmation } from "../../../composants/logique/useConfirmation";
+import { useAuth } from "../../../session/logique/useAuth";
 import { commentairesApi } from "../../../services/api";
 
 import Pagination from "../../../composants/listes/pagination";
@@ -10,14 +10,13 @@ import CommentaireActivite from "./CommentaireActivite";
 
 const COMMENTAIRES_PAR_PAGE = 5;
 
-// Commentaires publiés d'une activité, paginés
 // suiviInscription : voir useInscriptionActivite
 export default function ActiviteCommentaires({ idEvenement, suiviInscription }) {
-    const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
+    const confirmer = useConfirmation();
     const { utilisateur, estAdmin } = useAuth();
     const [commentaires, setCommentaires] = useState(null); // null : chargement
     const [erreur, setErreur] = useState("");
-    const [page, setPage] = useState(1); // page affichée (commence à 1)
+    const [page, setPage] = useState(1);
 
     useEffect(() => {
         let ignore = false;
@@ -170,11 +169,9 @@ export default function ActiviteCommentaires({ idEvenement, suiviInscription }) 
         setPage(1);
     }
 
-    // Pagination par paquets de 5
     const totalPages = Math.ceil((commentaires?.length ?? 0) / COMMENTAIRES_PAR_PAGE);
     // Jamais au-delà de la dernière page (ex. après une suppression)
     const pageCourante = Math.min(page, Math.max(totalPages, 1));
-    // Exemple : page 2 -> commentaires 6 à 10 (index 5 à 9)
     const commentairesPage = (commentaires ?? []).slice(
         (pageCourante - 1) * COMMENTAIRES_PAR_PAGE,
         pageCourante * COMMENTAIRES_PAR_PAGE
@@ -182,7 +179,6 @@ export default function ActiviteCommentaires({ idEvenement, suiviInscription }) 
 
     return (
         <div className="mt-4">
-            {/* Champ pour écrire son commentaire, au-dessus de la liste */}
             <FormulaireCommentaire
                 idEvenement={idEvenement}
                 suiviInscription={suiviInscription}
@@ -209,7 +205,6 @@ export default function ActiviteCommentaires({ idEvenement, suiviInscription }) 
                 </ul>
             )}
 
-            {/* Pagination (cachée s'il n'y a qu'une page) */}
             <Pagination page={pageCourante} totalPages={totalPages} onChange={setPage} className="mt-6" />
         </div>
     );

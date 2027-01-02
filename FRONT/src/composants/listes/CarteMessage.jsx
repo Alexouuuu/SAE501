@@ -4,9 +4,7 @@ import TexteMarkdown from "../miseEnPage/texteMarkdown";
 const formaterDate = (date) =>
     new Date(date).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
 
-// Indique si l'aperçu ne montre pas tout : texte coupé (line-clamp) ou mise en forme aplatie
-// (sous-titre, liste…). Mesuré à l'affichage et à chaque changement de largeur ou de texte ;
-// en pause quand le message est ouvert, car plus rien n'est coupé.
+// Vrai si l'aperçu est coupé (line-clamp) ou si sa mise en forme est aplatie (sous-titre, liste…)
 function useTexteCoupe(texte, ouvert) {
     const ref = useRef(null);
     const [coupe, setCoupe] = useState(false);
@@ -27,11 +25,10 @@ function useTexteCoupe(texte, ouvert) {
     return [ref, coupe];
 }
 
-// Carte d'un message de contact, commune à l'admin et à Mon espace. Seule la réponse de l'admin est en Markdown.
-// enAttente : pastille jaune au lieu de verte.
-// ouvert = false : aperçu sur 2 lignes.
-// actions (facultatif) : fonction qui reçoit « coupe » (true si l'aperçu est coupé) et renvoie les boutons.
-// children (facultatif) : affiché à la place de la réponse, par exemple le formulaire pour la modifier.
+// Carte d'un message, commune à l'admin et à Mon espace. Seule la réponse est en Markdown.
+// ouvert = false : aperçu sur 2 lignes
+// actions : fonction qui reçoit « coupe » et renvoie les boutons
+// children : affiché à la place de la réponse (formulaire pour la modifier)
 export default function CarteMessage({ message, libelleStatut, enAttente, ouvert = true, expediteur, actions, children }) {
     const [messageRef, messageCoupe] = useTexteCoupe(message.message, ouvert);
     const [reponseRef, reponseCoupee] = useTexteCoupe(message.reponse, ouvert);

@@ -1,6 +1,5 @@
 import { FaLocationArrow } from "react-icons/fa";
 
-// Chaîne YouTube de l'IUT
 const youtube = "https://www.youtube.com/@iutmlv6116"
 
 // Retour sur la JPO précédente : texte et vidéo YouTube
@@ -29,7 +28,6 @@ export default function JPOancienne() {
                     </a>
                 </div>
 
-                {/* Vidéo avec deux coins blancs décoratifs */}
                 <div className="relative">
                     <span aria-hidden="true" className="pointer-events-none absolute z-10 -top-4 -right-4 h-12 w-12 rounded-tr-2xl border-t-4 border-r-4 border-white sm:h-16 sm:w-16" />
                     <span aria-hidden="true" className="pointer-events-none absolute z-10 -bottom-4 -left-4 h-12 w-12 rounded-bl-2xl border-b-4 border-l-4 border-white sm:h-16 sm:w-16" />

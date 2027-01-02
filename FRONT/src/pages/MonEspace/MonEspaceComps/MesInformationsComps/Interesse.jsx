@@ -1,6 +1,6 @@
 // témi kergastel
 import { useId, useState } from "react";
-import { useAuth } from "../../../../session/useAuth";
+import { useAuth } from "../../../../session/logique/useAuth";
 import { utilisateursApi } from "../../../../services/api";
 import { Alerte } from "./Carte";
 

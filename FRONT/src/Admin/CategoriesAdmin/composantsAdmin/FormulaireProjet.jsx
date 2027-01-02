@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FaTimes } from "react-icons/fa";
 import Bouton, { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/Bouton";
 import { LIBELLES_TYPE, typesDuProjet } from "../../../services/projets";
-import useRetourEnHaut from "./useRetourEnHaut";
+import useRetourEnHaut from "../logique/useRetourEnHaut";
 
 const TYPES_PROJET = Object.keys(LIBELLES_TYPE);
 const champClassName = "mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5";
@@ -15,7 +15,6 @@ const valeursInitiales = (projet) => ({
     lienExterne: projet?.lienExterne ?? "",
 });
 
-// Champ avec son label
 function Champ({ label, className = "", children }) {
     return (
         <label className={`block text-sm font-medium text-slate-700 ${className}`}>
@@ -25,7 +24,6 @@ function Champ({ label, className = "", children }) {
     );
 }
 
-// Formulaire d'ajout ou de modification d'un projet
 export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFermer }) {
     const formRef = useRetourEnHaut();
     const [valeurs, setValeurs] = useState(() => valeursInitiales(projet));
@@ -40,7 +38,6 @@ export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFerme
         className: champClassName,
     });
 
-    // Coche / décoche une catégorie
     function basculerType(type, coche) {
         setErreurTypes(false);
         setValeurs((actuel) => ({
@@ -135,7 +132,6 @@ export default function FormulaireProjet({ projet, envoi, onEnregistrer, onFerme
                 </Champ>
             </div>
 
-            {/* Alignés à droite, bouton principal en dernier */}
             <div className="flex flex-wrap justify-end gap-3">
                 <Bouton variante="neutre" onClick={onFermer}>
                     Annuler

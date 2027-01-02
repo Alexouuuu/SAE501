@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
 import { FaLocationArrow, FaRegCalendarAlt } from "react-icons/fa";
-import { formaterHeure, slugActivite } from "../evenements";
-import useActivites from "../useActivites";
+import { formaterHeure, slugActivite } from "../logique/evenements";
+import useActivites from "../logique/useActivites";
 import Loading from "../../../composants/animations/loading";
 import { Motif } from "../../../composants/miseEnPage/motifsCotes";
 
-// Nombre d'activités mises en avant sur la page JPO
 const NB_APERCU = 3;
 
 // Aperçu du programme sur la page JPO
@@ -22,7 +21,6 @@ export default function JPOActivites() {
         texte = "Le programme de la journée n’est pas encore publié. Les ateliers, démonstrations et visites seront annoncés ici très bientôt.";
     }
 
-    // Nombre d'activités, affiché sous le texte une fois le programme chargé
     const afficherNombre = !chargement && !erreur && !estVide;
 
     return (
@@ -30,7 +28,6 @@ export default function JPOActivites() {
             <Motif cote="gauche" className="hidden md:block -top-48 -bottom-36 w-1/2" />
 
             <div className="relative mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
-                {/* Texte en premier sur mobile, à droite sur grand écran */}
                 <div className="flex flex-col items-center text-center md:order-2 md:items-start md:text-left">
                     <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#2f2a85] sm:text-4xl lg:text-5xl">
                         Au programme
@@ -47,7 +44,6 @@ export default function JPOActivites() {
                         </p>
                     )}
 
-                    {/* Programme vide : lien vers la visite virtuelle, sinon vers le programme */}
                     <Link
                         to={estVide ? "/MMI/visite-virtuelle" : "/JPO/planning-jpo"}
                         className="group mt-7 flex w-fit items-center gap-3 bg-[#2f2a85] px-5 py-3 font-semibold text-white transition hover:bg-[#24206b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f2a85]"
@@ -92,7 +88,6 @@ export default function JPOActivites() {
                         ))}
                     </ul>
 
-                    {/* Indique que la liste n'est qu'un aperçu du programme */}
                     {nbRestantes > 0 && (
                         <Link
                             to="/JPO/planning-jpo"

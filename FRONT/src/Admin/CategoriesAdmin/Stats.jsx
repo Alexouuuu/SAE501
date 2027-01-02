@@ -48,9 +48,11 @@ export default function Stats() {
             });
 
         const intervalle = window.setInterval(chargerStats, 10000);
+
         const actualiserAuRetour = () => {
             if (document.visibilityState === "visible") chargerStats();
         };
+
         window.addEventListener("focus", actualiserAuRetour);
         document.addEventListener("visibilitychange", actualiserAuRetour);
         return () => {

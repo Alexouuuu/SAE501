@@ -2,7 +2,6 @@
 import { useEffect, useId, useRef } from "react";
 import Bouton from "../../../../composants/boutons/Bouton";
 
-// Message de succès ou d'erreur
 export function Alerte({ type, children }) {
     const erreur = type === "erreur";
     return (
@@ -18,7 +17,6 @@ export function Alerte({ type, children }) {
     );
 }
 
-// Libellé ou valeur en lecture
 export function Info({ label, valeur }) {
     return (
         <div>
@@ -30,7 +28,6 @@ export function Info({ label, valeur }) {
     );
 }
 
-// Annuler ou Enregistrer en bas d'un formulaire (bouton principal à droite)
 export function Actions({ envoi, onAnnuler }) {
     return (
         <div className="flex flex-wrap justify-end gap-3">
@@ -47,7 +44,7 @@ export function Actions({ envoi, onAnnuler }) {
 // Carte d'une partie de Mes informations
 export default function Carte({ titre, edition, libelleBouton = "Modifier", varianteBouton = "secondaire", desactive = false, children }) {
     const titreId = useId();
-    const boutonRef = useRef(null); // bouton « Modifier »
+    const boutonRef = useRef(null);
     const etaitEnEdition = useRef(false);
 
     useEffect(() => {

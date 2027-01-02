@@ -39,12 +39,9 @@ const put = (chemin, body) => requete(chemin, { method: "PUT", body });
 const patch = (chemin, body) => requete(chemin, { method: "PATCH", body });
 const del = (chemin, body) => requete(chemin, { method: "DELETE", body });
 
-// -----------------------------------------------------------------------------
-
 // Authentification (/api/auth)
 // register : { nom, prenom, email, password, genre, dateNaissance,
 //              adresse, complementAdresse, codePostal, ville, interesseFormation }
-
 export const authApi = {
   register: (donnees) => post("/api/auth/register", donnees),
   login: (email, password) => post("/api/auth/login", { email, password }),
@@ -55,7 +52,6 @@ export const authApi = {
 // Utilisateurs (/api/utilisateurs)
 // profil : { prenom, nom, genre, dateNaissance, email }
 // genre : "FEMME", "HOMME", "AUTRE" ou "NON_PRECISE"
-
 export const utilisateursApi = {
   // utilisateur connecté
   monProfil: () => get("/api/utilisateurs/moi"),
@@ -71,7 +67,7 @@ export const utilisateursApi = {
   modifierAdresse: (donnees) => put("/api/utilisateurs/moi/adresse", donnees),
 
   supprimerMonCompte: (password) =>
-  del("/api/utilisateurs/moi", { password }),
+    del("/api/utilisateurs/moi", { password }),
 
   // admin (role : "VISITEUR" ou "ADMIN")
   listerTousAdmin: () => get("/api/utilisateurs/admin/tous"),
@@ -79,10 +75,11 @@ export const utilisateursApi = {
     get(`/api/utilisateurs/admin?role=${encodeURIComponent(role)}`),
 
   trouver: (idUtilisateur) => get(`/api/utilisateurs/admin/${idUtilisateur}`),
+
   // donnees : profil + adresse + role
   modifierParAdmin: (idUtilisateur, donnees) =>
     put(`/api/utilisateurs/admin/${idUtilisateur}`, donnees),
-  
+
   supprimer: (idUtilisateur) => del(`/api/utilisateurs/admin/${idUtilisateur}`),
   changerRole: (idUtilisateur, role) =>
     patch(`/api/utilisateurs/${idUtilisateur}/role`, { role }),
@@ -90,7 +87,6 @@ export const utilisateursApi = {
 
 // Actualités (/api/actualites)
 // donnees : { titre, contenu, idsIMG }
-
 export const actualitesApi = {
   // public
   listerPubliees: () => get("/api/actualites"),
@@ -109,7 +105,6 @@ export const actualitesApi = {
 
 // Projets (/api/projets)
 // donnees : { titre, contenu, type, lienExterne, idsIMG }
-
 export const projetsApi = {
   // public
   listerPublies: () => get("/api/projets"),
@@ -127,7 +122,6 @@ export const projetsApi = {
 
 // JPO (/api/jpos)
 // donnees : { titre, date }  (date au format "2027-02-14")
-
 export const jposApi = {
   // public
   lister: () => get("/api/jpos"),
@@ -144,7 +138,6 @@ export const jposApi = {
 // Événements = activités des JPO (/api/evenements)
 // donnees : { titre, type, debut, fin, description, salle, capaciteMax, idJpo, idsIMG }
 // debut et fin : dates ISO (ex. "2027-02-14T08:00:00Z")
-
 export const evenementsApi = {
   // public
   lister: () => get("/api/evenements"),
@@ -159,7 +152,6 @@ export const evenementsApi = {
 };
 
 // Inscriptions aux JPO (/api/inscriptions-jpo)
-
 export const inscriptionsJpoApi = {
   // utilisateur connecté
   inscrire: (idJpo) => post(`/api/inscriptions-jpo/jpo/${idJpo}`),
@@ -176,7 +168,6 @@ export const inscriptionsJpoApi = {
 };
 
 // Inscriptions aux événements (/api/inscriptions-evenement)
-
 export const inscriptionsEvenementApi = {
   // utilisateur connecté
   inscrire: (idEvenement) =>
@@ -195,7 +186,6 @@ export const inscriptionsEvenementApi = {
 };
 
 // Commentaires (/api/commentaires)
-
 export const commentairesApi = {
   // public
   listerParEvenement: (idEvenement) =>
@@ -220,7 +210,6 @@ export const commentairesApi = {
 
 // Messages du formulaire de contact (/api/contact)
 // donnees : { nom, prenom, email, sujet, message }
-
 export const contactApi = {
   // public (rattaché au compte si l'auteur est connecté)
   envoyer: (donnees) => post("/api/contact", donnees),
@@ -238,13 +227,12 @@ export const contactApi = {
   supprimer: (idMessage) => del(`/api/contact/${idMessage}`),
 };
 
-// Statistiques agrégées pour la page admin (/api/stats)
+// Statistiques (/api/stats)
 export const statsApi = {
   admin: () => get("/api/stats/admin"),
 };
 
 // Images (/api/images)
-
 export const imagesApi = {
   // public
   trouver: (idImage) => get(`/api/images/${idImage}`),
@@ -262,7 +250,6 @@ export const imagesApi = {
 };
 
 // Sondage de satisfaction (/api/sondage)
-
 export const sondageApi = {
   questions: () => get("/api/sondage/questions"),
 

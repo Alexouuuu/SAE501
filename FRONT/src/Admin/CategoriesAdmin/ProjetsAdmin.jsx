@@ -1,7 +1,7 @@
 // Ethan
 
 import { useEffect, useState } from "react";
-import { useConfirmation } from "../../composants/modal/useConfirmation";
+import { useConfirmation } from "../../composants/logique/useConfirmation";
 import { FaPlus } from "react-icons/fa";
 import { imagesApi, projetsApi } from "../../services/api";
 import { chargerImageProjet, LIBELLES_TYPE, typesDuProjet } from "../../services/projets";
@@ -20,7 +20,7 @@ const PROJETS_PAR_PAGE = 10;
 const avecImage = async (projet) => ({ ...projet, ...(await chargerImageProjet(projet)) });
 
 export default function ProjetsAdmin() {
-    const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
+    const confirmer = useConfirmation();
     const [projets, setProjets] = useState([]);
     const [filtreType, setFiltreType] = useState("");
 
@@ -30,7 +30,6 @@ export default function ProjetsAdmin() {
     const [retour, setRetour] = useState(RETOUR_VIDE);
     const [page, setPage] = useState(1);
 
-    // Tous les projets, avec le chemin de leur image
     useEffect(() => {
         let ignore = false;
         projetsApi.listerTous()
@@ -50,7 +49,6 @@ export default function ProjetsAdmin() {
         };
     }, []);
 
-    // Lance une action sur l'API et affiche son résultat
     async function executer(action, messageSucces) {
         setOccupe(true);
         setRetour(RETOUR_VIDE);
@@ -80,8 +78,7 @@ export default function ProjetsAdmin() {
     async function enregistrer({ photo, ...donnees }) {
         const projet = edition.projet;
         const reussi = await executer(async () => {
-            // Nouvelle photo envoyée d'abord pour avoir son id ; elle remplace l'ancienne
-            // (supprimée par le back si elle ne sert plus ailleurs)
+            // Nouvelle photo envoyée d'abord pour avoir son id
             const idNouvelle = photo ? (await imagesApi.importer(photo)).idIMG : null;
             const idsIMG = idNouvelle ? [idNouvelle] : projet?.idsIMG ?? [];
 
@@ -91,7 +88,7 @@ export default function ProjetsAdmin() {
                     ? await projetsApi.modifier(projet.idProjet, { ...donnees, idsIMG })
                     : await projetsApi.creer({ ...donnees, idsIMG }));
             } catch (e) {
-                // Échec : on supprime la photo déjà envoyée pour ne pas laisser d'image inutilisée
+                // Échec : on supprime la photo déjà envoyée
                 if (idNouvelle) await imagesApi.supprimer(idNouvelle).catch(() => {});
                 throw e;
             }
@@ -99,7 +96,7 @@ export default function ProjetsAdmin() {
             if (projet) {
                 mettreAJour(enregistre);
             } else {
-                // Nouveau projet ajouté à la fin : on affiche la dernière page
+                // Ajouté à la fin : on affiche la dernière page
                 setProjets((liste) => [...liste, enregistre]);
                 setPage(Math.ceil((projets.length + 1) / PROJETS_PAR_PAGE));
             }
@@ -130,7 +127,6 @@ export default function ProjetsAdmin() {
         }, "Le projet a été supprimé.");
     }
 
-    // Filtre par catégorie et pagination
     const projetsFiltres = filtreType
         ? projets.filter((projet) => typesDuProjet(projet).includes(filtreType))
         : projets;

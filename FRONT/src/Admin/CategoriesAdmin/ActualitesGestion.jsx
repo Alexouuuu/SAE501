@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { FaPlus } from "react-icons/fa";
 import { actualitesApi, imagesApi } from "../../services/api";
-import { useConfirmation } from "../../composants/modal/useConfirmation";
+import { useConfirmation } from "../../composants/logique/useConfirmation";
 import Bouton from "../../composants/boutons/Bouton";
 import SelectFiltre from "../../composants/listes/SelectFiltre";
 import Spinner from "../../composants/animations/Spinner";

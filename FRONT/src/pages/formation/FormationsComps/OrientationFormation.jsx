@@ -50,7 +50,6 @@ export default function OrientationFormation() {
                             Deux directions possibles, selon le parcours suivi, le dossier et le projet de chacun.
                         </p>
 
-                        {/* La ligne se sépare en deux branches */}
                         <ul className="mt-5">
                             <li className="relative pb-6 pl-8 before:absolute before:left-0 before:top-2.5 before:w-5 before:border-t-4 before:border-white after:absolute after:bottom-0 after:left-0 after:top-0 after:border-l-4 after:border-white">
                                 <h4 className="text-xl font-bold leading-6">Travailler</h4>

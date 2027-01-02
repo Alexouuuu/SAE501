@@ -11,7 +11,6 @@ const LIBELLES_STATUT = {
 const COLONNES = ["Projet", "Catégorie", "Date", "Statut", "Élèves / description"];
 const celluleClassName = "whitespace-nowrap px-4 py-3";
 
-// Tableau des projets et de leurs actions (modifier, publier / archiver, supprimer)
 export default function TableauProjets({ projets, occupe, onModifier, onChangerStatut, onSupprimer }) {
     return (
         <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
@@ -55,7 +54,6 @@ export default function TableauProjets({ projets, occupe, onModifier, onChangerS
                                         Modifier
                                     </Bouton>
                                     <Bouton
-                                        // Archiver en gris, Publier en vert
                                         variante={projet.statutProjet === "PUBLIE" ? "neutre" : "succes"}
                                         Icone={FaArchive}
                                         disabled={occupe}

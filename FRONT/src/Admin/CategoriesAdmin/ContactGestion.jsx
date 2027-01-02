@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { FaCheck, FaEnvelope, FaEnvelopeOpenText, FaReply, FaTimes, FaTrash } from "react-icons/fa";
 
 import { contactApi } from "../../services/api";
-import { useConfirmation } from "../../composants/modal/useConfirmation";
+import { useConfirmation } from "../../composants/logique/useConfirmation";
 import BarreRecherche from "../../composants/listes/BarreRecherche";
 import CarteMessage from "../../composants/listes/CarteMessage";
 import Pagination from "../../composants/listes/pagination";
@@ -18,7 +18,7 @@ const MESSAGES_PAR_PAGE = 5;
 // Minuscules et sans accents : « helene » trouve « Hélène »
 const normaliser = (texte) => texte.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
-// Recherche dans l'expéditeur, le sujet et le texte : chaque mot saisi doit être trouvé
+// Chaque mot saisi doit être trouvé dans l'expéditeur, le sujet ou le texte
 function rechercher(messages, recherche) {
     const mots = normaliser(recherche).split(/\s+/).filter(Boolean);
     if (mots.length === 0) return messages;
@@ -29,13 +29,12 @@ function rechercher(messages, recherche) {
     });
 }
 
-// État du message vu par l'admin
 function libelleStatut({ lu, reponse }) {
     if (!lu) return "Non lu";
     return reponse ? "Répondu" : "Lu";
 }
 
-// Liste des messages : charge tout une fois, puis filtre, trie et pagine côté navigateur
+// Tout est chargé une fois, puis filtré, trié et paginé côté navigateur
 export default function ContactGestion() {
     const confirmer = useConfirmation();
     const [messages, setMessages] = useState([]);
@@ -44,8 +43,8 @@ export default function ContactGestion() {
     const [erreur, setErreur] = useState("");
     const [succes, setSucces] = useState("");
 
-    const [idOuvert, setIdOuvert] = useState(null); // un seul message déplié à la fois
-    const [idReponse, setIdReponse] = useState(null); // message auquel l'admin est en train de répondre
+    const [idOuvert, setIdOuvert] = useState(null);
+    const [idReponse, setIdReponse] = useState(null);
     const [statut, setStatut] = useState("TOUS");
     const [tri, setTri] = useState("RECENTS");
     const [recherche, setRecherche] = useState("");
@@ -70,7 +69,7 @@ export default function ContactGestion() {
         };
     }, []);
 
-    // Change un filtre, puis revient à la première page et referme le message et la réponse ouverts
+    // Change un filtre et revient à la première page
     function filtrer(setFiltre, valeur) {
         setFiltre(valeur);
         setPage(1);
@@ -78,14 +77,12 @@ export default function ContactGestion() {
         setIdReponse(null);
     }
 
-    // Remplace un message de la liste par la version renvoyée par le back
     function mettreAJour(message) {
         setMessages((liste) => liste.map((element) =>
             element.idMessage === message.idMessage ? message : element
         ));
     }
 
-    // Réponse enregistrée : met le message à jour et ferme le formulaire
     function reponseEnregistree(message) {
         mettreAJour(message);
         setIdReponse(null);
@@ -93,7 +90,7 @@ export default function ContactGestion() {
         setSucces("La réponse est visible dans l'espace de l'utilisateur.");
     }
 
-    // Déplie ou replie un message ; il est marqué comme lu à la première ouverture
+    // Un message est marqué comme lu à sa première ouverture
     function basculer(message) {
         if (message.idMessage === idOuvert) {
             setIdOuvert(null);
@@ -104,7 +101,6 @@ export default function ContactGestion() {
         if (!message.lu) changerLu(message, true);
     }
 
-    // Passe un message à « Lu » ou « Non lu »
     async function changerLu(message, lu) {
         setErreur("");
         try {
@@ -119,7 +115,6 @@ export default function ContactGestion() {
         }
     }
 
-    // Supprime définitivement un message, après confirmation
     async function supprimer(message) {
         const ok = await confirmer({
             titre: "Supprimer le message",
@@ -142,7 +137,7 @@ export default function ContactGestion() {
         }
     }
 
-    // Filtre par statut : le message ouvert reste affiché même s'il vient de passer à « Lu »
+    // Le message ouvert reste affiché même s'il vient de passer à « Lu »
     const messagesDuStatut = messages.filter(({ lu, idMessage }) =>
         statut === "TOUS" || idMessage === idOuvert || lu === (statut === "LUS")
     );
@@ -245,7 +240,7 @@ export default function ContactGestion() {
                                 }
                                 actions={(coupe) => (
                                     <>
-                                        {/* Lire / Réduire seulement si l'aperçu ne montre pas tout le message */}
+                                        {/* Seulement si l'aperçu ne montre pas tout */}
                                         {coupe && !enReponse && (
                                             <Bouton
                                                 Icone={ouvert ? FaTimes : FaEnvelopeOpenText}

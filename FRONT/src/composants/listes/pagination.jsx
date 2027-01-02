@@ -1,6 +1,5 @@
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi2";
 
-// Style proche des boutons de la navbar
 const boutonClassName =
     "inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mmi-bleu";
 const inactifClassName =
@@ -19,8 +18,6 @@ function pagesVisibles(page, totalPages) {
     return pages;
 }
 
-// Découpe une liste déjà chargée en entier : suffisant pour les projets, mais une pagination
-// côté back serait préférable si une liste (utilisateurs...) devient grande.
 // <Pagination page={page} totalPages={5} onChange={setPage} />   (page commence à 1)
 export default function Pagination({ page, totalPages, onChange, className = "" }) {
     if (totalPages <= 1) return null;

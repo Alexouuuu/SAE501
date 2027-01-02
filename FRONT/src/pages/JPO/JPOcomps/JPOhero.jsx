@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { FaPause, FaPlay } from "react-icons/fa";
-import { useJpo } from "../../../session/useJpo";
+import { useJpo } from "../../../session/logique/useJpo";
 
 import video from "../../../images/videos/VideoLandingJPO.mp4";
 
-// Bandeau vidéo en haut de la page JPO
 export default function JPOHero() {
   const { jpo } = useJpo();
   const videoRef = useRef(null);
   const [enLecture, setEnLecture] = useState(false);
 
-  // Bouton lecture / pause
   const basculerLecture = () => {
     const lectureVid = videoRef.current;
     if (!lectureVid) return;
@@ -52,7 +50,6 @@ export default function JPOHero() {
         className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
       />
 
-      {/* Voile uni sur petit écran, dégradé depuis la gauche sur grand écran */}
       <div className="absolute inset-0 -z-10 bg-[#2f2a85]/60 lg:bg-transparent lg:bg-linear-to-r lg:from-[#2f2a85]/60 lg:via-[#2f2a85]/40 lg:to-[#2f2a85]/20" />
 
       <div className="mx-auto w-full max-w-[100rem] px-6 text-left text-white sm:px-10 md:px-16">

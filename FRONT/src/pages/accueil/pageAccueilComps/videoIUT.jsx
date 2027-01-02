@@ -31,7 +31,6 @@ export default function VideoIUT() {
                 </header>
 
                 <div className="relative grid gap-6 md:grid-cols-2 md:gap-8">
-                    {/* Coins décoratifs autour de l'ensemble des 2 vidéos */}
                     <span aria-hidden="true" className="pointer-events-none absolute z-10 -top-4 -right-4 h-12 w-12 rounded-tr-2xl border-t-4 border-r-4 border-white sm:h-16 sm:w-16" />
                     <span aria-hidden="true" className="pointer-events-none absolute z-10 -bottom-4 -left-4 h-12 w-12 rounded-bl-2xl border-b-4 border-l-4 border-white sm:h-16 sm:w-16" />
 

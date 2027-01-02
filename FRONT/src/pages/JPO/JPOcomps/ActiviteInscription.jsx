@@ -1,21 +1,18 @@
 import { useState } from "react";
-import { useConfirmation } from "../../../composants/modal/useConfirmation";
+import { useConfirmation } from "../../../composants/logique/useConfirmation";
 import { Link, useLocation } from "react-router-dom";
-import { useAuth } from "../../../session/useAuth";
+import { useAuth } from "../../../session/logique/useAuth";
 import { inscriptionsEvenementApi } from "../../../services/api";
 
-// Forme commune des boutons (la couleur est ajoutée par chaque variante)
 const boutonClassName =
     "flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md border px-5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60";
 const boutonPleinClassName = `${boutonClassName} border-[#212684] bg-[#212684] text-white hover:bg-[#3c3792] focus-visible:outline-[#3c3792]`;
-// Annuler son inscription : même rouge que les autres « Se désinscrire »
 const boutonRougeClassName = `${boutonClassName} border-red-200 bg-red-50 text-red-700 enabled:hover:border-red-700 enabled:hover:bg-red-700 enabled:hover:text-white focus-visible:outline-red-700`;
 
-// Inscription à l'activité.
 // suiviInscription : voir useInscriptionActivite.
 // onChange : appelé après une (dés)inscription, pour recompter les places.
 export default function ActiviteInscription({ activite, suiviInscription, onChange }) {
-    const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
+    const confirmer = useConfirmation();
     const { chargement, estConnecte } = useAuth();
     const { pathname } = useLocation();
     // Si la vérification a échoué, on propose quand même l'inscription : le back refusera un doublon
@@ -55,7 +52,6 @@ export default function ActiviteInscription({ activite, suiviInscription, onChan
         });
     }
 
-    // Message et bouton selon l'état de l'inscription
     let message = "";
     let bouton = null;
     if (chargement || verification) {

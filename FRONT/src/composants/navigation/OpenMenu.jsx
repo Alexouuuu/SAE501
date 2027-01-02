@@ -19,11 +19,13 @@ export default function OpenMenu() {
     // Échap ferme le menu et rend le focus au bouton
     useEffect(() => {
         if (!ouvert) return;
+
         function fermerAuClavier(event) {
             if (event.key !== "Escape") return;
             setOuvert(false);
             boutonRef.current?.focus();
         }
+
         document.addEventListener("keydown", fermerAuClavier);
         return () => document.removeEventListener("keydown", fermerAuClavier);
     }, [ouvert]);

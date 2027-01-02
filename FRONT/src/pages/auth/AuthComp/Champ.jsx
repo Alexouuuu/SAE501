@@ -1,6 +1,5 @@
 import { useId, useState } from "react";
 
-// Style commun des champs
 export const fieldClassName =
     "mt-2 w-full rounded-md border border-gray-500 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-[#212684] focus:ring-2 focus:ring-[#212684]/30";
 const fieldErrorClassName = "border-red-700 focus:border-red-700 focus:ring-red-700/20";
@@ -15,7 +14,6 @@ export function MessageErreur({ id, children }) {
     );
 }
 
-// Mention « (facultatif) » après un label
 export function Facultatif() {
     return <span className="font-normal text-gray-600"> (facultatif)</span>;
 }

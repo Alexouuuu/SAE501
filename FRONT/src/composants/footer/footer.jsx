@@ -9,11 +9,10 @@ import logoBlanc from "../../images/mmi_logo_blanc.svg";
 
 import "./footer.css";
 
-// Session
-import { useAuth } from "../../session/useAuth";
+import { useAuth } from "../../session/logique/useAuth";
 
 export default function Footer() {
-    const { estConnecte, estAdmin } = useAuth(); // estAdmin = false si déconnecté
+    const { estConnecte, estAdmin } = useAuth();
     const { pathname } = useLocation();
 
     // Pas de trait ni de bordure haute sur /auth : le bandeau bleu y touche le footer
@@ -33,7 +32,6 @@ export default function Footer() {
         { id: 2, name: 'Programme de la JPO', url: '/JPO/planning-jpo' },
     ]
 
-    // Colonne COMPTE : Mon espace, et le dashboard pour un admin
     const liensPersos = [];
     if (estConnecte) {
         liensPersos.push({ id: 1, name: 'Mon Espace', url: '/mon-espace' })
@@ -68,9 +66,7 @@ export default function Footer() {
         <footer>
             {afficheTrait && <hr className="mx-auto w-24 h-1 bg-[#2f2a85] rounded-full mb-1 border-0" />}
             <section className={`relative overflow-hidden bg-[#3c3796] ${afficheTrait ? "border-t border-gray-200" : ""} pt-16 pb-8 text-gray-600`}>
-                {/* Motif de fond derrière les liens */}
                 <div className="footer-pattern pointer-events-none absolute inset-0" aria-hidden="true" />
-                {/* Fond de la zone carte et séparation diagonale */}
                 <div
                     className="absolute inset-y-0 left-0 hidden w-[48%] bg-[#2f2a85] [clip-path:polygon(0_0,100%_0,84%_100%,0_100%)] xl:block"
                     aria-hidden="true"
@@ -81,7 +77,7 @@ export default function Footer() {
 
                     {/* Navigation */}
                     <div className="mb-8 grid grid-cols-1 text-center xl:mb-0 xl:min-h-80 xl:grid-cols-2 xl:items-center xl:text-left">
-                        {/* 4 colonnes si connecté (avec COMPTE), sinon 3 pour ne pas laisser de trou */}
+                        {/* 4 colonnes si connecté (avec COMPTE), sinon 3 */}
                         <div className={`grid grid-cols-2 gap-12 xl:col-start-2 ${estConnecte ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
                             <div>
                                 <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">LE SITE</h4>
@@ -109,7 +105,6 @@ export default function Footer() {
                                 </ul>
                             </div>
 
-                            {/* colonne COMPTE seulement si connecté */}
                             {estConnecte && (
                                 <div>
                                     <h4 className="mb-6 text-lg font-bold uppercase tracking-wider text-white underlineblanc">COMPTE</h4>

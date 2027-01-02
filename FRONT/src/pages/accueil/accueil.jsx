@@ -16,7 +16,7 @@ import SeparatorHaut from "../../composants/miseEnPage/separatorhaut";
 import SeparatorBas from "../../composants/miseEnPage/separatorbas";
 
 import { useRef } from "react";
-import useFadeInOnScroll from "../../composants/animations/useFadeInOnScroll";
+import useFadeInOnScroll from "../../composants/logique/useFadeInOnScroll";
 
 export default function Accueil() {
     const accueilRef = useRef(null);
@@ -26,13 +26,11 @@ export default function Accueil() {
     return (
         <section ref={accueilRef}>
             <TitreProps titre={"Accueil"} />
-            {/* Bannière : photo de l'IUT, date de la JPO et boutons */}
             <LandingAccueil />
 
             <Espacement />
 
             <div className="fadeInOnScroll">
-                {/* Le parcours enseigné à Meaux */}
                 <PrecisionFormation />
             </div>
 
@@ -47,7 +45,6 @@ export default function Accueil() {
             <Espacement />
 
             <div className="fadeInOnScroll">
-                {/* Teaser de la visite virtuelle */}
                 <VisiteVirtuelleTeaser />
             </div>
 
@@ -55,7 +52,6 @@ export default function Accueil() {
 
             <div className="fadeInOnScroll">
                 <SeparatorHaut />
-                {/* Projets étudiants + actualités */}
                 <ProjetsActualites />
                 <SeparatorBas />
             </div>
@@ -63,7 +59,6 @@ export default function Accueil() {
             <Espacement />
 
             <div className="fadeInOnScroll">
-                {/* Questions fréquentes */}
                 <FAQ />
             </div>
         </section>

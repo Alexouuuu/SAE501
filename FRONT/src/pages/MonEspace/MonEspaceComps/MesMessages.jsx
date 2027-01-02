@@ -7,13 +7,12 @@ import Spinner from "../../../composants/animations/Spinner";
 
 const MESSAGES_PAR_PAGE = 5;
 
-// État du message vu par son auteur : envoyé, puis lu, puis répondu
 function libelleStatut({ lu, reponse }) {
     if (reponse) return "Répondu";
     return lu ? "Lu par l’équipe" : "Envoyé";
 }
 
-// Onglet Mes messages : lit les messages envoyés avec ce compte et leurs réponses (lecture seule)
+// Onglet Mes messages : messages envoyés avec ce compte et leurs réponses (lecture seule)
 export default function MesMessages() {
     const [messages, setMessages] = useState([]);
     const [chargement, setChargement] = useState(true);

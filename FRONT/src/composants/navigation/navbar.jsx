@@ -3,7 +3,6 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 
-// Icônes et logos
 import { FaTimes, FaUser, FaCheck, FaLock, FaSignOutAlt } from "react-icons/fa";
 import { IoIosSchool } from "react-icons/io";
 import { RiArrowDropDownLine } from "react-icons/ri";
@@ -12,9 +11,8 @@ import { IoHome } from "react-icons/io5";
 import logo from "../../images/mmi_logo_bleu.svg";
 import logoEiffel from "../../images/logo_univ_eiffel_bleu.webp";
 
-// Session
-import { useAuth } from "../../session/useAuth";
-import { useJpo } from "../../session/useJpo";
+import { useAuth } from "../../session/logique/useAuth";
+import { useJpo } from "../../session/logique/useJpo";
 
 // Classes partagées
 const focusClassName = "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white";
@@ -58,20 +56,18 @@ const Connexion = { nom: 'Authentification', url: '/auth' }
 const JPOinscription = { nom: "S'inscrire à la JPO", url: '/auth?mode=inscription' }
 
 export default function Navbar() {
-    // États des menus
     const [openMenu, setOpenMenu] = useState(null);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const menusRef = useRef(null);
     const { pathname } = useLocation();
 
-    // Session
     const { estConnecte, estAdmin, logout } = useAuth();
     const { chargement: chargementJpo, inscriptionsOuvertes, inscriptionJpo } = useJpo();
     const navigate = useNavigate();
 
-    const RoleAdmin = estAdmin; // false = lien Admin caché
+    const RoleAdmin = estAdmin;
     const IsInscrit = inscriptionJpo?.statutInscription === "CONFIRMEE";
-    const IsConnected = estConnecte; // false = « Mon espace » caché
+    const IsConnected = estConnecte;
 
     // Ferme les menus à chaque changement de page (y compris bouton retour du navigateur)
     const [cheminPrecedent, setCheminPrecedent] = useState(pathname);
@@ -81,7 +77,6 @@ export default function Navbar() {
         setMobileMenuOpen(false);
     }
 
-    // Ferme les menus au clic extérieur
     useEffect(() => {
         const handleOutsideClick = (event) => {
             if (menusRef.current && !menusRef.current.contains(event.target)) {
@@ -96,6 +91,7 @@ export default function Navbar() {
     // Échap ferme le sous-menu ouvert et rend le focus à son bouton
     useEffect(() => {
         if (!openMenu) return;
+
         const handleEscape = (event) => {
             if (event.key !== 'Escape') return;
             setOpenMenu(null);
@@ -123,7 +119,6 @@ export default function Navbar() {
         <nav className="bg-white" aria-label="Navigation principale">
             <div className="flex flex-wrap items-center justify-between shadow-md lg:flex-nowrap lg:items-stretch lg:pl-8 xl:pl-20">
                 <div className="flex w-full items-center justify-between lg:w-auto">
-                    {/* Logo MMI (lien accueil) | trait de séparation | logo de l'université */}
                     <div className="flex items-center gap-2.5 px-3 py-3 sm:gap-4 lg:px-0">
                         <Link to="/" className="block shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mmi-bleu">
                             <img src={logo} alt="BUT MMI Meaux - Accueil" className="h-7 w-auto sm:h-9" />
@@ -210,8 +205,6 @@ export default function Navbar() {
                         </NavLink>
                     </li>
 
-                    {/* Espace utilisateur, séparé visuellement */}
-
                     {IsConnected === true && (() => {
                         const ouvert = openMenu === 'compte';
                         const contientPageActive = pathname.startsWith(Compte.url) || pathname.startsWith(Admin.url);
@@ -244,12 +237,11 @@ export default function Navbar() {
                         );
                     })()}
 
-                    {/* Pas connecté : lien de connexion (seul accès à /auth quand la JPO est fermée) */}
+                    {/* Pas connecté : seul accès à /auth quand la JPO est fermée */}
                     {IsConnected === false && (
                         <li className="flex">
                             <NavLink to={Connexion.url} className={classeLien} onClick={fermerMenus}>
                                 <FaUser aria-hidden="true" />
-                                {/* icône seule entre lg et xl, texte gardé pour les lecteurs d'écran */}
                                 <span className="lg:sr-only xl:not-sr-only">{Connexion.nom}</span>
                             </NavLink>
                         </li>
@@ -276,7 +268,6 @@ export default function Navbar() {
                         </li>
                     ) : IsInscrit === true && IsConnected === true ? (
                         <li className="flex">
-                            {/* Simple indicateur d'état, non cliquable */}
                             <span className="inline-flex h-full w-full min-w-0 cursor-default items-center justify-center gap-2 whitespace-nowrap bg-mmi-vert px-4 py-3.5 text-center text-base font-bold text-white lg:w-auto lg:px-3 lg:text-base xl:px-4 xl:text-lg">
                                 <FaCheck aria-hidden="true" />
                                 Inscrit à la JPO

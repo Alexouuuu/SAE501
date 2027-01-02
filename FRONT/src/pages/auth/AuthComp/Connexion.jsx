@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../../../session/useAuth";
+import { useAuth } from "../../../session/logique/useAuth";
 import Champ from "./Champ";
 import MessageInfo from "./MessageInfo";
-import useValidation from "./useValidation";
+import useValidation from "../logique/useValidation";
 
 const lienClassName =
     "cursor-pointer font-semibold text-[#212684] underline underline-offset-4 hover:decoration-[#92c56e] hover:decoration-2";
@@ -94,7 +94,6 @@ export default function Connexion({ onCreateAccount }) {
             )}
             {message && <MessageInfo>{message}</MessageInfo>}
 
-            {/* Pas de lien vers l'inscription quand elle n'est pas disponible (JPO fermée) */}
             {onCreateAccount && (
                 <p className="mt-5 text-center text-sm text-gray-600">
                     Pas encore de compte ?{" "}

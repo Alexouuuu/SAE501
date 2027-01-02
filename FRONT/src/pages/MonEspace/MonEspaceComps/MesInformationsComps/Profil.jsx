@@ -1,11 +1,11 @@
 // témi kergastel
 import { useId } from "react";
-import { useAuth } from "../../../../session/useAuth";
+import { useAuth } from "../../../../session/logique/useAuth";
 import { utilisateursApi } from "../../../../services/api";
 import Champ, { Facultatif, fieldClassName } from "../../../auth/AuthComp/Champ";
-import useValidation from "../../../auth/AuthComp/useValidation";
+import useValidation from "../../../auth/logique/useValidation";
 import Carte, { Actions, Alerte, Info } from "./Carte";
-import { useEdition, useEnvoi } from "./useEdition";
+import { useEdition, useEnvoi } from "../../logique/useEdition";
 
 const GENRES = {
     FEMME: "Femme",
@@ -32,7 +32,6 @@ function regleProfil(nom, formulaire) {
     return "";
 }
 
-// Carte Informations personnelles
 export default function Profil() {
     const { utilisateur, setUtilisateur } = useAuth();
     const { erreurs, surSortie, surSaisie, validerTout, reinitialiser } = useValidation(regleProfil);

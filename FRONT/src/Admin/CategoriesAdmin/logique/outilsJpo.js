@@ -14,13 +14,12 @@ export const EVENEMENT_VIDE = {
   capaciteMax: "",
 };
 
-// Identifiant d'une inscription selon la liste de présence ("jpo" ou "activite")
+// Nom de l'identifiant selon la liste de présence
 export const CLE_INSCRIPTION = {
   jpo: "idInscriptionJpo",
   activite: "idInscriptionEvenement",
 };
 
-// Style des champs de formulaire
 export const CHAMP =
   "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 " +
   "outline-none focus:border-[#212684] focus:ring-2 focus:ring-[#212684]/20";
@@ -46,9 +45,8 @@ export function heureNormalisee(instant) {
     .slice(0, 5);
 }
 
-// Date de la JPO + heure de Paris -> date ISO pour le back (Instant).
-// Utilise le décalage de Paris ce jour-là (+01:00 l'hiver, +02:00 l'été),
-// pas le fuseau du navigateur.
+// Date de la JPO + heure de Paris -> date ISO pour le back.
+// Décalage de Paris ce jour-là (été / hiver), pas celui du navigateur.
 export function versIso(date, heure) {
   const decalage = new Intl.DateTimeFormat("en-US", {
     timeZone: "Europe/Paris",
@@ -60,13 +58,12 @@ export function versIso(date, heure) {
   return new Date(`${date}T${heure}:00${decalage || "+00:00"}`).toISOString();
 }
 
-// Tri chronologique
 const trierPar = (cle) => (liste) =>
   [...liste].sort((a, b) => new Date(a[cle]) - new Date(b[cle]));
+
 export const trierJpos = trierPar("date");
 export const trierActivites = trierPar("debut");
 
-// Inscriptions non annulées
 export const sansAnnulees = (liste) =>
   liste.filter((item) => item.statutInscription !== "ANNULEE");
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FaPlus } from "react-icons/fa";
 
 import Alerte from "./composantsAdmin/Alerte";
-import useGestionJpo from "./ComposantsGestionJPO/useGestionJpo";
+import useGestionJpo from "./logique/useGestionJpo";
 import Bouton from "../../composants/boutons/Bouton";
 import EnTeteJpo from "./ComposantsGestionJPO/EnTeteJpo";
 import FormulaireActivite from "./ComposantsGestionJPO/FormulaireActivite";
@@ -14,19 +14,18 @@ import ListeJpos from "./ComposantsGestionJPO/ListeJpos";
 import ListesPresence from "./ComposantsGestionJPO/ListesPresence";
 
 export default function JPOGestion() {
-  // Données et actions : voir ComposantsGestionJPO/useGestionJpo.js
   const gestion = useGestionJpo();
   const { jpos, jpoSelectionnee, evenements, formJpo, formActivite, envoi } = gestion;
   const [ongletPresence, setOngletPresence] = useState("jpo");
 
-  // Bouton « Inscriptions » d'une activité : ouvre l'onglet présence de cette activité
+  // Ouvre l'onglet présence de l'activité
   function voirInscriptions(activite) {
     gestion.choisirActivite(activite.idEvenement);
     setOngletPresence("activite");
   }
 
   return (
-    // flex-1 : toute la hauteur du panneau (l'encadré « Aucune JPO » descend jusqu'en bas)
+    // flex-1 : prend toute la hauteur du panneau
     <section className="flex max-w-full flex-1 flex-col">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -48,7 +47,7 @@ export default function JPOGestion() {
 
       {formJpo && (
         <FormulaireJpo
-          key={formJpo.jpo?.idJpo ?? "nouvelle"} // formulaire remis à zéro pour chaque JPO
+          key={formJpo.jpo?.idJpo ?? "nouvelle"}
           jpo={formJpo.jpo}
           envoi={envoi}
           onEnregistrer={gestion.enregistrerJpo}
@@ -71,7 +70,6 @@ export default function JPOGestion() {
           />
 
           {jpoSelectionnee && (
-            // Partie droite (JPO sélectionnée) : fond gris, blocs blancs par-dessus
             <div className="min-w-0 rounded-2xl border border-slate-200 bg-slate-100 p-4 sm:p-5">
               <EnTeteJpo
                 jpo={jpoSelectionnee}
@@ -110,7 +108,7 @@ export default function JPOGestion() {
               />
 
               <ListesPresence
-                key={`presences-${jpoSelectionnee.idJpo}`} // autre JPO = retour à la page 1
+                key={`presences-${jpoSelectionnee.idJpo}`}
                 onglet={ongletPresence}
                 onChangerOnglet={setOngletPresence}
                 inscriptions={gestion.inscriptions}

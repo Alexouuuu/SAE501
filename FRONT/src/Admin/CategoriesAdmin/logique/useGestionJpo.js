@@ -1,8 +1,7 @@
-// Logique de la page « Gestion des JPO » : données du back, sélection,
-// formulaires ouverts et actions (créer, modifier, supprimer...).
+// Logique de la page « Gestion des JPO »
 
 import { useEffect, useState } from "react";
-import { useConfirmation } from "../../../composants/modal/useConfirmation";
+import { useConfirmation } from "../../../composants/logique/useConfirmation";
 
 import {
   evenementsApi,
@@ -13,7 +12,7 @@ import {
   utilisateursApi,
 } from "../../../services/api";
 
-import { useJpo } from "../../../session/useJpo";
+import { useJpo } from "../../../session/logique/useJpo";
 
 import {
   CLE_INSCRIPTION,
@@ -31,19 +30,16 @@ const API_INSCRIPTIONS = {
 };
 
 export default function useGestionJpo() {
-  const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
-  // JPO en cours du site (JpoProvider), relue après chaque changement
-  // pour que la page JPO et la navbar soient tout de suite à jour.
+  const confirmer = useConfirmation();
+  // Relue après chaque changement, pour mettre à jour la page JPO et la navbar
   const { rechargerJpo } = useJpo();
 
-  // Données venant du back
   const [jpos, setJpos] = useState([]);
   const [evenements, setEvenements] = useState([]);
   const [utilisateurs, setUtilisateurs] = useState([]);
   const [inscriptions, setInscriptions] = useState({ jpo: [], activite: [] });
 
-  // Sélection : seulement les ids, les objets sont retrouvés dans les listes
-  // (affichage toujours à jour après une modification).
+  // Seulement les ids : les objets sont relus dans les listes, donc toujours à jour
   const [idJpo, setIdJpo] = useState(null);
   const [idActivite, setIdActivite] = useState(null);
   const jpoSelectionnee = jpos.find((jpo) => jpo.idJpo === idJpo) ?? null;
@@ -52,17 +48,15 @@ export default function useGestionJpo() {
   const [formJpo, setFormJpo] = useState(null);
   const [formActivite, setFormActivite] = useState(null);
 
-  // Retours à l'utilisateur
   const [chargement, setChargement] = useState(true);
-  const [envoi, setEnvoi] = useState(false); // requête en cours : boutons désactivés
+  const [envoi, setEnvoi] = useState(false);
   const [message, setMessage] = useState("");
   const [erreur, setErreur] = useState("");
 
   /* ----- Chargements ----- */
-  // Dans chaque effet, "ignore" empêche une réponse en retard d'écraser l'affichage.
+  // « ignore » empêche une réponse en retard d'écraser l'affichage.
 
-  // Au chargement : les JPO, et les utilisateurs (noms des inscrits).
-  // Deux appels séparés : si l'un échoue, l'autre s'affiche quand même.
+  // Deux appels séparés : si l'un échoue, l'autre s'affiche quand même
   useEffect(() => {
     let ignore = false;
     listerJposTriees()
@@ -84,7 +78,7 @@ export default function useGestionJpo() {
     };
   }, []);
 
-  // Autre JPO choisie : ses activités et ses inscriptions
+  // Activités et inscriptions de la JPO choisie
   useEffect(() => {
     if (!idJpo) return;
     let ignore = false;
@@ -104,7 +98,7 @@ export default function useGestionJpo() {
     };
   }, [idJpo]);
 
-  // Autre activité choisie : ses inscrits
+  // Inscrits de l'activité choisie
   useEffect(() => {
     if (!idActivite) return;
     let ignore = false;
@@ -124,8 +118,7 @@ export default function useGestionJpo() {
     setMessage("");
   }
 
-  // Lance une action API : boutons bloqués pendant la requête, puis message
-  // de succès renvoyé par l'action, ou erreur du back.
+  // L'action renvoie le message de succès à afficher
   async function executer(action) {
     effacerMessages();
     setEnvoi(true);
@@ -139,9 +132,9 @@ export default function useGestionJpo() {
     }
   }
 
-  // Relit les JPO et sélectionne idASelectionner (sinon la première)
+  // Sélectionne idASelectionner, sinon la première JPO
   async function rechargerJpos(idASelectionner) {
-    rechargerJpo(); // met aussi à jour la JPO en cours du site
+    rechargerJpo();
     const liste = await listerJposTriees();
     setJpos(liste);
     setIdJpo(
@@ -151,7 +144,6 @@ export default function useGestionJpo() {
     );
   }
 
-  // Recharge les activités de la JPO affichée (dates déplacées, nombre d'inscrits...)
   async function rechargerActivites() {
     setEvenements(await evenementsApi.listerParJpo(idJpo));
   }
@@ -165,7 +157,7 @@ export default function useGestionJpo() {
     return utilisateur ? `${utilisateur.prenom} ${utilisateur.nom}` : "Cette personne";
   }
 
-  // Modifie une des deux listes d'inscrits ("jpo" ou "activite")
+  // type : "jpo" ou "activite"
   const majInscriptions = (type, modifier) =>
     setInscriptions((i) => ({ ...i, [type]: modifier(i[type]) }));
 
@@ -215,9 +207,8 @@ export default function useGestionJpo() {
       const miseAJour = jpo.inscriptionPossible
         ? await jposApi.fermerInscription(jpo.idJpo)
         : await jposApi.ouvrirInscription(jpo.idJpo);
-      // Seule la JPO change : inutile de recharger activités et inscriptions
       setJpos((liste) => remplacer(liste, "idJpo", miseAJour));
-      rechargerJpo(); // le site affiche tout de suite « Ouvertes » / « Fermées »
+      rechargerJpo();
       return miseAJour.inscriptionPossible
         ? "Inscriptions ouvertes."
         : "Inscriptions fermées.";
@@ -231,7 +222,7 @@ export default function useGestionJpo() {
     effacerMessages();
   }
 
-  // images = { idsImages : images gardées, photos : nouveaux fichiers à envoyer }
+  // idsImages : images gardées ; photos : nouveaux fichiers à envoyer
   function enregistrerActivite(valeurs, images = { idsImages: [], photos: [] }) {
     // Heures au format "HH:mm" : la comparaison de textes suffit
     if (valeurs.fin <= valeurs.debut) {
@@ -241,7 +232,7 @@ export default function useGestionJpo() {
 
     const edition = formActivite.activite;
     executer(async () => {
-      // Nouvelles photos envoyées d'abord, une par une, pour récupérer leurs ids
+      // Photos envoyées d'abord, pour récupérer leurs ids
       const idsNouvelles = [];
       let enregistree;
       try {
@@ -259,17 +250,15 @@ export default function useGestionJpo() {
           salle: valeurs.salle,
           capaciteMax: valeurs.capaciteMax === "" ? null : Number(valeurs.capaciteMax),
           idJpo: jpoSelectionnee.idJpo,
-          idsIMG: [...images.idsImages, ...idsNouvelles], // images gardées puis nouvelles
+          idsIMG: [...images.idsImages, ...idsNouvelles],
         };
 
-        // Un seul appel : tout est enregistré, ou rien.
-        // Les images retirées de l'activité sont supprimées par le back.
+        // Les images retirées de l'activité sont supprimées par le back
         enregistree = edition
           ? await evenementsApi.modifier(edition.idEvenement, donnees)
           : await evenementsApi.creer(donnees);
       } catch (e) {
-        // Échec (horaire refusé, photo invalide...) : on supprime les photos déjà envoyées
-        // pour ne pas laisser d'images inutilisées, puis l'erreur est affichée.
+        // Échec : on supprime les photos déjà envoyées
         await Promise.allSettled(idsNouvelles.map((idImage) => imagesApi.supprimer(idImage)));
         throw e;
       }
@@ -298,7 +287,6 @@ export default function useGestionJpo() {
       );
       setEvenements(restantes);
 
-      // Activité supprimée sélectionnée : on passe à la première restante
       if (idActivite === activite.idEvenement) {
         setIdActivite(restantes[0]?.idEvenement ?? null);
       }
@@ -307,7 +295,7 @@ export default function useGestionJpo() {
     });
   }
 
-  /* ----- Présences et confirmations (type = "jpo" ou "activite") ----- */
+  /* ----- Présences et confirmations ----- */
 
   function confirmerInscription(type, inscription) {
     const cle = CLE_INSCRIPTION[type];
@@ -339,7 +327,7 @@ export default function useGestionJpo() {
     executer(async () => {
       await API_INSCRIPTIONS[type].annuler(inscription[cle]);
       majInscriptions(type, (liste) => liste.filter((item) => item[cle] !== inscription[cle]));
-      // Le back annule aussi ses activités : on la retire de la liste activité affichée
+      // Le back annule aussi ses inscriptions aux activités
       if (type === "jpo") {
         majInscriptions("activite", (liste) =>
           liste.filter((item) => item.idUtilisateur !== inscription.idUtilisateur),

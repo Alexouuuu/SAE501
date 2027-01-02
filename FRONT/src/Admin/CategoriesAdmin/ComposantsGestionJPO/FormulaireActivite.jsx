@@ -3,10 +3,9 @@ import { useState } from "react";
 import BoutonsFormulaire from "./BoutonsFormulaire";
 import Champ from "./Champ";
 import ImagesActivite from "./ImagesActivite";
-import { EVENEMENT_VIDE, heureNormalisee, remplir } from "./outilsJpo";
-import useRetourEnHaut from "../composantsAdmin/useRetourEnHaut";
+import { EVENEMENT_VIDE, heureNormalisee, remplir } from "../logique/outilsJpo";
+import useRetourEnHaut from "../logique/useRetourEnHaut";
 
-// Valeurs de départ du formulaire
 function valeursInitiales(activite, jpo) {
   if (activite) {
     return {
@@ -24,15 +23,14 @@ function valeursInitiales(activite, jpo) {
   };
 }
 
-// Formulaire de création (activite = null) ou de modification d'une activité de la JPO.
+// Création (activite = null) ou modification d'une activité de la JPO
 export default function FormulaireActivite({ activite, jpo, envoi, onEnregistrer, onFermer }) {
   const formRef = useRetourEnHaut();
   const [valeurs, setValeurs] = useState(() => valeursInitiales(activite, jpo));
-  // Images déjà enregistrées (ids) et nouvelles photos choisies (pas encore envoyées)
+  // Images déjà enregistrées (ids), puis nouvelles photos pas encore envoyées
   const [idsImages, setIdsImages] = useState(() => activite?.idsIMG ?? []);
   const [photos, setPhotos] = useState([]);
 
-  // Met à jour un champ : onChange={maj("titre")}
   const maj = (cle) => (e) => setValeurs((v) => ({ ...v, [cle]: e.target.value }));
 
   function soumettre(e) {

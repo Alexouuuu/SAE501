@@ -8,7 +8,6 @@ export default function Modal({ ouvert, titre, onFermer, actions, children, clas
     const dialogRef = useRef(null);
     const idTitre = useId();
 
-    // Synchronise le <dialog> avec « ouvert »
     useEffect(() => {
         const dialog = dialogRef.current;
         if (!dialog) return;

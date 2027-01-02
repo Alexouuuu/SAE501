@@ -102,6 +102,7 @@ function ApercuIut3D() {
             renderer.render(scene, camera);
             frameId = window.requestAnimationFrame(animate);
         };
+
         frameId = window.requestAnimationFrame(animate);
 
         // Une fois chargé, le modèle est centré et mis à l'échelle

@@ -70,7 +70,6 @@ export default function Contact() {
             <Filarial titrePage={"Nous contacter"}/>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 min-h-[85vh] w-[90%] lg:w-[80%] mx-auto my-10 items-stretch max-w-7xl">
-                {/* Coordonnées + carte */}
                 <div className="flex flex-col h-full text-white">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="flex flex-col bg-[#00936e] rounded-md items-center justify-center p-6 text-center gap-3">
@@ -101,7 +100,6 @@ export default function Contact() {
                     </div>
                 </div>
 
-                {/* Formulaire */}
                 <div className="bg-white rounded-md px-8 py-8 border border-gray-300 flex flex-col justify-start">
                     <h2 className="text-3xl font-bold text-gray-900 mb-2">Nous Contacter</h2>
                     <p className="text-sm text-gray-500 mb-6 leading-relaxed italic">Les champs obligatoires sont indiqués d'une étoile (*).</p>
@@ -132,7 +130,6 @@ export default function Contact() {
                             <textarea id="message" name="message" rows="13" required maxLength={5000} placeholder="Ecrivez votre message ici" className="w-full px-4 py-3 rounded-md border border-gray-300 text-sm placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:border-[#212684] transition resize-none" />
                         </div>
 
-                        {/* Consentement au traitement des données */}
                         <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
                             <div className="flex items-start gap-3">
                                 <input
@@ -181,7 +178,6 @@ export default function Contact() {
                 </div>
             </div>
 
-            {/* Accès à l'IUT et questions fréquentes */}
             <Espacement/>
             <Transport/>
             <Espacement/>

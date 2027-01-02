@@ -15,7 +15,6 @@ function NotFound() {
                     <Link to="/" className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#252B90] hover:bg-[#212684] text-white text-sm font-semibold cursor-pointer duration-200 transition">Retourner à L'accueil</Link>
                 </div>
 
-                {/* Photo de l'IUT */}
                 <div className="w-full h-full flex items-center justify-center"><img src={bg} alt="Photo de l'IUT" className="w-full h-full object-cover" /></div>
             </div>
         </section>

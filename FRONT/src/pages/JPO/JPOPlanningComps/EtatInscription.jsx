@@ -1,8 +1,8 @@
 import { FaRegCalendarCheck } from "react-icons/fa";
-import { useAuth } from "../../../session/useAuth";
+import { useAuth } from "../../../session/logique/useAuth";
 
-// Pastille à droite du lieu et de la date : nombre d'activités où l'on est inscrit,
-// ou invitation à se connecter. activites et inscriptions valent null tant que non chargées.
+// Pastille : nombre d'activités où l'on est inscrit, ou invitation à se connecter
+// activites et inscriptions valent null pendant le chargement
 export default function EtatInscription({ activites, inscriptions }) {
   const { chargement, estConnecte } = useAuth();
 
@@ -10,9 +10,8 @@ export default function EtatInscription({ activites, inscriptions }) {
 
   let message = "Connectez-vous pour vous inscrire aux activités.";
   if (estConnecte && (!inscriptions || !activites)) {
-    return null; // encore en chargement
+    return null;
   } else if (estConnecte) {
-    // Seulement les inscriptions aux activités de cette JPO
     const nbrInscrits = inscriptions.filter(({ idEvenement }) =>
       activites.some((activite) => activite.idEvenement === idEvenement),
     ).length;

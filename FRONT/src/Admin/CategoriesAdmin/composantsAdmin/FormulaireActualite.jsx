@@ -5,9 +5,8 @@ import TexteMarkdown from "../../../composants/miseEnPage/texteMarkdown";
 import Champ from "../ComposantsGestionJPO/Champ";
 import AideMarkdown from "./AideMarkdown";
 import ImagesActualite from "./ImagesActualite";
-import useRetourEnHaut from "./useRetourEnHaut";
+import useRetourEnHaut from "../logique/useRetourEnHaut";
 
-// Formulaire d'ajout ou de modification d'une actualité
 export default function FormulaireActualite({ actu, occupe, onEnregistrer, onFermer }) {
     const formRef = useRetourEnHaut();
     const [titre, setTitre] = useState(actu?.titre ?? "");

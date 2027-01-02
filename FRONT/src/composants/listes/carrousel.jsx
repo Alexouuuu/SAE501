@@ -8,48 +8,45 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { HiChevronLeft, HiChevronRight, HiMagnifyingGlassPlus, HiXMark } from 'react-icons/hi2';
 
-
 const EASE = 'cubic-bezier(0.2, 0.9, 0.2, 1)';
 
 const SEUIL_GLISSEMENT = 50;
 
-// Boutons ronds sur la photo (fond sombre translucide pour rester lisibles sur n'importe quelle image)
+// Boutons ronds sur la photo
 const BOUTON =
   'absolute grid h-11 w-11 cursor-pointer place-items-center rounded-full border-0 bg-black/40 p-0 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)] backdrop-blur-sm transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
-// Boutons ronds du zoom (mêmes que la visionneuse de masonry.jsx)
+// Boutons ronds du zoom
 const BOUTON_ZOOM =
   'absolute grid h-11 w-11 cursor-pointer place-items-center rounded-full border-0 bg-white/8 p-0 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-colors hover:bg-white/16 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 const mouvementReduit = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 export default function Carrousel({ images, alt = '', imageDeSecours, zoom = true, className = '' }) {
-  const [index, setIndex] = useState(0); // image affichée (la même dans le carrousel et dans le zoom)
+  const [index, setIndex] = useState(0);
   const [zoomOuvert, setZoomOuvert] = useState(false);
-  const debutGlissement = useRef(null); // position x du doigt / de la souris au début d'un glissement
-  const aGlisse = useRef(false); // vrai juste après un glissement : le clic qui suit n'ouvre pas le zoom
-  const boiteRef = useRef(null); // fenêtre du zoom
+  const debutGlissement = useRef(null); // position x au début du glissement
+  const aGlisse = useRef(false); // évite d'ouvrir le zoom juste après un glissement
+  const boiteRef = useRef(null);
   const focusAvantZoom = useRef(null); // élément à refocaliser en fermant le zoom
   const total = images.length;
 
-  // Va à l'image demandée ; boucle : après la dernière on revient à la première (et inversement)
+  // Boucle : après la dernière image on revient à la première
   function aller(position) {
     setIndex((position + total) % total);
   }
 
-  // Image introuvable : on affiche l'image de secours
   function remplacerImage(event) {
     if (imageDeSecours && !event.currentTarget.src.endsWith(imageDeSecours)) {
       event.currentTarget.src = imageDeSecours;
     }
   }
 
-  // Flèches du clavier quand le focus est dans le carrousel
   function clavier(event) {
     if (event.key === 'ArrowLeft') aller(index - 1);
     else if (event.key === 'ArrowRight') aller(index + 1);
   }
 
-  // Glissement (doigt ou souris) : vers la gauche = image suivante, vers la droite = précédente
+  // Glissement vers la gauche = image suivante, vers la droite = précédente
   function finGlissement(event) {
     if (debutGlissement.current === null) return;
     const ecart = event.clientX - debutGlissement.current;
@@ -109,7 +106,6 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
       aria-label={alt ? `Photos : ${alt}` : 'Photos'}
       onKeyDown={clavier}
     >
-      {/* Bande de toutes les images, décalée pour montrer l'image courante */}
       <div
         className="flex touch-pan-y motion-safe:transition-transform motion-safe:duration-500"
         style={{ transform: `translateX(-${index * 100}%)`, transitionTimingFunction: EASE }}
@@ -136,7 +132,6 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
               aria-label={`${position + 1} sur ${total}`}
               aria-hidden={position !== index}
             >
-              {/* Avec le zoom : la photo est cliquable (curseur loupe) */}
               {zoom ? (
                 <button
                   type="button"
@@ -154,14 +149,12 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
         })}
       </div>
 
-      {/* Bouton loupe en haut à droite : ouvre le zoom */}
       {zoom && (
         <button type="button" className={`${BOUTON} right-3 top-3`} aria-label="Agrandir la photo" onClick={ouvrirZoom}>
           <HiMagnifyingGlassPlus size={20} aria-hidden="true" />
         </button>
       )}
 
-      {/* Navigation : seulement s'il y a plusieurs images */}
       {total > 1 && (
         <>
           <button
@@ -208,10 +201,8 @@ export default function Carrousel({ images, alt = '', imageDeSecours, zoom = tru
             aria-label={alt ? `${alt}, photo ${index + 1} sur ${total}` : `Photo ${index + 1} sur ${total}`}
             onKeyDown={clavierZoom}
           >
-            {/* Fond sombre */}
             <div data-fond="" className="absolute inset-0 cursor-zoom-out bg-[rgba(9,9,11,0.9)]" onClick={fermerZoom} />
 
-            {/* Photo entière */}
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 py-20 sm:px-18">
               <img
                 key={index} // relance le chargement proprement en changeant de photo

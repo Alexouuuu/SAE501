@@ -34,7 +34,6 @@ export default function StageAlternanceFormation() {
     return (
         <section aria-labelledby="stages-titre" className="bg-[#2f2a85] px-5 pt-14 pb-20 text-white sm:px-8 sm:pt-16 sm:pb-24 lg:px-12">
             <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-                {/* Texte d'intro + encadré alternance */}
                 <div className="flex flex-col items-start">
                     <p className="text-sm font-semibold uppercase tracking-[0.16em]">
                         Expérience professionnelle
@@ -62,7 +61,6 @@ export default function StageAlternanceFormation() {
                     </div>
                 </div>
 
-                {/* Durées des stages sur une échelle commune */}
                 <div>
                     <ol className="space-y-8">
                         {stages.map((stage) => (
@@ -97,7 +95,6 @@ export default function StageAlternanceFormation() {
                         ))}
                     </ol>
 
-                    {/* Graduations de l'échelle */}
                     <div aria-hidden="true" className="mt-3 flex justify-between text-xs font-semibold text-white/60">
                         {[0, 4, 8, 12, 16].map((semaine) => (
                             <span key={semaine}>{semaine === SEMAINES_MAX ? `${semaine} sem.` : semaine}</span>

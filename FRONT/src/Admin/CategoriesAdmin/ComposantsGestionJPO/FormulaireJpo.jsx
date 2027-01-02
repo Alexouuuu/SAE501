@@ -4,15 +4,14 @@ import { FaTimes } from "react-icons/fa";
 import { BOUTON_ICONE, COULEURS_BOUTON } from "../../../composants/boutons/Bouton";
 import BoutonsFormulaire from "./BoutonsFormulaire";
 import Champ from "./Champ";
-import { JPO_VIDE, remplir } from "./outilsJpo";
-import useRetourEnHaut from "../composantsAdmin/useRetourEnHaut";
+import { JPO_VIDE, remplir } from "../logique/outilsJpo";
+import useRetourEnHaut from "../logique/useRetourEnHaut";
 
-// Formulaire de création (jpo = null) ou de modification d'une JPO.
+// Création (jpo = null) ou modification d'une JPO
 export default function FormulaireJpo({ jpo, envoi, onEnregistrer, onFermer }) {
   const formRef = useRetourEnHaut();
   const [valeurs, setValeurs] = useState(() => (jpo ? remplir(JPO_VIDE, jpo) : JPO_VIDE));
 
-  // Met à jour un champ : onChange={maj("titre")}
   const maj = (cle) => (e) => setValeurs((v) => ({ ...v, [cle]: e.target.value }));
 
   function soumettre(e) {
@@ -34,7 +33,6 @@ export default function FormulaireJpo({ jpo, envoi, onEnregistrer, onFermer }) {
     >
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-bold">{jpo ? "Modifier la JPO" : "Créer une JPO"}</h3>
-        {/* Fermer : croix seule, en rouge */}
         <button
           type="button"
           onClick={onFermer}

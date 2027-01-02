@@ -13,7 +13,6 @@ gsap.registerPlugin(ScrollTrigger);
 import { actualitesApi } from "../../../services/api";
 import { chargerProjets } from "../../../services/projets";
 
-// Nombre de projets montrés sur l'accueil (les autres sont sur la page Projets)
 const NB_PROJETS_ACCUEIL = 3;
 
 // Espace laissé au-dessus des actualités quand elles suivent le scroll (32 px = 2rem)
@@ -42,12 +41,11 @@ const adresseLisible = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "
 
 const focusClair = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
-// Carte d'un projet en forme de fenêtre de navigateur (lien si le site est en ligne)
+// Projet en forme de fenêtre de navigateur (lien si le site est en ligne)
 function FenetreProjet({ projet, grand = false }) {
     const classes = `group flex flex-col overflow-hidden rounded-lg bg-white text-mmi-texte ${projet.lienExterne ? focusClair : ""}`;
     const contenu = (
         <>
-            {/* Barre d'adresse : la vraie URL du projet */}
             {projet.lienExterne && (
                 <div aria-hidden="true" className={`bg-mmi-bleu-pale ${grand ? "px-3.5 py-2.5" : "px-3 py-2"}`}>
                     <div className={`flex items-center gap-2 truncate rounded-full bg-white text-mmi-texte-doux ${grand ? "px-3 py-1.5 text-sm" : "px-2.5 py-1 text-xs"}`}>
@@ -111,7 +109,6 @@ export default function ProjetsActualites() {
     const [projetsAffiches, setProjetsAffiches] = useState(null);
     const [articles, setArticles] = useState(null);
 
-    // Projets les plus récents + actualités publiées
     useEffect(() => {
         chargerProjets()
             .then((projets) => setProjetsAffiches(
@@ -161,7 +158,6 @@ export default function ProjetsActualites() {
                 </header>
 
                 <div ref={grilleRef} className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
-                    {/* Projets */}
                     <div className="flex flex-col gap-5">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <h3 className="text-lg font-bold">Projets étudiants</h3>
@@ -192,7 +188,6 @@ export default function ProjetsActualites() {
                         )}
                     </div>
 
-                    {/* Actualités : en premier sur mobile, épinglées sur grand écran */}
                     <div ref={colonneActusRef} className="order-first flex flex-col gap-5 lg:order-0">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <h3 className="text-lg font-bold">Actualités</h3>

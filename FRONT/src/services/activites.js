@@ -1,5 +1,3 @@
-// Chargement des activités de la JPO depuis le back
-
 import { evenementsApi, imagesApi } from "./api";
 
 // Dates en objets Date, ids des images en URLs
@@ -14,7 +12,7 @@ function preparer(evenement) {
     };
 }
 
-// Toutes les activités d'une JPO, de la plus tôt à la plus tard
+// Activités d'une JPO, par ordre chronologique
 export async function chargerActivites(idJpo) {
     const evenements = await evenementsApi.listerParJpo(idJpo);
     return evenements.map(preparer).sort((a, b) => a.debut - b.debut || a.fin - b.fin);

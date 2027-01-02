@@ -3,11 +3,9 @@ import { FaEdit, FaTrash, FaUsers } from "react-icons/fa";
 import Pagination from "../../../composants/listes/pagination";
 import Bouton from "../../../composants/boutons/Bouton";
 
-// Nombre d'activités affichées par page
 const ACTIVITES_PAR_PAGE = 5;
 
-// Début d'une activité : "30 janv. à 09:00" (heure de Paris)
-// Date et heure séparées pour éviter la virgule de toLocaleString
+// "30 janv. à 09:00" (heure de Paris), sans la virgule de toLocaleString
 function dateHeure(instant) {
   const date = new Date(instant);
   const options = { timeZone: "Europe/Paris" };
@@ -17,16 +15,14 @@ function dateHeure(instant) {
 }
 
 // Liste des activités de la JPO sélectionnée.
-// (JPOgestion lui donne key = id de la JPO : changer de JPO revient à la page 1)
 export default function ListeActivites({ activites, onInscriptions, onModifier, onSupprimer }) {
-  const [page, setPage] = useState(1); // page affichée (commence à 1)
+  const [page, setPage] = useState(1);
 
   const totalPages = Math.ceil(activites.length / ACTIVITES_PAR_PAGE);
 
   // Jamais au-delà de la dernière page (ex. après une suppression)
   const pageCourante = Math.min(page, Math.max(totalPages, 1));
 
-  // Exemple : page 2 -> activités 6 à 10 (index 5 à 9).
   const activitesPage = activites.slice(
     (pageCourante - 1) * ACTIVITES_PAR_PAGE,
     pageCourante * ACTIVITES_PAR_PAGE,
@@ -46,7 +42,6 @@ export default function ListeActivites({ activites, onInscriptions, onModifier, 
               <div className="min-w-0">
                 <p className="font-bold text-slate-900">{activite.titre}</p>
                 <p className="mt-1 text-sm text-slate-600">
-                  {/* Salle - date et heure - nombre d'inscrits */}
                   {activite.salle} - {dateHeure(activite.debut)} - {activite.nbrInscripts ?? 0}/
                   {activite.capaciteMax || "∞"} inscrits
                 </p>
@@ -68,7 +63,6 @@ export default function ListeActivites({ activites, onInscriptions, onModifier, 
         </div>
       )}
 
-      {/* Pagination (cachée s'il n'y a qu'une page) */}
       <Pagination
         page={pageCourante}
         totalPages={totalPages}

@@ -29,7 +29,6 @@ const OPTIONS_COMMUNES = {
     },
 };
 
-// Carte commune : garde le même rythme visuel que les autres blocs admin.
 function CarteGraphique({ titre, description, children }) {
     return (
         <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -88,8 +87,7 @@ function CanvasGraphique({ type, labels, valeurs, couleurs, options, label }) {
     );
 }
 
-// Classement des valeurs : la plus grande reçoit la couleur la plus foncée.
-// Deux valeurs égales sont différenciées selon leur ordre d'apparition.
+// La plus grande valeur reçoit la couleur la plus foncée
 function couleursSelonValeurs(valeurs) {
     const ordre = valeurs
         .map((valeur, index) => ({ valeur, index }))

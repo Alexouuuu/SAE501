@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { evenementsApi, inscriptionsEvenementApi, jposApi } from "../../../services/api";
 import Bouton from "../../../composants/boutons/Bouton";
 import Spinner from "../../../composants/animations/Spinner";
-import { useConfirmation } from "../../../composants/modal/useConfirmation";
+import { useConfirmation } from "../../../composants/logique/useConfirmation";
 
 // Onglet Mon planning : activités où l'utilisateur est inscrit, regroupées par JPO
 export default function PlanningCreation() {
@@ -69,7 +69,6 @@ export default function PlanningCreation() {
     };
   }, []);
 
-  // Activités où l'utilisateur est inscrit, par ordre chronologique
   const inscrits = useMemo(() => {
     const ids = new Set(inscriptions.map((item) => item.idEvenement));
     return evenements
@@ -108,7 +107,6 @@ export default function PlanningCreation() {
     inscrits[0] ??
     null;
 
-  // Retourne le statut lisible de l'inscription à une activité
   function statutActivite(evenement) {
     const inscription = inscriptions.find(
       (item) => item.idEvenement === evenement.idEvenement,

@@ -1,5 +1,5 @@
 import Bouton from "../../../composants/boutons/Bouton";
-import { CHAMP } from "../ComposantsGestionJPO/outilsJpo";
+import { CHAMP } from "../logique/outilsJpo";
 
 // La première image est la couverture, les autres sont supplémentaires
 export default function ImagesActualite({ images, onChange }) {

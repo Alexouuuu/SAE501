@@ -1,5 +1,5 @@
 // maxime derènes
-// Hook partagé : fait apparaître en fondu les éléments ".fadeInOnScroll" au scroll
+// Fait apparaître en fondu les éléments ".fadeInOnScroll" au scroll
 
 import { useLayoutEffect } from "react";
 import gsap from "gsap";
@@ -12,15 +12,13 @@ export default function useFadeInOnScroll(scopeRef, selector = ".fadeInOnScroll"
         const context = gsap.context(() => {
             const mm = gsap.matchMedia();
 
-            // pas d'animation si l'utilisateur a réduit les animations dans son système
             mm.add("(prefers-reduced-motion: no-preference)", () => {
                 // état de départ appliqué avant l'affichage (useLayoutEffect) => pas de flash
                 gsap.set(selector, { autoAlpha: 0, y: 30 });
 
-                // un seul système pour toutes les sections au lieu d'un ScrollTrigger par élément
                 ScrollTrigger.batch(selector, {
                     start: "top 85%",
-                    once: true, // le trigger est supprimé après l'animation
+                    once: true,
                     onEnter: (elements) =>
                         gsap.to(elements, {
                             autoAlpha: 1,

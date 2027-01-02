@@ -2,7 +2,6 @@ import { useState } from "react";
 import { FaChevronRight } from "react-icons/fa";
 import Pagination from "../../../composants/listes/pagination";
 
-// Nombre de JPO affichées par page dans la colonne de gauche
 const JPOS_PAR_PAGE = 5;
 
 // Colonne de gauche : la liste des JPO, un clic sélectionne une JPO
@@ -15,14 +14,12 @@ export default function ListeJpos({ jpos, idJpoSelectionnee, onChoisir }) {
   // Page qui contient la JPO sélectionnée (ex. une JPO qu'on vient de créer)
   const pageSelection = Math.floor(Math.max(jpos.findIndex((jpo) => jpo.idJpo === idJpoSelectionnee), 0) / JPOS_PAR_PAGE) + 1;
 
-  // Page choisie tant que la sélection n'a pas changé, sinon page de la sélection.
-  // Math.min : jamais au-delà de la dernière page (ex. après une suppression).
+  // Page choisie tant que la sélection n'a pas changé, sinon page de la sélection
   const page = Math.min(
     choix.page && choix.idJpo === idJpoSelectionnee ? choix.page : pageSelection,
     Math.max(totalPages, 1),
   );
 
-  // Exemple : page 2 -> JPO 6 à 10 (index 5 à 9).
   const jposPage = jpos.slice((page - 1) * JPOS_PAR_PAGE, page * JPOS_PAR_PAGE);
 
   return (
@@ -39,7 +36,7 @@ export default function ListeJpos({ jpos, idJpoSelectionnee, onChoisir }) {
             className={
               "cursor-pointer w-full rounded-xl border p-4 text-left transition " +
               (idJpoSelectionnee === jpo.idJpo
-                ? "border-[#212684] bg-white shadow-sm" // sélectionnée : bordure bleue
+                ? "border-[#212684] bg-white shadow-sm"
                 : "border-slate-200 bg-white hover:border-slate-300")
             }
           >
@@ -65,7 +62,6 @@ export default function ListeJpos({ jpos, idJpoSelectionnee, onChoisir }) {
         ))}
       </div>
 
-      {/* Pagination (cachée s'il n'y a qu'une page) ; flex-wrap car la colonne est étroite */}
       <Pagination
         page={page}
         totalPages={totalPages}

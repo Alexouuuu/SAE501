@@ -92,7 +92,6 @@ const PANORAMAS = [
     },
 ];
 
-// Onglets de la page
 const MODES = [
     { cle: "360", nom: "Visite 360°" },
     { cle: "3d", nom: "Visite 3D" },
@@ -105,27 +104,23 @@ function identifiantIntegration({ id, streetView }) {
     return btoa(`\x08\x0a\x12${String.fromCharCode(id.length)}${id}`).replace(/=/g, ".");
 }
 
-// URL de l'iframe Google Maps pour une vue
 function urlIntegration(panorama) {
     const { latitude, longitude, cap, tangage } = panorama;
     return `https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1s${identifiantIntegration(panorama)}!2m2!1d${latitude}!2d${longitude}!3f${cap}!4f${tangage}!5f0.7820865974627469`;
 }
 
-// Classes des boutons de mode (actif ou non)
 const boutonClasses = (actif) =>
     `min-h-11 cursor-pointer rounded-md border px-5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3c3792] ${actif
         ? "border-[#212684] bg-[#212684] text-white"
         : "border-[#212684]/30 bg-white text-[#212684] hover:border-[#212684]"
     }`;
 
-// Vue 360° avec le choix du lieu
 function Visite360() {
     const [indexActif, setIndexActif] = useState(0);
     const panorama = PANORAMAS[indexActif];
 
     return (
         <div>
-            {/* Le choix de la vue n'apparaît que s'il y en a plusieurs */}
             {PANORAMAS.length > 1 && (
                 <div role="group" aria-label="Choisir un lieu" className="mb-4 flex flex-wrap gap-x-2 gap-y-1">
                     {PANORAMAS.map((vue, index) => (
@@ -205,7 +200,6 @@ export default function VisiteVirtuelle() {
             </header>
 
             <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
-                {/* Choix du type de visite */}
                 <div role="group" aria-label="Type de visite" className="mb-6 flex flex-wrap gap-2">
                     {MODES.map(({ cle, nom }) => (
                         <button

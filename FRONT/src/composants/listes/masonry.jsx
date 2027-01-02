@@ -41,6 +41,7 @@ const EASE = 'cubic-bezier(0.2, 0.9, 0.2, 1)';
 const AUCUN_PROJET = [];
 const formaterDate = date =>
   date ? new Date(date).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : '';
+
 const versTuile = projet => ({
   id: projet.idProjet,
   img: projet.imgURL,
@@ -557,6 +558,7 @@ const Masonry = ({
     }
     let raf = 0;
     const scroller = scrollerOf(rootRef.current);
+
     const update = () => {
       raf = 0;
       const frame = scroller ? scroller.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
@@ -573,9 +575,11 @@ const Masonry = ({
         layer.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0) scale(${(1 + strength * 0.4 + 0.002).toFixed(3)})`;
       });
     };
+
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+
     update();
     window.addEventListener('scroll', schedule, { capture: true, passive: true });
     window.addEventListener('resize', schedule, { passive: true });
@@ -849,6 +853,7 @@ const Masonry = ({
 
   if (openId) lastShownRef.current = openId;
   const isOpen = Boolean(openId);
+
   useEffect(() => {
     if (!isOpen) return undefined;
     const previous = document.documentElement.style.overflow;
@@ -863,11 +868,13 @@ const Masonry = ({
 
   useEffect(() => {
     if (!openId) return undefined;
+
     const onKey = event => {
       if (event.key === 'Escape') closeBox();
       else if (event.key === 'ArrowRight') stepBox(1);
       else if (event.key === 'ArrowLeft') stepBox(-1);
     };
+
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });

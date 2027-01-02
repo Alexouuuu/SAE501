@@ -57,7 +57,6 @@ export default function MentionsLegales() {
             <Filarial titrePage={"Mentions Légales"} />
 
             <div ref={contentRef} className="mx-auto my-15 flex w-[85%] max-w-7xl flex-col gap-8 lg:flex-row lg:gap-12">
-                {/* Menu des pages juridiques */}
                 <nav ref={navigationRef} aria-label="Pages juridiques" className="self-start lg:w-64 lg:shrink-0">
                     {liensdroits.map((lien) => (
                         <Link
@@ -77,7 +76,6 @@ export default function MentionsLegales() {
                     ))}
                 </nav>
 
-                {/* Titre et texte de la page */}
                 <section aria-label="titre et texte" className="min-w-0 flex-1">
                     <h1 className="mb-8 text-3xl font-bold text-gray-800">
                     Mentions Légales

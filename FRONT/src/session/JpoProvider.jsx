@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { inscriptionsJpoApi, jposApi } from "../services/api";
-import { useAuth } from "./useAuth";
-import { JpoContext } from "./useJpo";
+import { useAuth } from "./logique/useAuth";
+import { JpoContext } from "./logique/useJpo";
 
 // "2027-02-14" -> Date locale
 function lireDate(texte) {
@@ -29,8 +29,8 @@ export default function JpoProvider({ children }) {
     const [jpo, setJpo] = useState(null);
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState(false);
-    const [inscriptions, setInscriptions] = useState([]); // inscriptions JPO (non annulées) de l'utilisateur
-    const [inscriptionsChargees, setInscriptionsChargees] = useState(false); // vrai une fois la 1re lecture finie
+    const [inscriptions, setInscriptions] = useState([]);
+    const [inscriptionsChargees, setInscriptionsChargees] = useState(false); // vrai après la première lecture
 
     // Relit la JPO en cours (au démarrage, et quand l'admin ouvre / ferme les inscriptions)
     const rechargerJpo = useCallback(() =>
@@ -67,6 +67,7 @@ export default function JpoProvider({ children }) {
         if (!estConnecte) return;
 
         const intervalle = window.setInterval(rechargerInscriptions, 10000);
+
         const actualiserAuRetour = () => {
             if (document.visibilityState === "visible") {
                 rechargerInscriptions();
@@ -86,13 +87,12 @@ export default function JpoProvider({ children }) {
     // Déconnecté : aucune inscription (on ne garde pas celles du compte précédent)
     const mesInscriptions = estConnecte ? inscriptions : [];
 
-    // Inscrit l'utilisateur à une JPO ; une erreur (inscriptions fermées...) remonte à l'appelant
+    // Une erreur (inscriptions fermées...) remonte à l'appelant
     async function inscrireJpo(idJpo) {
         const nouvelle = await inscriptionsJpoApi.inscrire(idJpo);
         setInscriptions((liste) => [...liste, nouvelle]);
     }
 
-    // Son inscription à une JPO donnée, ou null
     function trouverInscription(idJpo) {
         return mesInscriptions.find((item) => item.idJpo === idJpo) ?? null;
     }
@@ -102,8 +102,8 @@ export default function JpoProvider({ children }) {
         chargement,
         erreur, // true si le back n'a pas répondu (différent de "aucune JPO")
         inscriptionsOuvertes: jpo?.inscriptionPossible === true,
-        inscriptionJpo: jpo ? trouverInscription(jpo.idJpo) : null, // inscription à la JPO en cours, ou null
-        chargementInscriptions: estConnecte && !inscriptionsChargees, // inscriptions de l'utilisateur pas encore lues
+        inscriptionJpo: jpo ? trouverInscription(jpo.idJpo) : null,
+        chargementInscriptions: estConnecte && !inscriptionsChargees,
         trouverInscription,
         inscrireJpo,
         rechargerJpo,

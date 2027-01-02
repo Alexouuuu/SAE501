@@ -9,14 +9,13 @@ import MotifsCotes from "../../composants/miseEnPage/motifsCotes";
 import ActiviteGalerie from "./JPOcomps/ActiviteGalerie";
 import ActiviteInscription from "./JPOcomps/ActiviteInscription";
 import ActiviteCommentaires from "./JPOcomps/ActiviteCommentaires";
-import useInscriptionActivite from "./JPOcomps/useInscriptionActivite";
+import useInscriptionActivite from "./logique/useInscriptionActivite";
 import { chargerActivite } from "../../services/activites";
-import { decrirePlaces, formaterDate, formaterHeure } from "./evenements";
+import { decrirePlaces, formaterDate, formaterHeure } from "./logique/evenements";
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-// Ligne libellé / valeur des infos pratiques
 function Info({ label, children }) {
     return (
         <div className="flex justify-between gap-6">
@@ -26,7 +25,6 @@ function Info({ label, children }) {
     );
 }
 
-// Activité inexistante, ou back injoignable
 function Indisponible({ titre, texte }) {
     return (
         <>
@@ -45,7 +43,7 @@ export default function ActiviteDetails() {
     const idEvenement = Number.parseInt(slug);
     const suiviInscription = useInscriptionActivite(idEvenement);
     const [resultat, setResultat] = useState(null); // { slug, activite, erreur }
-    const [version, setVersion] = useState(0); // augmente pour recharger l'activité (places restantes)
+    const [version, setVersion] = useState(0); // augmente pour recharger l'activité
 
     useEffect(() => {
         let ignore = false;
@@ -63,7 +61,6 @@ export default function ActiviteDetails() {
     const chargement = resultat?.slug !== slug;
     const activite = chargement ? null : resultat.activite;
 
-    // Titre de l'onglet et du fil d'Ariane
     let TitreDansArial = activite?.titre;
     if (!activite) TitreDansArial = chargement ? "Activité" : "Activité introuvable";
 
@@ -76,7 +73,6 @@ export default function ActiviteDetails() {
                 parent={{ nom: "Programme de la JPO", url: "/JPO/planning-jpo" }}
             />
 
-            {/* relative : motifs décoratifs sur les côtés de cette zone */}
             <div className="relative flex-1">
                 <MotifsCotes />
 
@@ -94,9 +90,7 @@ export default function ActiviteDetails() {
                             <h1 className="text-balance wrap-break-word text-3xl font-extrabold tracking-tight text-[#212684] sm:text-4xl">{activite.titre}</h1>
 
                             <div className="mt-8 grid items-start gap-8 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_20rem] lg:gap-12">
-                                {/* Infos pratiques : sous le titre sur mobile, à droite sur ordinateur */}
                                 <aside aria-label="Informations pratiques" className="rounded-md border border-gray-300 p-6 md:order-last">
-                                    {/* Type sur toute la largeur (les types longs tenaient mal sur une ligne) */}
                                     {activite.type && (
                                         <div className="mb-4 border-b border-gray-200 pb-4">
                                             <p className="text-sm text-gray-600">Type</p>

@@ -1,10 +1,10 @@
 // Ethan
 
 import { useEffect, useState } from "react";
-import { useConfirmation } from "../../composants/modal/useConfirmation";
+import { useConfirmation } from "../../composants/logique/useConfirmation";
 
 import { utilisateursApi } from "../../services/api";
-import { useAuth } from "../../session/useAuth";
+import { useAuth } from "../../session/logique/useAuth";
 
 import BarreRecherche from "../../composants/listes/BarreRecherche";
 import Pagination from "../../composants/listes/pagination";
@@ -16,7 +16,7 @@ const UTILISATEURS_PAR_PAGE = 10;
 // Minuscules et sans accents : « helene » trouve « Hélène »
 const normaliser = (texte) => texte.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
-// Recherche sur nom, prénom et mail : chaque mot saisi doit être trouvé
+// Chaque mot saisi doit être trouvé dans le nom, le prénom ou le mail
 function rechercher(utilisateurs, recherche) {
     const mots = normaliser(recherche).split(/\s+/).filter(Boolean);
     if (mots.length === 0) return utilisateurs;
@@ -26,9 +26,8 @@ function rechercher(utilisateurs, recherche) {
     });
 }
 
-// Tableau des comptes, avec recherche et pagination
 export default function UsersGestion() {
-    const confirmer = useConfirmation(); // modal de confirmation du site (au lieu du confirm() du navigateur)
+    const confirmer = useConfirmation();
     const { utilisateur: administrateur, setUtilisateur: setAdministrateur } = useAuth();
     const [utilisateurs, setUtilisateurs] = useState([]);
     const [chargement, setChargement] = useState(true);
@@ -64,7 +63,6 @@ export default function UsersGestion() {
         }
     }
 
-    // Remplace le compte dans la liste par la version enregistrée par le back
     function mettreAJour(compte) {
         setUtilisateurs((liste) => liste.map((element) =>
             element.idUtilisateur === compte.idUtilisateur ? compte : element
@@ -76,7 +74,6 @@ export default function UsersGestion() {
         }
     }
 
-    // Recherche puis pagination
     const utilisateursTrouves = rechercher(utilisateurs, recherche);
     const pluriel = utilisateursTrouves.length > 1 ? "s" : "";
     const totalPages = Math.ceil(utilisateursTrouves.length / UTILISATEURS_PAR_PAGE);
@@ -143,8 +140,8 @@ export default function UsersGestion() {
                                     <LigneUtilisateur
                                         key={personne.idUtilisateur}
                                         personne={personne}
-                                        estMoi={personne.idUtilisateur === administrateur?.idUtilisateur} // ni suppression ni changement de rôle
-                                        suppressionBloquee={suppressionEnCours !== null} // une suppression à la fois
+                                        estMoi={personne.idUtilisateur === administrateur?.idUtilisateur}
+                                        suppressionBloquee={suppressionEnCours !== null}
                                         onSupprimer={supprimerUtilisateur}
                                         onModifie={mettreAJour}
                                     />

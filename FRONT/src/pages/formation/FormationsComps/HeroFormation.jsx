@@ -50,7 +50,6 @@ export default function HeroFormation() {
                 className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
             />
 
-            {/* Voile uni sur petit écran, plus dense à gauche (côté texte) sur grand écran */}
             <div className="absolute inset-0 -z-10 bg-[#2f2a85]/80 lg:bg-transparent lg:bg-linear-to-r lg:from-[#2f2a85]/90 lg:via-[#2f2a85]/70 lg:to-[#2f2a85]/40" />
 
             <div className="mx-auto w-full max-w-[100rem] px-6 text-left text-white sm:px-10 md:px-16">
@@ -80,7 +79,6 @@ export default function HeroFormation() {
                 </div>
             </div>
 
-            {/* Indicateur de défilement vers la présentation de la formation */}
             <a
                 href={CIBLE}
                 onClick={allerALaSuite}

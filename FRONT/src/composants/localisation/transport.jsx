@@ -9,7 +9,6 @@ const ADRESSE_IUT = "17 Rue Jablinot, 77100 Meaux";
 const itineraire = (mode) =>
     `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADRESSE_IUT)}&travelmode=${mode}`;
 
-// Une carte par mode de transport
 const MODES = [
     {
         id: "voiture",
@@ -54,13 +53,11 @@ export default function Transport() {
     return (
         <section aria-labelledby="transport-titre" className="px-5 py-16 sm:px-8 sm:py-20">
             <div className="relative mx-auto max-w-7xl pb-10 sm:pb-14">
-                {/* Cadre décoratif : plus étroit que les cartes, qui débordent dessus */}
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-y-0 inset-x-4 border border-mmi-vert/60 sm:inset-x-10 lg:inset-x-16"
                 />
 
-                {/* Titre placé à l'intérieur du cadre (padding aligné sur ses bords) */}
                 <div className="relative px-8 pt-10 sm:px-16 sm:pt-12 lg:px-24">
                     <h2
                         id="transport-titre"

@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../../../session/useAuth";
+import { useAuth } from "../../../session/logique/useAuth";
 import { inscriptionsEvenementApi } from "../../../services/api";
 
-// Inscription de l'utilisateur connecté à une activité.
-// Chargée une seule fois par la page, puis partagée entre le bouton d'inscription et les commentaires.
+// Inscription de l'utilisateur à une activité, partagée entre le bouton d'inscription et les commentaires
 export default function useInscriptionActivite(idEvenement) {
     const { utilisateur } = useAuth();
     const idUtilisateur = utilisateur?.idUtilisateur ?? null;
@@ -36,7 +35,6 @@ export default function useInscriptionActivite(idEvenement) {
         inscription: aJour ? resultat.inscription : null, // null : pas inscrit
         verification: cle !== null && !aJour,             // true : réponse du back attendue
         erreur: aJour && resultat.erreur,                 // true : inscription impossible à vérifier
-        // Après une (dés)inscription
         setInscription: (inscription) =>
             setResultat((actuel) => (actuel?.cle === cle ? { cle, inscription, erreur: false } : actuel)),
     };

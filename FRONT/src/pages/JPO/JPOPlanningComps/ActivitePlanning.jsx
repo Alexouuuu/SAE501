@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaLock } from "react-icons/fa";
-import { useAuth } from "../../../session/useAuth";
-import { useConfirmation } from "../../../composants/modal/useConfirmation";
-import { decrirePlaces, slugActivite } from "../evenements";
-import { tailleSalle } from "../usePlanningJPO";
+import { useAuth } from "../../../session/logique/useAuth";
+import { useConfirmation } from "../../../composants/logique/useConfirmation";
+import { decrirePlaces, slugActivite } from "../logique/evenements";
+import { tailleSalle } from "../logique/usePlanningJPO";
 
 // Une activité du programme, avec sa plaque de salle à gauche.
 // inscription : celle de l'utilisateur à l'activité (undefined sinon)
@@ -14,7 +14,6 @@ export default function ActivitePlanning({ evenement, inscription, inscriptionJp
   const confirmer = useConfirmation();
   const [erreur, setErreur] = useState("");
 
-  // Lance l'inscription ou la désinscription, et affiche l'erreur du back si elle échoue
   async function executer(action) {
     setErreur("");
     try {
@@ -24,7 +23,6 @@ export default function ActivitePlanning({ evenement, inscription, inscriptionJp
     }
   }
 
-  // Désinscription après confirmation dans le modal
   async function desinscrire() {
     const ok = await confirmer({
       titre: "Se désinscrire de l’activité",
@@ -48,7 +46,6 @@ export default function ActivitePlanning({ evenement, inscription, inscriptionJp
           to={`/JPO/planning-jpo/${slugActivite(evenement)}`}
           className="group flex min-w-0 flex-1 overflow-hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3c3792]"
         >
-          {/* Plaque de salle */}
           <div className="relative isolate flex w-24 shrink-0 flex-col items-center justify-center bg-[#212684] px-2 py-5 text-center text-white transition-colors group-hover:bg-[#3c3792] sm:w-36">
             <span aria-hidden="true" className="jpo-event-pattern absolute inset-0 -z-10 opacity-30" />
             <span className="text-sm text-blue-100">Salle</span>
@@ -68,11 +65,9 @@ export default function ActivitePlanning({ evenement, inscription, inscriptionJp
           </div>
         </Link>
 
-        {/* Colonne d'action, pour un utilisateur connecté */}
         {estConnecte && (
           <div className="flex flex-col justify-center gap-2 border-t border-slate-100 px-4 py-3 sm:w-52 sm:shrink-0 sm:border-l sm:border-t-0 sm:px-5">
             {inscription ? (
-              // Déjà inscrit (bordure bleue) : seulement la désinscription
               <button
                 type="button"
                 onClick={desinscrire}
@@ -81,7 +76,6 @@ export default function ActivitePlanning({ evenement, inscription, inscriptionJp
                 Se désinscrire
               </button>
             ) : !inscriptionJpo ? (
-              // Pas inscrit à la JPO : simple message, pas de faux bouton grisé
               <p className="flex items-center justify-center gap-2 text-center text-sm font-medium text-slate-500">
                 <FaLock aria-hidden="true" className="shrink-0" />
                 Inscrivez-vous d’abord à la JPO

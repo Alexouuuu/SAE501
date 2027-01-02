@@ -6,13 +6,12 @@ import MotifsCotes from "../../composants/miseEnPage/motifsCotes";
 
 import "./JPO.css";
 
-import usePlanningJPO from "./usePlanningJPO";
+import usePlanningJPO from "./logique/usePlanningJPO";
 import EnTetePlanning from "./JPOPlanningComps/EnTetePlanning";
 import CreneauPlanning from "./JPOPlanningComps/CreneauPlanning";
 import ProgrammeVide from "./JPOPlanningComps/ProgrammeVide";
 
 export default function JPOPlanning() {
-  // Données et actions : voir usePlanningJPO.js
   const planning = usePlanningJPO();
   const { creneaux, chargement, erreur } = planning;
 

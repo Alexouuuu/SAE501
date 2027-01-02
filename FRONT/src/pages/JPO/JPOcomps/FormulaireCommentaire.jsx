@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useAuth } from "../../../session/useAuth";
+import { useAuth } from "../../../session/logique/useAuth";
 import { commentairesApi } from "../../../services/api";
 
 import Bouton from "../../../composants/boutons/Bouton";
 
-const LONGUEUR_MAX = 200; // caractères par commentaire (même limite dans CommentaireService, côté back)
+const LONGUEUR_MAX = 200; // même limite dans CommentaireService, côté back
 
-// Formulaire d'envoi d'un commentaire, réservé aux inscrits confirmés (sinon, un message explique pourquoi)
+// Réservé aux inscrits confirmés (sinon, un message explique pourquoi)
 // suiviInscription : voir useInscriptionActivite
 export default function FormulaireCommentaire({
     idEvenement,

@@ -1,10 +1,9 @@
-// Plans SVG des étages (images/plans)
-const plans = import.meta.glob("../../images/plans/*.svg", { eager: true, import: "default" });
+const plans = import.meta.glob("../../../images/plans/*.svg", { eager: true, import: "default" });
 
 // viewBox : zone du plan affichée ; salles : [nom, x, y, largeur, hauteur] dans le repère du SVG
 const etage = (nom, fichier, viewBox, salles = []) => ({
     nom,
-    image: plans[`../../images/plans/${fichier}.svg`],
+    image: plans[`../../../images/plans/${fichier}.svg`],
     viewBox,
     salles: salles.map(([nom, x, y, w, h]) => ({ nom, x, y, w, h })),
 });

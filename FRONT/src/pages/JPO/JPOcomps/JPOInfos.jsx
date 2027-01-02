@@ -3,10 +3,9 @@ import { Link } from "react-router-dom";
 import { FaCheck, FaLocationArrow, FaLock } from "react-icons/fa";
 import "../JPO.css";
 
-import { useAuth } from "../../../session/useAuth";
-import { useJpo } from "../../../session/useJpo";
+import { useAuth } from "../../../session/logique/useAuth";
+import { useJpo } from "../../../session/logique/useJpo";
 
-// Grand bouton vert d'inscription (à droite du bloc)
 const BOUTON_INSCRIPTION =
     "group inline-flex w-auto cursor-pointer items-center justify-center gap-3 bg-[#00936e] px-8 py-4 text-center text-lg font-bold text-white transition hover:bg-[#92c56e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60";
 
@@ -46,9 +45,7 @@ export default function JPOInfos() {
                         {titre}
                     </h2>
 
-                    {/* Grand écran : les 3 infos à gauche, l'inscription à droite */}
                     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
-                        {/* Infos pratiques, séparées par des barres verticales sur grand écran */}
                         <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3 lg:gap-x-0">
                             <div>
                                 <dt className="text-md font-bold uppercase tracking-wider text-[#2f2a85]/70">
@@ -74,12 +71,10 @@ export default function JPOInfos() {
                             </div>
                         </dl>
 
-                        {/* Inscription après une barre verticale (horizontale au-dessus sur mobile) */}
                         <div className="border-t border-[#2f2a85]/20 pt-6 lg:flex lg:items-center lg:self-stretch lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
                             {chargement ? (
                                 <p className="font-semibold">…</p>
                             ) : !inscriptionsOuvertes ? (
-                                // L'admin n'a pas ouvert les inscriptions
                                 <span className="inline-flex items-center gap-2 rounded-full bg-red-700 px-4 py-2 font-bold text-white">
                                     <FaLock aria-hidden="true" />
                                     Inscriptions fermées
@@ -105,7 +100,6 @@ export default function JPOInfos() {
                                             )}
                                         </span>
                                     ) : estConnecte ? (
-                                        // Connecté mais pas inscrit : inscription directe
                                         <button type="button" onClick={inscrire} disabled={envoi} className={BOUTON_INSCRIPTION}>
                                             {envoi ? "Inscription…" : "S’inscrire à la JPO"}
                                             <FaLocationArrow
@@ -114,7 +108,6 @@ export default function JPOInfos() {
                                             />
                                         </button>
                                     ) : (
-                                        // Pas connecté : il faut d'abord créer un compte
                                         <Link to="/auth?mode=inscription" className={BOUTON_INSCRIPTION}>
                                             S’inscrire à la JPO
                                             <FaLocationArrow

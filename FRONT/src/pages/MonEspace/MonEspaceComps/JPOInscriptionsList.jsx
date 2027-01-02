@@ -1,8 +1,8 @@
 // ethan bouquet
 import { useEffect, useState } from "react";
-import { useConfirmation } from "../../../composants/modal/useConfirmation";
+import { useConfirmation } from "../../../composants/logique/useConfirmation";
 import { inscriptionsJpoApi, jposApi } from "../../../services/api";
-import { useJpo } from "../../../session/useJpo";
+import { useJpo } from "../../../session/logique/useJpo";
 import Bouton from "../../../composants/boutons/Bouton";
 import Spinner from "../../../composants/animations/Spinner";
 
@@ -106,7 +106,6 @@ export default function JPOInscriptionsList() {
     }
   }
 
-  // Trouve l'inscription complète pour afficher son état.
   function inscriptionJpo(idJpo) {
     return inscriptions.find((item) => item.idJpo === idJpo);
   }

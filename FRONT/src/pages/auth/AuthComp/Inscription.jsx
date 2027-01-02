@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../../../session/useAuth";
+import { useAuth } from "../../../session/logique/useAuth";
 import Champ, { Facultatif, fieldClassName } from "./Champ";
 import CaseACocher from "./CaseACocher";
 import IndicateurEtapes from "./IndicateurEtapes";
 import MessageInfo from "./MessageInfo";
-import useValidation from "./useValidation";
+import useValidation from "../logique/useValidation";
 
 const ETAPES = ["Identifiants", "Informations", "Validation"];
 
@@ -14,7 +14,6 @@ const boutonPrincipalClassName =
 const boutonSecondaireClassName =
     "flex-1 cursor-pointer rounded-md border border-[#212684] bg-white px-5 py-3 font-semibold text-[#212684] transition hover:bg-[#212684]/5 focus:outline-none focus:ring-2 focus:ring-[#212684] focus:ring-offset-2";
 
-// Les deux mots de passe doivent être identiques
 function verifierConfirmation(nom, formulaire) {
     if (
         nom === "passwordConfirmation" &&
@@ -40,7 +39,6 @@ function Etape({ numero, etapeActive, titre, children }) {
     );
 }
 
-// Création de compte en 3 étapes
 export default function Inscription() {
     const [message, setMessage] = useState("");
     const [etape, setEtape] = useState(0);
@@ -54,7 +52,6 @@ export default function Inscription() {
     const focusEtapeRef = useRef(false);
     const derniereEtape = etape === ETAPES.length - 1;
 
-    // Place le focus sur le titre de la nouvelle étape
     useEffect(() => {
         if (!focusEtapeRef.current) return;
         focusEtapeRef.current = false;
@@ -80,7 +77,6 @@ export default function Inscription() {
             return;
         }
 
-        // Dernière étape : création du compte
         const champs = Object.fromEntries(new FormData(formulaire));
         try {
             await register({
@@ -89,7 +85,7 @@ export default function Inscription() {
                 email: champs.email,
                 password: champs.password,
                 genre: champs.genre,
-                dateNaissance: champs.dateNaissance, // "2005-03-14"
+                dateNaissance: champs.dateNaissance,
                 adresse: champs.adresse,
                 complementAdresse: champs.complementAdresse,
                 codePostal: champs.codePostal,

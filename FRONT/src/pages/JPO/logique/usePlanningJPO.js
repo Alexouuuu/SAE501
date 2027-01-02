@@ -1,19 +1,14 @@
-// Logique de la page « Programme de la JPO » : choix de la JPO, ses activités
-// et les inscriptions de l'utilisateur.
-// const { jpo, choisirJpo, creneaux, inscriptions, inscrire, annuler, ... } = usePlanningJPO();
+// Logique de la page « Programme de la JPO »
 
 import { useEffect, useState } from "react";
-import { useAuth } from "../../session/useAuth";
-import { useJpo } from "../../session/useJpo";
-import { chargerActivites } from "../../services/activites";
-import { inscriptionsEvenementApi, jposApi } from "../../services/api";
-
-/* ---------- Fonctions utilitaires ---------- */
+import { useAuth } from "../../../session/logique/useAuth";
+import { useJpo } from "../../../session/logique/useJpo";
+import { chargerActivites } from "../../../services/activites";
+import { inscriptionsEvenementApi, jposApi } from "../../../services/api";
 
 // "2027-02-14" -> Date à midi (évite un changement de jour dû au fuseau)
 const dateJpo = (jpo) => new Date(`${jpo.date}T12:00:00`);
 
-// Garde seulement les inscriptions qui n'ont pas été annulées
 const sansAnnulees = (liste) => liste.filter((item) => item.statutInscription !== "ANNULEE");
 
 // Regroupe les activités (déjà triées) par créneau horaire
@@ -31,15 +26,14 @@ export function grouperParCreneau(evenements) {
   return [...creneaux.values()];
 }
 
-// Taille du texte de la plaque de salle : plus le nom est long, plus il est petit
+// Plus le nom de la salle est long, plus le texte est petit
 export function tailleSalle(salle) {
   if (salle.length <= 4) return "text-4xl sm:text-5xl";
   if (salle.length <= 8) return "text-lg sm:text-2xl";
   return "text-xs sm:text-lg";
 }
 
-// JPO ouverte au départ : la prochaine dont les inscriptions sont ouvertes,
-// sinon la première ouverte, sinon la première de la liste.
+// Prochaine JPO aux inscriptions ouvertes, sinon la première ouverte, sinon la première
 function jpoParDefaut(triees) {
   const aujourdHui = new Date();
   aujourdHui.setHours(0, 0, 0, 0);
@@ -47,23 +41,18 @@ function jpoParDefaut(triees) {
   return ouvertes.find((item) => dateJpo(item) >= aujourdHui) ?? ouvertes[0] ?? triees[0] ?? null;
 }
 
-/* ---------- Hook ---------- */
-
 export default function usePlanningJPO() {
   const { estConnecte } = useAuth();
-  // Inscriptions JPO partagées avec tout le site (JpoProvider)
   const { trouverInscription, inscrireJpo } = useJpo();
 
   const [jpos, setJpos] = useState([]);
-  const [jpo, setJpo] = useState(null); // JPO affichée
+  const [jpo, setJpo] = useState(null);
   const [activites, setActivites] = useState([]);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState(false);
+  const [inscriptions, setInscriptions] = useState(null); // null : pas encore chargées
 
-  // Inscriptions aux activités (null = pas encore chargées), partagées par toute la page
-  const [inscriptions, setInscriptions] = useState(null);
-
-  // 1. Liste des JPO, triées par date (ordre du menu déroulant)
+  // Liste des JPO, triées par date
   useEffect(() => {
     let ignore = false;
     jposApi
@@ -85,7 +74,7 @@ export default function usePlanningJPO() {
     };
   }, []);
 
-  // 2. Activités de la JPO affichée (rechargées quand on change de JPO)
+  // Activités de la JPO affichée
   useEffect(() => {
     if (!jpo) return;
     let ignore = false;
@@ -107,7 +96,7 @@ export default function usePlanningJPO() {
     };
   }, [jpo]);
 
-  // 3. Inscriptions aux activités de l'utilisateur (seulement s'il est connecté)
+  // Inscriptions de l'utilisateur aux activités
   useEffect(() => {
     if (!estConnecte) return;
     let ignore = false;
@@ -120,19 +109,16 @@ export default function usePlanningJPO() {
     };
   }, [estConnecte]);
 
-  // Changement de JPO dans le menu déroulant
   function choisirJpo(idJpo) {
     setJpo(jpos.find((item) => item.idJpo === idJpo) ?? null);
   }
 
-  // Inscription à une activité, puis relecture des inscriptions.
-  // Une erreur remonte : l'activité affiche le message.
+  // Une erreur remonte à l'activité, qui affiche le message
   async function inscrire(evenement) {
     await inscriptionsEvenementApi.inscrire(evenement.idEvenement);
     setInscriptions(sansAnnulees(await inscriptionsEvenementApi.mesInscriptions()));
   }
 
-  // Désinscription d'une activité
   async function annuler(inscription) {
     await inscriptionsEvenementApi.annuler(inscription.idInscriptionEvenement);
     setInscriptions((liste) => liste.filter((item) => item.idEvenement !== inscription.idEvenement));
@@ -147,8 +133,8 @@ export default function usePlanningJPO() {
     chargement,
     erreur,
     inscriptions,
-    inscriptionJpo: jpo ? trouverInscription(jpo.idJpo) : null, // son inscription à la JPO affichée
-    inscrireJpo: () => inscrireJpo(jpo.idJpo), // inscription à la JPO affichée
+    inscriptionJpo: jpo ? trouverInscription(jpo.idJpo) : null,
+    inscrireJpo: () => inscrireJpo(jpo.idJpo),
     inscrire,
     annuler,
   };

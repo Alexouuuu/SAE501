@@ -19,7 +19,6 @@ export default function EnTeteJpo({ jpo, envoi, onBasculerInscription, onModifie
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {/* Ouvrir (vert) ou fermer (rouge) les inscriptions à la JPO */}
         <Bouton
           variante={jpo.inscriptionPossible ? "danger" : "succes"}
           disabled={envoi}
