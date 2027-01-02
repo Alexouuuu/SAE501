@@ -385,22 +385,22 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="messageContact" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedHeader=1;tableRender=collapsed;" value="MessageContact" vertex="1">
-          <mxGeometry height="465" width="533" x="-13" y="-1145" as="geometry" />
+          <mxGeometry height="520" width="533" x="-13" y="-1200" as="geometry" />
         </mxCell>
         <mxCell id="messageContact-ligne1" parent="messageContact" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fixedHeader=1;" value="" vertex="1">
-          <mxGeometry height="165" width="533" y="30" as="geometry" />
+          <mxGeometry height="190" width="533" y="30" as="geometry" />
         </mxCell>
-        <mxCell id="messageContact-texte1" parent="messageContact-ligne1" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;pointerEvents=1;" value="&lt;pre&gt;&lt;code&gt;&lt;font face=&quot;Helvetica&quot;&gt;- idMessage : Long&lt;br&gt;- nom : String&lt;br&gt;- prenom : String&lt;br&gt;- email : String&lt;br&gt;- sujet : String&lt;br&gt;- message : String&lt;br&gt;- dateEnvoi : Instant&lt;br&gt;- lu : Boolean&lt;br&gt;- idUtilisateur : Long&lt;/font&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
-          <mxGeometry height="165" width="533" as="geometry">
-            <mxRectangle height="165" width="533" as="alternateBounds" />
+        <mxCell id="messageContact-texte1" parent="messageContact-ligne1" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;pointerEvents=1;" value="&lt;pre&gt;&lt;code&gt;&lt;font face=&quot;Helvetica&quot;&gt;- idMessage : Long&lt;br&gt;- nom : String&lt;br&gt;- prenom : String&lt;br&gt;- email : String&lt;br&gt;- sujet : String&lt;br&gt;- message : String&lt;br&gt;- dateEnvoi : Instant&lt;br&gt;- lu : Boolean&lt;br&gt;- idUtilisateur : Long&lt;br&gt;- reponse : String&lt;br&gt;- dateReponse : Instant&lt;/font&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="190" width="533" as="geometry">
+            <mxRectangle height="190" width="533" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="messageContact-ligne2" parent="messageContact" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fixedHeader=1;" value="" vertex="1">
-          <mxGeometry height="270" width="533" y="195" as="geometry" />
+          <mxGeometry height="300" width="533" y="220" as="geometry" />
         </mxCell>
-        <mxCell id="messageContact-texte2" parent="messageContact-ligne2" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;pointerEvents=1;" value="&lt;pre&gt;&lt;code&gt;&lt;font face=&quot;Helvetica&quot;&gt;+ MessageContact()&lt;br&gt;+ MessageContact(nom : String, prenom : String, email : String,&lt;br&gt;sujet : String, message : String, idUtilisateur : Long)&lt;br&gt;&lt;br&gt;+ getIdMessage() : Long&lt;br&gt;+ getNom() : String&lt;br&gt;+ getPrenom() : String&lt;br&gt;+ getEmail() : String&lt;br&gt;+ getSujet() : String&lt;br&gt;+ getMessage() : String&lt;br&gt;+ getDateEnvoi() : Instant&lt;br&gt;+ isLu() : Boolean&lt;br&gt;+ getIdUtilisateur() : Long&lt;br&gt;&lt;br&gt;+ marquerLu() : void&lt;br&gt;+ marquerNonLu() : void&lt;/font&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
-          <mxGeometry height="270" width="533" as="geometry">
-            <mxRectangle height="270" width="533" as="alternateBounds" />
+        <mxCell id="messageContact-texte2" parent="messageContact-ligne2" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;pointerEvents=1;" value="&lt;pre&gt;&lt;code&gt;&lt;font face=&quot;Helvetica&quot;&gt;+ MessageContact()&lt;br&gt;+ MessageContact(nom : String, prenom : String, email : String,&lt;br&gt;sujet : String, message : String, idUtilisateur : Long)&lt;br&gt;&lt;br&gt;+ getIdMessage() : Long&lt;br&gt;+ getNom() : String&lt;br&gt;+ getPrenom() : String&lt;br&gt;+ getEmail() : String&lt;br&gt;+ getSujet() : String&lt;br&gt;+ getMessage() : String&lt;br&gt;+ getDateEnvoi() : Instant&lt;br&gt;+ isLu() : Boolean&lt;br&gt;+ getIdUtilisateur() : Long&lt;br&gt;+ getReponse() : String&lt;br&gt;+ getDateReponse() : Instant&lt;br&gt;&lt;br&gt;+ marquerLu() : void&lt;br&gt;+ marquerNonLu() : void&lt;br&gt;+ repondre(reponse : String) : void&lt;/font&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="300" width="533" as="geometry">
+            <mxRectangle height="300" width="533" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="reponseSondage" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedHeader=1;tableRender=collapsed;" value="ReponseSondage" vertex="1">

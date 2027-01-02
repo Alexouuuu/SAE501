@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import SAE501._PC.dto.MessageContactRequest;
+import SAE501._PC.dto.ReponseContactRequest;
 import SAE501._PC.entity.MessageContact;
 import SAE501._PC.service.MessageContactService;
 import SAE501._PC.service.SessionAuth;
@@ -56,6 +57,17 @@ public class ContactController {
     public MessageContact marquerNonLu(@PathVariable Long idMessage, HttpServletRequest request) {
         sessionAuth.exigerAdmin(request.getSession(false));
         return messageContactService.marquerNonLu(idMessage);
+    }
+
+    // Ajoute la réponse de l'admin, ou remplace celle qui existe déjà
+    @PutMapping("/{idMessage}/reponse")
+    public MessageContact repondre(
+        @PathVariable Long idMessage,
+        @RequestBody ReponseContactRequest donnees,
+        HttpServletRequest request
+    ) {
+        sessionAuth.exigerAdmin(request.getSession(false));
+        return messageContactService.repondre(idMessage, donnees.reponse());
     }
 
     @DeleteMapping("/{idMessage}")

@@ -1,6 +1,6 @@
 // Messages reçus depuis la page Contact
 import { useEffect, useState } from "react";
-import { FaCheck, FaEnvelope, FaEnvelopeOpenText, FaTimes, FaTrash } from "react-icons/fa";
+import { FaCheck, FaEnvelope, FaEnvelopeOpenText, FaReply, FaTimes, FaTrash } from "react-icons/fa";
 
 import { contactApi } from "../../services/api";
 import { useConfirmation } from "../../composants/modal/useConfirmation";
@@ -11,6 +11,7 @@ import SelectFiltre from "../../composants/listes/SelectFiltre";
 import Spinner from "../../composants/animations/Spinner";
 import Bouton from "../../composants/boutons/Bouton";
 import Alerte from "./composantsAdmin/Alerte";
+import FormulaireReponse from "./composantsAdmin/FormulaireReponse";
 
 const MESSAGES_PAR_PAGE = 5;
 
@@ -28,6 +29,12 @@ function rechercher(messages, recherche) {
     });
 }
 
+// État du message vu par l'admin
+function libelleStatut({ lu, reponse }) {
+    if (!lu) return "Non lu";
+    return reponse ? "Répondu" : "Lu";
+}
+
 // Liste des messages : charge tout une fois, puis filtre, trie et pagine côté navigateur
 export default function ContactGestion() {
     const confirmer = useConfirmation();
@@ -38,6 +45,7 @@ export default function ContactGestion() {
     const [succes, setSucces] = useState("");
 
     const [idOuvert, setIdOuvert] = useState(null); // un seul message déplié à la fois
+    const [idReponse, setIdReponse] = useState(null); // message auquel l'admin est en train de répondre
     const [statut, setStatut] = useState("TOUS");
     const [tri, setTri] = useState("RECENTS");
     const [recherche, setRecherche] = useState("");
@@ -62,11 +70,27 @@ export default function ContactGestion() {
         };
     }, []);
 
-    // Change un filtre, puis revient à la première page et replie le message ouvert
+    // Change un filtre, puis revient à la première page et referme le message et la réponse ouverts
     function filtrer(setFiltre, valeur) {
         setFiltre(valeur);
         setPage(1);
         setIdOuvert(null);
+        setIdReponse(null);
+    }
+
+    // Remplace un message de la liste par la version renvoyée par le back
+    function mettreAJour(message) {
+        setMessages((liste) => liste.map((element) =>
+            element.idMessage === message.idMessage ? message : element
+        ));
+    }
+
+    // Réponse enregistrée : met le message à jour et ferme le formulaire
+    function reponseEnregistree(message) {
+        mettreAJour(message);
+        setIdReponse(null);
+        setErreur("");
+        setSucces("La réponse est visible dans l'espace de l'utilisateur.");
     }
 
     // Déplie ou replie un message ; il est marqué comme lu à la première ouverture
@@ -80,16 +104,14 @@ export default function ContactGestion() {
         if (!message.lu) changerLu(message, true);
     }
 
-    // Passe un message à « Lu » ou « Non lu » et remplace sa version dans la liste
+    // Passe un message à « Lu » ou « Non lu »
     async function changerLu(message, lu) {
         setErreur("");
         try {
             const misAJour = lu
                 ? await contactApi.marquerLu(message.idMessage)
                 : await contactApi.marquerNonLu(message.idMessage);
-            setMessages((liste) => liste.map((element) =>
-                element.idMessage === misAJour.idMessage ? misAJour : element
-            ));
+            mettreAJour(misAJour);
             // Un message remis en non lu est replié : le rouvrir le repassera en lu
             if (!lu) setIdOuvert((id) => (id === misAJour.idMessage ? null : id));
         } catch (e) {
@@ -141,7 +163,7 @@ export default function ContactGestion() {
         <section className="max-w-full">
             <h2 className="text-2xl font-bold text-gray-900">Messages de contact</h2>
             <p className="mt-1 text-gray-600">
-                Consultez les messages envoyés depuis la page Contact.
+                Consultez les messages envoyés depuis la page Contact et répondez-y.
             </p>
 
             <Alerte type="erreur">{erreur}</Alerte>
@@ -198,13 +220,16 @@ export default function ContactGestion() {
                 <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
                     {messagesPage.map((message) => {
                         const ouvert = message.idMessage === idOuvert;
+                        const enReponse = message.idMessage === idReponse;
+                        const aUnCompte = message.idUtilisateur !== null;
 
                         return (
                             <CarteMessage
                                 key={message.idMessage}
                                 message={message}
-                                libelleStatut={message.lu ? "Lu" : "Non lu"}
-                                ouvert={ouvert}
+                                libelleStatut={libelleStatut(message)}
+                                enAttente={!message.lu}
+                                ouvert={ouvert || enReponse}
                                 expediteur={
                                     <p className="mt-1 text-sm text-slate-600 wrap-anywhere">
                                         {[message.prenom, message.nom].filter(Boolean).join(" ")}
@@ -215,12 +240,13 @@ export default function ContactGestion() {
                                         >
                                             {message.email}
                                         </a>
+                                        {!aUnCompte && " (sans compte : répondez par mail)"}
                                     </p>
                                 }
                                 actions={(coupe) => (
                                     <>
                                         {/* Lire / Réduire seulement si l'aperçu ne montre pas tout le message */}
-                                        {coupe && (
+                                        {coupe && !enReponse && (
                                             <Bouton
                                                 Icone={ouvert ? FaTimes : FaEnvelopeOpenText}
                                                 aria-expanded={ouvert}
@@ -247,6 +273,15 @@ export default function ContactGestion() {
                                                 Marquer comme non lu
                                             </Bouton>
                                         )}
+                                        {/* Un visiteur sans compte n'a pas d'espace où lire la réponse */}
+                                        {aUnCompte && !enReponse && (
+                                            <Bouton
+                                                Icone={FaReply}
+                                                onClick={() => setIdReponse(message.idMessage)}
+                                            >
+                                                {message.reponse ? "Modifier la réponse" : "Répondre"}
+                                            </Bouton>
+                                        )}
                                         <Bouton
                                             variante="danger"
                                             Icone={FaTrash}
@@ -257,7 +292,15 @@ export default function ContactGestion() {
                                         </Bouton>
                                     </>
                                 )}
-                            />
+                            >
+                                {enReponse && (
+                                    <FormulaireReponse
+                                        message={message}
+                                        onEnregistre={reponseEnregistree}
+                                        onAnnuler={() => setIdReponse(null)}
+                                    />
+                                )}
+                            </CarteMessage>
                         );
                     })}
                 </div>

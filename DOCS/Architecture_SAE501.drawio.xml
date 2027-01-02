@@ -113,6 +113,12 @@
         <mxCell id="c37" edge="1" parent="1" source="c26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeWidth=2;strokeColor=#7A8CA5;exitX=0;exitY=1;exitDx=12;entryX=0;entryY=0.5;" target="c36">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
+        <mxCell id="c59" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FFFFFF;strokeColor=#D79B00;fontSize=13;fontStyle=0;fontColor=#1F2D3D;" value="Mes messages" vertex="1">
+          <mxGeometry height="42" width="206" x="841" y="562" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" edge="1" parent="1" source="c26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeWidth=2;strokeColor=#7A8CA5;exitX=0;exitY=1;exitDx=12;entryX=0;entryY=0.5;" target="c59">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
         <mxCell id="c38" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#999999;strokeColor=#D79B00;fontSize=15;fontStyle=1;fontColor=#1F2D3D;" value="Administration" vertex="1">
           <mxGeometry height="56" width="230" x="1089" y="200" as="geometry" />
         </mxCell>
@@ -153,6 +159,12 @@
           <mxGeometry height="42" width="206" x="1113" y="562" as="geometry" />
         </mxCell>
         <mxCell id="c51" edge="1" parent="1" source="c38" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeWidth=2;strokeColor=#7A8CA5;exitX=0;exitY=1;exitDx=12;entryX=0;entryY=0.5;" target="c50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FFFFFF;strokeColor=#D79B00;fontSize=13;fontStyle=0;fontColor=#1F2D3D;" value="Gestion Messages" vertex="1">
+          <mxGeometry height="42" width="206" x="1113" y="618" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" edge="1" parent="1" source="c38" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeWidth=2;strokeColor=#7A8CA5;exitX=0;exitY=1;exitDx=12;entryX=0;entryY=0.5;" target="c61">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="c53" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FAFAFA;strokeColor=#BBBBBB;dashed=1;fontSize=14;fontStyle=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontColor=#555555;" value="Footer" vertex="1">

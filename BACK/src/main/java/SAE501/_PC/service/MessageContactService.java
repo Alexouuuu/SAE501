@@ -67,6 +67,23 @@ public class MessageContactService {
         return messageContactRepo.save(messageContact);
     }
 
+    // Enregistre la réponse de l'admin sur le message, visible dans l'espace de l'auteur.
+    // Refusé si le message vient d'un visiteur sans compte : il ne pourrait jamais la lire.
+    public MessageContact repondre(Long idMessage, String reponse) {
+        verifierChamp(reponse, "La réponse", MessageContact.LONGUEUR_MESSAGE);
+        MessageContact messageContact = trouver(idMessage);
+
+        if (messageContact.getIdUtilisateur() == null) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "L'auteur de ce message n'a pas de compte : répondez-lui par mail."
+            );
+        }
+
+        messageContact.repondre(reponse.trim());
+        return messageContactRepo.save(messageContact);
+    }
+
     // Efface la ligne en base : le message disparaît aussi de l'espace de son auteur
     public void supprimer(Long idMessage) {
         messageContactRepo.delete(trouver(idMessage));

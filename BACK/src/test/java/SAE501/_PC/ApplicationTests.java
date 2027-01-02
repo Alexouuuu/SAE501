@@ -407,6 +407,39 @@ class ApplicationTests {
 
 	@Test
 	@Transactional
+	void reponseDeLAdminEstStockeeSurLeMessage() {
+		Long idAuteur = utilisateurRepo.save(new Utilisateur(
+			"Paul", "Martin", null, null, "paul-reponse@test.fr", "motdepasse", Role.VISITEUR, null
+		)).getIdUtilisateur();
+		var donnees = new MessageContactRequest("Martin", "Paul", "paul@test.fr", "JPO", "Bonjour");
+		Long idMessage = messageContactService.creer(donnees, idAuteur).getIdMessage();
+		Long idAnonyme = messageContactService.creer(donnees, null).getIdMessage();
+		Assertions.assertNull(messageContactService.trouver(idMessage).getReponse());
+
+		messageContactService.repondre(idMessage, " Première réponse ");
+		var message = messageContactService.listerParUtilisateur(idAuteur).get(0);
+		assertEquals("Première réponse", message.getReponse());
+		Assertions.assertNotNull(message.getDateReponse());
+		Assertions.assertTrue(message.isLu());
+		assertEquals("Corrigée", messageContactService.repondre(idMessage, "Corrigée").getReponse());
+
+		// Réponse vide, trop longue, ou auteur sans compte
+		Assertions.assertThrows(
+			org.springframework.web.server.ResponseStatusException.class,
+			() -> messageContactService.repondre(idMessage, " ")
+		);
+		Assertions.assertThrows(
+			org.springframework.web.server.ResponseStatusException.class,
+			() -> messageContactService.repondre(idMessage, "a".repeat(5001))
+		);
+		Assertions.assertThrows(
+			org.springframework.web.server.ResponseStatusException.class,
+			() -> messageContactService.repondre(idAnonyme, "Bonjour")
+		);
+	}
+
+	@Test
+	@Transactional
 	void messageDeContactInvalideEstRefuse() {
 		for (var donnees : List.of(
 			new MessageContactRequest(" ", "Paul", "paul@test.fr", "JPO", "Bonjour"),

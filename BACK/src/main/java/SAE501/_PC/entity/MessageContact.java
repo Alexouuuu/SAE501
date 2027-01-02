@@ -27,6 +27,11 @@ public class MessageContact {
     // Un message provient d'un utilisateur au plus (0..1), null si le visiteur n'était pas connecté ;
     // un utilisateur peut envoyer plusieurs messages (0..*)
     private Long idUtilisateur;
+    // Réponse de l'admin et sa date : null tant que personne n'a répondu
+    @Lob
+    @Column(length = LONGUEUR_MESSAGE)
+    private String reponse;
+    private Instant dateReponse;
 
     public MessageContact() {}
 
@@ -57,7 +62,16 @@ public class MessageContact {
     public Instant getDateEnvoi() { return this.dateEnvoi; }
     public boolean isLu() { return this.lu; }
     public Long getIdUtilisateur() { return this.idUtilisateur; }
+    public String getReponse() { return this.reponse; }
+    public Instant getDateReponse() { return this.dateReponse; }
 
     public void marquerLu() { this.lu = true; }
     public void marquerNonLu() { this.lu = false; }
+
+    // Ajoute la réponse ou remplace la précédente ; le message est forcément lu
+    public void repondre(String reponse) {
+        this.reponse = reponse;
+        this.dateReponse = Instant.now();
+        this.lu = true;
+    }
 }

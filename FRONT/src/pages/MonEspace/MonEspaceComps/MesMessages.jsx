@@ -7,7 +7,13 @@ import Spinner from "../../../composants/animations/Spinner";
 
 const MESSAGES_PAR_PAGE = 5;
 
-// Onglet Mes messages : lit les messages de contact envoyés avec ce compte (lecture seule)
+// État du message vu par son auteur : envoyé, puis lu, puis répondu
+function libelleStatut({ lu, reponse }) {
+    if (reponse) return "Répondu";
+    return lu ? "Lu par l’équipe" : "Envoyé";
+}
+
+// Onglet Mes messages : lit les messages envoyés avec ce compte et leurs réponses (lecture seule)
 export default function MesMessages() {
     const [messages, setMessages] = useState([]);
     const [chargement, setChargement] = useState(true);
@@ -42,7 +48,7 @@ export default function MesMessages() {
             <p className="mt-1 text-slate-600">
                 Retrouvez les messages envoyés depuis la{" "}
                 <Link to="/contact" className="text-mmi-bleu underline underline-offset-2">page Contact</Link>
-                {" "}lorsque vous étiez connecté.
+                {" "}lorsque vous étiez connecté, ainsi que les réponses de l’équipe.
             </p>
 
             {erreur && (
@@ -59,7 +65,8 @@ export default function MesMessages() {
                         <CarteMessage
                             key={message.idMessage}
                             message={message}
-                            libelleStatut={message.lu ? "Lu par l’équipe" : "Envoyé"}
+                            libelleStatut={libelleStatut(message)}
+                            enAttente={!message.lu && !message.reponse}
                         />
                     ))}
                 </div>

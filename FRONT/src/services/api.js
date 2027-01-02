@@ -232,6 +232,9 @@ export const contactApi = {
   listerTous: () => get("/api/contact/admin"),
   marquerLu: (idMessage) => patch(`/api/contact/${idMessage}/lire`),
   marquerNonLu: (idMessage) => patch(`/api/contact/${idMessage}/non-lu`),
+  // refusé (409) si l'auteur n'a pas de compte
+  repondre: (idMessage, reponse) =>
+    put(`/api/contact/${idMessage}/reponse`, { reponse }),
   supprimer: (idMessage) => del(`/api/contact/${idMessage}`),
 };
 
